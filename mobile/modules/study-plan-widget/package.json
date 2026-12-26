@@ -1,0 +1,6 @@
+{
+  "name": "study-plan-widget",
+  "version": "1.0.0",
+  "description": "Android home-screen widget for CAPReview's custom study plan",
+  "private": true
+}

@@ -1,0 +1,254 @@
+{
+ "year": 107,
+ "subject": "english",
+ "questions": [
+  {
+   "no": 1,
+   "chapterId": "english-7-2-3",
+   "explain": "句意是「女孩正在 ___ 衣服」。pack 指把衣服收好裝進袋子或行李箱，與 clothes 搭配自然；但 wash、make、show 也都能接 clothes，所以必須看圖才能確定答案。",
+   "usable": false,
+   "note": "原題需看圖片才能作答，資料中未提供圖片。"
+  },
+  {
+   "no": 2,
+   "chapterId": "english-7-2-3",
+   "explain": "句意是「今天 ___ 好大，我的頭髮一直飄在空中」。會把頭髮吹起來的是風，strong 也常用來形容風勢。rain、snow、sun 都不會讓頭髮亂飛。",
+   "usable": true
+  },
+  {
+   "no": 3,
+   "chapterId": "english-8-1-2",
+   "explain": "句意是「寶寶哭的時候，吳先生在廚房煮飯，沒聽到哭聲」。when 子句用簡單過去式 cried 表示突然發生的事，主要子句用過去進行式 was cooking 表示當時正在做的事。cooked 會變成兩件事先後發生，has cooked 與 is going to cook 的時態也不合。",
+   "usable": true
+  },
+  {
+   "no": 4,
+   "chapterId": "english-7-2-4",
+   "explain": "句意是「我身上沒錢，因為今天早上 ___ 錢包」。this morning 是明確的過去時間，錢包已經掉了，用簡單過去式 lost。had lost 是過去完成式，這裡不需要強調「過去的過去」；would lose 與 was losing 也不合。",
+   "usable": true
+  },
+  {
+   "no": 5,
+   "chapterId": "english-7-1-5",
+   "explain": "句意是「要成為 ___ 的棒球員，你不但需要好運，還需要努力」。successful 指「成功的」，與 not only good luck but also hard work 的語氣相符。young、happy、friendly 都不是靠努力與運氣達成的結果。",
+   "usable": true
+  },
+  {
+   "no": 6,
+   "chapterId": "english-9-2-5",
+   "explain": "句意是「住在 Ken 隔壁的女士對他來說是個 ___。他們從沒見過面，他甚至不知道她的名字」。stranger 指「陌生人」，正好對應從未見面、不知名字。daughter、friend、teacher 都與這些描述矛盾。",
+   "usable": true
+  },
+  {
+   "no": 7,
+   "chapterId": "english-7-2-5",
+   "explain": "句意是「有了新的公車路線，Fanny 上學 ___ 多了，現在省下很多時間」。much more 後面要接形容詞，convenient（方便的）最符合「省時間」的意思。useful、possible、interesting 都不能表達交通變方便。",
+   "usable": true
+  },
+  {
+   "no": 8,
+   "chapterId": "english-8-1-1",
+   "explain": "句意是「你刷牙了沒？」「還沒，但我睡前 ___ 刷」。before I go to bed 指的是等一下、未來才會做的事，用 will 回答。won't 是否定的未來式，haven't 與 have 是完成式，都不能表達「等一下會刷」。",
+   "usable": true
+  },
+  {
+   "no": 9,
+   "chapterId": "english-8-2-5",
+   "explain": "句意是「你知道奶奶 ___ 要來看我們嗎？」「下週，她在電話裡告訴我的」。回答是時間，所以問的是「什麼時候」，用間接問句 when Grandma is going to visit us。where、whether、why 都與「下週」這個回答不符。",
+   "usable": true
+  },
+  {
+   "no": 10,
+   "chapterId": "english-9-1-5",
+   "explain": "句意是「警方花了很多時間才查出一年前是誰闖進劉家並殺了她」。句型 It took + 人 + 時間 + to V 表示「花某人多少時間做某事」，所以用 to find out，後面的 who entered... 是 find out 的名詞子句受詞。find out 缺了 to，finding out 不能當這個句型的不定詞，and found out 也會變成兩個對等動作。",
+   "usable": true
+  },
+  {
+   "no": 11,
+   "chapterId": "english-8-2-2",
+   "explain": "句意是「很多名人來這家餐廳，像阿妹和周杰倫這樣的歌手常被看到和朋友在這裡」。歌手是「被看到」的對象，用被動 are often seen，頻率副詞 often 放在 be 動詞之後。to be often seen 多了 to，often seen 少了 be 動詞，and are often seen 多了 and。",
+   "usable": true
+  },
+  {
+   "no": 12,
+   "chapterId": "english-9-2-5",
+   "explain": "句意是「工廠多年來一直把垃圾倒進河裡，現在必須採取 ___ 來阻止」。take action 是「採取行動」的固定搭配，被動式 action must be taken 表示「必須採取行動」。chances、exercise、notes 都不能和 take 搭配成這個意思。",
+   "usable": true
+  },
+  {
+   "no": 13,
+   "chapterId": "english-9-2-5",
+   "explain": "句意是「今晚的海灘派對 ___ 暑假的結束，明天大家就要回家準備開學」。marks 指「象徵、標誌」，正好說明派對代表假期結束。changes、passes、saves 都不合，因為隔天就要回家準備上學。",
+   "usable": true
+  },
+  {
+   "no": 14,
+   "chapterId": "english-9-2-1",
+   "explain": "句意是「讀過 Loren 的商業計畫的人，很快會看到一些嚴重問題，或者 ___ 覺得哪裡不對」。at least 是「至少」，用來補上一個程度較低的可能。even、in fact、still 都不能表達「或者至少」的語氣。",
+   "usable": true
+  },
+  {
+   "no": 15,
+   "chapterId": "english-9-2-1",
+   "explain": "句意是「我想讀《安妮日記》已經好幾個月了，___ 今天終於從圖書館借到」。逗號前後都是完整的句子，用對等的 and 連接最自然。since（自從、既然）與 until（直到）不合；so 表結果，但「想讀很久」不是「今天借到」的原因，語氣上是並列。",
+   "usable": true
+  },
+  {
+   "no": 16,
+   "chapterId": "english-9-2-3",
+   "explain": "他停下來張望，卻沒看到任何東西，「除了一條小蛇」；後面 Shortly after Robert saw it 的 it 就是指這條蛇，所以答案是 except a little snake。like a snake 只是比喻，that could move 與 that could make noise 都不符合後文出現的是蛇。",
+   "usable": true
+  },
+  {
+   "no": 17,
+   "chapterId": "english-9-2-3",
+   "explain": "Robert 怕得不敢離開長椅，女士又叫他從長椅上下來，可見蛇正 ___，答案是 climbing up the bench（爬上長椅）。running after a woman、stopping beside his feet、falling down from a tree 都與「在長椅上」的情節不合。",
+   "usable": true
+  },
+  {
+   "no": 18,
+   "chapterId": "english-9-2-3",
+   "explain": "女士其實是在對她的寵物蛇 Robert 說話，叫牠從長椅上下來，因為牠會嚇到人，所以答案是 People will be scared by you。男人誤以為是在說他，才回「有人說我長得帥」。The bench is broken、The seat has been taken、The paint of the bench is still wet 都不合這個誤會。",
+   "usable": true
+  },
+  {
+   "no": 19,
+   "chapterId": "english-9-2-3",
+   "explain": "文章說 Zurich 不歡迎汽車，二十年來用聰明的方法 ___；後文舉例減少停車位、讓車子變少，可見目的是讓交通變少，答案是 to make traffic lighter。to invite people to visit、to make itself a famous city 文中沒說，to build more parking spaces 更與減少車位的做法相反。",
+   "usable": true
+  },
+  {
+   "no": 20,
+   "chapterId": "english-9-2-3",
+   "explain": "前面講的是減少停車位的方法，這段開始介紹另一個方法：計算城市裡的車輛總數，所以用 Also（此外）。However 表轉折，This way 與 For example 都不合，因為這裡不是舉例也不是方法本身。",
+   "usable": true
+  },
+  {
+   "no": 21,
+   "chapterId": "english-9-2-3",
+   "explain": "空格後面回答 The answer is simple: The city wants to make more space for its people，可見問題是「Zurich 為什麼要這麼做」，答案是 why Zurich is doing this。花多少錢、是否該試別的方法、能否應付生氣的駕駛，都與這個回答不符。",
+   "usable": true
+  },
+  {
+   "no": 22,
+   "chapterId": "english-9-2-3",
+   "explain": "這篇文章介紹度假公寓的好處：空間比飯店大、像家一樣、價格不貴、適合多人同行，因此主旨是「為什麼該選度假公寓」，答案 C。文章不是教你到哪裡找（A）或如何挑選（B），也沒說如何把自家改成公寓（D）。",
+   "usable": true
+  },
+  {
+   "no": 23,
+   "chapterId": "english-9-2-3",
+   "explain": "文章說公寓價格是兩人份，第三人、第四人只需多付一點，和朋友或家人同行最划算，所以適合三人以上的團體，答案 B。一日遊的人不需要住宿（A），想認識新朋友的是住青年旅舍的人（C），鄉下度假也沒提到（D）。",
+   "usable": true
+  },
+  {
+   "no": 24,
+   "chapterId": "english-9-2-3",
+   "explain": "前文說客廳、廚房、書房、臥室都 for your own use，所以 at your disposal 是「可以自由使用」的意思，答案 A。不是到處都找得到（B）、不是知道它的一切（C），也不是能用更便宜的價格買到（D）。",
+   "usable": true
+  },
+  {
+   "no": 25,
+   "chapterId": "english-9-2-3",
+   "explain": "選文用八個步驟（選款式、顏色、圖案、口袋、尺寸、數量、付款）說明如何訂購 T 恤，所以這個 quick lesson 是購物流程，答案 C。它不是在講怎麼到店裡（A）、怎麼退貨（B）或怎麼保養衣服（D）。",
+   "usable": true
+  },
+  {
+   "no": 26,
+   "chapterId": "english-9-2-3",
+   "explain": "第 2 步說 T 恤有 16 種顏色，第 5 步又說口袋也能從同樣的 16 色再選一次，所以答案是 B。文章沒有最低訂購量（A），沒說圖案會印在兩面（C），也沒有提到尺寸不合能不能退貨（D）。",
+   "usable": true
+  },
+  {
+   "no": 27,
+   "chapterId": "english-9-2-3",
+   "explain": "詩中說 Winter is gone; spring has come，又說 The summer heat is not yet here，所以這首詩描寫的是春天，答案 A。夏天還沒到，冬天已經過去，秋天也沒有提到。",
+   "usable": true
+  },
+  {
+   "no": 28,
+   "chapterId": "english-9-2-3",
+   "explain": "詩裡說鳥兒在樹上把 daisy 叫醒，後面又說 People call the flower the “day's eye”，可見 daisy 是一種花，答案 C。它不是身體部位、鳥或氣味。",
+   "usable": true
+  },
+  {
+   "no": 29,
+   "chapterId": "english-9-2-3",
+   "explain": "文章說動物濕了會變重、跑得更慢，而在動物世界裡跑得快不快常決定能不能活下來，所以抖乾身體有助在危險時逃跑，答案 D。文章說抖動都是從頭開始（A 錯），也不是為了嚇其他動物（B 錯），更沒有比較寵物與非寵物（C 錯）。",
+   "usable": true
+  },
+  {
+   "no": 30,
+   "chapterId": "english-9-2-3",
+   "explain": "文章說體型較大的動物用較少的抖動就能把身體弄乾，也就是每抖一下甩掉的水更多，答案 D。文章沒說尾巴幫助跑得更快（A），沒說動物抖得比需要的多（B），也沒說洗衣機是從狗的抖動得到靈感（C）。",
+   "usable": true
+  },
+  {
+   "no": 31,
+   "chapterId": "english-9-2-3",
+   "explain": "文章說動物越小抖得越快（老鼠每秒 18 次、狗 6 次、熊 4 次），所以老虎、貓、老鼠的次數應該依體型排列，但四個選項都是圖片，無法核對哪張圖正確。",
+   "usable": false,
+   "note": "四個選項都是圖片，資料中只有相同的文字說明，無法在不看圖的情況下作答。"
+  },
+  {
+   "no": 32,
+   "chapterId": "english-9-2-3",
+   "explain": "Eric 先前一直提出疑問：店家怎麼知道誰是真的窮、窮人會不會怕丟臉，所以 Josh 說的 things like that 指「對免費咖啡計畫的種種問題」，答案 A。這些話不是遊客的麻煩（B）、成功的方法（C），也不是咖啡帶來的好事（D）。",
+   "usable": true
+  },
+  {
+   "no": 33,
+   "chapterId": "english-9-2-3",
+   "explain": "對話最後 Eric 仍說 Well, it may happen，表示他還是覺得可能出問題，Josh 沒能改變他的想法，答案 A。B 相反，Josh 比 Eric 樂觀；他們並沒有找到讓人不難為情的方法（C）；Josh 相信店主誠實（D 錯）。",
+   "usable": true
+  },
+  {
+   "no": 34,
+   "chapterId": "english-9-2-3",
+   "explain": "Josh 說店裡的黑板會寫有多少杯咖啡已付錢、多少杯已送出，所以能知道有沒有免費咖啡可以拿，答案 D。文章反而說店家分不出誰真的窮（A 錯），沒說生意變好（B），免費咖啡是別人先付的錢，不是價格較低（C）。",
+   "usable": true
+  },
+  {
+   "no": 35,
+   "chapterId": "english-9-2-3",
+   "explain": "文章先說鯨魚數量大幅下降、捕鯨成為問題（b），接著說明部落捕鯨長久以來是生活方式（c），最後才問是否該停止部落捕鯨（a），所以順序是 b、c、a，答案 B。",
+   "usable": true
+  },
+  {
+   "no": 36,
+   "chapterId": "english-9-2-3",
+   "explain": "作者最後提醒，當我們想停止所有捕鯨時，應該想想是要求部落放棄什麼，可見他認為部落的生活方式同樣重要，答案 C。A 與作者意見相反；作者也仍擔心鯨魚數量（B 錯）；文章沒說與捕鯨業合作能改善部落生活（D）。",
+   "usable": true
+  },
+  {
+   "no": 37,
+   "chapterId": "english-9-2-3",
+   "explain": "文章說部落用鯨肉餵養家人、把鯨脂做成油點燈和做蠟燭，捕鯨在食物與生活用具上幫助了他們，答案 D。好運（A）與賣油致富（B）文中都沒說；捕鯨開始得早不代表當時就有問題，作者說的是後來商業捕鯨讓數量下降（C 錯）。",
+   "usable": true
+  },
+  {
+   "no": 38,
+   "chapterId": "english-9-2-3",
+   "explain": "新聞說現在又有了新的轉折：Cole is not real，“She” is in fact Thomas Goode，也就是得獎者用的是假名，答案 C。A、B 是上週就報導過的事，D 也是前一段已說的紀錄，都不是這次的「新轉折」。",
+   "usable": true
+  },
+  {
+   "no": 39,
+   "chapterId": "english-9-2-3",
+   "explain": "Inscriber 是我國最大的書獎，而 Goode 想用別的名字讓書被「認真看待」，可見作家們很重視這個獎，答案 D。NBN 只是報導的媒體（A 錯）；它不是新的圖畫書獎（B）；新人得獎是創紀錄，不是只頒給新人（C）。",
+   "usable": true
+  },
+  {
+   "no": 40,
+   "chapterId": "english-9-2-3",
+   "explain": "Goode 曾試著寫 “serious” books，又用假名投稿，希望別人不知道他是圖畫書作家而認真看待他的書，可見他想不只當圖畫書作家，答案 C。文中沒說他得過兩次 Inscriber（A），他也還沒出面說明（B），他的圖畫書其實很成功（D 錯）。",
+   "usable": true
+  },
+  {
+   "no": 41,
+   "chapterId": "english-9-2-3",
+   "explain": "文中說 Parent 出版後 there was little interest，可見銷售不好，答案 A。Paper Soldier 沒有銷售資料（B）；2006 年出版的是 Parent，不能確定是不是第一本圖畫書（C）；Blue Moon 是用本名 Thomas Goode 發表的（D 錯）。",
+   "usable": true
+  }
+ ]
+}

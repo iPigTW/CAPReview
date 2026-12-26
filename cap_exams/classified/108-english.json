@@ -1,0 +1,255 @@
+{
+  "year": 108,
+  "subject": "english",
+  "questions": [
+    {
+      "no": 1,
+      "chapterId": "english-7-2-3",
+      "explain": "句意是「母鴨正帶著小鴨過馬路」。lead 是「帶領、引導」，is leading 為現在進行式，表示正在帶隊前進；carrying（搬運）、pushing（推）、watching（觀看）都不符合母鴨帶小鴨過街的情境。",
+      "usable": true
+    },
+    {
+      "no": 2,
+      "chapterId": "english-9-2-1",
+      "explain": "前半句說劉老師「通常」出很多作業，後半句說她今天一份也沒出，前後語意相反，要用表示轉折的 but。if 表示條件，or 表示選擇，so 表示結果，都不合。",
+      "usable": true
+    },
+    {
+      "no": 3,
+      "chapterId": "english-9-1-5",
+      "explain": "主詞 Playing games on the cellphone 是動名詞片語，視為單數，因此動詞要用 is。are 會與單數主詞不一致；being 與 to be 不能單獨當句子的主要動詞。",
+      "usable": true
+    },
+    {
+      "no": 4,
+      "chapterId": "english-7-1-2",
+      "explain": "本句是 There is/are 的存在句，主詞 more than twenty clubs 是複數，所以用 are。has、have 表示「擁有」，is 只能接單數主詞。",
+      "usable": true
+    },
+    {
+      "no": 5,
+      "chapterId": "english-8-1-3",
+      "explain": "句意是「Diane 上週重感冒，現在仍然太虛弱，無法和你們去爬山」。weak 指身體虛弱，符合大病後的情況；busy（忙）、short（矮）、young（年輕）都無法說明她不能爬山的原因。",
+      "usable": true
+    },
+    {
+      "no": 6,
+      "chapterId": "english-7-1-1",
+      "explain": "空格要表示「我的（書）」，用所有格代名詞 mine。my 是形容詞，後面必須再接名詞；me、us 是受格，不能單獨表示所有。",
+      "usable": true
+    },
+    {
+      "no": 7,
+      "chapterId": "english-9-2-5",
+      "explain": "垃圾車翻覆後，垃圾散落街上，所以街道滿是垃圾、變得很髒，用 dirty。dark（暗）、heavy（重）、poor（窮）都不能形容這種街道。",
+      "usable": true
+    },
+    {
+      "no": 8,
+      "chapterId": "english-7-1-1",
+      "explain": "空格代替前面「照顧妹妹一下午」這件事，用 it。her 指人，one 指某一個，them 指複數，都無法指這件事。",
+      "usable": true
+    },
+    {
+      "no": 9,
+      "chapterId": "english-7-1-3",
+      "explain": "句意是「Joyce 什麼都告訴哥哥，從不隱瞞任何事」。hide … from 是「把……藏起來不讓某人知道」；cover（覆蓋）、believe（相信）、take（拿走）都不合。",
+      "usable": true
+    },
+    {
+      "no": 10,
+      "chapterId": "english-9-2-5",
+      "explain": "句意是「Ben 總是把生日當成向爸爸要貴重東西的藉口」。excuse 指藉口；action（行動）、prize（獎品）、rule（規則）都不合。",
+      "usable": true
+    },
+    {
+      "no": 11,
+      "chapterId": "english-8-1-1",
+      "explain": "題意是「你打算吃最後那塊派嗎？如果沒有，可以給我嗎？」，因此用表示未來打算的 Are you going to eat。Had you eaten 是過去完成式，Were you eating 是過去進行式，Do you eat 是現在式，都不合語意。",
+      "usable": true
+    },
+    {
+      "no": 12,
+      "chapterId": "english-9-2-5",
+      "explain": "句意是「除了 Bill，班上每個人都喜歡下棋，他覺得這遊戲很無聊」。except 表示「除了」；for、like、of 都不能表達排除的意思。",
+      "usable": true
+    },
+    {
+      "no": 13,
+      "chapterId": "english-8-1-2",
+      "explain": "used to + 原形動詞表示「過去常做、現在不再如此」，符合「學生時代每天聽英文廣播」的回顧。listen 是現在式，have listened 是現在完成式，was listening 是過去進行式，都無法表達過去的習慣。",
+      "usable": true
+    },
+    {
+      "no": 14,
+      "chapterId": "english-7-2-5",
+      "explain": "由後文「越說越快、臉越來越紅、眼中彷彿有火」可知，Tom 的聲音是「升高、變大」，用 rises。appears（出現）、drops（下降）、grows（成長）都不符合越講越激動的情況。",
+      "usable": true
+    },
+    {
+      "no": 15,
+      "chapterId": "english-9-2-5",
+      "explain": "只有 Lois 和 Lana 比 Clark 更早來工作，表示很少有其他服務生做得比他久，用 Few。All、Most、Some 都與「只有兩位較早」的敘述矛盾。",
+      "usable": true
+    },
+    {
+      "no": 16,
+      "chapterId": "english-9-2-3",
+      "explain": "選文說 Daddy 教我做他的拿手菜 goulash，過程中馬鈴薯在鍋裡翻轉、湯在冒泡，做好後他抱抱我，可見兩人是在煮菜，答案 Cooking。Eating、Singing、Dancing 只是詩中拿來比喻的動作，不是他們實際在做的事。",
+      "usable": true
+    },
+    {
+      "no": 17,
+      "chapterId": "english-9-2-3",
+      "explain": "選文說父子一起動手做 goulash，話雖不多，感情卻在教做菜與擁抱中表達出來，可見說話者很享受和父親相處的時間，答案 B。A 錯在文中說 everything is said；C 把主詞弄反，是爸爸教他；D 文中沒提到想成名。",
+      "usable": false,
+      "note": "選項 B、C 缺漏，且題幹與選項混入選文文字，無法完整作答。"
+    },
+    {
+      "no": 18,
+      "chapterId": "english-9-2-3",
+      "explain": "說明中提到「在網路上購票可省 10%」，所以線上買票較便宜，A 正確。寵物要買半價的座位，不是全票；票價沒有分旺季；買「兩條路線」的票才省 10%，不是同一路線買兩張。",
+      "usable": true
+    },
+    {
+      "no": 19,
+      "chapterId": "english-9-2-3",
+      "explain": "說明寫著兩條路線的巴士都從 Central Station 每小時發車，故 C 正確。Line A 要一小時、Line B 只要 50 分鐘，所以 A 剛好相反；B、D 都無法從文章中得知。",
+      "usable": true
+    },
+    {
+      "no": 20,
+      "chapterId": "english-9-2-3",
+      "explain": "Sarah 接了十七通找 Mike 的電話，來電的是他的隊友，因為他忘了去拿球隊的運動衫，隊友們又急又氣，故選 A。B 錯在「有球迷」只是 Mike 自己的誤會；C 錯在他並沒有漏掉週五的比賽；D 與對話不符，他仍是隊上球員。",
+      "usable": true
+    },
+    {
+      "no": 21,
+      "chapterId": "english-9-2-3",
+      "explain": "Sarah 說「Too late. They've tried. It's not open on the weekend.」，It 指的是那家店家，因為週末沒營業，故選 A。fan club、soccer game、soccer season 都不會用 not open 來形容。",
+      "usable": true
+    },
+    {
+      "no": 22,
+      "chapterId": "english-9-2-3",
+      "explain": "對話最後 Sarah 點名 Johnny、Ricky、Archie、Freddie 都在電話裡抱怨，Mike 也說「我隊上的每個人」，可見他和 Johnny、Ricky 一起踢球，故選 B。A 錯在他根本沒有粉絲俱樂部；C 錯在他還來不及補救；D 錯在比賽是隔天，也不是他決定不去。",
+      "usable": true
+    },
+    {
+      "no": 23,
+      "chapterId": "english-9-2-3",
+      "explain": "全文圍繞母鳥依天氣調整蛋的大小：天氣熱又乾、食物少時做大蛋，天氣好時做小蛋，因此最佳標題是 B「母鳥對抗天氣變化」。A 只是開頭提到的地點；C 錯在文中談的是蛋的大小，不是母鳥體型；D 只講到兄妹合作的一部分。",
+      "usable": true
+    },
+    {
+      "no": 24,
+      "chapterId": "english-9-2-3",
+      "explain": "this trick 指前一段說的「在不同天氣下產下不同大小的蛋」，故選 A。B、D 說的是雛鳥在蛋裡長大、破蛋而出的過程；C 文中沒說母鳥替較弱的雛鳥留食物。",
+      "usable": true
+    },
+    {
+      "no": 25,
+      "chapterId": "english-9-2-3",
+      "explain": "文章說兒子會在天氣好時把食物帶回來給孵出的弟弟妹妹，故 C「年輕雄鳥分擔餵食雛鳥的工作」正確。A 錯在十年指的是研究時間，不是壽命；B 錯在天氣熱乾時雛鳥容易死亡；D 錯在食物少時母鳥反而做「大」蛋。",
+      "usable": true
+    },
+    {
+      "no": 26,
+      "chapterId": "english-9-2-3",
+      "explain": "第一篇講紙紮藝術快消失，卻在法國重獲新生；第二篇講相聲原本只有少數人喜愛，因賴聲川的作品又紅起來。兩篇都在說「讓幾乎被遺忘的舊藝術重新活過來」，故選 D。A、C 只有第一篇談到，B 不是文章重點。",
+      "usable": true
+    },
+    {
+      "no": 27,
+      "chapterId": "english-9-2-3",
+      "explain": "前後文說那齣戲很受歡迎，還讓人重新對相聲產生興趣，因此 smash hit 指「非常成功的作品」，故選 B。old、foreign、useful 都不是這個詞組的意思。",
+      "usable": true
+    },
+    {
+      "no": 28,
+      "chapterId": "english-9-2-3",
+      "explain": "文章說台灣紙紮因為現在不太需要而沒落，故 D「人們不像以前那樣常燒紙紮給往生者」正確。A 文中沒提到賴聲川在學校教相聲；B 錯在文中說他的戲更貼近生活經驗，不是寫自己的故事；C 錯在紙藝行老闆是台灣人，法國人只是邀它去展覽。",
+      "usable": true
+    },
+    {
+      "no": 29,
+      "chapterId": "english-9-2-3",
+      "explain": "新聞主要在說起床後皮質醇升高時喝咖啡的兩個壞處，並說明什麼時候喝最好，因此是「在不對的時間喝咖啡會怎樣」，選 D。A、B、C 都不是重點：文章沒談喝咖啡的頻率、喝太多的後果，也沒教人如何製造皮質醇。",
+      "usable": true
+    },
+    {
+      "no": 30,
+      "chapterId": "english-9-2-3",
+      "explain": "otherwise 是「否則、不一樣地」，says otherwise 就是「有不同的說法」，所以 thinks otherwise 指「看法不同」，選 C。A、B、D 都不是這個字的意思。",
+      "usable": true
+    },
+    {
+      "no": 31,
+      "chapterId": "english-9-2-3",
+      "explain": "依新聞說明，皮質醇在起床後約一小時最高，早上 8-9 點、中午 12-1 點、傍晚 5:30-6:30 是高峰，最好在這些時段之後喝咖啡，故選 D。",
+      "usable": false,
+      "note": "選項依附皮質醇曲線圖，資料中只剩圖表殘留文字，無法判斷各選項對應的時間點。"
+    },
+    {
+      "no": 32,
+      "chapterId": "english-9-2-3",
+      "explain": "四位讀者都在開玩笑：Mike 說想喝就喝，Sarah 說她先喝咖啡才醒，Charlie 說死掉才最糟，Lisa 說需要別人告訴你何時喝很可悲，可見他們不太認同報導的建議，故選 C。A、B、D 都不合。",
+      "usable": true
+    },
+    {
+      "no": 33,
+      "chapterId": "english-9-2-3",
+      "explain": "報告建議把週末特賣移到週六下午（D）、週末多開免費巴士（A）、平日延長營業半小時（B），但沒有提到要為平日上午的生意做計畫，故選 C。",
+      "usable": true
+    },
+    {
+      "no": 34,
+      "chapterId": "english-9-2-3",
+      "explain": "報告說平日晚上大多是住附近的居民和上班族父母做最後採買，故 D 正確。A 錯在「不如上一季」指的是週末晚上；B 錯在特賣在週六，不是每天打烊前一小時；C 錯在文中只說 75% 的受訪者嫌巴士不夠，沒說多數人搭免費巴士。",
+      "usable": true
+    },
+    {
+      "no": 35,
+      "chapterId": "english-9-2-3",
+      "explain": "報告說週末下午最忙、約占一週生意的一半，週末晚上第二忙，平日晚上又比週末上午好，圓餅圖應呈現這樣的比例，答案為 B。",
+      "usable": false,
+      "note": "選項是圓餅圖的殘缺文字，缺少原圖無法比對哪個圖正確。"
+    },
+    {
+      "no": 36,
+      "chapterId": "english-9-2-3",
+      "explain": "信中說 Maggie 一直想變得像有大眼睛、細腿的女演員，Linda 卻說她本來就很美，還擔心她要去「改變自己原來的樣子」，並說若不能先喜歡自己，改變也沒用，故選 A。B、C、D 都和信的內容無關。",
+      "usable": true
+    },
+    {
+      "no": 37,
+      "chapterId": "english-9-2-3",
+      "explain": "Linda 擔心 Maggie 覺得自己不夠好，才想靠改變外表來解決，因此說「先喜歡自己，別人才會喜歡你」，故選 C。A、B、D 都不是信裡提到的煩惱。",
+      "usable": true
+    },
+    {
+      "no": 38,
+      "chapterId": "english-9-1-5",
+      "explain": "句子是「沒有人想過她有一天會成為英國女王」，thought 是過去式，後面的名詞子句要用過去的未來式 would become（由 will become 改寫）。has become、became、had become 都與「當時看未來」的語意不合。",
+      "usable": true
+    },
+    {
+      "no": 39,
+      "chapterId": "english-9-1-3",
+      "explain": "愛德華在當國王之前很久就愛上那位美國女子，相對於 became king 這個過去的時間點，更早發生的事要用過去完成式 had fallen。has fallen 是現在完成式，is falling 是現在進行式，would fall 不合語意。",
+      "usable": true
+    },
+    {
+      "no": 40,
+      "chapterId": "english-9-2-3",
+      "explain": "前一句說愛德華放棄王位，下一句說伊麗莎白的父親成為國王，這件事改變了伊麗莎白的人生，使她成為王位繼承人，故選 A。B 錯在放棄王位已是既成事實；C 也不合，因為她得告別原本的生活；D 文中沒有談到國家強盛。",
+      "usable": true
+    },
+    {
+      "no": 41,
+      "chapterId": "english-8-2-1",
+      "explain": "冒號後說她與英國重要人物會面、走訪許多國家，可見她是「為英國努力工作」，故選 A。B、C、D 雖然部分合理，但這些例子最能說明她的辛勞付出；ever since 開頭的句子用現在完成式 has worked，表示從即位以來持續的付出。",
+      "usable": true
+    }
+  ]
+}

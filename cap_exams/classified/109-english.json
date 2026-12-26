@@ -1,0 +1,293 @@
+{
+  "year": 109,
+  "subject": "english",
+  "questions": [
+    {
+      "no": 1,
+      "chapterId": "english-7-2-1",
+      "explain": "本題考餐具名詞的字義：bowls（碗）、glasses（玻璃杯）、plates（盤子）、spoons（湯匙）。解答為 glasses，也就是玻璃杯，其他三個選項都是不同的餐具。原題必須看圖才能判斷男子手上拿的是哪一種，圖片未收錄時無法自行作答。",
+      "usable": false,
+      "note": "缺少原卷圖片，無法判斷男子手上拿的是哪一種餐具。"
+    },
+    {
+      "no": 2,
+      "chapterId": "english-7-2-3",
+      "explain": "媽媽洗碗時要避免手碰到水，最合理的穿戴物是 gloves（手套）。jacket（夾克）穿在身上，ring（戒指）與 socks（襪子）也都不能保護雙手不碰水。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 3,
+      "chapterId": "english-9-2-5",
+      "explain": "句意是請對方把腳稍微抬離地面，好查看鑰匙是否掉在沙發下，所以用 raise（抬起）。check（檢查）、kick（踢）、show（展示）都無法表達「把腳抬高」這個動作。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 4,
+      "chapterId": "english-7-2-5",
+      "explain": "「I'm the youngest of the three children」表示我在三個小孩中最小，所以兩個姊妹都比我年長，用 Both（兩者都）。Few、Some 只指部分，Most 也不符「每個姊妹都比我大」的句意。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 5,
+      "chapterId": "english-9-2-5",
+      "explain": "後一句說每年夏天至少有一個小孩在那片海灘的水裡喪命，因此這個地方是 dangerous（危險的）。exciting（刺激的）、lonely（冷清的）、popular（受歡迎的）都沒有帶出「會出人命」的重點。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 6,
+      "chapterId": "english-7-1-1",
+      "explain": "by oneself 表示「獨自、一個人」；主詞是 I，所以用 by myself，意思是喜歡一個人在家看電視。by me、by mine、by I 都不合語法，也不是「獨自」的意思。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 7,
+      "chapterId": "english-8-1-5",
+      "explain": "句中有 For the past twenty years，表示父親在圖書館工作二十年且持續到現在（下個月才要離職），所以用現在完成式 has worked。worked 會暗示工作已結束，is working 與 works 也無法表達「二十年來持續至今」。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 8,
+      "chapterId": "english-8-1-1",
+      "explain": "在電話上就能買火車票、不必出門，等於幫我們省下很多時間，所以用 saves（節省）。lends（借出）、prepares（準備）、takes（花費）都不符合「省時」的語意。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 9,
+      "chapterId": "english-7-2-4",
+      "explain": "句中有 when he was only six years old，是明確的過去時間，所以用簡單過去式 wrote。is writing、has written、will write 分別是現在進行式、現在完成式與未來式，都與過去的時間不符。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 10,
+      "chapterId": "english-8-2-5",
+      "explain": "Sue 回答「要辦一場大型烤肉派對」，說明的是慶祝方式，所以 Jill 問的是 how（如何慶祝）。where 要回答地點、when 要回答時間、what 要接名詞，都不符合回答內容。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 11,
+      "chapterId": "english-8-2-2",
+      "explain": "Alison 不喜歡「被告知」該做什麼，她是被吩咐的一方，所以用被動不定詞 to be told。to tell 是主動，意思變成不喜歡去告訴別人；told 和 be told 都少了 like 後面需要的 to。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 12,
+      "chapterId": "english-8-1-1",
+      "explain": "空格前是 has planned to make a trip to New York and，and 連接同一個不定詞片語，所以用原形動詞 visit，表示計畫去紐約並拜訪朋友。visits、visiting、visited 都會破壞 to make... and (to) visit 的平行結構。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 13,
+      "chapterId": "english-9-2-5",
+      "explain": "句子說她正以為終於能下班，卻又來了一通電話，another 表示不特定的「再一通」。the next 強調順序上的下一通、each 指每一個、the other 指兩者中的另一個，都不符合「偏偏又多一通」的語意。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 14,
+      "chapterId": "english-8-2-3",
+      "explain": "大家「當時很確定」Jerry 會把困難的工作做好，這種從過去看未來的預期要用 would do。had done 是過去完成式、did 是單純過去式、has done 是現在完成式，都無法表達當時對未來的推測。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 15,
+      "chapterId": "english-7-2-5",
+      "explain": "後文說 Mike 更在意口袋的形狀和大小，代表價格是他買牛仔褲時最不在意的，所以用 the least important。the most important 與句意相反，the more／the less 是比較級，無法表達「最不重要」。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 16,
+      "chapterId": "english-9-2-3",
+      "explain": "選文中「它」來時，曬衣繩上的衣服跳舞、樹葉跳上新車開派對、爸爸的外套和牛仔褲還被吹進池塘，這些都是風造成的景象，所以答案是 The wind。rain 不會讓衣服「跳舞」，sun 和 rainbow 也與「爸爸臉色一沉」的情節不合。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 17,
+      "chapterId": "english-9-2-3",
+      "explain": "選文說「When it comes, Dad's face falls」，爸爸的臉垮下來，因為他的外套和牛仔褲被風吹進池塘，所以他是「不高興」。excited 形容的是雲，不是爸爸；scared 和 not interested 也不符 face falls 的意思。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 18,
+      "chapterId": "english-9-2-3",
+      "explain": "Matt 說自己上一次辦 yard sale 時交到好朋友，可見他對 yard sale 有經驗，選 A。B 錯：上週送出東西不等於成功辦過園遊會；C 錯：Albert 強調的是星期六這個日子能賺錢，不是天氣；D 錯：Debby 認為網路能賣到更高的價格，不是更便宜。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 19,
+      "chapterId": "english-9-2-3",
+      "explain": "Debby 先說辦 yard sale 要收集東西、標價、擺桌等客人，很費工夫；Jamie 接著說「Debby's right」，同意前置作業很麻煩，所以選 D。A 錯：只有 Matt 提到交朋友；B 錯：Albert 認為能賺大錢；C 錯：Matt 同意的是 Albert，不是主張送東西的 Jamie。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 20,
+      "chapterId": "english-9-2-3",
+      "explain": "廣告寫明消費「anything EXCEPT books and CDs」才能拿到 Sunny Sun 點數，所以買書和 CD 拿不到點數，選 D。A 錯：點數 1 月 4 日就開始送；B 錯：2 月 10 日是最晚使用點數的日期，集點只到 2 月 4 日；C 錯：10 張點數就能免費換甜點。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 21,
+      "chapterId": "english-9-2-3",
+      "explain": "Sammy 有 7 張點數，最接近的優惠是「集 6 張可用 200 元買 Sunny Cup」，所以用 6 張再付 200 元，選 B。A 用 6 張加 100 元只能換甜點；C 再花 150 元只多 3 張，共 10 張仍只能換免費甜點；D 共 11 張也還不到免費換 Cup 的 12 張。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 22,
+      "chapterId": "english-9-2-3",
+      "explain": "本題要選出最能呈現 bain-marie（隔水加熱）的圖片：小鍋裝巧克力等材料，放在裝溫水的大鍋上。依解答為 B，但四個選項都是圖片且未收錄，無法進一步對照說明。",
+      "usable": false,
+      "note": "四個選項都是圖片，未隨題目收錄，無法對照作答。"
+    },
+    {
+      "no": 23,
+      "chapterId": "english-9-2-3",
+      "explain": "前文說做巧克力甜點時要把巧克力與 butter、sugar 混合，接著說「So if you do, put them in the pot too」，所以 them 指 butter and sugar。bains-marie、chocolate desserts、small pieces of chocolate 都不是前一句要一起放進鍋裡的東西。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 24,
+      "chapterId": "english-9-2-3",
+      "explain": "選文說「Keep the water under 50ºC」，也就是水溫不要超過 50 度，否則巧克力會失去光澤，所以 B 正確。A 錯：bain-marie 和 water bath 是同一件事的不同叫法；C 錯：要攪拌五到十分鐘，不是越短越好；D 錯：巧克力、奶油和糖要一起攪拌，而且不能讓水跑進小鍋。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 25,
+      "chapterId": "english-9-2-3",
+      "explain": "文章重點在生意一開始很冷清：大家以為他們只是另一輛中國餐車、名字 Cravings 又讓人以為賣甜點，後來他們把餐車漆成藍色、畫上梅花、改名 bian-dang，生意才好轉，所以是在說如何解決經營問題。菜色與創業經過只是背景。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 26,
+      "chapterId": "english-9-2-3",
+      "explain": "後文說幾乎沒人停下來嘗試，Thomas 還說連免費食物都送不出去，可見 slack 指生意冷清、狀況不好。for sale、growing、open every day 都與上下文不符。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 27,
+      "chapterId": "english-9-2-3",
+      "explain": "最後一段說希望有一天紐約能有像中國城、韓國城那樣的一個街區，聚集臺灣食物，而餐車或許能促成這件事，所以 that 指「賣臺灣食物的街區」。A 只是一間餐廳，B 是第二輛餐車，D 是全國知名企業，都不是文章的意思。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 28,
+      "chapterId": "english-9-2-3",
+      "explain": "信中說 8 點的第一堂課讓人難以專心，青少年大腦在晚上 11 點到早上 8 點分泌助眠的褪黑激素，卻要 7:30 前到校，所以主張延後上學，問題就是「上課時間太早」。功課太難、遲到、午休太短都不是信裡的重點。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 29,
+      "chapterId": "english-9-2-3",
+      "explain": "信上說褪黑激素是「幫助睡眠的荷爾蒙」，在晚上 11 點到早上 8 點分泌，所以大腦分泌褪黑激素時人比較容易入睡，選 D。A 錯：信沒說褪黑激素過多會傷腦；B 錯：11 點是開始分泌，不是停止；C 錯：信沒說睡越久分泌越多。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 30,
+      "chapterId": "english-9-2-3",
+      "explain": "另一項研究發現早睡的學生考試表現較好，還有部分學生覺得早上第一節課學得更好；但 Selena 的信主張青少年大腦在早上 8 點前還不該醒著、早上上課無法清醒思考，兩者相反，所以選 D。B 看似有理，但研究並沒有整體支持「早起無助學習」的說法。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 31,
+      "chapterId": "english-9-2-3",
+      "explain": "文章說搬村要花好幾億、卻不知道錢從哪裡來，ReLocate 等團體正和居民努力搶救，但沒人確定努力是否有結果，居民只能祈禱海水不要太快淹沒家園，所以是「為最後一絲希望奮鬥」。B 說它已成歷史，但居民仍住在那裡；A、D 也不符文意。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 32,
+      "chapterId": "english-9-2-3",
+      "explain": "uninhabitable 是 un-（不）加上 habitable（可居住的）；文章說小島可能在 2025 年被海水淹沒，居民必須搬走，所以是指「無法居住」。not big、not popular、cannot be bought 都不是這個字的意思。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 33,
+      "chapterId": "english-9-2-3",
+      "explain": "文章指出搬村要花上好幾億美元，居民卻完全不知道錢從哪裡來，作者因此暗示他們可能湊不到經費，選 B。A 錯：作者把問題歸咎於石油與電力公司，不是居民的生活方式；C 錯：作者並未主張居民該去要求公司負責；D 錯：文中沒有提到其他更好的做法。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 34,
+      "chapterId": "english-9-2-3",
+      "explain": "文章說現在已找不到夠厚的北極冰層，能讓他們在可怕的風雨中保持安全，可見冰層以前在惡劣天候中保護居民，選 C。A 錯：10 平方公里是島的面積，不是冰層；B 錯：文中沒說融冰每年殺死 400 人；D 錯：融冰帶來的是問題，不是水源。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 35,
+      "chapterId": "english-9-2-3",
+      "explain": "空格後兩段都在說明長途通勤的影響：睡眠變少、容易累、沒時間陪家人運動、變胖、肩頸背痛、心臟問題、易怒且工作表現變差，所以填「它會如何改變你的生活」。A、B 談還能做什麼或如何享受，接不上這些負面影響；D 問最佳通勤方式，也與後文不符。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 36,
+      "chapterId": "english-9-2-3",
+      "explain": "空格前說長通勤不只吃掉時間，空格後立刻用研究說明：容易變胖、肩頸背痛、心臟問題，所以是「還傷害健康」。costs you money、makes traffic terrible、kills the planet 都不是後文的重點。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 37,
+      "chapterId": "english-9-2-3",
+      "explain": "前一段講通勤對身體的傷害，這一段再加上心理影響：容易生氣、對生活不滿、工作表現差，所以用 But that's not all（還不只如此）承接。And that's why 需要因果關係，here's an example 需要實例，that can be stopped 也帶不出後文的問題。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 38,
+      "chapterId": "english-9-2-3",
+      "explain": "前一句說慕尼黑人表態不想辦 2022 冬奧；對努力爭取主辦權的城市來說，這一定很令人意外，因為後文接著說奧運通常替主辦城市帶來工作、遊客和金錢，所以選 A。B 說聽起來是好主意，與後文的驚訝語氣不合；C、D 也接不上。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 39,
+      "chapterId": "english-9-2-3",
+      "explain": "前文說奧運通常帶來工作、遊客與金錢，但對慕尼黑居民而言，這場最大的運動賽事卻可能帶來施工、塞車、遊客與破壞自然，完全是另一回事，所以選 are a different story。A、C、D 都是正面意思，與下文的嚴重麻煩衝突。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 40,
+      "chapterId": "english-9-2-3",
+      "explain": "冒號後舉出慕尼黑辦過 1972 夏奧、鄰近山城辦過 1936 冬奧，說明居民的反對不是憑空猜測，而是親身經歷得到的教訓，所以選 D。A、B、C 都無法帶出這兩項過去主辦的事實。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 41,
+      "chapterId": "english-9-2-3",
+      "explain": "前一句說慕尼黑付出的代價並不讓其他爭辦城市擔心，接著說「其實」他們還很高興慕尼黑退出，因為自己的機會變大了，In fact 用來補充並強調事實，最合適。If so（若是這樣）、However（然而）、Finally（最後）都接不上。",
+      "usable": true,
+      "note": null
+    }
+  ]
+}

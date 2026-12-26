@@ -1,0 +1,58 @@
+-- Merging decision tree log ---
+manifest
+ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:1:1-20:12
+INJECTED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:1:1-20:12
+	package
+		INJECTED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml
+	xmlns:android
+		ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:1:11-69
+application
+ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:2:3-19:17
+receiver#tw.capreview.widget.StudyPlanWidgetProvider
+ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:3:5-18:16
+	android:label
+		ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:6:7-48
+	android:exported
+		ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:5:7-30
+	android:name
+		ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:4:7-65
+intent-filter#action:name:android.appwidget.action.APPWIDGET_UPDATE+action:name:android.intent.action.DATE_CHANGED+action:name:android.intent.action.MY_PACKAGE_REPLACED+action:name:android.intent.action.TIMEZONE_CHANGED+action:name:android.intent.action.TIME_SET+action:name:tw.capreview.app.action.REFRESH_STUDY_WIDGET
+ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:7:7-14:23
+action#android.appwidget.action.APPWIDGET_UPDATE
+ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:8:9-76
+	android:name
+		ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:8:17-73
+action#android.intent.action.DATE_CHANGED
+ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:9:9-69
+	android:name
+		ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:9:17-66
+action#android.intent.action.TIME_SET
+ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:10:9-65
+	android:name
+		ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:10:17-62
+action#android.intent.action.TIMEZONE_CHANGED
+ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:11:9-73
+	android:name
+		ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:11:17-70
+action#android.intent.action.MY_PACKAGE_REPLACED
+ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:12:9-76
+	android:name
+		ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:12:17-73
+action#tw.capreview.app.action.REFRESH_STUDY_WIDGET
+ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:13:9-79
+	android:name
+		ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:13:17-76
+meta-data#android.appwidget.provider
+ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:15:7-17:53
+	android:resource
+		ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:17:9-50
+	android:name
+		ADDED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:16:9-50
+uses-sdk
+INJECTED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml
+INJECTED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml

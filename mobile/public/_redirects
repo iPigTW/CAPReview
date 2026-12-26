@@ -1,0 +1,21 @@
+# SPA fallback for expo-router routes only.
+# A catch-all `/* / 200` would also shadow real static assets (JS bundles, icons)
+# and leave the page blank, so each app route is listed explicitly.
+/home       /    200
+/subjects   /    200
+/volume/*   /    200
+/subject/*  /    200
+/chapter/*  /    200
+/quiz       /    200
+/quiz/*     /    200
+/result/*   /    200
+/wrongbook  /    200
+/bookmarks  /    200
+/search     /    200
+/me         /    200
+/about      /    200
+/sync       /    200
+/mybank     /    200
+/plan       /    200
+/shared     /    200
+/admin      /    200

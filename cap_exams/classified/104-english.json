@@ -1,0 +1,286 @@
+{
+  "year": 104,
+  "subject": "english",
+  "questions": [
+    {
+      "no": 1,
+      "chapterId": "english-7-1-2",
+      "explain": "本題考形狀字彙：circles（圓圈）、lines（線條）、points（點）、squares（正方形），句子是女孩在牆上畫了兩個圖形。原題必須看圖才能知道畫的是哪一種，資料中沒有附圖，四個選項在文字上都說得通，無法確認答案。",
+      "usable": false,
+      "note": "缺少題目圖片，無法判斷女孩在牆上畫的圖形。"
+    },
+    {
+      "no": 2,
+      "chapterId": "english-9-2-1",
+      "explain": "本題考連接詞。空格前說這件洋裝很漂亮，空格後說穿在我身上不好看，前後意思相反，是轉折關係，所以用 but。so 表結果、or 表選擇、if 表條件，都無法連接這兩個相反的意思。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 3,
+      "chapterId": "english-9-2-2",
+      "explain": "本題考附加問句。主要子句 Getting up early on a cold morning is not easy 是否定句，附加問句要用肯定的 is it；主詞是動名詞片語，以 it 代稱。are you、do you 的代名詞不對，does it 的助動詞也不對。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 4,
+      "chapterId": "english-9-2-1",
+      "explain": "本題考時間子句。until 引導的子句談未來的事時，要用現在式代替未來式，所以選 finish。am finishing 強調正在完成、finished 是過去式、will finish 是未來式，都不符合 until 子句的用法。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 5,
+      "chapterId": "english-7-2-2",
+      "explain": "本題考動詞用法與購物情境。spend 可以表示「花費（時間）」，Charles spent a day looking for a hat 是「花一天找帽子」，花時間的主詞是人，所以選 spent。cost 的主詞通常是物品或代價，saw 和 made 接 a day 也說不通。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 6,
+      "chapterId": "english-8-1-5",
+      "explain": "本題考現在完成式。over the past two months 表示從過去兩個月持續到現在，而且現在看起來更瘦是已經發生的結果，所以用 has lost。loses 是現在習慣、will lose 是未來式、was losing 是過去進行式，都無法表達「已經瘦了」的意思。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 7,
+      "chapterId": "english-7-2-2",
+      "explain": "本題考 another 的用法。前面說三支手錶都不喜歡，請店員再拿「另一支」來看，another one 表示再一個。other 後面要接名詞，the others 指剩下的全部，either 用於兩者之一，都不適合三支錶都要換的情境。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 8,
+      "chapterId": "english-7-2-5",
+      "explain": "本題考人物特質的形容詞。後句說服務生應該總是微笑，記得說 Welcome 和 Please，可見要的是有禮貌的 polite。honest（誠實）、special（特別）、strong（強壯）都無法由「微笑、打招呼」這些行為推得。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 9,
+      "chapterId": "english-8-1-1",
+      "explain": "本題考未來式。孩子們「等不及要見她」，表示 Ms. Lee 還沒到，她到書店談新書是還沒發生的事，所以用 is going to come。came 是過去式、has come 表示已經來了、was coming 是過去進行式，都不符合。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 10,
+      "chapterId": "english-9-2-2",
+      "explain": "本題考助動詞 did 代替前面動詞的用法。前面說沒有人以為 James 會出現，所以 when he did 就是「當他真的出現了」，did 代替 appeared，避免重複。would、was、had 都不能代替 appear 這個動作。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 11,
+      "chapterId": "english-9-1-3",
+      "explain": "本題考過去完成式。B&J Café 曾是鎮上最高的建築，但這件事發生在 2010 年 O&G Restaurant 成為最高建築之前，所以用 had been，表示比過去的另一個時間點更早。has been 牽涉到現在、is 只說現在、would be 表推測，都不符合時間先後的敘述。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 12,
+      "chapterId": "english-9-1-1",
+      "explain": "本題考省略關係代名詞的關係子句。the movie 後面接 he is famous for，說明他因這部電影出名；關係代名詞當介系詞 for 的受詞時可以省略，所以選 he is famous for。he is famous 少了介系詞、that he is famous 多了 that 且缺介系詞、that is famous for 的主詞變成電影，都不合。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 13,
+      "chapterId": "english-8-1-5",
+      "explain": "本題考現在完成式與文意。these days 表示最近，後文舉例說早上出太陽、中午卻下大雨，可見天氣「變化很大」，所以選 changed a lot。got better（變好了）與實際天氣相反，been warm（一直很暖）和下雨不符，become wet and cold 只說濕冷，也無法概括晴雨交替的變化。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 14,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考文意理解。後文提出兩個安排：天氣好就去 Smith Farm 看馬，下雨就去 Mimi's Department Store 逛街，所以空格應是「為你安排了兩個計畫」，選 made two plans for you。worried about your trip、decided to take you to a nice place、prepared everything you've asked for 都無法同時帶出這兩個行程。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 15,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考文意理解。空格後說我們可以去 Mimi's Department Store 逛街，在那裡走動不會淋到雨，所以空格應是「下雨也不用擔心」，選 don't worry if it rains。agree with each other、love animals、check the weather 都和逛百貨公司的安排不連貫。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 16,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考文意理解。前文說它是離地球最近的系外行星之一，空格後卻用 Even if we fly at 3,500 miles an hour, it will take more than 12 million years 說明距離有多遠，可見空格是「其實很難稱得上是鄰居」，選 we cannot really call it a neighbor。其他選項都和後文的舉例搭不上。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 17,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考文意連貫。冒號後列出「比地球大得多、由氣體組成、熾熱」，都是和地球不同的地方，所以空格是「除了藍色以外，它一點也不像我們的家」，選 Except for its blue color, HD189773b is nothing like our home planet。A 說藍色不是水造成的、B 說可以當第二個地球、D 猜測上面有生命，都和後文「1,000°C 不可能有生命」不合。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 18,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考文意理解。前文說這顆行星不適合居住，接著 Even so 表示轉折，後面又說這是第一次看到系外行星的顏色、藍點是個好的開始，所以空格應是正面的「帶給我們希望」，選 gives us hope。took hard work、has changed our life、helps us know more about Earth 都不是最後一段強調的重點。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 19,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考閱讀計算。Ginny 點的餐是 chicken sandwich (with cheese) 120、milk shake (banana) 110、orange juice (no ice) 90，120+110+90=320，所以選 $320。$300 是三明治沒加起司的價格，$385 則是再多一杯可樂，$410 也都與明細上的價格組合不符。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 20,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考時間判斷。Joy Time 是 2:00-4:00 pm 與 9:30-11:30 pm，而且餐廳週一公休，所以週四晚上 10:00 正好在優惠時段內，選 D。週三 11:00 上午、週五 8:00 晚上都不在 Joy Time，週一 2:30 下午更是公休日。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 21,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考推論。四個同學的回答都是「我喜歡……，我覺得我可以學……，也許以後……」，談的是未來的志向與工作，所以老師最可能問的是 What do you want to do in the future?。放假計畫、和朋友聊什麼、和家人做什麼，都不是這些回答的重點。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 22,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考細節理解。Ryan 說他的興趣是玩電腦遊戲和「在網路上交朋友」，所以選 Ryan enjoys meeting people on the Internet。Lily 只是覺得賣衣服可能是好生意，沒說她擅長做衣服；文中說 Bill 的爸媽養很多寵物，不是當獸醫；Anna 討厭醫院、怕生病，也沒說她曾住院很久。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 23,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考代名詞指涉。Bill 說那些和寵物相處的故事一直留在他心裡，有一天他想用畫畫和寫書把 them 分享給大家，所以 them 指的是 stories（故事）。pets 是他經驗的來源、books 是他未來要做的東西、parents 也不是他要分享的對象。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 24,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考字義推測。作者說媽媽不太會做菜，把做菜當成「刺激的實驗」，還常說「不實驗，就沒有經驗」，可見 lousy at cooking 是不擅長的意思，所以選 They cannot do it well。famous for it、think it is important、not interested in it 都無法解釋她做菜像實驗、又常失敗的敘述。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 25,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考整篇理解。作者最後說從母親那裡學到了一件事，就是她的名言「No experiments, no experiences.」，可見文章想表達的是母親對做菜的態度，選 What Foster's mother taught him about cooking。從爸爸學手藝只是中間的段落，爸爸結婚的時間沒有說明，也不是全文重點。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 26,
+      "chapterId": "english-9-2-3",
+      "explain": "本題要依遊戲規則與盤面判斷誰先到達 Dreamland，但選項中的卡片只剩箭頭圖示，Lion King、Light Church 等盤面格子也沒有出現在資料中，無法判斷 Anna、Kate、Billy、Ivan 誰贏了。",
+      "usable": false,
+      "note": "缺少遊戲盤面與卡片圖片，無法判斷誰先到 Dreamland。"
+    },
+    {
+      "no": 27,
+      "chapterId": "english-9-2-3",
+      "explain": "本題問從遊戲中能學到什麼，選項提到 Lion King、Light Church 等盤面上的格子，以及卡片的用途，但盤面與卡片都未提供。只能確定卡片決定移動步數，至於誰先開始、第一回合能否到達某格，都無法驗證。",
+      "usable": false,
+      "note": "缺少遊戲盤面與卡片圖片，無法判斷各選項是否正確。"
+    },
+    {
+      "no": 28,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考指涉。The idea 出現在開頭：夏天想沖澡卻沒水，才發現水在日常生活中的重要，所以 The idea 指的是「水在日常生活中很重要」，選 A。B 是文章接著要談的轉折，C、D 都只是片段的例子或誤解。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 29,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考主旨。整篇講缺水的地方女孩要花時間取水，因此少上學，未來的工作與婚姻選擇也受限，選項 C「水如何影響一個人的未來」最能涵蓋。節水的重要性、水如何給國家力量都只沾到一部分，D 只講難取水，忽略了文章重點在女孩的未來。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 30,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考細節理解。文章說女孩花時間取水就少時間學習，之後找到好工作的機會小、在重要事情上沒有聲音，所以選「上學時間少的女孩長大後生活更辛苦」。文章沒有說孩子每天喝髒水而死，也沒說女孩做同樣工作薪水較低；被留在家裡的原因是取水，不是照顧弟妹。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 31,
+      "chapterId": "english-9-2-3",
+      "explain": "本題要求依文章選出最能呈現四個國家取水時間的圖表，但選項 A、C 是空的，B、D 只有相同的圖表文字，圖表數字又混亂，無法判斷哪個圖表正確。",
+      "usable": false,
+      "note": "缺少選項 A、C 的圖表內容，且圖表資料不完整。"
+    },
+    {
+      "no": 32,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考細節理解。Amber 說她留了語音留言，要 Keith 去 Garden House 拿 Liz 的生日蛋糕，對話中也提到「去麵包店」，可見 Garden House 是麵包店（bakery）。它是禮品店、花店或公寓的說法都不合；Amber 的公寓只是 Keith 等她的地方。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 33,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考細節理解。Keith 一直問「你為什麼不接我的電話」，Amber 回答 My cellphone is dead，可見 Keith 不知道她的手機沒電，選 C。Keith 沒有和 Amber、Matt 約吃午餐；他知道 Amber 的公寓在哪；他也收到了早上的留言，只是內容和 Amber 說的不同，所以 D 不對。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 34,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考整合推論。Amber 在對話中說她早上留言提到：要和 Matt 吃午餐、從餐廳直接過來派對，所以最可能出現在留言裡的是「Matt 和我要在午餐後去派對」，選 A。買禮物是她以為 Keith 早就知道的事，直接去辦公室不是她的說法，留言也沒有提到週末。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 35,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考寓意。Froggie 沒記住第一次的熱水，第二次在慢慢加熱的水裡舒服到睡著，最後再也沒醒來，所以寓言要說的是「人們常對慢慢變糟的問題沒有警覺」，選 C。珍惜生命、善用時間、舊習慣難改都不是故事的重點。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 36,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考細節理解。Froggie 以為找到了夢想中的池塘，可以自由游泳、沒有水蛇，還能泡熱水澡，其實水正在慢慢加熱，所以選「他以為願望成真了」。他沒有學到分享，也沒有失去朋友；他不是刻意回去泡熱水澡，而是忘了自己來過。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 37,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考字義推測。後文列出的現象是：上教堂的人數大幅下降、教堂缺錢，甚至得關門拍賣或拆除，可見 calamitous state 是「非常糟糕、災難性的處境」，所以選 They have serious trouble。想改變自己、尋找第二次機會、對外界失去興趣都不是這些敘述的重點。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 38,
+      "chapterId": "english-9-2-3",
+      "explain": "本題要比較 Figure 1 的上教堂百分比與 Figure 2 的平均年齡，才能判斷哪個敘述正確；資料中的圖表數字混雜而無法辨識，無法核對各選項。",
+      "usable": false,
+      "note": "缺少 Figure 1、Figure 2 圖表，無法判斷各選項。"
+    },
+    {
+      "no": 39,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考段落大意。文章用一大段說明教堂關門後的下場：找到買家的被改成餐廳、學校體育館甚至夜店，運氣差的被拆掉，所以選「關閉的教堂後來怎麼了」。文章不是談教堂的錢花到哪、人們怎麼決定加入，也沒有完整解釋人們不再上教堂的原因。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 40,
+      "chapterId": "english-9-2-3",
+      "explain": "本題考文章主旨與選項的比較。報告的主旨是上教堂的人變少、教堂老化又缺錢，處境艱難；D 只說各國上教堂的比例從低於一成到高於七成，無法呼應「正在衰落」的整體趨勢，所以是不一致的那一項。A 說父親的習慣會影響下一代、男人離開教會，B 說關閉的比新建的多，C 說很多人從不上教堂，都與報告的方向一致。",
+      "usable": true,
+      "note": null
+    }
+  ]
+}

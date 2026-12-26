@@ -1,0 +1,307 @@
+{
+  "year": 111,
+  "subject": "english",
+  "questions": [
+    {
+      "no": 1,
+      "chapterId": "english-7-2-1",
+      "explain": "本題考蛋糕相關的字彙，依答案應是女子把蠟燭（candles）放在蛋糕上。forks、plates 不會放在蛋糕上，strawberries 雖也可能用來裝飾蛋糕，但少了圖片無法判斷是哪一個。",
+      "usable": false,
+      "note": "缺少題目圖片，無法判斷女子在蛋糕上放的是什麼。"
+    },
+    {
+      "no": 2,
+      "chapterId": "english-9-2-1",
+      "explain": "電影兩點開始，所以約一點四十五分在戲院碰面，前後是因果關係，答案為 A（so，所以）。or 表選擇、if 表條件、because 表原因，都無法表達「因為電影兩點開始，所以要早點到」的意思。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 3,
+      "chapterId": "english-7-1-4",
+      "explain": "Peter 怕黑，睡覺時還把燈（lights）開著，答案為 C。computer、fans、music 都與害怕黑暗無關，也接不上 leave ... on（讓……開著）的用法。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 4,
+      "chapterId": "english-7-2-5",
+      "explain": "Pam 的粉絲比其他隊友都多，可見她很受歡迎，答案為 C（popular）。boring（無聊）、heavy（沉重）、rich（有錢）都無法由「粉絲最多」推得。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 5,
+      "chapterId": "english-8-2-3",
+      "explain": "因為沒寫作業，老師說我「必須」留下來寫完，答案為 B（had to，必須）。failed to 是「未能」、hoped to 是「希望」、used to 是「過去習慣」，都不符合老師的要求。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 6,
+      "chapterId": "english-7-2-2",
+      "explain": "錢只夠買袋子或鞋子，兩個都喜歡，所以要做的是一個艱難的選擇，答案為 A（choice）。gift（禮物）、rule（規則）、trick（把戲）都不合語意。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 7,
+      "chapterId": "english-9-2-5",
+      "explain": "同樣的數學題型做過很多次，所以對我們來說很簡單，答案為 B（easy）。common（常見）、safe（安全）、special（特別）都不能說明為什麼輕鬆就能解題。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 8,
+      "chapterId": "english-8-1-4",
+      "explain": "本句句型是 It took me lots of time to do something（花我很多時間做某事），空格需填不定詞，答案為 B（to prepare）。原形 prepare 少了 to，preparing 與 prepared 也不符合這個句型。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 9,
+      "chapterId": "english-9-2-5",
+      "explain": "不讓孩子下河游泳，因為不知道河有多深、可能有危險，答案為 A（deep，深的）。far（遠）、long（長）、thick（厚）都不能表達看不見河底、下水危險的意思。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 10,
+      "chapterId": "english-7-2-5",
+      "explain": "空格後是 of the boys in the family，表示在全家男孩之間比較，要用最高級，答案為 D（the laziest）。lazier 是比較級，須和 than 連用；the lazy 與 the lazier 都不完整。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 11,
+      "chapterId": "english-8-1-5",
+      "explain": "Aunt Gina 在這個小鎮住了六十多年（現在完成式 has lived），表示她到現在為止很熟悉這裡，答案為 C（knows）。knew、was going to know 是過去，will know 是未來，都不符合「因此她了解小鎮」的語意。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 12,
+      "chapterId": "english-7-2-3",
+      "explain": "颱風走了卻仍看不到太陽，因為新聞說更大的雨很快會接著來，答案為 B（follow，接著發生）。catch（抓住）、move（移動）、stop（停止）都不符合雨勢接續而來的意思。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 13,
+      "chapterId": "english-8-1-2",
+      "explain": "昨天回家時，哥哥正要出門吃晚餐，所以邀我一起去，空格表示當時正在進行的動作，答案為 D（was going out，過去進行式）。goes out 是現在習慣，went out 只表示發生過，has gone out 是現在完成式。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 14,
+      "chapterId": "english-9-2-5",
+      "explain": "Amy 借錢從不歸還，所以不借她錢是明智的，答案為 C（wise）。crazy（瘋狂）、helpful（有幫助）、wrong（錯誤）都與這個正確的判斷不合。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 15,
+      "chapterId": "english-7-2-3",
+      "explain": "對話說 Mr. Firth「正在找」人放假時照顧小孩，這是現在正在發生的事，答案為 B（is looking for，現在進行式）。has looked for 表示已經找過，looks for 是習慣，was looking for 是過去。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 16,
+      "chapterId": "english-9-1-2",
+      "explain": "感官動詞 saw 之後接受詞與原形動詞，且上車和開走是兩個連續動作，要用 and 連接，答案為 C（and drive）。drive 少了 and 無法連接，drove 是過去式，不能用於感官動詞之後。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 17,
+      "chapterId": "english-8-2-2",
+      "explain": "小女孩「被」帶走，需用被動語態，且關係子句 who 代表過去發生的事，答案為 D（was taken away）。took away 與 has taken away 是主動，taken away 則少了 be 動詞。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 18,
+      "chapterId": "english-9-2-5",
+      "explain": "公車每小時才一班，我們剛錯過「一班」，用 one 代替前面提到的 a bus，答案為 C。another 是「再一班」，it 指同一輛車，them 指多輛車，都不對。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 19,
+      "chapterId": "english-8-2-1",
+      "explain": "Ariel 在考試前每晚讀書、持續一週，而且後來拿到了好成績（got），整件事發生在過去，答案為 A（studied，過去式）。has studied 是現在完成式，不能和 got 及明確的過去情境搭配。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 20,
+      "chapterId": "english-9-2-5",
+      "explain": "故事中 Josh 在網路上分享對節目的看法，卻覺得別人是在用惡意的方式對待他，可見 trolling 是「在網路上發文攻擊別人、讓人生氣」，答案為 D。A（唱歌慶祝）、B（讓東西移動）、C（拉釣魚線）都是這個字其他的意思，不符合情境。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 21,
+      "chapterId": "english-9-2-3",
+      "explain": "依正確答案，Tea-Rock 慶祝的是開業 20 週年，答案為 C。A（20 國的銷售）、B（第 20 種茶）、D（美國第 20 家店）都不是週年慶祝的主題。",
+      "usable": false,
+      "note": "缺少 Tea-Rock 的廣告或明信片選文，groupText 只有「address 地址」的單字註解。"
+    },
+    {
+      "no": 22,
+      "chapterId": "english-9-2-3",
+      "explain": "依正確答案，明信片上還需要寫上生日，答案為 C。年齡（A）、地址（B）與另一張茶杯圖（D）都不是本題要補充的內容。",
+      "usable": false,
+      "note": "缺少 Jason 的明信片內容，無法判斷上面已經寫了什麼、還缺什麼。"
+    },
+    {
+      "no": 23,
+      "chapterId": "english-9-2-3",
+      "explain": "本題要讀資訊圖表比較含糖量，依答案為 D：400 ml 的 rice milk 含糖量比 400 ml 的 grape juice 少。A 的冰淇淋與糖量、B 的男女每日攝取量、C 的臺灣與美國人均用糖量，都必須對照圖表數字才能判斷。",
+      "usable": false,
+      "note": "缺少糖分資訊圖表的內容，只有「Below is an infographic.」的文字。"
+    },
+    {
+      "no": 24,
+      "chapterId": "english-9-2-3",
+      "explain": "清單的名稱是「藏在食物和飲料裡的糖」，表示很多糖是我們吃下肚之前不會注意到的，因此放在圖表中是為了提醒我們常在不知不覺中吃進更多糖，答案為 C。A 是糖對身體的傷害，B 是兒童喜歡的食物，D 是讓食物好吃的糖量，都不是「隱藏」這份清單的目的。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 25,
+      "chapterId": "english-9-2-3",
+      "explain": "Marina 為了藝術課作業（畫未來的房子）沒有靈感，Darrell 建議她去 Pinterest，因為很多人分享作品並說明做法，可以從中找到範例，答案為 A。B 是 Marina 誤以為的購物功能，C、D 都不是 Darrell 建議的理由。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 26,
+      "chapterId": "english-9-2-5",
+      "explain": "從 A 到 Z 就是要走遍所有字母，意思是「全部、徹底都學到」，答案為 C。Darrell 舉的例子是從挑巧克力、烤蛋糕到做糖花，完整學會做巧克力蛋糕；A、D 談的是時間，B 只說在烘焙課學，都不是這個說法的意思。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 27,
+      "chapterId": "english-9-2-3",
+      "explain": "第一段說明 Tabata 怎麼做：運動 20 秒、休息 10 秒，至少重複八次，答案為 A。B 的最佳時間、C 是誰發明的、D 該做幾次，第一段都沒有討論。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 28,
+      "chapterId": "english-9-2-3",
+      "explain": "文章說 Tabata 適合喜歡運動卻太忙、沒時間上健身房的人，並提醒很少運動或有心臟問題的人可能不適合，答案為 D（已經有運動習慣的人）。B「想開始運動的人」最誘人，但對平日很少運動的人來說這項運動太激烈；C 說能治好心臟病更是錯的。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 29,
+      "chapterId": "english-9-2-3",
+      "explain": "文章說「你可以自己決定要做哪些動作」，答案為 B。A 錯，動作不難學；C 錯，它不需要大空間；D 錯，每 20 秒之間本來就有 10 秒休息，afterburn 的關鍵是每 20 秒都很認真做。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 30,
+      "chapterId": "english-9-2-3",
+      "explain": "報告先說明為什麼會有「無加班日」的問題背景（c），再說明它是什麼（a），接著描述員工下班後仍在工作的情況（d），最後解釋為什麼沒有效果（b），順序是 c→a→d→b，答案為 D。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 31,
+      "chapterId": "english-9-2-3",
+      "explain": "報告指出，長時間工作已成為一種「展現自己很努力」的方式，答案 A 正是這段話的意思。B 只是文中提到的現象，C 是員工沒回家的描述，D 是工時與加薪升遷關係的說明，都不是這句話要表達的意思。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 32,
+      "chapterId": "english-9-2-3",
+      "explain": "文中說工時長的人更有機會加薪、升遷，而且「男女皆然」，可推得男女在相同工時下的機會相近，答案為 D。A、B 需要死亡人數的資料才能判斷，C 說男性機會更大，和「男女皆然」不符。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 33,
+      "chapterId": "english-9-2-3",
+      "explain": "本題要選出 1962 年的喀麥隆地圖；1961 年英屬部分加入法屬部分後成為聯邦共和國，依答案為 D。選項 A-D 都是圖片，無法從文字判斷其形狀與範圍。",
+      "usable": false,
+      "note": "選項 A-D 都是地圖圖片，缺少圖片無法作答。"
+    },
+    {
+      "no": 34,
+      "chapterId": "english-9-2-5",
+      "explain": "英語使用者覺得不受歡迎、難找政府工作、常被要求說法語，因此對政府愈來愈不滿並決定抗爭，可見 resentful 接近「生氣、不滿」，答案為 B（angry）。sad（難過）、careful（小心）、worried（擔心）都表達不出這種積怨而反抗的情緒。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 35,
+      "chapterId": "english-9-2-3",
+      "explain": "英語使用者自行宣布成立「Ambazonia」，警方卻試圖阻止會議，可見喀麥隆政府不承認它是一個國家，答案為 D。A、B 說政府想合作或需要它，C 說政府不想成為它的一部分，都不符合警方制止的行動。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 36,
+      "chapterId": "english-9-2-3",
+      "explain": "作者回顧喀麥隆的歷史，是為了說明為什麼英語使用者在自己的國家反而沒有權力：政府從合併以來都由法語人士掌握，英語人口只約兩成，答案為 B。A 說的恰好與喀麥隆的情況相反，C、D 只是歷史中的片段。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 37,
+      "chapterId": "english-9-2-3",
+      "explain": "文章建議一天走步道的其中一段，而且每段至少要走七小時，所以一天走一段最合適，答案為 C。A 錯，露營只能在少數營地；B 錯，支線太窄不能騎車；D 錯，文中沒有說早上要去博物館。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 38,
+      "chapterId": "english-9-2-5",
+      "explain": "後文提到露營和住旅館，可見 lodging 是指住宿的地方，答案為 B。A（餐點）、C（參觀時間）、D（移動方式）都不符合上下文。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 39,
+      "chapterId": "english-9-2-3",
+      "explain": "依答案為 A：Kaylen 從 Cove 出發，要參觀古堡、又想在河邊賞鳥，應走 Parts 1 and 2。其他組合是否經過古堡或河邊，需要步道地圖才能判斷。",
+      "usable": false,
+      "note": "缺少步道路線圖，無法判斷各路段經過的景點。"
+    },
+    {
+      "no": 40,
+      "chapterId": "english-9-2-1",
+      "explain": "空格前說迴文是左右讀都一樣的字、詞或句子，後面接著列出 eye、Bob、my gym 等例子，所以填 for example（例如），答案為 D。in fact（事實上）、at first（起初）、of course（當然）都接不上這些例子。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 41,
+      "chapterId": "english-9-2-5",
+      "explain": "這是重組字（anagram）題，要從選項中找出文章中某個字詞的字母重組，依答案為 C（it makes）。A（take sit）、B（Ms Easy）、D（me steak）的字母組合都無法對應，且原題的對照表未保留，無法說明是哪一個字詞。",
+      "usable": false,
+      "note": "題幹與文章中的「字詞／重組字」對照表未保留，無法判斷要找哪個字的重組字。"
+    },
+    {
+      "no": 42,
+      "chapterId": "english-9-2-5",
+      "explain": "前一句說重組字常常沒有什麼意義、只是唸起來有趣，接著說有時也會有意思，例如 restaurant 變成「Eat rats, run!」，這種句子古怪又好笑，所以填 strange（奇怪的），答案為 A。delicious 雖然和餐廳有關，但這個句子不是在形容食物好吃；difficult、important 也不符合。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 43,
+      "chapterId": "english-9-2-3",
+      "explain": "空格後說明迴文可用在數學與音樂，重組字可以藏東西，可見它們不只是遊戲，答案為 A（more than just games）。B（常在公開場合玩）、C（不如以前流行）、D（一開始不是用來學單字）都沒有後文的證據。",
+      "usable": true,
+      "note": null
+    }
+  ]
+}

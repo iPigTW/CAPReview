@@ -1,0 +1,402 @@
+{
+ "year": 110,
+ "subject": "math",
+ "label": "數學",
+ "questions": [
+  {
+   "no": 1,
+   "stem": "圖( 一) 的坐標平面上有A、B、C、D 四點。根據 A圖( 一) 中各點位置判斷，哪一個點在第二象限？x O",
+   "options": {
+    "A": "A B",
+    "B": "B D",
+    "C": "C C",
+    "D": "D圖( 一)"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 2,
+   "stem": "算式 (−8) + (−2) × (−3) 之值為何？",
+   "options": {
+    "A": "−14",
+    "B": "−2",
+    "C": "18",
+    "D": "30 { x = 4y"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 3,
+   "stem": "若二元一次聯立方程式 的解為 x = a， y = b，則 a + b 之值為何？6y − x = 10",
+   "options": {
+    "A": "−15",
+    "B": "−3",
+    "C": "5",
+    "D": "25"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 4,
+   "stem": "如圖( 二) ， 矩形 ABCD、 ∆BDE 中 ， A 點在 BE 上 。若矩形 ABCD 的面積為 20 ， ∆BDE 的面積為 24 ， 則 ∆ADE 的面積為何？E",
+   "options": {
+    "A": "10",
+    "B": "12",
+    "C": "14 A D",
+    "D": "16 B C圖( 二) 5<sup>6</sup> 是 5<sup>3</sup> 的多少倍？"
+   },
+   "answer": "C",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 5,
+   "stem": "",
+   "options": {
+    "A": "2",
+    "B": "3",
+    "C": "25",
+    "D": "125"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 6,
+   "stem": "下列等式何者不成立？",
+   "options": {
+    "A": "4 √3 + 2 √3 = 6 √3",
+    "B": "4 √3 − 2 √3 = 2 √3",
+    "C": "4 √3 × 2 √3 = 8 √3",
+    "D": "4 √3 ÷ 2 √3 = 2"
+   },
+   "answer": "C",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 7,
+   "stem": "已知纜車從起點行駛到終點需花費 8 分鐘 ， 圖( 三) 表示行駛過程中纜車的海拔高度與行駛時間的關係。350 300 250 200 150 ( ) 100 0 1 2 3 4 5 6 7 8 ( )圖( 三)根據圖( 三) 判斷 ， 下列敘述何者正確？",
+   "options": {
+    "A": "終點的海拔高度比起點高 300 公尺，行駛時間的前 4 分鐘都在上升",
+    "B": "終點的海拔高度比起點高 300 公尺，行駛時間的末 4 分鐘都在上升",
+    "C": "終點的海拔高度比起點高 350 公尺，行駛時間的前 4 分鐘都在上升",
+    "D": "終點的海拔高度比起點高 350 公尺，行駛時間的末 4 分鐘都在上升"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 8,
+   "stem": "利用乘法公式判斷 ， 下列等式何者成立？",
+   "options": {
+    "A": "248<sup>2</sup> + 248 × 52 + 52<sup>2</sup> = 300<sup>2</sup>",
+    "B": "248<sup>2</sup> − 248 × 48 − 48<sup>2</sup> = 200<sup>2</sup>",
+    "C": "248<sup>2</sup> + 2 × 248 × 52 + 52<sup>2</sup> = 300<sup>2</sup>",
+    "D": "248<sup>2</sup> − 2 × 248 × 48 − 48<sup>2</sup> = 200<sup>2</sup>"
+   },
+   "answer": "C",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 9,
+   "stem": "圖( 四) 為甲城市 6 月到 9 月外國旅客人數的折線圖 。根據圖( 四) 判斷 ，哪一個月到甲城市的外國旅客中 ， 旅客人數最少的國家是美國？",
+   "options": {
+    "A": "6",
+    "B": "7",
+    "C": "8 3",
+    "D": "9 ( ) 6 7 8 9()圖( 四)"
+   },
+   "answer": "C",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 10,
+   "stem": "將一半徑為 6 的圓形紙片，沿著兩條半徑剪開形成兩個扇形。若其中一個扇形的弧長為 5 π ，則另一個扇形的圓心角度數是多少？",
+   "options": {
+    "A": "30",
+    "B": "60",
+    "C": "105",
+    "D": "210"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 11,
+   "stem": "動物園準備了 100 張刮刮樂，打算送給開幕當日的前 100 位遊客每人一張，其中可刮中獎品的刮刮樂共有 32 張，表( 一) 為獎品的種類及數量。若小柏為開幕當日的第一位遊客，且每張刮刮樂被小柏拿到的機會相等，則小柏刮中玩偶的機率為何？ 表( 一)",
+   "options": {
+    "A": "",
+    "B": "1",
+    "C": "20",
+    "D": ""
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [
+    "A",
+    "D"
+   ],
+   "figRef": false
+  },
+  {
+   "no": 12,
+   "stem": "美美和小儀到超市購物，且超市正在舉辦摸彩活動，單次消費金額每滿 100 元可以拿到 1 張摸彩券。已知美美一次購買 5 盒餅乾拿到 3 張摸彩券；小儀一次購買 5 盒餅乾與 1 個蛋糕拿到 4 張摸彩券。若每盒餅乾的售價為 x 元，每個蛋糕的售價為 150 元，則 x 的範圍為下列何者？",
+   "options": {
+    "A": "50 ≤ x < 60",
+    "B": "60 ≤ x < 70",
+    "C": "70 ≤ x < 80",
+    "D": "80 ≤ x < 90"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 13,
+   "stem": "已知 a1 ， a2 ，……， a40 為一等差數列，其中 a1 為正數，且 a20 + a22 = 0。判斷下列敘述何者正確？",
+   "options": {
+    "A": "a<sub>21</sub> + a<sub>22</sub> > 0",
+    "B": "a<sub>21</sub> + a<sub>22</sub> < 0",
+    "C": "a<sub>21</sub> × a<sub>22</sub> > 0",
+    "D": "a<sub>21</sub> × a<sub>22</sub> < 0 5 6 7"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 14,
+   "stem": "已知 a = − ， b = ， c = − ， 判斷下列各式之值何者最大？223 263 293",
+   "options": {
+    "A": "a + b + c",
+    "B": "a + b − c",
+    "C": "a − b + c",
+    "D": "a − b − c"
+   },
+   "answer": "C",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 15,
+   "stem": "已知 ∆ABC 與 ∆DEF 全等 ， A、B 、 C 的對應點分別A為 D、 E 、 F ， 且 E 點在 AC 上 ， B 、 F 、 C 、 D 四點共線，如圖( 五) 所示。若 ∠A = 40° ， ∠CED = 35° ， 則 E下列敘述何者正確？",
+   "options": {
+    "A": "EF = EC，AE = FC",
+    "B": "EF = EC，AE ≠ FC B F C D",
+    "C": "EF ≠ EC，AE = FC圖( 五)",
+    "D": "EF ≠ EC，AE ≠ FC"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 16,
+   "stem": "圖( 六) 為某超商促銷活動的內容，今阿賢到該超商拿相差 4 元的2 種飯糰各1 個結帳時，店員說：「要不要多買2 瓶指定飲料？搭配促銷活動後2 組優惠價的金額，只比你買2 個飯糰的金額多30 元。」若阿賢只多買1 瓶指定飲料，且店員會以對消費者最便宜的方式結帳，則與原本只買2 個飯糰相比，他要多付多少元？",
+   "options": {
+    "A": "12 +",
+    "B": "13",
+    "C": "15",
+    "D": "16圖( 六)"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 17,
+   "stem": "如圖( 七)，梯形 ABCD 中， AD // BC ，有一圓 O A D通過 A 、 B 、 C 三點，且 AD 與圓 O 相切於 A 點。若 ∠B = 58°，則 BC 的度數為何？O",
+   "options": {
+    "A": "116",
+    "B": "120 B C",
+    "C": "122",
+    "D": "128圖( 七)"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 18,
+   "stem": "若坐標平面上二次函數 y = a(x+b)<sup>2</sup> +c 的圖形， 經過平移後可與 y = (x+3)<sup>2</sup>的圖形完全疊合，則 a、 b、 c 的值可能為下列哪一組？",
+   "options": {
+    "A": "a = 1，b = 0，c = −2",
+    "B": "a = 2，b = 6，c = 0",
+    "C": "a = −1，b = −3，c = 0",
+    "D": "a = −2，b = 3，c = −2"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 19,
+   "stem": "如圖( 八)， ∆ABC 中， D 、 E 、 F 三點分別在 AB、BC、 AC 上，且四邊形 BEFD 是以 DE 為對稱軸的線對稱圖形，四邊形 CFDE 是以 FE為對稱軸的線對稱圖形。若 ∠C = 40°，則 ∠DFE 的度數為何？",
+   "options": {
+    "A": "65 A F",
+    "B": "70 C",
+    "C": "75 D",
+    "D": "80 E B圖( 八)"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 20,
+   "stem": "已知捷立租車行有甲、乙兩個營業據點，顧客租車後當日須於營業結束前在任意一個據點還車。某日營業結束清點車輛時，發現在甲歸還的自行車比從甲出租的多 4 輛。若當日從甲出租且在甲歸還的自行車為 15 輛，從乙出租且在乙歸還的自行車為 13 輛，則關於當日從甲、乙出租的自行車數量，下列比較何者正確？",
+   "options": {
+    "A": "從甲出租的比從乙出租的多 2 輛",
+    "B": "從甲出租的比從乙出租的少 2 輛",
+    "C": "從甲出租的比從乙出租的多 6 輛",
+    "D": "從甲出租的比從乙出租的少 6 輛"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 21,
+   "stem": "如圖(九) ， 四邊形 ABCD中 ， ∠1 、 ∠2 、 ∠3 分別為 ∠A 、 ∠B 、 ∠C 的外角。判斷下列大小關係何者正確？A 1",
+   "options": {
+    "A": "∠1 + ∠3 = ∠ABC + ∠D D",
+    "B": "∠1 + ∠3 < ∠ABC + ∠D",
+    "C": "∠1 + ∠2 + ∠3 = 360°2 3",
+    "D": "∠1 + ∠2 + ∠3 > 360°B C圖( 九)"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": true
+  },
+  {
+   "no": 22,
+   "stem": "若 a 、 b 為正整數，且 a × b = 2<sup>5</sup> × 3<sup>2</sup> × 5，則下列何者不可能為 a 、 b 的最大公因數？",
+   "options": {
+    "A": "1",
+    "B": "6",
+    "C": "8",
+    "D": "12"
+   },
+   "answer": "C",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 23,
+   "stem": "如圖( 十)，菱形 ABCD 中， E 點在 BC 上， F 點在 CD A上， G 點、 H 點在 AD 上，且 AE // HC // GF。若H AH = 8， HG = 5， GD = 4，則下列選項中的線段，何者G的長度最長？B D",
+   "options": {
+    "A": "CF",
+    "B": "FD E F",
+    "C": "BE C",
+    "D": "EC圖( 十)"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 24,
+   "stem": "小文原本計畫使用甲、乙兩臺影印機於 10：00 開始一起印製文件並持續到下午，但 10：00 時有人正在使用乙，於是他先使用甲印製，於 10：05 才開始使用乙一起印製，且到 10：15 時乙印製的總張數與甲相同，到 10：45 時甲、乙印製的總張數合計為 2100 張。若甲、乙的印製張數與印製時間皆成正比，則依照小文原本的計畫，甲、乙印製的總張數會在哪個時間達到 2100 張？",
+   "options": {
+    "A": "10：40",
+    "B": "10：41",
+    "C": "10：42",
+    "D": "10：43"
+   },
+   "answer": "C",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 25,
+   "stem": "如圖( 十一)， 銳角三角形 ABC 中， D 點在 BC 上， ∠B = ∠BAD = ∠CAD。今欲在 AD 上找一點 P，使得 ∠APC = ∠ADB，以下是甲、乙兩人的作法：( 甲) 作 AC 的中垂線交 AD 於 P 點，則 P 即為所求( 乙) 以 C 為圓心， CD 長為半徑畫弧，交 AD 於異於 D 點的一點 P，則 P 即為所求 A對於甲、乙兩人的作法，下列判斷何者正確？",
+   "options": {
+    "A": "兩人皆正確",
+    "B": "兩人皆錯誤",
+    "C": "甲正確，乙錯誤B D C",
+    "D": "甲錯誤，乙正確圖( 十一)"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 26,
+   "stem": "如圖( 十二)， I 為 ∆ABC 的內心，有一直線通過 I 點且分別與 AB、AC 相交於 D 點 、 E 點。若 AD = DE = 5， AE = 6，則 I 點到 BC 的距離為何？",
+   "options": {
+    "A": "A",
+    "B": "",
+    "C": "2",
+    "D": "3 D E I C B圖( 十二)"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [
+    "B"
+   ],
+   "figRef": false
+  }
+ ]
+}

@@ -1,0 +1,703 @@
+{
+ "year": 110,
+ "subject": "english",
+ "label": "英語閱讀",
+ "questions": [
+  {
+   "no": 1,
+   "stem": "In the picture, the boy is ______ the old man.",
+   "options": {
+    "A": "smiling at",
+    "B": "dancing with",
+    "C": "cheering for",
+    "D": "bowing to"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 2,
+   "stem": "Listen! The baby ______ in the bedroom. Why don’t you go in and take a look?",
+   "options": {
+    "A": "cried",
+    "B": "cries",
+    "C": "is crying",
+    "D": "will cry"
+   },
+   "answer": "C",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 3,
+   "stem": "Jill is ______ that the city park is closed for the music festival because now she can’t jog there.",
+   "options": {
+    "A": "excited",
+    "B": "proud",
+    "C": "scared",
+    "D": "unhappy"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 4,
+   "stem": "Steven wants to be a ______, because he loves to watch people enjoy the food he prepares.",
+   "options": {
+    "A": "cook",
+    "B": "doctor",
+    "C": "driver",
+    "D": "farmer"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 5,
+   "stem": "Paul misses his parents a lot. He ______ them since he came to work in Taiwan a year ago.",
+   "options": {
+    "A": "didn’t see",
+    "B": "doesn’t see",
+    "C": "hasn’t seen",
+    "D": "won’t see"
+   },
+   "answer": "C",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 6,
+   "stem": "Our teacher Ms. Wu seldom laughs, but when she ______, everyone in the same building can hear her.",
+   "options": {
+    "A": "can",
+    "B": "does",
+    "C": "has",
+    "D": "will"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 7,
+   "stem": "My sister is coming to my home today. She ______ with me for a week.",
+   "options": {
+    "A": "stays",
+    "B": "stayed",
+    "C": "has stayed",
+    "D": "will stay"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 8,
+   "stem": "Edward had worked as a computer engineer for ten years. This ______ helped him a lot when he started his own computer shop.",
+   "options": {
+    "A": "chance",
+    "B": "experience",
+    "C": "hobby",
+    "D": "knowledge"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 9,
+   "stem": "If you’re interested in our business plan, ______ this number and ask for Ms. Lee. She’ll answer your questions.",
+   "options": {
+    "A": "calling",
+    "B": "call",
+    "C": "and call",
+    "D": "to call"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 10,
+   "stem": "Jimmy would not get up for breakfast, ______ his dad had already tried to pull him from his bed several times.",
+   "options": {
+    "A": "although",
+    "B": "because",
+    "C": "if",
+    "D": "until"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 11,
+   "stem": "Duncan spent all his money trying to ______ the bookstore his mom left him. Sadly, the business never got better, and he had to close it in the end.",
+   "options": {
+    "A": "build",
+    "B": "buy",
+    "C": "save",
+    "D": "start"
+   },
+   "answer": "C",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 12,
+   "stem": "Fiona loves listening to her children sing songs ______ at school.",
+   "options": {
+    "A": "are learned",
+    "B": "that learned",
+    "C": "they learned",
+    "D": "that they are learned"
+   },
+   "answer": "C",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 13,
+   "stem": "Beverly eats lots of snacks ______ meals. That’s why she is often too full to eat anything at mealtimes.",
+   "options": {
+    "A": "after",
+    "B": "between",
+    "C": "during",
+    "D": "from"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 14,
+   "stem": "Nora: Can I check your drawer for some tools we can use? Matt: Sure. Take a look. See if you can find ______ in there.",
+   "options": {
+    "A": "any",
+    "B": "it",
+    "C": "others",
+    "D": "those第二部分: 題組 (第15-41題，共27題) (15-16) We’ve prepared many wonderful surprises for you at e-BeautiMed, BeautiMed’s online store! Surprise 1 Join “BeautiMed Friend” online for free and get 2000 BeautiMed points! Surprise 2 Already a “BeautiMed Friend” ? Come collect your free gift by entering your “BeautiMed Friend” card number at e-BeautiMed before 8/31. Surprise 3 Get 500 BeautiMed points by shopping at e-BeautiMed and you’ll get 500 more points if you spend more than $1,000. Surprise 4 Shop at e-BeautiMed during 7/1-8/31 and you may win $5,000 or free movie tickets! Surprise 5 Invite a friend to join “BeautiMed Friend” and you both can get 1000 points each! enter 輸入"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 15,
+   "stem": "What is this ad for?",
+   "options": {
+    "A": "Teaching people how to use their BeautiMed points.",
+    "B": "Telling people they can shop at BeautiMed on the Internet now.",
+    "C": "Inviting people to share their shopping experience at e-BeautiMed.",
+    "D": "Letting people know what is on sale at e-BeautiMed from 7/1 to 8/31."
+   },
+   "answer": "B",
+   "group": [
+    15,
+    16
+   ],
+   "groupText": "We’ve prepared many wonderful surprises for you at e-BeautiMed, BeautiMed’s\nonline store!\nSurprise 1 Join “BeautiMed Friend” online for free and get 2000\nBeautiMed points!\nSurprise 2 Already a “BeautiMed Friend” ? Come collect your free\ngift by entering your “BeautiMed Friend” card number at\ne-BeautiMed before 8/31.\nSurprise 3 Get 500 BeautiMed points by shopping at e-BeautiMed and\nyou’ll get 500 more points if you spend more than $1,000.\nSurprise 4 Shop at e-BeautiMed during 7/1-8/31 and you may win $5,000\nor free movie tickets!\nSurprise 5 Invite a friend to join “BeautiMed Friend” and you both can\nget 1000 points each!\nenter 輸入",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 16,
+   "stem": "What will NOT get you BeautiMed points?",
+   "options": {
+    "A": "Shopping at e-BeautiMed.",
+    "B": "Joining “BeautiMed Friend” online.",
+    "C": "Inviting a friend to join “BeautiMed Friend.”",
+    "D": "Entering the “BeautiMed Friend” card number. (17-18) Joey: Lynn, have you tried Caldron? I’ve heard that restaurant is good. Lynn: I have. I went there once for Tom’s party. Joey: And? Lynn: Well, I never thought I would have to cook for myself when eating out. Joey: But it’s fun to cook your own food. Lynn: I don’t see any fun in that. Besides, I want nice food. Joey: So you didn’t like the food there? Lynn: Everything tasted the same. I mean, they were all cooked in the same boiling pot. How could they taste different? I just kept throwing strange things into the pot. I didn’t even know what half the things were made of. Joey: Don’t worry. Everything should be safe to eat after a hot bath in the pot. And you didn’t get sick after that, right? Besides, you tried something different there. Still a good experience, I think? Lynn: I don’t think we share the same idea of good experiences."
+   },
+   "answer": "D",
+   "group": [
+    15,
+    16
+   ],
+   "groupText": "We’ve prepared many wonderful surprises for you at e-BeautiMed, BeautiMed’s\nonline store!\nSurprise 1 Join “BeautiMed Friend” online for free and get 2000\nBeautiMed points!\nSurprise 2 Already a “BeautiMed Friend” ? Come collect your free\ngift by entering your “BeautiMed Friend” card number at\ne-BeautiMed before 8/31.\nSurprise 3 Get 500 BeautiMed points by shopping at e-BeautiMed and\nyou’ll get 500 more points if you spend more than $1,000.\nSurprise 4 Shop at e-BeautiMed during 7/1-8/31 and you may win $5,000\nor free movie tickets!\nSurprise 5 Invite a friend to join “BeautiMed Friend” and you both can\nget 1000 points each!\nenter 輸入",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 17,
+   "stem": "Lynn took some photos at Tom’s party. Which is most likely one of them?",
+   "options": {
+    "A": "",
+    "B": "likely 可能",
+    "C": "",
+    "D": ""
+   },
+   "answer": "B",
+   "group": [
+    17,
+    18
+   ],
+   "groupText": "Joey: Lynn, have you tried Caldron? I’ve heard that restaurant is good.\nLynn: I have. I went there once for Tom’s party.\nJoey: And?\nLynn: Well, I never thought I would have to cook for myself when eating out.\nJoey: But it’s fun to cook your own food.\nLynn: I don’t see any fun in that. Besides, I want nice food.\nJoey: So you didn’t like the food there?\nLynn: Everything tasted the same. I mean, they were all cooked in the same boiling\npot. How could they taste different? I just kept throwing strange things into\nthe pot. I didn’t even know what half the things were made of.\nJoey: Don’t worry. Everything should be safe to eat after a hot bath in the pot.\nAnd you didn’t get sick after that, right? Besides, you tried something\ndifferent there. Still a good experience, I think?\nLynn: I don’t think we share the same idea of good experiences.",
+   "missingOptions": [
+    "A",
+    "C",
+    "D"
+   ],
+   "figRef": false
+  },
+  {
+   "no": 18,
+   "stem": "What can we learn about Lynn from the dialogue?",
+   "options": {
+    "A": "She does not cook.",
+    "B": "She likes to try new food.",
+    "C": "She did not enjoy the food at Caldron.",
+    "D": "She changed Joey’s idea about Caldron. (19-21) Below is a page from Katie’s diary. Dear Diary, June 7, 2011 I was very sad to hear what happened to Woollie yesterday. Woollie was my favorite sheep. I have a storybook about Woollie. It says when Woollie was four, he ran away from Mr. Armstrong’s farm, and it took Mr. Armstrong six years to find Woollie. But Woollie had grown so much fleece that he didn’t even look like a sheep. Mr. Armstrong decided to cut his fleece on TV so everyone could see. Daddy said this happened on the day I was born. Woollie’s fleece weighed 27 kg, and could make clothes for 20 large men. I asked Daddy if his favorite vest was made from Woollie’s fleece. Daddy said no, because Woollie’s fleece was sold to collect money for sick kids. In the storybook, Woollie was taken to see Ms. Stella Clark, the leader of our city then. They even had tea together. Daddy said Woollie did meet Ms. Clark, but he wasn’t sure if they had tea. Daddy said Woollie was put down because he was too sick and there was no way to help him. I cried. I hope Woollie will be happy up there in the sky. fleece 羊毛 weigh 重達"
+   },
+   "answer": "C",
+   "group": [
+    17,
+    18
+   ],
+   "groupText": "Joey: Lynn, have you tried Caldron? I’ve heard that restaurant is good.\nLynn: I have. I went there once for Tom’s party.\nJoey: And?\nLynn: Well, I never thought I would have to cook for myself when eating out.\nJoey: But it’s fun to cook your own food.\nLynn: I don’t see any fun in that. Besides, I want nice food.\nJoey: So you didn’t like the food there?\nLynn: Everything tasted the same. I mean, they were all cooked in the same boiling\npot. How could they taste different? I just kept throwing strange things into\nthe pot. I didn’t even know what half the things were made of.\nJoey: Don’t worry. Everything should be safe to eat after a hot bath in the pot.\nAnd you didn’t get sick after that, right? Besides, you tried something\ndifferent there. Still a good experience, I think?\nLynn: I don’t think we share the same idea of good experiences.",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 19,
+   "stem": "What do we know about Woollie from Katie’s diary?",
+   "options": {
+    "A": "Woollie was older than Katie.",
+    "B": "Woollie was taken to visit sick kids.",
+    "C": "Woollie was sick when he ran away.",
+    "D": "Woollie looked strange without his fleece."
+   },
+   "answer": "A",
+   "group": [
+    19,
+    21
+   ],
+   "groupText": "Below is a page from Katie’s diary.\nDear Diary, June 7, 2011\nI was very sad to hear what happened to Woollie yesterday.\nWoollie was my favorite sheep. I have a storybook about Woollie.\nIt says when Woollie was four, he ran away from Mr. Armstrong’s\nfarm, and it took Mr. Armstrong six years to find Woollie. But\nWoollie had grown so much fleece that he didn’t even look like a\nsheep. Mr. Armstrong decided to cut his fleece on TV so everyone\ncould see. Daddy said this happened on the day I was born.\nWoollie’s fleece weighed 27 kg, and could make clothes for 20 large\nmen. I asked Daddy if his favorite vest was made from Woollie’s\nfleece. Daddy said no, because Woollie’s fleece was sold to collect\nmoney for sick kids. In the storybook, Woollie was taken to see\nMs. Stella Clark, the leader of our city then. They even had tea\ntogether. Daddy said Woollie did meet Ms. Clark, but he wasn’t\nsure if they had tea. Daddy said Woollie was put down because he\nwas too sick and there was no way to help him. I cried. I hope\nWoollie will be happy up there in the sky.\nfleece 羊毛 weigh 重達",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 20,
+   "stem": "Which picture of Woollie and Ms. Clark did Katie talk about in her diary?",
+   "options": {
+    "A": "",
+    "B": "",
+    "C": "",
+    "D": ""
+   },
+   "answer": "C",
+   "group": [
+    19,
+    21
+   ],
+   "groupText": "Below is a page from Katie’s diary.\nDear Diary, June 7, 2011\nI was very sad to hear what happened to Woollie yesterday.\nWoollie was my favorite sheep. I have a storybook about Woollie.\nIt says when Woollie was four, he ran away from Mr. Armstrong’s\nfarm, and it took Mr. Armstrong six years to find Woollie. But\nWoollie had grown so much fleece that he didn’t even look like a\nsheep. Mr. Armstrong decided to cut his fleece on TV so everyone\ncould see. Daddy said this happened on the day I was born.\nWoollie’s fleece weighed 27 kg, and could make clothes for 20 large\nmen. I asked Daddy if his favorite vest was made from Woollie’s\nfleece. Daddy said no, because Woollie’s fleece was sold to collect\nmoney for sick kids. In the storybook, Woollie was taken to see\nMs. Stella Clark, the leader of our city then. They even had tea\ntogether. Daddy said Woollie did meet Ms. Clark, but he wasn’t\nsure if they had tea. Daddy said Woollie was put down because he\nwas too sick and there was no way to help him. I cried. I hope\nWoollie will be happy up there in the sky.\nfleece 羊毛 weigh 重達",
+   "missingOptions": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "figRef": false
+  },
+  {
+   "no": 21,
+   "stem": "What happened when Woollie was put down?",
+   "options": {
+    "A": "He was sold.",
+    "B": "He couldn’t be found.",
+    "C": "He died.",
+    "D": "He became famous. (22-24) Here’s The Piano Lesson, one of Henri Matisse’s most famous paintings. The boy in the picture is the painter’s son, Pierre. In the picture, Pierre looks quite serious. Why? Well, look at the yellow candle on the red piano. It’s almost burned down. So maybe Pierre has already practiced for hours. And Matisse uses a lot of gray, not a very fun color, right? It shows how the poor kid feels, don’t you think? On the top right corner, you can see a woman sitting straight on a seat. Is she Pierre’s piano teacher? Or his mother? Well, if you’re a Matisse fan, you’ll know this is in fact another painting by him, Woman on a High Stool. Interesting, right? Matisse likes to do that a lot. In fact, there’s another work by Matisse in the picture. Did you find it? Right! The sculpture on the bottom left corner! Matisse painted this picture in 1916. Pierre was already 16 then, but the artist painted his son much younger than he really was. Pierre had gone away to be a soldier, and Matisse didn’t know whether he would come back. Maybe this is a worried father’s way to remember the good old days. sculpture 雕像"
+   },
+   "answer": "C",
+   "group": [
+    19,
+    21
+   ],
+   "groupText": "Below is a page from Katie’s diary.\nDear Diary, June 7, 2011\nI was very sad to hear what happened to Woollie yesterday.\nWoollie was my favorite sheep. I have a storybook about Woollie.\nIt says when Woollie was four, he ran away from Mr. Armstrong’s\nfarm, and it took Mr. Armstrong six years to find Woollie. But\nWoollie had grown so much fleece that he didn’t even look like a\nsheep. Mr. Armstrong decided to cut his fleece on TV so everyone\ncould see. Daddy said this happened on the day I was born.\nWoollie’s fleece weighed 27 kg, and could make clothes for 20 large\nmen. I asked Daddy if his favorite vest was made from Woollie’s\nfleece. Daddy said no, because Woollie’s fleece was sold to collect\nmoney for sick kids. In the storybook, Woollie was taken to see\nMs. Stella Clark, the leader of our city then. They even had tea\ntogether. Daddy said Woollie did meet Ms. Clark, but he wasn’t\nsure if they had tea. Daddy said Woollie was put down because he\nwas too sick and there was no way to help him. I cried. I hope\nWoollie will be happy up there in the sky.\nfleece 羊毛 weigh 重達",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 22,
+   "stem": "What can we learn about The Piano Lesson from the reading?",
+   "options": {
+    "A": "Matisse painted it when his son was away from home.",
+    "B": "The woman who sits on a seat behind the boy is his mother.",
+    "C": "Matisse uses yellow and red to show that his son was happy.",
+    "D": "The candle on the piano shows that the piano lesson has just begun."
+   },
+   "answer": "A",
+   "group": [
+    22,
+    24
+   ],
+   "groupText": "Here’s The Piano Lesson, one of Henri\nMatisse’s most famous paintings. The boy in\nthe picture is the painter’s son, Pierre. In the\npicture, Pierre looks quite serious. Why? Well,\nlook at the yellow candle on the red piano. It’s\nalmost burned down. So maybe Pierre has\nalready practiced for hours. And Matisse uses a\nlot of gray, not a very fun color, right? It shows\nhow the poor kid feels, don’t you think?\nOn the top right corner, you can see a woman\nsitting straight on a seat. Is she Pierre’s piano\nteacher? Or his mother? Well, if you’re a\nMatisse fan, you’ll know this is in fact another\npainting by him, Woman on a High Stool. Interesting, right? Matisse likes to do that\na lot. In fact, there’s another work by Matisse in the picture. Did you find it? Right!\nThe sculpture on the bottom left corner!\nMatisse painted this picture in 1916. Pierre was already 16 then, but the artist\npainted his son much younger than he really was. Pierre\nhad gone away to be a soldier, and Matisse didn’t know\nwhether he would come back. Maybe this is a worried\nfather’s way to remember the good old days.\nsculpture 雕像",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 23,
+   "stem": "What does do that mean in the reading?",
+   "options": {
+    "A": "Put his family in his paintings.",
+    "B": "Paint to remember the good old days.",
+    "C": "Use a lot of fun colors in his art works.",
+    "D": "Put his earlier art work in a new painting."
+   },
+   "answer": "D",
+   "group": [
+    22,
+    24
+   ],
+   "groupText": "Here’s The Piano Lesson, one of Henri\nMatisse’s most famous paintings. The boy in\nthe picture is the painter’s son, Pierre. In the\npicture, Pierre looks quite serious. Why? Well,\nlook at the yellow candle on the red piano. It’s\nalmost burned down. So maybe Pierre has\nalready practiced for hours. And Matisse uses a\nlot of gray, not a very fun color, right? It shows\nhow the poor kid feels, don’t you think?\nOn the top right corner, you can see a woman\nsitting straight on a seat. Is she Pierre’s piano\nteacher? Or his mother? Well, if you’re a\nMatisse fan, you’ll know this is in fact another\npainting by him, Woman on a High Stool. Interesting, right? Matisse likes to do that\na lot. In fact, there’s another work by Matisse in the picture. Did you find it? Right!\nThe sculpture on the bottom left corner!\nMatisse painted this picture in 1916. Pierre was already 16 then, but the artist\npainted his son much younger than he really was. Pierre\nhad gone away to be a soldier, and Matisse didn’t know\nwhether he would come back. Maybe this is a worried\nfather’s way to remember the good old days.\nsculpture 雕像",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 24,
+   "stem": "What is NOT used in the reading to refer to Henri Matisse? refer to 指稱",
+   "options": {
+    "A": "The artist.",
+    "B": "The painter.",
+    "C": "The poor kid.",
+    "D": "A worried father. (25-28) On Teachers’ Day, we thank our teachers for their hard work. We also celebrate this day to remember Confucius, the great Chinese teacher from 2,500 years ago. Well, that’s everything we’re taught about Teachers’ Day. But, the first Teachers’Day was not on Confucius’s birthday, and it was not about thanking our teachers. In 1930, Mr. Tai Shuang-qiu and other teachers celebrated the first Teachers’Day in Nanjing. But there was nothing to celebrate. Teachers were paid very little and not respected. These teachers took this chance to shout out their problems. They had Teachers’ Day on June 6 because the date was easy to remember and near the end of the school year. This action by Mr. Tai and the other teachers was welcomed and followed by teachers from other cities. In 1939, the government made Teachers’Day a national holiday. However, it was on August 27, the day when Confucius’s birthday was celebrated. Not everyone hailed this decision: Teachers’ Day was never about Confucius, and Confucius couldn’t speak for all the teachers either. One funny thing was that the government was wrong about the date of Confucius’s birthday. In 1952, people found out he was in fact born on September 28. That was when we started to celebrate Teachers’ Day on Confucius’s real birthday. respect 尊敬 government 政府"
+   },
+   "answer": "C",
+   "group": [
+    22,
+    24
+   ],
+   "groupText": "Here’s The Piano Lesson, one of Henri\nMatisse’s most famous paintings. The boy in\nthe picture is the painter’s son, Pierre. In the\npicture, Pierre looks quite serious. Why? Well,\nlook at the yellow candle on the red piano. It’s\nalmost burned down. So maybe Pierre has\nalready practiced for hours. And Matisse uses a\nlot of gray, not a very fun color, right? It shows\nhow the poor kid feels, don’t you think?\nOn the top right corner, you can see a woman\nsitting straight on a seat. Is she Pierre’s piano\nteacher? Or his mother? Well, if you’re a\nMatisse fan, you’ll know this is in fact another\npainting by him, Woman on a High Stool. Interesting, right? Matisse likes to do that\na lot. In fact, there’s another work by Matisse in the picture. Did you find it? Right!\nThe sculpture on the bottom left corner!\nMatisse painted this picture in 1916. Pierre was already 16 then, but the artist\npainted his son much younger than he really was. Pierre\nhad gone away to be a soldier, and Matisse didn’t know\nwhether he would come back. Maybe this is a worried\nfather’s way to remember the good old days.\nsculpture 雕像",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 25,
+   "stem": "What idea is talked about in the reading?",
+   "options": {
+    "A": "How Teachers’ Day is celebrated now.",
+    "B": "Why Teachers’ Day was celebrated at first.",
+    "C": "Why Confucius was seen as a great teacher.",
+    "D": "How teachers today feel about Teachers’ Day."
+   },
+   "answer": "B",
+   "group": [
+    25,
+    28
+   ],
+   "groupText": "On Teachers’ Day, we thank our teachers for their hard work. We also celebrate\nthis day to remember Confucius, the great Chinese teacher from 2,500 years ago.\nWell, that’s everything we’re taught about Teachers’ Day. But, the first Teachers’\nDay was not on Confucius’s birthday, and it was not about thanking our teachers.\nIn 1930, Mr. Tai Shuang-qiu and other teachers celebrated the first Teachers’\nDay in Nanjing. But there was nothing to celebrate. Teachers were paid very little\nand not respected. These teachers took this chance to shout out their problems. They\nhad Teachers’ Day on June 6 because the date was easy to remember and near the\nend of the school year. This action by Mr. Tai and the other teachers was welcomed\nand followed by teachers from other cities. In 1939, the government made Teachers’\nDay a national holiday. However, it was on August 27, the day when Confucius’s\nbirthday was celebrated. Not everyone hailed this decision: Teachers’ Day was never\nabout Confucius, and Confucius couldn’t speak for all the teachers either.\nOne funny thing was that the government was wrong about the date of\nConfucius’s birthday. In 1952, people found out he was in fact born on September\n28. That was when we started to celebrate Teachers’ Day on Confucius’s real\nbirthday.\nrespect 尊敬 government 政府",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 26,
+   "stem": "Which is true about Teachers’ Day from the reading?",
+   "options": {
+    "A": "It used to be celebrated on different dates.",
+    "B": "It was started by students for their teachers.",
+    "C": "It has been celebrated in Nanjing for over 2,500 years.",
+    "D": "Teachers decided to celebrate it on Confucius’s birthday."
+   },
+   "answer": "A",
+   "group": [
+    25,
+    28
+   ],
+   "groupText": "On Teachers’ Day, we thank our teachers for their hard work. We also celebrate\nthis day to remember Confucius, the great Chinese teacher from 2,500 years ago.\nWell, that’s everything we’re taught about Teachers’ Day. But, the first Teachers’\nDay was not on Confucius’s birthday, and it was not about thanking our teachers.\nIn 1930, Mr. Tai Shuang-qiu and other teachers celebrated the first Teachers’\nDay in Nanjing. But there was nothing to celebrate. Teachers were paid very little\nand not respected. These teachers took this chance to shout out their problems. They\nhad Teachers’ Day on June 6 because the date was easy to remember and near the\nend of the school year. This action by Mr. Tai and the other teachers was welcomed\nand followed by teachers from other cities. In 1939, the government made Teachers’\nDay a national holiday. However, it was on August 27, the day when Confucius’s\nbirthday was celebrated. Not everyone hailed this decision: Teachers’ Day was never\nabout Confucius, and Confucius couldn’t speak for all the teachers either.\nOne funny thing was that the government was wrong about the date of\nConfucius’s birthday. In 1952, people found out he was in fact born on September\n28. That was when we started to celebrate Teachers’ Day on Confucius’s real\nbirthday.\nrespect 尊敬 government 政府",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 27,
+   "stem": "What does “not everyone hailed this decision” mean in the reading?",
+   "options": {
+    "A": "Not everyone cared about the decision.",
+    "B": "Not everyone welcomed the decision.",
+    "C": "Not everyone heard about the decision.",
+    "D": "Not everyone remembered the decision."
+   },
+   "answer": "B",
+   "group": [
+    25,
+    28
+   ],
+   "groupText": "On Teachers’ Day, we thank our teachers for their hard work. We also celebrate\nthis day to remember Confucius, the great Chinese teacher from 2,500 years ago.\nWell, that’s everything we’re taught about Teachers’ Day. But, the first Teachers’\nDay was not on Confucius’s birthday, and it was not about thanking our teachers.\nIn 1930, Mr. Tai Shuang-qiu and other teachers celebrated the first Teachers’\nDay in Nanjing. But there was nothing to celebrate. Teachers were paid very little\nand not respected. These teachers took this chance to shout out their problems. They\nhad Teachers’ Day on June 6 because the date was easy to remember and near the\nend of the school year. This action by Mr. Tai and the other teachers was welcomed\nand followed by teachers from other cities. In 1939, the government made Teachers’\nDay a national holiday. However, it was on August 27, the day when Confucius’s\nbirthday was celebrated. Not everyone hailed this decision: Teachers’ Day was never\nabout Confucius, and Confucius couldn’t speak for all the teachers either.\nOne funny thing was that the government was wrong about the date of\nConfucius’s birthday. In 1952, people found out he was in fact born on September\n28. That was when we started to celebrate Teachers’ Day on Confucius’s real\nbirthday.\nrespect 尊敬 government 政府",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 28,
+   "stem": "What does the writer try to do with this reading?",
+   "options": {
+    "A": "To talk about a problem that no one notices.",
+    "B": "To share a fun experience that was not common.",
+    "C": "To tell a piece of history that few people know about.",
+    "D": "To give an example of an idea that is hard to understand. (29-31) Dear Traveler, You have bought an NFR ticket online for a train that runs between White Water City and Cloud City. We are sorry to tell you that, because of the typhoon last month, the Sand Town – Spring Town line will be closed between August 14 and 28 2016. During this time, some trains will change lines and will not stop at a few stations. There will be free buses to take travelers to these stations. Please check below for the changes. Visit http://www.nfr.gov/ for more information. We wish you a nice summer. Lena Muller National Formosa Railway 1. Trains that run between Green City and Cloud City will take the Smoke Town – Spring Town line, and will stop at every station. Below are the trains that will change lines. White Water City Train New Line (from 8/14 to 8/28) Going RL101 White Water City Cloud City South RL102 White Water City Spring Town Green City RL103 Green City Cloud City Sand Town Going RL201 Spring Town Green City Smoke Town Gray Village North RL202 Cloud City Green City Black Town Hill Town 2. The free buses for the Sand Town – Spring Town line will wait at Green City (going south) Spring Town and Spring Town (going north) stations. No Cloud City stop at Gray Village. line 路線"
+   },
+   "answer": "C",
+   "group": [
+    25,
+    28
+   ],
+   "groupText": "On Teachers’ Day, we thank our teachers for their hard work. We also celebrate\nthis day to remember Confucius, the great Chinese teacher from 2,500 years ago.\nWell, that’s everything we’re taught about Teachers’ Day. But, the first Teachers’\nDay was not on Confucius’s birthday, and it was not about thanking our teachers.\nIn 1930, Mr. Tai Shuang-qiu and other teachers celebrated the first Teachers’\nDay in Nanjing. But there was nothing to celebrate. Teachers were paid very little\nand not respected. These teachers took this chance to shout out their problems. They\nhad Teachers’ Day on June 6 because the date was easy to remember and near the\nend of the school year. This action by Mr. Tai and the other teachers was welcomed\nand followed by teachers from other cities. In 1939, the government made Teachers’\nDay a national holiday. However, it was on August 27, the day when Confucius’s\nbirthday was celebrated. Not everyone hailed this decision: Teachers’ Day was never\nabout Confucius, and Confucius couldn’t speak for all the teachers either.\nOne funny thing was that the government was wrong about the date of\nConfucius’s birthday. In 1952, people found out he was in fact born on September\n28. That was when we started to celebrate Teachers’ Day on Confucius’s real\nbirthday.\nrespect 尊敬 government 政府",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 29,
+   "stem": "Why does National Formosa Railway write this letter?",
+   "options": {
+    "A": "There is a train ticket sale.",
+    "B": "A train line will be closed in July.",
+    "C": "It will open a new train line in August.",
+    "D": "Some of its trains will run on different lines."
+   },
+   "answer": "D",
+   "group": [
+    29,
+    31
+   ],
+   "groupText": "Dear Traveler,\nYou have bought an NFR ticket online for a train that runs between White\nWater City and Cloud City.\nWe are sorry to tell you that, because of the typhoon last month, the Sand\nTown – Spring Town line will be closed between August 14 and 28 2016. During\nthis time, some trains will change lines and will not stop at a few stations.\nThere will be free buses to take travelers to these stations. Please check below\nfor the changes. Visit http://www.nfr.gov/ for more information.\nWe wish you a nice summer.\nLena Muller\nNational Formosa Railway\n1. Trains that run between Green City and Cloud\nCity will take the Smoke Town – Spring Town\nline, and will stop at every station. Below are\nthe trains that will change lines.\nWhite Water City\nTrain New Line (from 8/14 to 8/28)\nGoing RL101 White Water City Cloud City\nSouth RL102 White Water City Spring Town Green City\nRL103 Green City Cloud City Sand Town\nGoing RL201 Spring Town Green City Smoke Town\nGray Village\nNorth RL202 Cloud City Green City\nBlack Town Hill Town\n2. The free buses for the Sand Town – Spring\nTown line will wait at Green City (going south)\nSpring Town\nand Spring Town (going north) stations. No\nCloud City\nstop at Gray Village.\nline 路線",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 30,
+   "stem": "What is true about NFR’s trains between August 14 and 28 2016?",
+   "options": {
+    "A": "No trains will stop at Spring Town.",
+    "B": "Trains that change lines will all stop at Cloud City.",
+    "C": "People can take the free buses to any station on the Sand Town - Spring Town line.",
+    "D": "People can go to Hill Town on any train that runs between Green City and Cloud City."
+   },
+   "answer": "D",
+   "group": [
+    29,
+    31
+   ],
+   "groupText": "Dear Traveler,\nYou have bought an NFR ticket online for a train that runs between White\nWater City and Cloud City.\nWe are sorry to tell you that, because of the typhoon last month, the Sand\nTown – Spring Town line will be closed between August 14 and 28 2016. During\nthis time, some trains will change lines and will not stop at a few stations.\nThere will be free buses to take travelers to these stations. Please check below\nfor the changes. Visit http://www.nfr.gov/ for more information.\nWe wish you a nice summer.\nLena Muller\nNational Formosa Railway\n1. Trains that run between Green City and Cloud\nCity will take the Smoke Town – Spring Town\nline, and will stop at every station. Below are\nthe trains that will change lines.\nWhite Water City\nTrain New Line (from 8/14 to 8/28)\nGoing RL101 White Water City Cloud City\nSouth RL102 White Water City Spring Town Green City\nRL103 Green City Cloud City Sand Town\nGoing RL201 Spring Town Green City Smoke Town\nGray Village\nNorth RL202 Cloud City Green City\nBlack Town Hill Town\n2. The free buses for the Sand Town – Spring\nTown line will wait at Green City (going south)\nSpring Town\nand Spring Town (going north) stations. No\nCloud City\nstop at Gray Village.\nline 路線",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 31,
+   "stem": "James lives in Smoke Town. He wants to go to Black Town on August 19. How can he get there?",
+   "options": {
+    "A": "Take Train RL202 to Green City, get off there, and take the free bus.",
+    "B": "Take Train RL103 to Green City, get off there, and take the free bus.",
+    "C": "Take Train RL102 to Spring Town, get off there, and take Train RL201.",
+    "D": "Take Train RL101 to Cloud City, get off there, and take the free bus. (32-34) SYRIA Darayya In Darayya, a city in Syria, there’s a library, and it has 15,000 books on almost every subject you can think of. However, it is different from any libraries you know: It is a secret underground library, and only people in Darayya know where it is. Over the years, war has shaken Darayya badly. Every day, houses are bombed and people are killed. Stores are closed one after another, and so are schools. To help the kids in Darayya with their learning, Anas Ahmad, a 19-year-old student, and his friends decided to build a library. They built the library under the ground to keep it safe from bombing. But it is dangerous to collect books for the library. Often, Ahmad and his friends look for books in houses that were bombed. They need to be careful because they may be killed in another bombing. You may ask, “In a place like Darayya, would people be interested in books?”“Just like the body needs food, the mind needs books,” says one library user. In the library, people enjoy their time of reading and forget about the terrible world above, so their life doesn’t seem so hard. Through reading, they are able to dream of a better life after war. war 戰爭 bomb 轟炸 seem 彷彿"
+   },
+   "answer": "A",
+   "group": [
+    29,
+    31
+   ],
+   "groupText": "Dear Traveler,\nYou have bought an NFR ticket online for a train that runs between White\nWater City and Cloud City.\nWe are sorry to tell you that, because of the typhoon last month, the Sand\nTown – Spring Town line will be closed between August 14 and 28 2016. During\nthis time, some trains will change lines and will not stop at a few stations.\nThere will be free buses to take travelers to these stations. Please check below\nfor the changes. Visit http://www.nfr.gov/ for more information.\nWe wish you a nice summer.\nLena Muller\nNational Formosa Railway\n1. Trains that run between Green City and Cloud\nCity will take the Smoke Town – Spring Town\nline, and will stop at every station. Below are\nthe trains that will change lines.\nWhite Water City\nTrain New Line (from 8/14 to 8/28)\nGoing RL101 White Water City Cloud City\nSouth RL102 White Water City Spring Town Green City\nRL103 Green City Cloud City Sand Town\nGoing RL201 Spring Town Green City Smoke Town\nGray Village\nNorth RL202 Cloud City Green City\nBlack Town Hill Town\n2. The free buses for the Sand Town – Spring\nTown line will wait at Green City (going south)\nSpring Town\nand Spring Town (going north) stations. No\nCloud City\nstop at Gray Village.\nline 路線",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 32,
+   "stem": "Below are the ideas that are talked about in the reading. a. The problems Darayya has. b. How Darayya’s library was started. c. What makes Darayya’s library special. d. How Darayya’s library helps people there. order 順序In what order does the writer put his ideas in the reading?",
+   "options": {
+    "A": "c   b   a   d.",
+    "B": "b   a   d   c.",
+    "C": "a   c   b   d.",
+    "D": "c   a   b   d."
+   },
+   "answer": "D",
+   "group": [
+    32,
+    34
+   ],
+   "groupText": "SYRIA\nDarayya\nIn Darayya, a city in Syria, there’s a library, and it has 15,000 books on almost\nevery subject you can think of. However, it is different from any libraries you know:\nIt is a secret underground library, and only people in Darayya know where it is.\nOver the years, war has shaken Darayya badly. Every day, houses are bombed\nand people are killed. Stores are closed one after another, and so are schools. To\nhelp the kids in Darayya with their learning, Anas Ahmad, a 19-year-old student, and\nhis friends decided to build a library. They built the library under the ground to keep\nit safe from bombing. But it is dangerous to collect books for the library. Often,\nAhmad and his friends look for books in houses that were bombed. They need to be\ncareful because they may be killed in another bombing.\nYou may ask, “In a place like Darayya, would people be interested in books?”\n“Just like the body needs food, the mind needs books,” says one library user. In the\nlibrary, people enjoy their time of reading and forget about the terrible world above,\nso their life doesn’t seem so hard. Through reading, they are able to dream of a\nbetter life after war.\nwar 戰爭 bomb 轟炸 seem 彷彿\n(35-37) From: Mia Loren <mloren@qmail.com>\nTo: Dave Doddo <dd1225@qmail.com>\nDate: Tue, Oct 24, 2017 at 10:01 AM\nSubject: Daniel’s 5th Birthday Party – This Saturday!\nHello Dave,\nWe’re happy to invite you and your family to Daniel’s fifth birthday\nparty this Saturday.\nWe know we told you that the party would be in     35    . However,\nwe just moved to Carlton City last month, so the party won’t be in\nPattersons Town. It’ll be at Mosman Garden right next to Victor Zoo,\njust across from our new apartment. Please don’t go to Northbank\nPark next to our old house.\nThe weather report said that it may be rainy this weekend, but     36    .\nIf it rains, we’ll move the party inside our home. However, if we’re\n37    and it is fine, we’ll still have the party at the garden.\nAgain, we’re all very happy and excited to welcome you to join us for\nsome fun this weekend!\nBest,\nMia, Sam & Daniel\n35. (A) Victor Zoo\n(B) Carlton City\n(C) Mosman Garden\n(D) Northbank Park\n36. (A) we have a plan if this happens\n(B) we could just wait for the rain to stop\n(C) we should be fine if the rain isn’t too heavy\n(D) we will let you know if we’ll still have the party\n37. (A) crazy\n(B) good\n(C) lucky\n(D) strong",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 33,
+   "stem": "Why do people in Darayya go to the library even during the war?",
+   "options": {
+    "A": "They can get free food.",
+    "B": "They find joy and hope in reading.",
+    "C": "They want to learn how to win the war.",
+    "D": "Their school teachers give lessons there."
+   },
+   "answer": "B",
+   "group": [
+    32,
+    34
+   ],
+   "groupText": "SYRIA\nDarayya\nIn Darayya, a city in Syria, there’s a library, and it has 15,000 books on almost\nevery subject you can think of. However, it is different from any libraries you know:\nIt is a secret underground library, and only people in Darayya know where it is.\nOver the years, war has shaken Darayya badly. Every day, houses are bombed\nand people are killed. Stores are closed one after another, and so are schools. To\nhelp the kids in Darayya with their learning, Anas Ahmad, a 19-year-old student, and\nhis friends decided to build a library. They built the library under the ground to keep\nit safe from bombing. But it is dangerous to collect books for the library. Often,\nAhmad and his friends look for books in houses that were bombed. They need to be\ncareful because they may be killed in another bombing.\nYou may ask, “In a place like Darayya, would people be interested in books?”\n“Just like the body needs food, the mind needs books,” says one library user. In the\nlibrary, people enjoy their time of reading and forget about the terrible world above,\nso their life doesn’t seem so hard. Through reading, they are able to dream of a\nbetter life after war.\nwar 戰爭 bomb 轟炸 seem 彷彿\n(35-37) From: Mia Loren <mloren@qmail.com>\nTo: Dave Doddo <dd1225@qmail.com>\nDate: Tue, Oct 24, 2017 at 10:01 AM\nSubject: Daniel’s 5th Birthday Party – This Saturday!\nHello Dave,\nWe’re happy to invite you and your family to Daniel’s fifth birthday\nparty this Saturday.\nWe know we told you that the party would be in     35    . However,\nwe just moved to Carlton City last month, so the party won’t be in\nPattersons Town. It’ll be at Mosman Garden right next to Victor Zoo,\njust across from our new apartment. Please don’t go to Northbank\nPark next to our old house.\nThe weather report said that it may be rainy this weekend, but     36    .\nIf it rains, we’ll move the party inside our home. However, if we’re\n37    and it is fine, we’ll still have the party at the garden.\nAgain, we’re all very happy and excited to welcome you to join us for\nsome fun this weekend!\nBest,\nMia, Sam & Daniel\n35. (A) Victor Zoo\n(B) Carlton City\n(C) Mosman Garden\n(D) Northbank Park\n36. (A) we have a plan if this happens\n(B) we could just wait for the rain to stop\n(C) we should be fine if the rain isn’t too heavy\n(D) we will let you know if we’ll still have the party\n37. (A) crazy\n(B) good\n(C) lucky\n(D) strong",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 34,
+   "stem": "What do we know about Darayya’s library?",
+   "options": {
+    "A": "It was built during the war.",
+    "B": "It has been bombed many times.",
+    "C": "It was built to remember people who died in the war.",
+    "D": "Most of its books are collected from outside of Darayya. (35-37) From: Mia Loren <mloren@qmail.com> To: Dave Doddo <dd1225@qmail.com> Date: Tue, Oct 24, 2017 at 10:01 AM Subject: Daniel’s 5th Birthday Party – This Saturday! Hello Dave, We’re happy to invite you and your family to Daniel’s fifth birthday party this Saturday. We know we told you that the party would be in     35    . However, we just moved to Carlton City last month, so the party won’t be in Pattersons Town. It’ll be at Mosman Garden right next to Victor Zoo, just across from our new apartment. Please don’t go to Northbank Park next to our old house. The weather report said that it may be rainy this weekend, but     36    . If it rains, we’ll move the party inside our home. However, if we’re 37    and it is fine, we’ll still have the party at the garden. Again, we’re all very happy and excited to welcome you to join us for some fun this weekend! Best, Mia, Sam & Daniel"
+   },
+   "answer": "A",
+   "group": [
+    32,
+    34
+   ],
+   "groupText": "SYRIA\nDarayya\nIn Darayya, a city in Syria, there’s a library, and it has 15,000 books on almost\nevery subject you can think of. However, it is different from any libraries you know:\nIt is a secret underground library, and only people in Darayya know where it is.\nOver the years, war has shaken Darayya badly. Every day, houses are bombed\nand people are killed. Stores are closed one after another, and so are schools. To\nhelp the kids in Darayya with their learning, Anas Ahmad, a 19-year-old student, and\nhis friends decided to build a library. They built the library under the ground to keep\nit safe from bombing. But it is dangerous to collect books for the library. Often,\nAhmad and his friends look for books in houses that were bombed. They need to be\ncareful because they may be killed in another bombing.\nYou may ask, “In a place like Darayya, would people be interested in books?”\n“Just like the body needs food, the mind needs books,” says one library user. In the\nlibrary, people enjoy their time of reading and forget about the terrible world above,\nso their life doesn’t seem so hard. Through reading, they are able to dream of a\nbetter life after war.\nwar 戰爭 bomb 轟炸 seem 彷彿\n(35-37) From: Mia Loren <mloren@qmail.com>\nTo: Dave Doddo <dd1225@qmail.com>\nDate: Tue, Oct 24, 2017 at 10:01 AM\nSubject: Daniel’s 5th Birthday Party – This Saturday!\nHello Dave,\nWe’re happy to invite you and your family to Daniel’s fifth birthday\nparty this Saturday.\nWe know we told you that the party would be in     35    . However,\nwe just moved to Carlton City last month, so the party won’t be in\nPattersons Town. It’ll be at Mosman Garden right next to Victor Zoo,\njust across from our new apartment. Please don’t go to Northbank\nPark next to our old house.\nThe weather report said that it may be rainy this weekend, but     36    .\nIf it rains, we’ll move the party inside our home. However, if we’re\n37    and it is fine, we’ll still have the party at the garden.\nAgain, we’re all very happy and excited to welcome you to join us for\nsome fun this weekend!\nBest,\nMia, Sam & Daniel\n35. (A) Victor Zoo\n(B) Carlton City\n(C) Mosman Garden\n(D) Northbank Park\n36. (A) we have a plan if this happens\n(B) we could just wait for the rain to stop\n(C) we should be fine if the rain isn’t too heavy\n(D) we will let you know if we’ll still have the party\n37. (A) crazy\n(B) good\n(C) lucky\n(D) strong",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 35,
+   "stem": "",
+   "options": {
+    "A": "Victor Zoo",
+    "B": "Carlton City",
+    "C": "Mosman Garden",
+    "D": "Northbank Park"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 36,
+   "stem": "",
+   "options": {
+    "A": "we have a plan if this happens",
+    "B": "we could just wait for the rain to stop",
+    "C": "we should be fine if the rain isn’t too heavy",
+    "D": "we will let you know if we’ll still have the party"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 37,
+   "stem": "",
+   "options": {
+    "A": "crazy",
+    "B": "good",
+    "C": "lucky",
+    "D": "strong (38-41) Usually I wouldn’t cross the park at this time of night. But walking around the park would take more time, and it was raining so hard that I couldn’t even see clearly what was right before me. So I entered the park. And that was the first stupid thing I did tonight. Soon after I walked into the park, I saw a man under a tree up ahead. My heart fell. The stories I’d heard about the park     38    into my head at this moment. Anyone with a clear mind would just turn back. But me? No. I did     39    stupid thing: I decided to hurry past him. Just when I was passing the man, he raised his head and gave me the strangest smile ever. I got scared and started running. “Hey!” the man shouted from behind. “Wait!” He was running after me! I ran like crazy. I had hoped the trees would keep some rain off. And they     40    . But they also made the park look even darker. I couldn’t see what was ahead of me. Then, I ran into something. It was the man!“Don’t kill me!” I cried.“What? I     41    to give back your bag! You dropped it,” the man gave me my bag. Now, I felt saying that to the man was the stupidest thing I did tonight. ahead 在前面"
+   },
+   "answer": "C",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 38,
+   "stem": "",
+   "options": {
+    "A": "are all coming",
+    "B": "have all come",
+    "C": "were all coming",
+    "D": "would all come"
+   },
+   "answer": "C",
+   "group": [
+    38,
+    41
+   ],
+   "groupText": "Usually I wouldn’t cross the park at this time\nof night. But walking around the park would take\nmore time, and it was raining so hard that I couldn’t\neven see clearly what was right before me. So I\nentered the park. And that was the first stupid thing\nI did tonight.\nSoon after I walked into the park, I saw a man under a tree up\nahead. My heart fell. The stories I’d heard about the park     38    into\nmy head at this moment. Anyone with a clear mind would just turn back.\nBut me? No. I did     39    stupid thing: I decided to hurry past him.\nJust when I was passing the man, he raised his head and gave me the\nstrangest smile ever. I got scared and started running. “Hey!” the man\nshouted from behind. “Wait!” He was running after me!\nI ran like crazy. I had hoped the trees would keep some rain off.\nAnd they     40    . But they also made the park look even darker. I\ncouldn’t see what was ahead of me. Then, I ran into something. It was\nthe man!\n“Don’t kill me!” I cried.\n“What? I     41    to give back your bag! You dropped it,” the man\ngave me my bag.\nNow, I felt saying that to the man was the stupidest thing I did\ntonight.\nahead 在前面\n試題結束",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 39,
+   "stem": "",
+   "options": {
+    "A": "another",
+    "B": "one",
+    "C": "the last",
+    "D": "the other"
+   },
+   "answer": "A",
+   "group": [
+    38,
+    41
+   ],
+   "groupText": "Usually I wouldn’t cross the park at this time\nof night. But walking around the park would take\nmore time, and it was raining so hard that I couldn’t\neven see clearly what was right before me. So I\nentered the park. And that was the first stupid thing\nI did tonight.\nSoon after I walked into the park, I saw a man under a tree up\nahead. My heart fell. The stories I’d heard about the park     38    into\nmy head at this moment. Anyone with a clear mind would just turn back.\nBut me? No. I did     39    stupid thing: I decided to hurry past him.\nJust when I was passing the man, he raised his head and gave me the\nstrangest smile ever. I got scared and started running. “Hey!” the man\nshouted from behind. “Wait!” He was running after me!\nI ran like crazy. I had hoped the trees would keep some rain off.\nAnd they     40    . But they also made the park look even darker. I\ncouldn’t see what was ahead of me. Then, I ran into something. It was\nthe man!\n“Don’t kill me!” I cried.\n“What? I     41    to give back your bag! You dropped it,” the man\ngave me my bag.\nNow, I felt saying that to the man was the stupidest thing I did\ntonight.\nahead 在前面\n試題結束",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 40,
+   "stem": "",
+   "options": {
+    "A": "have",
+    "B": "did",
+    "C": "had",
+    "D": "would"
+   },
+   "answer": "B",
+   "group": [
+    38,
+    41
+   ],
+   "groupText": "Usually I wouldn’t cross the park at this time\nof night. But walking around the park would take\nmore time, and it was raining so hard that I couldn’t\neven see clearly what was right before me. So I\nentered the park. And that was the first stupid thing\nI did tonight.\nSoon after I walked into the park, I saw a man under a tree up\nahead. My heart fell. The stories I’d heard about the park     38    into\nmy head at this moment. Anyone with a clear mind would just turn back.\nBut me? No. I did     39    stupid thing: I decided to hurry past him.\nJust when I was passing the man, he raised his head and gave me the\nstrangest smile ever. I got scared and started running. “Hey!” the man\nshouted from behind. “Wait!” He was running after me!\nI ran like crazy. I had hoped the trees would keep some rain off.\nAnd they     40    . But they also made the park look even darker. I\ncouldn’t see what was ahead of me. Then, I ran into something. It was\nthe man!\n“Don’t kill me!” I cried.\n“What? I     41    to give back your bag! You dropped it,” the man\ngave me my bag.\nNow, I felt saying that to the man was the stupidest thing I did\ntonight.\nahead 在前面\n試題結束",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 41,
+   "stem": "",
+   "options": {
+    "A": "was trying",
+    "B": "try",
+    "C": "would try",
+    "D": "will try試題結束"
+   },
+   "answer": "A",
+   "group": [
+    38,
+    41
+   ],
+   "groupText": "Usually I wouldn’t cross the park at this time\nof night. But walking around the park would take\nmore time, and it was raining so hard that I couldn’t\neven see clearly what was right before me. So I\nentered the park. And that was the first stupid thing\nI did tonight.\nSoon after I walked into the park, I saw a man under a tree up\nahead. My heart fell. The stories I’d heard about the park     38    into\nmy head at this moment. Anyone with a clear mind would just turn back.\nBut me? No. I did     39    stupid thing: I decided to hurry past him.\nJust when I was passing the man, he raised his head and gave me the\nstrangest smile ever. I got scared and started running. “Hey!” the man\nshouted from behind. “Wait!” He was running after me!\nI ran like crazy. I had hoped the trees would keep some rain off.\nAnd they     40    . But they also made the park look even darker. I\ncouldn’t see what was ahead of me. Then, I ran into something. It was\nthe man!\n“Don’t kill me!” I cried.\n“What? I     41    to give back your bag! You dropped it,” the man\ngave me my bag.\nNow, I felt saying that to the man was the stupidest thing I did\ntonight.\nahead 在前面\n試題結束",
+   "missingOptions": [],
+   "figRef": false
+  }
+ ]
+}

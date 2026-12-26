@@ -1,0 +1,56 @@
+# dependencies
+node_modules/
+mobile/node_modules/
+
+# Expo / native generated output & build artifacts
+mobile/.expo/
+mobile/dist/
+mobile/dist-web/
+mobile/android/
+*.tsbuildinfo
+
+# Local build artifacts (APKs are distributed separately / via EAS)
+dist/
+
+# environment & local configuration
+.env
+.env.*
+!.env.example
+mobile/.env
+mobile/.env.*
+!mobile/.env.example
+.dev.vars*
+!.dev.vars.example
+mobile/wrangler.toml.bak
+
+# signing keys, credentials & keystores — never commit
+credentials/
+mobile/credentials/
+*.keystore
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+**/keystore.properties
+**/admin_key.txt
+**/google-services.json
+**/GoogleService-Info.plist
+**/serviceAccount*.json
+**/firebase-adminsdk*.json
+
+# Cloudflare / Wrangler local state
+.wrangler/
+mobile/.wrangler/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.iml
+.idea/
+.vscode/

@@ -1,0 +1,280 @@
+/**
+ * Pure helpers for AI question generation: provider presets, prompt builder,
+ * OpenAI-compatible response parsing and validation into CustomQuestionInput.
+ * Kept free of React Native / network imports so `bun test` can cover it.
+ */
+import {
+  subjectMap,
+  type CustomQuestionInput,
+} from './core';
+
+export type AIProviderId = 'openai' | 'deepseek' | 'gemini' | 'openrouter' | 'groq' | 'custom';
+export type AIDifficulty = 'basic' | 'medium' | 'advanced';
+
+export type AIConfig = {
+  provider: AIProviderId;
+  baseUrl: string;
+  model: string;
+  apiKey: string;
+};
+
+export type AIProviderPreset = {
+  id: AIProviderId;
+  label: string;
+  baseUrl: string;
+  defaultModel: string;
+  hint: string;
+};
+
+export const AI_PROVIDERS: AIProviderPreset[] = [
+  {
+    id: 'openai',
+    label: 'OpenAI',
+    baseUrl: 'https://api.openai.com/v1/chat/completions',
+    defaultModel: 'gpt-4o-mini',
+    hint: 'OpenAI 官方 Chat Completions API',
+  },
+  {
+    id: 'deepseek',
+    label: 'DeepSeek',
+    baseUrl: 'https://api.deepseek.com/chat/completions',
+    defaultModel: 'deepseek-chat',
+    hint: 'DeepSeek 官方 API（OpenAI 相容）',
+  },
+  {
+    id: 'gemini',
+    label: 'Gemini',
+    baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+    defaultModel: 'gemini-2.5-flash',
+    hint: 'Google Gemini 的 OpenAI 相容端點',
+  },
+  {
+    id: 'openrouter',
+    label: 'OpenRouter',
+    baseUrl: 'https://openrouter.ai/api/v1/chat/completions',
+    defaultModel: 'openai/gpt-4o-mini',
+    hint: '同一個金鑰可選多家模型（需填完整模型代號）',
+  },
+  {
+    id: 'groq',
+    label: 'Groq',
+    baseUrl: 'https://api.groq.com/openai/v1/chat/completions',
+    defaultModel: 'llama-3.3-70b-versatile',
+    hint: 'Groq 高速推論 API（OpenAI 相容）',
+  },
+  {
+    id: 'custom',
+    label: '自訂端點',
+    baseUrl: '',
+    defaultModel: '',
+    hint: '任何 OpenAI 相容的 /chat/completions 端點（含本機模型）',
+  },
+];
+
+export const DEFAULT_AI_CONFIG: AIConfig = {
+  provider: 'openai',
+  baseUrl: AI_PROVIDERS[0].baseUrl,
+  model: AI_PROVIDERS[0].defaultModel,
+  apiKey: '',
+};
+
+export const AI_COUNT_OPTIONS = [1, 2, 3, 5] as const;
+export const AI_DIFFICULTIES: { id: AIDifficulty; label: string; hint: string }[] = [
+  { id: 'basic', label: '基礎', hint: '基本觀念與定義' },
+  { id: 'medium', label: '中等', hint: '需要一步推理或應用' },
+  { id: 'advanced', label: '進階', hint: '跨概念整合與會考鑑別題' },
+];
+
+export function presetFor(id: AIProviderId): AIProviderPreset {
+  return AI_PROVIDERS.find((p) => p.id === id) ?? AI_PROVIDERS[AI_PROVIDERS.length - 1];
+}
+
+export function normalizeAIConfig(raw: unknown): AIConfig {
+  if (!raw || typeof raw !== 'object') return { ...DEFAULT_AI_CONFIG };
+  const obj = raw as Partial<AIConfig>;
+  const ids = AI_PROVIDERS.map((p) => p.id) as string[];
+  const provider = ids.includes(String(obj.provider)) ? (obj.provider as AIProviderId) : DEFAULT_AI_CONFIG.provider;
+  const preset = presetFor(provider);
+  return {
+    provider,
+    baseUrl: typeof obj.baseUrl === 'string' ? obj.baseUrl.trim() : preset.baseUrl,
+    model: typeof obj.model === 'string' ? obj.model.trim() : preset.defaultModel,
+    apiKey: typeof obj.apiKey === 'string' ? obj.apiKey.trim() : '',
+  };
+}
+
+export function validateAIConfig(config: AIConfig): string | null {
+  if (!config.baseUrl.trim()) return '請填寫 API 端點網址';
+  let url: URL;
+  try {
+    url = new URL(config.baseUrl.trim());
+  } catch {
+    return 'API 端點網址格式不正確';
+  }
+  const local = url.hostname === 'localhost' || url.hostname === '127.0.0.1' || url.hostname === '10.0.2.2';
+  if (url.protocol !== 'https:' && !(url.protocol === 'http:' && local)) {
+    return 'API 端點需使用 https（本機 localhost 可用 http）';
+  }
+  if (!config.model.trim()) return '請填寫模型名稱';
+  if (config.provider !== 'custom' && !config.apiKey.trim()) return '請填寫 API 金鑰';
+  return null;
+}
+
+export type AIQuestionOptions = {
+  subjectId: string;
+  topic: string;
+  count: number;
+  difficulty: AIDifficulty;
+};
+
+export function difficultyLabel(d: AIDifficulty): string {
+  return AI_DIFFICULTIES.find((x) => x.id === d)?.label ?? '中等';
+}
+
+export function normalizeAIQuestionOptions(opts: AIQuestionOptions): AIQuestionOptions {
+  return {
+    subjectId: subjectMap[opts.subjectId] ? opts.subjectId : 'chinese',
+    topic: opts.topic.trim().slice(0, 120),
+    count: Math.min(5, Math.max(1, Math.floor(Number(opts.count) || 1))),
+    difficulty: ['basic', 'medium', 'advanced'].includes(opts.difficulty) ? opts.difficulty : 'medium',
+  };
+}
+
+export function buildAIQuestionPrompt(opts: AIQuestionOptions): { system: string; user: string } {
+  const o = normalizeAIQuestionOptions(opts);
+  const subject = subjectMap[o.subjectId];
+  const system =
+    '你是臺灣國中教育會考（108 課綱）的命題老師。請依指定科目、範圍與難度，命製四選一的單選題。' +
+    '每題只有一個正確答案，三個誘答選項必須合理且對應常見迷思；題目與解析使用繁體中文（英語科可含英文題幹）。' +
+    '不要抄襲歷屆試題或教科書原文。只輸出一個有效 JSON 物件，不要 markdown、不要程式碼區塊、不要多餘說明。';
+  const user =
+    `科目：${subject?.name ?? o.subjectId}\n` +
+    `範圍／主題：${o.topic || '依 108 課綱國中階段該科核心觀念'}\n` +
+    `難度：${difficultyLabel(o.difficulty)}\n` +
+    `題數：${o.count}\n` +
+    '請輸出 JSON 格式：{"questions":[{"question":"題幹","options":["選項A","選項B","選項C","選項D"],"answer":0,"explanation":"詳解"}]}。\n' +
+    '規則：options 必須恰好 4 個非空字串；answer 是正確選項的索引（0=A、1=B、2=C、3=D）；' +
+    'explanation 要說明為何正確以及關鍵觀念；每題不要重複。';
+  return { system, user };
+}
+
+/** Extract assistant text from an OpenAI-compatible Chat Completions response. */
+export function extractAIContent(payload: unknown): string {
+  if (!payload || typeof payload !== 'object') throw new Error('AI 回應格式不正確');
+  const obj = payload as Record<string, unknown>;
+  const choices = obj.choices;
+  if (Array.isArray(choices) && choices.length) {
+    const first = choices[0] as Record<string, unknown>;
+    const message = first.message as Record<string, unknown> | undefined;
+    const content = message?.content;
+    if (typeof content === 'string' && content.trim()) return content;
+    if (Array.isArray(content)) {
+      const text = content
+        .map((part) => {
+          if (typeof part === 'string') return part;
+          if (part && typeof part === 'object') {
+            const p = part as Record<string, unknown>;
+            return typeof p.text === 'string' ? p.text : '';
+          }
+          return '';
+        })
+        .join('');
+      if (text.trim()) return text;
+    }
+    if (typeof first.text === 'string' && first.text.trim()) return first.text;
+  }
+  // A few compatible providers return the parsed object directly.
+  if (Array.isArray(obj.questions)) return JSON.stringify(obj);
+  if (typeof obj.output_text === 'string' && obj.output_text.trim()) return obj.output_text;
+  throw new Error('AI 回應沒有可讀取的內容，請確認模型與端點是否支援 Chat Completions');
+}
+
+function stripCodeFence(text: string): string {
+  return text
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/```$/i, '')
+    .trim();
+}
+
+function parseJSONLoose(text: string): unknown {
+  const cleaned = stripCodeFence(text);
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    // Fall back to the first JSON object/array embedded in surrounding prose.
+    const starts = [cleaned.indexOf('{'), cleaned.indexOf('[')].filter((i) => i >= 0);
+    if (starts.length) {
+      const start = Math.min(...starts);
+      const open = cleaned[start];
+      const close = open === '{' ? '}' : ']';
+      const end = cleaned.lastIndexOf(close);
+      if (end > start) {
+        try {
+          return JSON.parse(cleaned.slice(start, end + 1));
+        } catch {
+          // handled below
+        }
+      }
+    }
+    throw new Error('AI 回傳的內容不是有效 JSON，請再試一次');
+  }
+}
+
+function answerToIndex(value: unknown): number | null {
+  if (typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 3) return value;
+  if (typeof value === 'string') {
+    const s = value.trim().toUpperCase();
+    if (/^[A-D]$/.test(s)) return s.charCodeAt(0) - 65;
+    if (/^[0-3]$/.test(s)) return Number(s);
+    const m = /^([A-D])(?:[\.、:：)）]|\s|$)/.exec(s);
+    if (m) return m[1].charCodeAt(0) - 65;
+  }
+  return null;
+}
+
+function cleanString(value: unknown): string {
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+/** Parse and validate model output into at most `count` custom-question inputs. */
+export function parseAIQuestions(content: string, opts: {
+  subjectId: string;
+  model: string;
+  count?: number;
+}): CustomQuestionInput[] {
+  if (!subjectMap[opts.subjectId]) throw new Error('請選擇有效的科目');
+  const parsed = parseJSONLoose(content);
+  const rawList: unknown[] = Array.isArray(parsed)
+    ? parsed
+    : parsed && typeof parsed === 'object' && Array.isArray((parsed as { questions?: unknown }).questions)
+      ? ((parsed as { questions: unknown[] }).questions)
+      : parsed && typeof parsed === 'object' && 'question' in parsed
+        ? [parsed]
+        : [];
+  const limit = Math.max(1, Math.min(5, opts.count ?? rawList.length));
+  const out: CustomQuestionInput[] = [];
+  for (const raw of rawList) {
+    if (out.length >= limit) break;
+    if (!raw || typeof raw !== 'object') continue;
+    const o = raw as Record<string, unknown>;
+    const question = cleanString(o.question) || cleanString(o.stem);
+    const rawOptions = Array.isArray(o.options) ? o.options : [];
+    const options = rawOptions.map((x) => cleanString(x));
+    const answer = answerToIndex(o.answer);
+    if (!question || options.length !== 4 || options.some((x) => !x) || answer == null) continue;
+    const explanation = cleanString(o.explanation) || cleanString(o.explain) || '（AI 未提供解析）';
+    out.push({
+      subjectId: opts.subjectId,
+      topic: cleanString(o.topic),
+      question,
+      options,
+      answer,
+      explanation,
+      source: 'ai',
+      model: opts.model,
+    });
+  }
+  if (!out.length) throw new Error('AI 沒有產出格式正確的題目，請調整模型或再試一次');
+  return out;
+}

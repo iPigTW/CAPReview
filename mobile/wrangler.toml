@@ -1,0 +1,19 @@
+name = "capreview"
+compatibility_date = "2026-12-25"
+pages_build_output_dir = "dist-web"
+
+[vars]
+FIREBASE_PROJECT_ID = "capreview-8f179"
+
+# Admin dashboard login key is stored as a Pages secret (not in this file):
+#   echo "<strong-key>" | npx wrangler pages secret put ADMIN_KEY --project-name capreview
+
+# Cloudflare Pages Functions bindings:
+#   /api/shared-banks, /api/admin/shared-banks and /api/friends
+# share the same KV namespace (friends/cards/nudges use the `friend:` key
+# prefix; shared banks use `bank:`). Created with
+# `wrangler kv namespace create SHARED_BANKS`. Static assets and the cloud
+# question bank live in dist-web/ (see tools/attach_cloud_bank.mjs).
+[[kv_namespaces]]
+binding = "SHARED_BANKS"
+id = "f7aa4b2789ef465f9c15d1d5ed0c5d22"

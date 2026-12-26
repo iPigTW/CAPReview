@@ -1,0 +1,452 @@
+# CAPReview｜108 課綱國中複習
+
+以臺灣 **108 課綱國中階段（七上～九下）** 為範圍的離線複習 App。
+收錄 9 科、222 章、888 題章節題庫（含 1,185 則深入解析與 327 張觀念對照表），以及 13 年（115～103）65 份會考、2923 題歷屆試題；可依科目、冊別或章節挑選範圍，讀重點、做章節測驗（可加入本章歷屆試題）、刷歷屆試題測驗、複習錯題，所有學習資料只存在自己的裝置裡。
+
+本專案為單一 **Expo 原生版（`mobile/`）**：Expo SDK 58 + Expo Router + React Native 0.88 + TypeScript，同一份程式碼可輸出 Android、iOS 與 Web（Web 版部署於 Cloudflare Pages）。舊版 WebView 包裝已完全移除。
+
+| Expo 版首頁（原生） | 章節重點（原生） | 練習模式（原生） | 測驗結果（原生） |
+| --- | --- | --- | --- |
+| ![首頁](docs/screenshots-expo/native-01-home.png) | ![章節](docs/screenshots-expo/native-04-chapter.png) | ![練習](docs/screenshots-expo/native-06-quiz-feedback.png) | ![結果](docs/screenshots-expo/native-07-result.png) |
+
+| 深色首頁（Web） | 深色我的學習（Web） | 深色章節（Web） | 深色作答（Web） |
+| --- | --- | --- | --- |
+| ![深色首頁](docs/screenshots-expo/dark-home.png) | ![深色我的](docs/screenshots-expo/dark-me.png) | ![深色章節](docs/screenshots-expo/dark-chapter.png) | ![深色答對特效](docs/screenshots-expo/dark-quiz-celebrate.png) |
+
+更多畫面在 [`docs/screenshots-expo/`](docs/screenshots-expo)（`native-*.png` 為 Android 模擬器實際截圖，其餘為 Web 匯出）。
+
+---
+
+## 功能
+
+**複習**
+
+- 首頁：會考倒數（5 月第三個週六，考完自動換算隔年）、每日任務、六冊進度、繼續複習、科目總覽、累積統計。
+- 依冊別複習：七上～九下各冊橫向統整所有科目（例如「七上」37 章），可從該冊直接抽 10 題跨科測驗。
+- 科目頁：依冊別列出章節，顯示已複習章數、精熟度與每章狀態，可一鍵測驗本科。
+- 章節頁：本章摘要、重點整理、**深入解析**（可選，補充更詳細的知識點說明）、**觀念對照表**（可選，橫向表格對比相關概念）、解題技巧、常見陷阱、關鍵字，可加入收藏、前往下一章或測驗本章（4 題）；有歷屆會考紀錄的章節可勾選「加入這次章節測驗」，把 5／10／20 題或全部的本章歷屆試題加入章節測驗一起作答。
+- **深入解析與觀念對照表（全 222 章）**：每章新增 4-6 則深入解析與 1-2 張觀念對照表，合計 1,185 則說明、327 張表格。例如八上歷史「清末變局與社會文化的變遷」包含條約體系、自強運動、戊戌變法、庚子後新政、改革到革命等 5 則深入解析，以及「清末三大改革對照表」（自強運動／戊戌變法／庚子後新政）與「清末重要條約對照表」（南京、天津北京、馬關、辛丑）。表格可左右滑動，深色模式同步套用；搜尋也會比對深入解析與對照表內容。
+- 搜尋：搜尋章節、摘要、重點、深入解析、觀念對照表、關鍵字、技巧、陷阱與題目，支援多關鍵字（以空白分隔），命中文字以黃底標示。
+
+**讀書計畫與桌面小工具**
+
+- **自訂讀書計畫**（首頁「今日讀書計畫」卡片／「我的 → 自訂讀書計畫」，路由 `/plan`）：在月曆上選日期，為每個科目設定「要讀幾章（0–10 章，可只寫題）」與「要寫幾題（0–100 題，每次加減 5 題，另有 10／20／30／40 快速鈕）」，同一天每科一筆；可新增、編輯、刪除、一次清除全部，並列出接下來最多 6 天的安排。有安排的日子在月曆上顯示圓點，會考日以金色圈標示。
+- **今日進度與一鍵練習**：首頁「今日讀書計畫」卡片與計畫頁以當日實際複習章數（`daily.read`）、作答題數（`daily.answered`）計算完成率、進度條與「今日達標」；計畫中的題目任務可按播放鈕直接開始該科練習模式（沿用錯題本、測驗紀錄與 `retrySpec` 流程）；只有章節的任務則連到該科複習頁。
+- **Android 桌面小工具**（`tw.capreview.widget.StudyPlanWidgetProvider`，預設 4×2、可自由調整大小）：放在主畫面即可看到今天日期、**距會考天數**、今日各科要讀幾章／寫幾題，以及今日實際完成進度（例如「已讀 2/2 章・已寫 0/20 題」）；尚未排計畫時顯示引導文字。點一下小工具會以深層連結 `capreview:///plan` 直接開啟讀書計畫頁。小工具讀取 App 同步到 SharedPreferences 的輕量快照（含所有未來日期、會考日期與今日進度），不必開啟 App 也能在換日、跨時區或系統時間變更時自動換成當天的計畫；只要在 App 內新增／修改／刪除計畫或累積學習進度，小工具就會即時重繪。
+- **雲端同步**：讀書計畫存於 `AppState.plan`，跟著 Google 帳號同步到 Firestore；合併採最後寫入者勝（`plan.updatedAt`，平手時跟隨文件時間）。清除全部計畫或「重設學習資料」都會同步清除。桌面小工具目前為 Android 原生功能，iOS 與網頁版可在 App 內查看今日計畫。
+
+**好友與名片（需登入 Google）**
+
+- **好友與好友代碼**（`/friends`，從「我的 → 好友與名片」進入）：需以 Google 帳號登入（Firebase ID token）才能使用；未登入時只顯示登入提示。首次登入自動建立個人名片與專屬 8 碼好友代碼（顯示為 `XXXX-XXXX`，由 UID 以 SHA-256 決定性產生、碰撞時換 salt）。輸入對方好友代碼送出邀請；對方可在邀請清單接受／拒絕，也可取消自己送出的邀請；若雙方互相邀請，第二次送出會直接成為好友。好友清單顯示對方名片（頭像、暱稱、狀態），可開啟名片詳情、提醒讀書或移除好友（二次確認）。好友上限 100 人、待確認邀請上限 30 則。
+- **自訂名片**：可編輯暱稱（必填 ≤20 字）、狀態／座右銘（≤40 字）、頭像（12 種 emoji）與名片主題（墨綠／暖金／夕陽／晴空／紫櫻，各有淺色與深色漸層）；名片即時預覽，儲存後好友端讀取最新名片。名片只儲存與顯示暱稱、狀態、頭像、主題、好友代碼與時間戳，不儲存也不輸出 Email 或學習紀錄。**點一下名片上的好友代碼列（或編輯名片時的預覽）即可複製完整 `XXXX-XXXX` 代碼到剪貼簿**：列上提示由「點一下複製」變成「已複製！」並顯示 toast「已複製好友代碼 XXXX-XXXX」，2 秒後恢復；使用 `expo-clipboard`（Android／iOS／Web，Web 需瀏覽器允許剪貼簿權限）。
+- **通知好友讀書（App 內清單，1.4.0 起）**：在好友卡片按「提醒」或好友名片按「提醒讀書」，可選快速訊息或自訂內容（1–60 字）送出；只有好友能互相提醒。對方在「讀書提醒」清單看到提醒（含發送者暱稱、頭像與主題快照、訊息與時間），未讀以金色底與圓點標示；可逐則「標記已讀」或「全部已讀」，未讀提醒數與待確認好友邀請數會加總顯示在「我的 → 好友與名片」的數字徽章（每次回到「我的」重新整理）。每人保留最新 30 則提醒。
+- **背景通知（1.5.0，Android App）**：好友頁（未登入提示頁或已登入頁）的「背景通知」卡片可開啟／關閉背景通知；開啟時要求通知權限（Android 13+ `POST_NOTIFICATIONS`）、建立高優先級通知頻道 `friend-nudges`，並註冊 `expo-background-task` 週期工作（Android WorkManager；最短間隔 15 分鐘，實際時間由系統排程／Doze 決定）。開啟後即使 App 在背景或關閉，WorkManager 也會用已登入的 Firebase ID token 輪詢 `GET /api/friends`，對新的未讀提醒發出系統本地通知（標題「📚 暱稱 提醒你讀書」、內容為訊息；點通知開啟 `/friends`）；已通知 ID 記在 AsyncStorage（最多 80 筆、每次最多通知 3 則）避免重複。前景開啟好友頁或「我的」取得 overview 時也會立即通知新提醒；「傳送測試通知」可立即測試權限與頻道。**沒有遠端推播（EAS 專案未設定 FCM 憑證）**，所以不是即時推播；Web 不支援背景通知，仍只在頁面／徽章顯示未讀。
+- **好友後端**：`functions/api/friends/[[path]].js` 使用既有 KV binding `SHARED_BANKS` 的 `friend:` 前綴（不影響 `bank:`）：`friend:card:<uid>`（名片）、`friend:code:<code>`（代碼 → uid）、`friend:edge:<uid>:<其他uid>`（好友關係，雙向）、`friend:reqout:<from>:<to>`／`friend:reqin:<to>:<from>`（待確認邀請，雙向）、`friend:nudge:<to>:<id>`（讀書提醒，id 為 13 碼時間戳＋8 碼隨機十六進位）。所有端點都要 `Authorization: Bearer <Firebase ID token>`，由 `functions/_lib/auth.js` 的 `verifyFirebaseToken()` 驗證，身分一律取自 token 的 `uid`；錯誤回 JSON `{error}`、`Cache-Control: no-store`、CORS `*`。端點：`GET /api/friends`（名片、好友、邀請、提醒、未讀數）、`PUT /api/friends/card`、`POST /api/friends/requests`（`{code}`，回 `{status:'pending'|'accepted', card}`）、`POST /api/friends/requests/accept`／`decline`（`{uid}`）、`DELETE /api/friends/:uid`、`POST /api/friends/nudges`（`{toUid, message}`）、`POST /api/friends/nudges/read`（`{id?}`，省略 id 表示全部已讀）。請求上限 8 KB；未設定 KV 回 503。
+
+**雲端題庫、我的題庫、AI 出題與共享廣場**
+
+- **題庫雲端化、縮小 APK**：章節題庫 `curriculum.json`（約 1.38 MB）、歷屆題庫 `exams.json`（約 3.66 MB）與 180 張原卷圖片（120 張圖集 WebP＋60 張 103 年掃描頁 PNG，約 32.3 MB）全部改放 Cloudflare Pages 的 `/bank`，不再打包進 App。`mobile/` 的 `assets/exams-atlas/`、`assets/exams/` 與 `src/data/*.json` 不再被 JS 靜態匯入；JS bundle 由 7.68 MB 降為約 4.31 MB，四 ABI 的 APK 由 133.76 MB 降為約 93 MB（少約 36 MB）。
+- **首次下載與離線快取**：App 啟動時先讀取 `manifest.json`（版本＋content-hash 檔名），首次開啟下載兩份 JSON（約 5.0 MB）並以 `expo-file-system` 存入 `documentDirectory/capreview-bank/`；之後啟動直接讀取本機快取、完全離線可用，同時在背景檢查新版本（下載後於下次啟動生效）。原卷圖片改由 `https://capreview.pages.dev/bank/img/...` 按需載入（CDN 長快取＋系統圖片快取）；首次查看某張圖仍需網路。Web 版從同源 `/bank` 載入，`_headers` 設定 content-hash JSON 與圖片為 immutable、manifest 為 no-cache。
+- **我的題庫（手動出題）**（`/mybank`，可從「測驗」設定頁或「我的 → 我的題庫與 AI 出題」進入）：選科目、填主題／章節範圍（選填）、題幹、四個選項、正解（A–D）與解析（選填）；可編輯、刪除（二次確認）、依科目篩選，按「開始練習」以練習模式作答並沿用錯題本、結果頁與「再測一次」（`retrySpec { kind:'custom', questionIds }`）。驗證要求題幹、四個非空選項與正確答案；題目存於 `AppState.customQuestions`（軟刪除保留 `deleted: true` 以便跨裝置同步收斂），登入後隨進度同步到 Firestore；錯題本與結果頁支援無章節連結的自訂題目。
+- **AI 出題（自備 API 金鑰）**：支援 OpenAI、DeepSeek、Gemini（OpenAI 相容端點）、OpenRouter、Groq 與任何自訂 OpenAI 相容 `/chat/completions` 端點（含 Ollama 等本機模型，允許 localhost http）；可設定模型、API Base URL、API 金鑰、科目、範圍／主題、難度（基礎／中等／進階）與題數（1／2／3／5）。提示詞要求 108 課綱臺灣國中會考風格、四選一單選、附解析、只輸出 JSON；回應解析支援 markdown code fence／前後贅字、`answer` 為 0–3 或 A–D，過濾格式錯誤的題目後加入我的題庫（標示 `AI・模型名稱`、主題未指定時帶入使用者填的範圍）。AI 的端點、模型與 API 金鑰只存本機 `capreview.ai.v1`（不同步、不經 CAPReview 伺服器）；Web 版若供應商不允許 CORS 會顯示錯誤提示，建議用 Android App。AI 生成內容可能有誤，儲存前可再手動編輯。
+- **共享題庫廣場（1.4.0 更新，需連網；上傳需登入）**（`/shared`，從「我的題庫 → 共享題庫廣場」進入）：
+  - **上傳自己的題庫（需登入 Google）**：「我的題庫 → 上傳我的題庫」未登入時只顯示登入提示，按「使用 Google 帳號登入」完成登入後才會出現上傳表單；上傳、更新、刪除都必須帶 Firebase ID token。表單可填題庫名稱（必填 ≤60 字）、作者／暱稱（≤30 字）、說明（≤300 字），並在「選擇要分享的題目」清單逐一勾選要上傳的題目（預設全選，可按「全選／全部取消」，顯示已選 N／總數；至少選 1 題、最多 100 題，請求上限約 300 KB）。同一帳號可再開表單選擇先前上傳的分享，以目前勾選的題目「更新這份分享」。擁有權綁定 Google 帳號 UID：同一個帳號在任何裝置登入都能更新／刪除自己的分享；作者留空時預設使用 Google 顯示名稱。
+  - **共享廣場**：瀏覽與匯入不需要登入；列表顯示名稱、作者、更新時間、說明、科目標籤與題數，可用關鍵字（名稱／作者／說明多關鍵字 AND）與科目篩選；「匯入題庫」下載完整題目、驗證格式、以內容比對略過重複題（科目＋題幹＋選項＋正解相同），新題目以 `source: 'shared'`、`sourceTitle` 記住來源後加入我的題庫並跳到 `/mybank`，標籤顯示「共享・原題庫名稱」，可再編輯／練習／刪除。登入後列表會以 `mine: true` 標記自己的分享，顯示「我分享的」與「刪除分享」（二次確認；未登入時不顯示）。隱藏或刪除原分享不影響別人已匯入的題目。
+  - **後端**：Cloudflare Pages Functions + KV `SHARED_BANKS`（namespace 由部署環境設定）。公開 API `functions/api/shared-banks/[[path]].js`：GET 列表（可選 Bearer token 標記 `mine`，只回傳未隱藏題庫）、GET 單筆（隱藏回 404）、POST 上傳（需 Bearer Firebase ID token）、PUT／DELETE（需登入且 `uid` 與原上傳者相同，否則 403）；`functions/_lib/auth.js` 以 Google Secure Token JWKS 驗證 RS256 簽章、`aud`／`iss`（`FIREBASE_PROJECT_ID`）／`exp`／`iat`／`sub`，並提供 `ADMIN_KEY` 常數時間比對。KV key `bank:<16碼id>`，value 存完整題庫、`ownerUid`／`ownerEmail`／`ownerName`、`status`（active／hidden）與 `moderatedAt`；metadata 只存摘要、ownerUid 與狀態（≤1024 bytes，說明截斷 90 字）。請求上限 300 KB、最多 100 題、四選項與 0–3 正解、各欄位長度與控制字元清理、固定 CORS（`*`）與 `Cache-Control: no-store`；錯誤回 JSON `{error}`。API 為 `https://capreview.pages.dev/api/shared-banks`（Web 同源 `/api/shared-banks`），可用 `EXPO_PUBLIC_API_BASE_URL` 覆寫。
+- **管理後台（`/admin`）**：管理員以「管理員金鑰」登入（`X-Admin-Key` 對應 Cloudflare Pages secret `ADMIN_KEY`；Web 只存在目前分頁 `sessionStorage`，原生只在記憶體，登出即清除、不進學習資料）。後台顯示統計（總分享數／公開中／已隱藏／總題數／分享者數）、可搜尋題庫名稱／作者／帳號 email／UID、依狀態篩選、檢視完整題目與解析、隱藏（從共享廣場與公開 API 消失，回 404）／恢復公開、永久刪除（二次確認）。管理 API 為 `functions/api/admin/shared-banks/[[path]].js`：`GET` 列表與統計（含隱藏題庫與上傳者 email／UID）、`GET /:id` 完整內容、`PATCH /:id {status:'active'|'hidden'}`、`DELETE /:id`；全部要求 `ADMIN_KEY`。`/admin` 會隱藏底部 tab bar；一般使用者不需此頁。
+
+**測驗**
+
+- 兩種模式：**練習模式**選答後立即顯示對錯與解析；**模擬模式**全部答完交卷後才看答案與分數。
+- 範圍：章節測驗（4 題，可加上本章歷屆試題）、科目測驗（10 題）、冊別跨科測驗（10 題）、自訂範圍（冊別 × 科目 × 5/10/15/20 題）、錯題複習（最多 20 題）。
+- **刷歷屆試題測驗**（獨立入口，位於「歷屆」分頁與「測驗」設定頁）：可選年度（115～103，可多選）× 科目（國文／英語／數學／社會／自然）× 題數（10／20／30／全部（原卷順序）），分練習／模擬模式；會考題保留原卷 A～D 順序，圖片選項以原卷圖片搭配 A～D 字母卡作答，文字選項顯示原文。題數選「全部」（或所選題數已涵蓋整個範圍）時，試題依原卷順序出題（年度新到舊→科目順序→原題號，不洗牌）；其他題數仍隨機抽題，再測一次也會維持相同規則。
+- 章節題庫測驗每次開始時會**隨機打亂選項順序**（並重新標記 A～D），避免死背答案位置；歷屆試題保留原卷 A～D 順序（圖片選項依原卷字母）。
+- 測驗中可中斷，之後從測驗首頁繼續未完成的測驗。
+- 結果頁：正確率、答對題數、作答時間、逐題錯題檢視（你的答案、正確答案、解析、章節連結；會考題另附原卷圖片與「看原卷題目與詳解」連結）、再測一次（`retrySpec` 會用相同範圍與模式重新抽題，章節＋歷屆也會重新抽本章會考題）。
+
+**外觀與音效**
+
+- **深色模式**：在「我的 → 外觀與音效」即時切換淺色／深色主題（暖米白紙張 ↔ 深墨綠夜色），所有畫面、卡片、文字、標籤與原卷圖片卡同步套用；偏好存於裝置本機（`capreview.ui.v1`），重設學習資料不會清除。
+- **答題音效**：練習模式答對播放清脆的「叮」鐘聲（`correct.wav`）、答錯播放低沉「咚」聲（`wrong.wav`）；模擬模式選答播放短促輕點（`tap.wav`）。三個播放器在 App 啟動時（`UIProvider` → `initAnswerSounds()`）預先建立並快取，前幾題也能立即發聲；可在「我的 → 外觀與音效」開關，設定會保存；使用 `expo-audio` 播放內建 WAV，不依賴網路。
+- **答對特效**：練習模式答對時，正確選項會彈跳並亮起綠色光暈、解析卡以彈簧縮放入場、周圍飛出 12 顆彩紙星點（`CorrectBurst`／`CorrectReveal`／`BounceView`），並顯示「+1」徽章；答錯不觸發特效。
+
+**錯題本、收藏與進度**
+
+- 錯題本：以「最後一次作答為錯」的題目為準；答錯自動收錄，之後答對同一題即自動移除，也可手動移除或直接開始錯題複習。
+- 收藏章節：在章節頁或章節列表按書籤圖示加入／移除。
+- 每日任務：複習 1 章、練習 5 題、完成 1 回測驗；完成任一行動即累積連續學習天數（並保留最佳紀錄）。
+- 我的學習：累計答對率、測驗回數、精熟章節、最近 6 筆測驗紀錄、錯題本／收藏／搜尋／課綱說明入口，以及需二次確認的「重設學習資料」。
+
+> 「精熟章節」= 該章 4 題都曾作答且最後一次都答對；「已複習」= 開啟過該章節頁。
+
+## 畫面
+
+| 複習（科目） | 測驗設定 | 模擬模式 | 錯題本 |
+| --- | --- | --- | --- |
+| ![科目](docs/screenshots-expo/02-subjects.png) | ![設定](docs/screenshots-expo/08-quiz-setup.png) | ![模擬](docs/screenshots-expo/09-mock-question.png) | ![錯題本](docs/screenshots-expo/10-wrongbook.png) |
+
+| 搜尋 | 我的學習 | 課綱說明 | 重設確認 |
+| --- | --- | --- | --- |
+| ![搜尋](docs/screenshots-expo/11-search.png) | ![我的](docs/screenshots-expo/12-me.png) | ![課綱](docs/screenshots-expo/13-about.png) | ![重設](docs/screenshots-expo/14-reset.png) |
+
+| 刷歷屆試題設定 | 章節加入歷屆 | 會考題練習 | 會考題結果 |
+| --- | --- | --- | --- |
+| ![歷屆刷題](docs/screenshots-expo/exams-quiz-setup.png) | ![章節加入歷屆](docs/screenshots-expo/chapter-exam-picker.png) | ![會考題練習](docs/screenshots-expo/exams-quiz-practice.png) | ![會考題結果](docs/screenshots-expo/exams-quiz-result.png) |
+
+| 圖片選項會考題 | 錯題本（會考題） | 章節深入解析 | 觀念對照表 |
+| --- | --- | --- | --- |
+| ![圖片選項](docs/screenshots-expo/quiz-exam-picture-options.png) | ![錯題本會考題](docs/screenshots-expo/wrongbook-exam.png) | ![深入解析](docs/screenshots-expo/chapter-history-details.png) | ![對照表](docs/screenshots-expo/chapter-history-tables.png) |
+
+| 九科章節深入解析 | 章節觀念對照表（跨科） |
+| --- | --- |
+| ![九科深入解析](docs/screenshots-expo/chapter-details-across-subjects.png) | ![跨科對照表](docs/screenshots-expo/chapter-details-across-subjects.png) |
+
+| Android 深入解析（歷史） | Android 對照表（數學） |
+| --- | --- |
+| ![Android 歷史深入解析](docs/screenshots-expo/native-chapter-history-tables.png) | ![Android 數學深入解析](docs/screenshots-expo/native-chapter-math-details.png) |
+
+| 讀書計畫（月曆） | 新增科目計畫 | 已排計畫與小工具預覽 | 首頁今日計畫卡片 | Android 桌面小工具 |
+| --- | --- | --- | --- | --- |
+| ![計畫空狀態](docs/screenshots-expo/plan-empty.png) | ![新增計畫](docs/screenshots-expo/plan-editor.png) | ![已排計畫](docs/screenshots-expo/plan-filled.png) | ![首頁計畫卡](docs/screenshots-expo/plan-home-card.png) | ![桌面小工具](docs/screenshots-expo/native-plan-widget.png) |
+
+| Android 首頁（今日計畫卡） | Android 桌面小工具（實際桌面） |
+| --- | --- |
+| ![Android 今日計畫卡](docs/screenshots-expo/native-plan-home.png) | ![Android 桌面小工具](docs/screenshots-expo/native-plan-widget.png) |
+
+| 我的題庫（空） | 自己出題 | AI 出題 | 我的題庫（3 題） |
+| --- | --- | --- | --- |
+| ![我的題庫空](docs/screenshots-expo/bank-empty.png) | ![自己出題](docs/screenshots-expo/bank-manual-editor.png) | ![AI 出題](docs/screenshots-expo/bank-ai-sheet.png) | ![我的題庫](docs/screenshots-expo/bank-filled.png) |
+
+| 我的題庫練習 | 自訂題庫結果 | Android 雲端原卷圖片（1.4.0） |
+| --- | --- | --- |
+| ![自訂練習](docs/screenshots-expo/bank-practice.png) | ![自訂結果](docs/screenshots-expo/bank-result.png) | ![Android 雲端原卷](docs/screenshots-expo/native-cloud-exam.png) |
+
+| 上傳題庫（未登入提示） | 共享題庫廣場 | 匯入共享題庫後 |
+| --- | --- | --- |
+| ![上傳分享](docs/screenshots-expo/shared-share-modal.png) | ![共享廣場](docs/screenshots-expo/shared-plaza.png) | ![匯入結果](docs/screenshots-expo/shared-imported.png) |
+
+| 管理後台登入 | 管理後台列表 | 後台題目檢視 |
+| --- | --- | --- |
+| ![管理登入](docs/screenshots-expo/admin-login.png) | ![管理列表](docs/screenshots-expo/admin-dashboard.png) | ![後台詳情](docs/screenshots-expo/admin-detail.png) |
+
+| 好友登入提示（Web） | 好友與名片（已登入） | 編輯名片 | 提醒好友讀書 |
+| --- | --- | --- | --- |
+| ![好友登入](docs/screenshots-expo/friends-login-gate.png) | ![好友與名片](docs/screenshots-expo/friends-dashboard.png) | ![編輯名片](docs/screenshots-expo/friends-edit-card.png) | ![提醒好友](docs/screenshots-expo/friends-nudge.png) |
+
+| Android 背景通知（1.5.0 通知欄） | 點好友代碼複製（1.5.1 Web） |
+| --- | --- |
+| ![Android 背景通知](docs/screenshots-expo/native-background-notify.png) | ![複製好友代碼](docs/screenshots-expo/friends-code-copied.png) |
+
+## 科目與章節範圍
+
+章節順序以 108 課綱各領域學習內容為骨幹，再參考康軒、翰林、南一常見版本的單元架構統整，**不是單一出版社的目錄**。國語文依文類、語文常識與寫作能力統整，不逐課列出各版選文；英語文依溝通功能與文法進程統整。
+
+| 領域 | 科目 | 章節數 | 七上 / 七下 / 八上 / 八下 / 九上 / 九下 |
+| --- | --- | ---: | --- |
+| 語文 | 國語文 | 30 | 5 / 5 / 5 / 5 / 5 / 5 |
+| 語文 | 英語文 | 30 | 5 / 5 / 5 / 5 / 5 / 5 |
+| 數學 | 數學 | 24 | 3 / 6 / 5 / 4 / 3 / 3 |
+| 社會 | 歷史 | 34 | 6 / 6 / 6 / 6 / 6 / 4 |
+| 社會 | 地理 | 33 | 6 / 6 / 6 / 6 / 6 / 3 |
+| 社會 | 公民與社會 | 33 | 6 / 6 / 6 / 6 / 6 / 3 |
+| 自然科學 | 生物 | 11 | 6 / 5 / 0 / 0 / 0 / 0 |
+| 自然科學 | 理化 | 17 | 0 / 0 / 5 / 6 / 4 / 2 |
+| 自然科學 | 地球科學 | 10 | 0 / 0 / 0 / 0 / 6 / 4 |
+| **合計** | **9 科** | **222** | **37 / 39 / 38 / 38 / 41 / 29** |
+
+每章包含：標題、副標題、摘要、2～5 個重點（含小標與說明）、解題技巧、常見陷阱、至少 2 個關鍵字，以及**恰好 4 題**四選一選擇題（含答案與解析）。全書共 888 題。
+
+**未納入的內容**：本版聚焦國中教育會考主要考科，藝術、綜合活動、科技與健康與體育未收錄。本土語文（閩南語、客語、原住民族語等）、臺灣手語、新住民語文依各校開課語言別與師資而異，且非國中教育會考共同考科；彈性學習課程、校訂課程與部分實作評量也需依各校安排準備。App 內的「課綱說明」頁也對使用者說明了這一點。
+
+## Expo 原生版（`mobile/`）
+
+以 **Expo SDK 58 + Expo Router + React Native + TypeScript** 建置的原生 App：所有畫面、路由、狀態管理與測驗引擎都是 React Native 元件與 TypeScript 邏輯；章節題庫在 `mobile/src/data/curriculum.json`、會考題庫在 `mobile/src/data/exams.json`，沒有 WebView 包裝 外殼。同一份程式碼可跑 Android、iOS 與 Web。
+
+### 技術棧與設定
+
+- Expo `~58.1.5`、React Native `0.88.2`、React `19.3.0`、TypeScript `~6.0.3`、expo-router `~58.1.2`
+- `@react-native-async-storage/async-storage`（進度儲存）、`react-native-svg`（自製圖示）、`@expo/vector-icons`、`expo-linear-gradient`、`expo-audio`（答題音效）、`expo-status-bar`、`react-native-safe-area-context`、`react-native-screens`；1.5.0 新增 `expo-notifications`、`expo-background-task`、`expo-task-manager`（好友讀書提醒的背景通知）、`expo-clipboard`（1.5.1 好友代碼點擊複製）
+- Web 輸出：`react-dom`、`react-native-web ~0.21.4`，`npx expo export --platform web` 產生單頁靜態網站
+- `app.json`：名稱「CAPReview 國中複習」、slug `capreview`、scheme `capreview`、Android package `tw.capreview.app`、版本 `1.5.1`／versionCode `8`、直式、`predictiveBackGestureEnabled: false`；plugins 為本地 `./plugins/withAndroidCmake`、`expo-router`、`expo-splash-screen`（深墨綠 `#133F3C` 底色 + 置中圖示）與 `expo-audio`；App 內建淺色／深色主題即時切換。
+- **雲端題庫與快取（1.4.0）**：`cloud/bank/` 由 `tools/build_cloud_bank.py` 產生（`manifest.json`、`curriculum.<hash>.json`、`exams.<hash>.json` 與 `img/` 180 張圖片）；`tools/attach_cloud_bank.mjs` 在 web 匯出後把整個資料夾附加到 `dist-web/bank/`，由 Cloudflare Pages 一起部署。App 端 `src/services/cloudBank.ts` + `bankStore.ts`／`bankStore.native.ts` 負責 manifest 版本檢查、下載、快取與背景更新；`expo-file-system` 已列為直接依賴（新 API `Directory`／`File`／`Paths`）。可用 `EXPO_PUBLIC_BANK_BASE_URL` 覆寫端點（預設 Web 同源 `/bank`、原生 `https://capreview.pages.dev/bank`）。目前雲端題庫版本為 `4a10407e96f497f0`（`exams.b7d1cdabc6.json`，3,661,691 bytes，manifest 為 `no-cache`，App 於背景重新下載後下次啟動生效）。
+- **AI 出題服務**：`src/lib/aiQuestions.ts` 為純邏輯（供應商 presets、`buildAIQuestionPrompt`、`extractAIContent`、`parseAIQuestions`、`validateAIConfig`），`src/services/aiGenerator.ts` 負責本機設定 `capreview.ai.v1` 與 OpenAI 相容 `POST /chat/completions`（90 秒 timeout、Bearer 金鑰、HTTP 錯誤訊息解析）。
+- **共享題庫與管理後端（Pages Functions + KV + Firebase ID token）**：`mobile/functions/_lib/auth.js` 用 Web Crypto 驗證 Firebase ID token（Google Secure Token JWKS RS256、`aud`/`iss`/`exp`/`iat`/`sub`）與 `ADMIN_KEY` 常數時間比對；`functions/api/shared-banks/[[path]].js` 提供公開列表／讀取與需登入的上傳／更新／刪除；`functions/api/admin/shared-banks/[[path]].js` 提供管理列表／詳情／隱藏或恢復／刪除。`mobile/wrangler.toml` 設定 Pages 專案、`pages_build_output_dir = "dist-web"`、`[vars] FIREBASE_PROJECT_ID = "capreview-8f179"` 與 KV binding `SHARED_BANKS`（實際 namespace ID 由部署環境設定）；管理員金鑰以 Cloudflare Pages secret `ADMIN_KEY` 保存，由維護者透過 `npx wrangler pages secret put ADMIN_KEY --project-name capreview` 設定，不寫入程式碼或版本控制。App 端 `src/services/googleAuth*.ts` 新增 `getIdToken(forceRefresh?)`，`src/services/sharedBanks.ts` 封裝公開 API（Bearer token 上傳）與管理 API（`X-Admin-Key`）；`src/lib/sharedBanks.ts` 提供純驗證／匯入／篩選邏輯。
+- **好友／名片／讀書提醒服務（Pages Functions + KV + Firebase ID token）**：`functions/api/friends/[[path]].js` 重用 `SHARED_BANKS` KV 的 `friend:` 前綴；所有端點以 `verifyFirebaseToken()` 驗證 Bearer ID token，好友關係、名片、邀請與提醒全部綁定 token 的 `uid`（不儲存 Email）。App 端 `src/services/friends.ts` 封裝 API、`src/lib/friends.ts` 提供代碼／名片／提醒驗證、API 回應正規化與 5 種名片主題調色盤；`src/app/friends.tsx` 提供好友頁、名片編輯、提醒與未讀徽章，`src/app/me.tsx` 的「好友與名片」入口每次取得焦點時更新徽章。**1.5.0 背景通知**：`src/services/friendsNotifications.native.ts` 設定 `expo-notifications` 前景 handler、Android 高優先級頻道 `friend-nudges`、通知點擊開啟 `capreview:///friends`，並以 `expo-task-manager`＋`expo-background-task` 定義 `capreview-friend-nudge-background` 工作（最短間隔 15 分鐘）：WorkManager 以 AsyncStorage 的 enabled 設定為準，取得 `getFreshIdToken()`（`googleAuth.native.ts` 會等 Firebase Auth 從 AsyncStorage 還原）後輪詢 `GET /api/friends`，對新的未讀提醒排本地通知（已通知 ID 存在 `capreview.friends.notified.v1`，最多 80 筆、每次最多 3 則）；Web 由 `src/services/friendsNotifications.ts` no-op。`mobile/index.js` 是自訂 Expo 入口，先載入 `friendsNotifications` 再載入 `expo-router/entry`，確保 headless 背景工作也定義任務；`_layout.tsx` 啟動時呼叫 `restoreFriendBackgroundTask()`；前景好友頁／「我的」取得 overview 後也會呼叫 `notifyNewFriendNudges()`。1.5.1 另新增 `src/services/clipboard.ts`（封裝 `expo-clipboard` 的 `setStringAsync`，失敗回 false）；`friends.tsx` 的 `CardFace` 把好友代碼列改成可按的 `Pressable`（`my-friend-code-copy`），點擊後寫入剪貼簿、顯示「已複製！」與 toast，並在 2 秒後恢復。
+- **本地 Expo 模組 `modules/study-plan-widget/`**：以 Expo Modules API（Kotlin）實作 Android 桌面小工具，內含 `StudyPlanWidgetModule`（JS 橋接：`syncSnapshot(json)`／`refresh()`）、`StudyPlanWidgetProvider`（AppWidgetProvider + RemoteViews 版面）與 `StudyPlanWidgetStore`（SharedPreferences 快照解析）。`modules/` 下的 `expo-module.config.json` 會由 expo-modules-autolinking 自動偵測，無須修改 `MainApplication` 或另寫 config plugin；背景更新使用 `updatePeriodMillis=1800000` 與 `DATE_CHANGED`／`TIME_SET`／`TIMEZONE_CHANGED`／`MY_PACKAGE_REPLACED`／自訂 refresh broadcast。
+- `plugins/withAndroidCmake.js`：prebuild 時在 `android/gradle.properties` 寫入 `android.cmakeVersion=3.31.6`。AGP 預設的 CMake 3.22.1 內附舊版 Ninja，在 Windows 上會因 React Native codegen 的物件檔路徑超過 260 字元而失敗（`Filename longer than 260 characters` / `mkdir ... No such file or directory`）；CMake 3.31.6 內附 Ninja 1.12.1，可處理長路徑。若本機 SDK 尚無 CMake 3.31.6，請以 SDK Manager 安裝（`sdkmanager "cmake;3.31.6"`）；若清單沒有這個版本，可從 `https://dl.google.com/android/repository/cmake-3.31.6-windows.zip` 下載並解壓縮到 `%LOCALAPPDATA%\Android\Sdk\cmake\3.31.6`（需保留 `bin`、`source.properties` 等內容）。若仍受 Windows 長路徑限制，可把 `mobile/` 複製到短路徑（例如 `C:\m`）建置。
+- `tsconfig.json`：路徑別名 `@/* → ./src/*`、`@/assets/* → ./assets/*`；`bun:test` 測試檔不列入 `tsc` 檢查
+
+### 快速開始
+
+需求：Node.js 20 以上（本專案以 Node 24 驗證）與 npm。以下指令都在 `mobile/` 內執行。
+
+```powershell
+cd mobile
+npm install
+
+npx expo start                # 開發伺服器：以 Expo Go 掃 QR code，或按 a 開 Android、w 開瀏覽器
+npx expo start --web          # 直接在瀏覽器預覽（桌面寬螢幕會置中 480px 手機畫框）
+
+npm run typecheck             # tsc --noEmit
+npm test                      # bun test（需先安裝 bun；見下方「驗證」）
+npm run export:web            # expo export + fix_pages_assets + attach_cloud_bank（產生 dist-web/bank）
+```
+
+- **用 Expo Go 在手機上看**：手機安裝 Expo Go，連到同一個 Wi-Fi 後掃描 `npx expo start` 的 QR code（Android 用 Expo Go 內建掃描器）。App 執行時完全離線，但第一次透過 Expo Go 載入開發包需要區網連線。
+- **原生開發包／APK**：`npx expo run:android` 需要本機 JDK 17 以上與 Android SDK（設定 `ANDROID_HOME` 或 `ANDROID_SDK_ROOT`），第一次會自動 `prebuild` 產生 `android/` 並以 Gradle 建置 debug APK（需網路下載相依）；也可 `npx expo prebuild --platform android` 後用 Android Studio 開啟 `mobile/`，或執行 `gradlew assembleRelease` 建置 release APK。Windows 上建議使用 CMake 3.31.6 並將 SDK 放在預設位置 `%LOCALAPPDATA%\Android\Sdk`（詳見上一節 `plugins/withAndroidCmake.js`）。正式 release 簽章由維護者在本機設定，簽章金鑰與密碼不包含在本儲存庫。
+- **雲端建置與遠端更新（EAS Update）**：專案已安裝 `expo-updates` 並附 `mobile/eas.json`、`runtimeVersion: { policy: "appVersion" }` 與「我的 → 檢查應用程式更新」功能。首次啟用請在 `mobile/` 執行：
+  ```powershell
+  npx eas-cli@latest login
+  npx eas-cli@latest update:configure   # 連結 Expo 專案，自動寫入 updates.url 與 extra.eas.projectId
+  npx eas-cli@latest channel:create production  # 若改用本機 Gradle 建置 APK，需手動建立 channel 並指向 branch
+  ```
+  完成後**重新建置一次 APK**（可本機 `npx expo prebuild --platform android --clean --no-install` + `gradlew :app:assembleRelease`，或 `npx eas-cli@latest build -p android --profile production`）。之後只要修改 JS、UI 或題庫（未改原生模組），即可直接遠端推送：
+  ```powershell
+  npx eas-cli@latest update --branch production --message "更新說明"
+  ```
+  注意執行 `eas update` 時需保留 `mobile/.env`（或設定 EAS Environment Variables），避免 `EXPO_PUBLIC_FIREBASE_*` 被打包為空值；若新增原生套件或更改 `app.json` 原生欄位，需調升 `version` 與 `android.versionCode` 並重新發佈 APK。
+  - **圖集打包與歷次 EAS Update（1.1.1～1.5.1）**：EAS Update 單次更新上限為 1000 個資產，而原卷圖片共 1748 檔（逐題圖片 1688 張 + 103 年掃描頁 60 張）。因此 `tools/pack_exam_atlases.py` 把 104～115 年的 1688 張逐題圖片以 2px 白邊排進 **120 張圖集**（每張寬 2048、高度裁到實際使用範圍、上限 2048 的灰階 WebP，共 29.2 MB），另保留 60 張 103 年 PNG；`require()` 的圖片資產降為 **180 個**（加上圖示等約 208 個），遠低於上限；已多次用 `EAS_NO_VCS=1 npx eas-cli@latest update --branch production --environment production --platform android --non-interactive` **成功發佈**。**最新版本 1.2.0／runtime `1.2.0`（versionCode 4）**：新增原生套件 `expo-audio`（答題音效）、深色模式與移除 WebView 版，APK 已重新建置；EAS 顯示 `208 Android assets`、update group `d2450ee4-a472-4022-ac7c-4aa046d17c5d`、Android update `01a2abe0-4c6f-7f7b-a36a-88c53e4bd889`、訊息 `Add answer sound effects, dark mode, and remove WebView version (1.2.0)`；後續依序推送 `Add correct-answer effects and bell ding sounds (1.2.0)`（update group `42fe6781-2984-4307-be6c-ddb39af4ae70`、Android update `01a2ac08-a84d-7584-bd8e-eb366dd0ea1f`：答對彩紙特效與叮聲）與 `Add chapter deep-dive explanations and comparison tables (1.2.0)`（update group `8fa524b2-73af-4b22-90e9-dd4a10717303`、Android update `01a2ac23-226b-7d40-8758-7ad039dafbc7`：章節深入解析與清末三大改革／條約對照表），最新再推送 `Add deep-dive explanations and comparison tables for all 222 chapters (1.2.0)`（update group `601832e7-7536-4614-ac00-42b488628f38`、Android update `01a2ac5b-cd7e-7a1b-aabd-76d70d64e96a`：全 222 章深入解析 1,185 則與觀念對照表 327 張）。歷次 1.1.1 更新（最後為 group `9f7355f2-7dd3-4346-9491-b11d6fc51c36`／Android update `01a2abb0-1f03-72e3-9822-5aab011d5919`，刷歷屆試題、章節加入歷屆、亂碼／圖表修正）與 1.1.0 runtime 更新（group `ee4a07cb-0b94-44d5-a41f-429f124af008`）保留在 EAS 歷史中供舊版 APK 使用。**runtime 注意**：`runtimeVersion: appVersion`，1.2.0 的更新只會送到 1.2.0 APK；舊 1.1.x APK 沒有 `expo-audio` 原生模組，不會收到 1.2.0 的 OTA，需重新安裝新版 APK。**舊版 1.1.0 App 的更新**：`expo-updates` 只接受與安裝檔 `runtimeVersion` 相同的更新（1.1.0 APK 的 runtimeVersion 是 `1.1.0`，而 1.1.1 APK 是 `1.1.1`），所以 1.1.1 的更新原本不會被 1.1.0 App 收到。因為 1.1.0 與 1.1.1 的原生模組、函式庫與設定相同（只多了 JS 與圖片資產），已暫時把 `app.json` 的 `version` 改成 `1.1.0` 再執行 `eas update --branch production --platform android`（發佈後立刻還原為 `1.1.1`），額外發佈一個 **runtime `1.1.0`** 的更新（update group `ee4a07cb-0b94-44d5-a41f-429f124af008`、Android update `01a2abb0-cacb-7e7c-9288-72a0bc96eae4`、208 Android assets，訊息 `Add past-exam quiz drill and include exam questions in chapter quizzes (1.1.0 runtime)`，與 1.1.1 最新內容同步）。已在 Android 16 模擬器安裝 `dist/CAPReview-production-eas.apk`（EAS 建置的 1.1.0／versionCode 2）實測：安裝後首次啟動自動下載更新，重啟後 `115-english-2` 顯示 `Rita ______ her dogs`、`115-math-3` 顯示 `√504` 與解析 `2³ × 3²`、`115-chinese-3` 顯示 `附原卷圖`／`原卷題目`／`正確答案：D`，logcat 無 `FATAL EXCEPTION` 或 JS error。**日後更新注意**：只改 JS／資料時，若要讓舊 runtime 也收到，需用上述方式在當時的 `version` 下另發一次（或維持 `version` 不升）；有原生變更時才需調升 `version`／`versionCode` 並發新 APK；`version` 調升後 `runtimeVersion: appVersion` 會跟著變，舊 APK 只能收到針對它那個 runtime 發佈的更新。`examImageMap.ts` 對圖集圖片記錄 `crop: { x, y, aw, ah }`，`ExamImage.tsx` 的 `PaperImage` 以百分比定位把整張圖集放進裁切框、只露出對應區域（卡片、放大 Modal、章節縮圖共用；Android 以 `resizeMethod="resize"` 讓縮圖只解碼到螢幕大小，避免章節列表一次載入多張 2048×2048 全圖），103 年掃描頁仍是獨立 PNG。抽取來源改放 `cap_exams/source/exams/`（不在 `mobile/assets/` 下），只有 `mobile/assets/` 內的檔案會被 Metro 打包，APK 內因此只有 120 張圖集 + 60 張 103 頁面（不再誤包 1688 張原圖）。`version`／`versionCode` 為 1.2.0／4，`runtimeVersion: appVersion` 為 1.2.0；舊 1.1.x APK 只能收到先前針對 1.1.1／1.1.0 runtime 已發佈的 OTA，1.2.0 的原生變更（`expo-audio`）需安裝新版 APK。 **1.3.0 更新**：新增本地原生模組（Android 桌面小工具）與自訂讀書計畫，runtime 調升為 `1.3.0`（versionCode 5）；已用 `EAS_NO_VCS=1 npx eas-cli@latest update --branch production --environment production --platform android --non-interactive` 發佈 update group `ef43e8ea-16fa-45c3-a798-4e66e6c57894`、Android update `01a2acb0-a1ac-75bc-8dc7-0373ca8dc94b`（211 Android assets、訊息 `Add custom study planner and Android home-screen widget (1.3.0)`）。因包含原生模組變更，`1.2.0` 舊 APK 的 runtime 不同，不會收到此更新，需安裝 `1.3.0` APK。 **1.4.0 更新**：題庫 JSON 與原卷圖片移到雲端 `/bank`，新增 `expo-file-system` 直接依賴與「我的題庫／AI 出題」；APK 大幅縮小且 EAS Update 資產由 211 降為 **31 個 Android assets**。已發佈 update group `e8eedc5a-a2fb-4887-b1b8-7dfd6d87bdc2`、Android update `01a2acf5-f735-71e1-8c04-5ec1b21be3e0`（runtime `1.4.0`、訊息 `Move question bank to cloud, shrink APK, add custom and AI question bank (1.4.0)`）。`1.3.0` 舊 APK 不會收到 `1.4.0` 更新，需安裝 `1.4.0` APK。 後續再發佈共享題庫廣場更新：update group `e3645dee-57b5-44d1-8833-b4b90671a2e6`、Android update `01a2ad2f-2841-7f72-bcf3-925a8bcece5e`（runtime `1.4.0`、31 Android assets、訊息 `Add shared question bank plaza with upload, import and owner delete (1.4.0)`）。 再發佈登入限制／題目勾選／管理後台更新：update group `3ebd10be-60fd-4513-8e85-a149a39acb26`、Android update `01a2ad48-06e2-7c16-b5ae-c045672058fe`（runtime `1.4.0`、31 Android assets、訊息 `Require Google login to upload shared banks, add question picker and admin dashboard (1.4.0)`）。 再發佈「全部題數原卷順序」更新：update group `fbc6c5aa-5825-411e-8bf8-579da93c1286`、Android update `01a2ad78-ea3c-7a18-aa62-7bf9e04ad4f7`（runtime `1.4.0`、31 Android assets、訊息 `Keep original question order when selecting all in past-exam quizzes (1.4.0)`）。 再發佈好友功能更新：update group `27905366-312a-4167-9e62-32441f2ba62d`、Android update `01a2adef-239f-7ccb-836a-5eaa86840aa4`（runtime `1.4.0`、31 Android assets、訊息 `Add friends, custom name cards and study nudges (1.4.0)`）。 **1.5.0 更新（背景通知）**：新增原生套件 `expo-notifications`、`expo-background-task`、`expo-task-manager`，版本／runtime 調升為 `1.5.0`（versionCode 7）；`1.4.0` 舊 APK 不會收到 1.5.0 更新，需安裝 `1.5.0` APK。已發佈 runtime `1.5.0` 的 EAS Update：update group `492cc857-4b72-4ca7-a2a2-4bc9422272e9`、Android update `01a2ae2c-c5f9-7af1-88ff-d7ad80289933`（31 Android assets、訊息 `Add background notifications for friend study nudges (1.5.0)`）。 再發佈未登入頁背景通知狀態修正：update group `c6c5d424-5cac-49b0-9bbc-84e18e1cc5ca`、Android update `01a2ae38-b65f-7fa2-9c61-2a4f0720c9cb`（runtime `1.5.0`、31 Android assets、訊息 `Fix background notification status on signed-out friends page (1.5.0)`）。 **1.5.1 更新（好友代碼點擊複製）**：新增原生套件 `expo-clipboard`，版本／runtime 調升為 `1.5.1`（versionCode 8）；`1.5.0` 舊 APK 不會收到 1.5.1 更新，需安裝 `1.5.1` APK。已發佈 runtime `1.5.1` EAS Update：update group `02934ad2-1735-41de-a77e-566fd5d81715`、Android update `01a2b05c-0da5-7ee5-bcb7-22226a3bac1c`（31 Android assets、訊息 `Copy friend code with one tap (1.5.1)`）。
+- **Web 靜態部署**：`npm run export:web` 會產生 SPA、修正資產路徑並把 `cloud/bank/` 複製到 `dist-web/bank/`，之後把 `dist-web/` 放到任何靜態空間即同時提供雲端題庫；若只部署 SPA 而沒有 `/bank`，App 首次啟動會停在「題庫載入失敗」。`app.json` 的 `web.output` 為 `single`（單頁 SPA），伺服器需把非檔案路徑 fallback 到 `index.html`，深層連結重新整理才會正常；本機可用 `python -m http.server 8087 --directory mobile/dist-web` 直接開根路徑預覽（`/` 會轉址到 `/home`）。
+  - 已部署到 Cloudflare Pages：<https://capreview.pages.dev>（最新 1.5.1 部署：<https://f781f21a.capreview.pages.dev>）。重新部署：
+    ```powershell
+    cd mobile
+    npm run export:web
+    npx wrangler pages deploy dist-web --project-name capreview --branch main
+    ```
+  - Cloudflare Pages 注意事項：`mobile/public/_redirects` 只列出 expo-router 路由（`/* / 200` 這種 catch-all 會連 JS bundle 都改寫成 HTML，造成空白頁）；`mobile/public/.assetsignore` 用來覆寫 wrangler 預設排除 `node_modules` 路徑的行為；`tools/fix_pages_assets.mjs`（已包含在 `npm run export:web`）會把 `assets/node_modules/` 改名為 `assets/vendor/` 並改寫 bundle 內引用，否則 Expo 的字型與圖片不會被上傳。
+
+建置 Android release APK（產物在 `mobile/android/app/build/outputs/apk/release/app-release.apk`；加上 `-PreactNativeArchitectures=arm64-v8a` 可只編 arm64 以縮小體積）：
+
+```powershell
+cd mobile
+npx expo prebuild --platform android --clean --no-install   # 重新產生 android/ 並套用 plugins/withAndroidCmake.js
+cd android
+.\gradlew.bat :app:assembleRelease "-PreactNativeArchitectures=arm64-v8a,x86_64" --console=plain
+adb install -r app\build\outputs\apk\release\app-release.apk  # 安裝到已連線的裝置或模擬器
+```
+
+### 資料與圖示
+
+- 章節題庫與會考題庫的 canonical 資料為 `mobile/src/data/curriculum.json`（9 科／222 章／888 題；每章含 4-6 則深入解析與 0-2 張觀念對照表，合計 1,185 則、327 張，內容由 DeepSeek V4.1 Flash 1214 subagents 生成後再經結構與內容規則驗證）與 `mobile/src/data/exams.json`（2923 題）；舊版 WebView 的 `app/`、根目錄 Gradle 專案與相關輸出工具已移除。
+- `content/` 保留為早期部分科目文字原稿；`cap_exams/` 為會考題抽取、分類、圖集打包的資料與稽核目錄（詳見 `cap_exams/README.md`）。
+- 圖示由 `python tools/make_expo_icons.py` 產生：`mobile/assets/` 的 `icon.png`、`adaptive-icon.png`、`splash-icon.png`、`favicon.png`；答題音效為 `mobile/assets/sounds/{correct,wrong,tap}.wav`。
+
+### Google 帳號雲端同步（Firebase Auth + Cloud Firestore，選用）
+
+Expo 原生版已內建 **Google 帳號登入 + Cloud Firestore 跨裝置同步**（`mobile/src/lib/sync.ts`、`mobile/src/services/googleAuth*.ts`、`mobile/src/services/cloudSync.ts` 與 `/sync` 設定說明頁）。未填入 Firebase 憑證前，App 維持 100% 離線使用且不報錯；完成以下步驟即可啟用：
+
+1. **建立 Firebase 專案**：前往 [Firebase Console](https://console.firebase.google.com/) 新增專案，並在 **Build → Authentication → Sign-in method** 啟用 **Google** 登入。
+2. **取得 Web 設定與 Web Client ID**：
+   - 在 **專案設定 → 一般 → 您的應用程式** 新增「網頁（Web）」應用程式，記下 `apiKey`、`authDomain`、`projectId`、`storageBucket`、`messagingSenderId`、`appId`。
+   - 在 Authentication 啟用 Google 登入後展開「Web SDK 設定」，記下 **網頁用戶端 ID（Web client ID）**（格式為 `*.apps.googleusercontent.com`）。
+3. **登錄 Android 應用程式與 SHA-1**（原生 Google 登入必填）：
+   - 新增 Android 應用程式，套件名稱填 `tw.capreview.app`。
+   - 在 Firebase Console 的 Android 應用程式設定中加入本機 release 簽章憑證的 SHA-1／SHA-256（可用 `keytool` 或 `gradlew signingReport` 從你自己的簽章金鑰取得；簽章金鑰與密碼不包含在本儲存庫，也不應提交）。
+   - 若使用 debug 簽章測試，加入對應的 debug 憑證指紋；若透過 Google Play 上架（Play App Signing），再加入 Play Console「應用程式完整性」顯示的指紋。
+   - 更換簽章金鑰後需在 Firebase 重新加入指紋，否則 Google 登入可能回傳 `DEVELOPER_ERROR (10)`。
+4. **建立 Cloud Firestore 並設定安全性規則**：
+   - 在 **Build → Firestore Database** 建立資料庫。
+   - 在「規則」分頁貼上（每位使用者只能讀寫自己的 `users/{uid}/data/progress`）：
+     ```
+     rules_version = '2';
+     service cloud.firestore {
+       match /databases/{database}/documents {
+         match /users/{uid}/data/{docId} {
+           allow read, write: if request.auth != null && request.auth.uid == uid;
+         }
+       }
+     }
+     ```
+5. **填入環境變數並重新建置**：
+   - 複製 `mobile/.env.example` 為 `mobile/.env`（已加入 `.gitignore`），填入上方取得的值。
+   - Android 重新執行 `cd mobile/android && .\gradlew.bat :app:assembleRelease "-PreactNativeArchitectures=arm64-v8a,x86_64" --console=plain`（`EXPO_PUBLIC_*` 會於建置期打進 JS bundle）。
+   - Web 開發／匯出前也需有 `mobile/.env`，並在 Firebase Authentication 的「授權網域」加入你的部署網域（本機測試已內建 `localhost`）。
+6. **iOS（未來擴充）**：在 `mobile/app.json` plugins 加入 `["@react-native-google-signin/google-signin", { "iosUrlScheme": "com.googleusercontent.apps.<IOS_CLIENT_ID>" }]` 後於 macOS／Xcode 建置。
+
+**同步規則**：本機資料 key 為 `capreview.state.v1`（沿用舊版 JSON 結構，舊進度可相容載入），同步中繼資料（更新時間、重設時間與移除 tombstone）另存 `capreview.sync.meta.v1`。登入後會在啟動、回到前景與進度變更（防抖 3 秒）時自動雙向合併，也可在「我的 → 雲端同步」手動按「立即同步」。進行中的未完成測驗只留在當前裝置。
+
+### 簽章與機密資料
+
+- 正式版 APK 由維護者以私人簽章金鑰簽署；**簽章金鑰、密碼、簽章設定檔與其他憑證不包含在本儲存庫，也不應提交到版本控制**（相關檔案已列入 `.gitignore`）。
+- `plugins/withAndroidSigning.js` 只負責在本機 prebuild 時套用維護者自己的簽章設定；若本機沒有簽章設定，建置流程退回一般 debug 簽章。
+- 請勿在本儲存庫或 Issue／PR 中貼上任何金鑰、密碼、Firebase 服務帳號、Cloudflare secret、`.env` 內容或簽章檔。
+- 建置產物（`dist/` 的 APK、`mobile/dist-web/`、`mobile/android/` 等）與簽章憑證不納入版本控制；本文件提到的 APK 大小與 SHA-256 僅供本機／EAS 建置結果核對。
+- 不同簽章金鑰產生的 APK 無法互相覆蓋安裝；散佈正式版前請確認使用的簽章設定與 Firebase 指紋一致。
+
+- 圖示由 `tools/make_expo_icons.py` 產生：`icon.png`（1024×1024）、`adaptive-icon.png`（Android 自適應前景）、`splash-icon.png`、`favicon.png`，沿用深墨綠底與金色「復」字。
+
+### `mobile/` 目錄結構
+
+```
+cloud/bank/                             # 雲端題庫（部署到 Cloudflare Pages /bank，不進 APK）
+├─ manifest.json                        # 版本、content-hash JSON 檔名、圖片數量／大小
+├─ curriculum.<hash>.json / exams.<hash>.json
+└─ img/                                 # 120 張圖集 WebP + 60 張 103 掃描 PNG（32.3 MB，按需載入）
+
+mobile/
+├─ app.json / package.json / tsconfig.json / package-lock.json / eas.json / wrangler.toml
+├─ index.js                             # 自訂 Expo 入口：先載入 friendsNotifications（TaskManager 定義）再載入 expo-router/entry
+├─ bunfig.toml / test-preload.ts        # bun test 預載：把 .webp/.png 匯入替換成暫存 id
+├─ .env.example                         # Firebase / Google 設定範本（複製為 .env）
+├─ functions/api/shared-banks/[[path]].js  # Cloudflare Pages Function：共享題庫 API（KV binding SHARED_BANKS）
+├─ functions/api/friends/[[path]].js     # Cloudflare Pages Function：好友／名片／讀書提醒 API（KV friend: 前綴，Bearer Firebase ID token）
+├─ plugins/
+│  ├─ withAndroidCmake.js               # prebuild 時寫入 android.cmakeVersion=3.31.6（僅 Windows）
+│  └─ withAndroidSigning.js             # prebuild 時套用本機簽章設定（簽章檔不入庫）
+├─ public/                              # 原樣複製進 web 匯出（Cloudflare Pages 用）
+│  ├─ _redirects / _headers / .assetsignore
+├─ assets/
+│  ├─ icon.png / adaptive-icon.png / splash-icon.png / favicon.png
+│  ├─ exams/                            # 103 年掃描頁（60 張 PNG，由 pack_exam_atlases.py 從 cap_exams/source/exams/ 複製，App 直接 require）
+│  └─ exams-atlas/                      # 圖集（120 張 WebP、29.2 MB，由 pack_exam_atlases.py 產生；1688 張逐題圖片實際打包的資產）
+├─ android/                              # `expo prebuild` 產生（已列 .gitignore；內含 release APK 建置產物）
+├─ modules/study-plan-widget/            # 本地 Expo 模組：Android 桌面小工具（AppWidgetProvider、RemoteViews 版面、SharedPreferences 快照）
+│  ├─ expo-module.config.json / package.json
+│  └─ android/src/main/                  # AndroidManifest、Kotlin 原始碼、layout／drawable／xml／strings 資源
+├─ src/
+│  ├─ app/                              # Expo Router 路由（file-based）
+│  │  ├─ _layout.tsx                    # SafeAreaProvider + StoreProvider + Stack（headerShown:false）+ PersistentTabBar + Toast / ResetOverlay
+│  │  ├─ index.tsx                      # 轉址到 /home
+│  │  ├─ +not-found.tsx                 # 找不到內容頁
+│  │  ├─ home.tsx / subjects.tsx / plan.tsx / mybank.tsx / shared.tsx / admin.tsx / me.tsx / friends.tsx / sync.tsx
+│  │  ├─ volume/[vol].tsx / subject/[id].tsx / chapter/[id].tsx
+│  │  ├─ quiz/index.tsx / quiz/run.tsx / result/[id].tsx   # 章節與會考題共用作答／結果畫面（examQ 顯示原卷選文、圖片與字母選項卡）
+│  │  ├─ exams/index.tsx                # 第五分頁：年度 × 科目總覽 + 刷歷屆試題入口
+│  │  ├─ exams/quiz.tsx                 # 刷歷屆試題測驗設定（年度 × 科目 × 題數 × 模式；全部題數依原卷順序）
+│  │  ├─ exams/paper/[year]/[subject].tsx   # 試卷題目列表（附圖／需看原卷標籤）
+│  │  ├─ exams/q/[id].tsx               # 題目詳解（原卷選文／題目圖、圖片選項提示、解析、章節連結）
+│  │  └─ wrongbook.tsx / bookmarks.tsx / search.tsx / about.tsx
+│  ├─ components/
+│  │  ├─ Screen.tsx                     # TopBar + ScrollView、常駐 PersistentTabBar（滑動膠囊）與 useSwitchTab / useTopBack
+│  │  ├─ ExamImage.tsx                  # 原卷圖片卡 + 全螢幕 Modal 放大／縮小／關閉
+│  │  ├─ ui.tsx                         # 按鈕、卡片、標籤、進度條、進度環、章節色塊、SVG 圖示等
+│  │  ├─ Overlays.tsx                   # Toast、重設確認底部 sheet（RN Modal）、載入畫面
+│  │  ├─ SyncStatus.tsx                 # 同步狀態的文字與顏色描述
+│  │  ├─ ChapterRow.tsx / DailyCard.tsx / TodayPlanCard.tsx / NotFound.tsx
+│  ├─ config/firebase.ts                # 讀取 EXPO_PUBLIC_* 的 Firebase 設定
+│  ├─ services/
+│  │  ├─ googleAuth.ts / googleAuth.native.ts   # Web 與原生（google-signin）Google 登入
+│  │  ├─ googleAuth.types.ts
+│  │  ├─ cloudSync.ts                   # Firestore 讀寫（users/{uid}/data/progress）
+│  │  ├─ bankDownload.ts / bankStore.ts / bankStore.native.ts   # 題庫下載與快取（Web 記憶體／原生 expo-file-system）
+│  │  ├─ cloudBank.ts                    # manifest 版本檢查、下載、hydrate 前載入、背景更新
+│  │  ├─ aiGenerator.ts                  # AI 出題請求、本機 AI 設定（capreview.ai.v1）
+│  │  ├─ sharedBanks.ts                  # 共享題庫 API 呼叫（Bearer ID token／X-Admin-Key）
+│  │  ├─ friends.ts                     # 好友／名片／讀書提醒 API 呼叫（Bearer Firebase ID token）
+│  │  ├─ friendsNotifications.ts / .native.ts / .types.ts   # 背景通知（Web no-op；原生 expo-notifications + expo-background-task 15 分鐘輪詢、本地通知去重、測試通知）
+│  │  ├─ clipboard.ts                    # expo-clipboard 包裝（1.5.1 好友代碼點擊複製；Web／Android／iOS）
+│  │  └─ studyPlanWidget.ts             # 將讀書計畫快照同步給 Android 桌面小工具（Web／iOS 為 no-op）
+│  ├─ lib/
+│  │  ├─ core.ts                        # 純邏輯：資料索引（啟動時 hydrateCurriculum／hydrateExamBankForCore／setCustomQuestionRuntime）（含 details／tables 深入解析與觀念對照表）、選項洗牌、作答記錄、錯題本、每日任務、連續天數、倒數、搜尋、狀態合併，以及讀書計畫（PlanTask／StudyPlan、增刪改、進度計算、小工具快照）；bankQuestion() 統一查詢章節題庫與歷屆會考題
+│  │  ├─ theme.ts                       # 明亮／深色兩套 ThemeColors 調色盤 + 字型 + 陰影
+│  │  ├─ examQuiz.ts                    # 刷歷屆試題／章節加入歷屆的抽題與重試範圍（retrySpec）
+│  │  ├─ sync.ts                        # 純邏輯：雲端合併、tombstone、指紋
+│  │  ├─ exams.ts                       # 會考題索引、圖片對照 lookup、note 隱藏規則
+│  │  ├─ examImageMap.ts                # 自動產生：image key → { w, h, require(asset), crop? }（180 個 require：120 圖集 + 60 張 103 頁面）
+│  │  ├─ friends.ts                     # 純邏輯：好友代碼格式／驗證、名片驗證與主題調色盤、提醒驗證、API 回應正規化
+│  │  ├─ core.test.ts / plan.test.ts / sync.test.ts / exams.test.ts / examQuiz.test.ts / customQuestions.test.ts / aiQuestions.test.ts / sharedBanks.test.ts / friends.test.ts   # bun test（140 項，sharedBanks.test.ts 與 friends.test.ts 以 Firebase JWT/JWKS mock 測試登入驗證與 API handler；friends.test.ts 另含背景通知去重選取／上限；exams.test.ts 含選項圖說／題組提示／頁尾與人工覆寫測試；examQuiz.test.ts 含全部題數原卷順序與再測一次測試）
+│  │  └─ theme.ts                       # 色彩、字型、陰影
+│  ├─ store/store.tsx                   # 狀態 + AsyncStorage（capreview.state.v1 / capreview.sync.meta.v1）+ 自動同步
+│  ├─ store/ui.tsx                      # UI 偏好（capreview.ui.v1：深色模式、答題音效）+ useTheme / useThemedStyles；AI 端點／金鑰另存本機 capreview.ai.v1（不同步）
+│  └─ data/
+│     ├─ curriculum.json                # 章節題庫 canonical 資料（9 科／222 章／888 題；含 1,185 則深入解析、327 張觀念對照表）
+│     └─ exams.json                     # 由 tools/compile_exam_data.py 產生（2923 題，含 images/passageImages/optionsFromImage）
+└─ dist-web/                            # 最近一次 expo export --platform web 的產物
+```
+
+### 原生版架構與行為對照
+
+- **路由**：`/home`、`/subjects`、`/plan`（讀書計畫）、`/mybank`（我的題庫：手動＋AI 出題／上傳分享）、`/shared`（共享題庫廣場：瀏覽／匯入）、`/admin`（共享題庫管理後台）、`/friends`（好友與名片：好友代碼加好友、點好友代碼複製、自訂名片、讀書提醒）、`/volume/:vol`、`/subject/:id`、`/chapter/:id`、`/quiz`、`/quiz/run`（可帶 `?from=quiz`、`?from=exam`、`?from=plan` 或 `?from=bank`）、`/result/:id`、`/exams`、`/exams/quiz`、`/exams/paper/:year/:subject`、`/exams/q/:id`、`/wrongbook`、`/bookmarks`、`/search`、`/me`、`/about`、`/sync`。root Stack 關閉預設標頭，每個畫面自帶 shell（TopBar + ScrollView + TabBar），tabbar 在版面流內、不覆蓋內容。桌面小工具以 `capreview:///plan` 深層連結直接開啟 `/plan`；`/bank/*` 是雲端題庫靜態路徑（不是 App 路由），`_redirects` 只列出 `/mybank` 等 SPA 路由。
+- **Tab 與返回**：底部 5 個 tab（首頁／複習／測驗／歷屆／我的）切換時先 `router.canDismiss() → dismissAll()` 再 `replace` 到該 tab 的根路由，等效原版的 `switchTab()` 重設堆疊；再點同一個 tab 也會回到根路由。`/plan` 在底部列高亮「首頁」；`/mybank` 與 `/shared` 高亮「測驗」，可從測驗設定頁或「我的 → 我的題庫與 AI 出題」進入；共享廣場匯入完成後 `router.push('/mybank')`；`/friends` 在底部列高亮「我的」（從「我的 → 好友與名片」進入）；`/admin` 不顯示底部 tab bar，管理員登入後可返回或登出。TopBar 返回鈕：`router.canGoBack() ? router.back() : router.replace('/home')`。「課綱說明」與首頁一樣採大標題版面、不顯示 TopBar，以 tabbar 或系統返回離開。
+- **測驗流程**：章節／科目／冊別／錯題本／再測一次的「開始」直接 `push('/quiz/run')`；從 `/quiz` 設定頁開始則帶 `from=quiz`；從 `/exams/quiz` 刷歷屆試題開始則帶 `from=exam`（返回鍵回到 `/exams/quiz`）；從首頁「今日讀書計畫」或 `/plan` 的播放鈕開始該科練習則帶 `from=plan`；從「我的題庫」開始自訂練習帶 `from=bank`（返回鍵回到 `/mybank` 或上一頁）。作答頁的 TopBar 返回鈕與 Android 硬體返回鍵（`BackHandler`）依 `from` 回到對應設定頁／計畫頁／題庫頁，其餘 `router.replace('/quiz')`。交卷或最後一題完成後以 `router.replace('/result/:id')` 進入結果頁；再測一次以 `push('/quiz/run')` 保留原結果頁在堆疊中；自訂題庫的 `retrySpec.kind === 'custom'` 會重建同一批題目（已刪除的題目自動略過，全部刪除則不可重測）。切換下一題時 ScrollView 回到頂端。
+- **作答與記錄**：練習模式選答後立即記錄、鎖定其他選項、顯示「答對了！／答錯了，正確答案是 X。」與解析；模擬模式選答只標示已選、不顯示對錯與解析，最後一題按「交卷並看結果」才批次記錄，未作答的題目列入結果頁錯題檢視但不寫入錯題本。完整規則（錯題本最後一次作答為錯才保留、答對自動清除並 `daily.fixed += 1`、連續天數、每日任務等）全部集中在 `src/lib/core.ts`，方便 `bun test` 直接測試。作答在練習模式會依對錯播放 `correct.wav`／`wrong.wav`，模擬模式選答播放 `tap.wav`（可在「我的 → 外觀與音效」關閉）。歷屆會考題透過 `bankQuestion()` 共用同一測驗引擎、錯題本、qstats 與歷史紀錄（id 如 `115-natural-37`）；`examQuiz.ts` 的 `buildExamQuizParams()`／`buildChapterQuizParams()` 建立 `retrySpec`，讓「再測一次」重現相同範圍。
+- **狀態儲存**：`src/store/store.tsx` 以 ref 保存最新 state、同步 React state，每次變更非同步寫入 AsyncStorage 的 `capreview.state.v1`（沿用舊版 JSON 結構，舊資料與缺欄位由 `mergeLoadedState` 巢狀合併，補上 `plan` 與 `customQuestions`：自訂題目以 id 合併、`updatedAt` 新者勝、軟刪除向其他裝置傳播，重設學習資料會一併清除）；`src/store/ui.tsx` 另存裝置本機的 UI 偏好 `capreview.ui.v1`（`{ theme: 'light' | 'dark', sound: boolean }`），AI 端點／模型／API 金鑰存 `capreview.ai.v1`，兩者皆不同步、重設學習資料不會清除；載入完成前只顯示載入畫面，不掛載 Stack。
+- **雲端題庫載入流程**：`RootLayout` 在掛載 Store／Router 前呼叫 `loadCloudBank()`：原生第一次啟動下載 manifest→`curriculum.<hash>.json`→`exams.<hash>.json` 並寫入 `capreview-bank/`，之後啟動直接讀本機快取（離線可用）並在背景比對 manifest 版本、下載新內容供下次啟動使用；Web 版在記憶體快取，靠瀏覽器 HTTP 快取與 CDN。成功後呼叫 `hydrateCurriculum()` 重建章節／題庫索引、`hydrateExamBank()` 重建 `examQuestions`／`examPapers`／`examByChapter` 等 live bindings、`hydrateExamBankForCore()` 重建 `bankQuestion` 的歷屆對照；`examImageMap.ts` 只保留 1748 個圖片 key 的維度、相對檔名與圖集裁切，`ExamImage.tsx` 以 `bankImageUrl(asset.file)` 從 `/bank/img/...` 載入。首次載入失敗（無網路且無快取）會顯示「題庫載入失敗」與重試按鈕；`test-preload.ts` 在 bun 測試載入同一份 JSON 以維持 109 項測試的同步介面。
+- **共享題庫 API 與權限（1.4.0 更新）**：公開 API 以 KV 列表（只讀 metadata、排除 `status === 'hidden'`；KV eventually consistent，剛上傳／刪除後列表可能數秒至一分鐘同步）產生共享廣場；若 GET 列表帶 `Authorization: Bearer <Firebase ID token>` 會驗證後為自己的題庫加上 `mine: true`，無 token 或 token 無效（401）不回傳私有欄位。上傳（POST）必須通過 `verifyFirebaseToken()`，之後把 `ownerUid`／`ownerEmail`／`ownerName` 存入 KV（不回傳公開 API）；PUT／DELETE 先驗證 token、再檢查 `pack.ownerUid === uid`，不同帳號回 403；舊匿名資料（無 ownerUid）只能由管理後台處理。App 的「上傳我的題庫」在未登入時只顯示 Google 登入提示；登入後 `shareSelectedIds` 控制要分享的題目（預設全選，可全選／全部取消／逐題切換），`runShare()` 以目前選取的題目組成 draft，透過 `getIdToken()` 取得最新 ID token 呼叫 API；成功後不用本機擁有權憑證，任何裝置登入同一 Google 帳號即可在共享廣場看到「我分享的」並更新／刪除（`mine` 由伺服器依 token uid 計算）。管理後台 `/admin` 以 `X-Admin-Key` 呼叫 `/api/admin/shared-banks`：列表／詳情可讀 admin metadata 與完整題目，PATCH 切換 `status`（`metadataFor()` 同步更新 KV metadata，公開 API 立即隱藏／恢復），DELETE 永久刪除。`ownerEmail` 僅管理後台可見；`ADMIN_KEY` 為 Pages secret，若未設定管理 API 回 503。
+- **讀書計畫與桌面小工具**：`core.ts` 的 `PlanTask`／`StudyPlan` 以本地日期 `YYYY-MM-DD` 為 key，每天每科最多一筆 `{ subjectId, chapters: 0–10, questions: 0–100 }`；`savePlanTaskIn`／`removePlanTaskIn`／`clearStudyPlanIn` 會單調遞增 `plan.updatedAt`，`normalizeStudyPlan` 過濾壞資料、未知科目、重複科目與全零任務；`planProgressFor` 以當日 `daily.read`／`daily.answered`（過去日期用 `days[dateKey]`、未來為 0）計算完成率。雲端 `sync.ts` 將 `plan` 納入同步，以 `plan.updatedAt` 最後寫入者勝（平手依 `updatedAt` 偏好遠端或本機）並在重設時清除。`_layout.tsx` 的 `RootNavigator` 在 state 變動（200ms debounce）與 App 回到前景時呼叫 `syncStudyPlanWidget(state)`：`buildStudyWidgetSnapshot` 產生含 `examDateMs`、今日與所有未來計畫日、今日進度的 JSON，透過本地 Expo 模組 `StudyPlanWidget.syncSnapshot` 寫入 Android SharedPreferences 並更新所有小工具；Web／iOS 自動 no-op。
+- **外觀**：明亮主題為暖米白 `#F7F4EE`、深墨綠 `#164E4A`、橘 `#F26B3A`、金黃 `#F2C14E`；深色主題為深墨綠夜色 `#0E1918`、卡片 `#162523`、亮青綠 `#339688` 與金色點綴。所有畫面透過 `theme.ts` 的 `lightColors`／`darkColors`、`useTheme()`、`useThemedStyles()` 動態套用，切換即時生效；Web 版桌面以 `#E7E1D4`（深色 `#070D0D`）作外圍背景、置中 480px 畫框（`boxShadow: 0 0 70px rgba(22, 78, 74, 0.13)`）。
+- **Web 與原生**：重設確認皆為底部 sheet（以透明 `Modal` 實作，可按系統返回鍵或「先不要」關閉）；Web 建置的深層連結需要 SPA fallback（見上）；桌面寬螢幕置中 480px 手機畫框，深色模式外圍背景同步改為 `#070D0D`。
+- **依賴精簡**：`package.json` 只保留實際使用與 Expo Router 必要的套件，已移除 `create-expo-app` 預設模板的 `@expo/ui`、`expo-symbols`、`expo-glass-effect`、`expo-image`、`expo-device`、`expo-web-browser`，以及本專案未使用的 `react-native-reanimated`、`react-native-worklets`、`react-native-gesture-handler`（Expo Router 的預設 native stack 不需要它們）；套件管理只用 npm，僅保留 `package-lock.json`（已移除 `bun.lock`；`expo-doctor` 19/20，唯一未過為 `expo-audio` 的 `expo-asset` peer dependency 警告，該套件已由 `expo` 間接提供，不影響建置與執行）。
+
+### 驗證結果（Expo 版）
+
+```powershell
+cd mobile
+bun test                                         # 140 pass / 0 fail、249,293 expect() calls（9 個測試檔；friends.test.ts 以 Web Crypto 產生 RS256 JWT／mock JWKS 測試 Firebase 登入驗證、名片／好友邀請／讀書提醒與限制 handler，以及背景通知選取／去重；sharedBanks.test.ts 測共享題庫與 admin API；exams.test.ts 23 萬餘次斷言涵蓋 2923 題與選項清理、examQuiz.test.ts 含全部題數原卷順序）
+npx tsc --noEmit                                 # 0 errors
+npx expo-doctor                                  # 19/20（唯一未過：expo-audio 的 peer dependency expo-asset 警告；套件已由 expo 間接提供，不影響建置與執行）
+npm run export:web                               # expo export + fix_pages_assets + attach_cloud_bank（dist-web/bank）
+npx expo export --platform android --platform ios      # 產生 Hermes bundle，驗證原生打包（非 APK）
+
+# 在 repo 根目錄執行：Playwright E2E（Chromium 480×940、SPA fallback、自動計算當天會考倒數）
+python tools/validate_expo.py --shots docs/screenshots-expo
+```
+
+- **Playwright E2E（`tools/validate_expo.py`）**：以 Chromium 480×940 手機視窗載入 `dist-web/`（自訂靜態伺服器對深層路徑 fallback 到 `index.html`），**未加 `--shots` 時 533 項、加 `--shots`（`docs/screenshots-expo`）時 534 項全數通過、console 錯誤 0 則**（AI 測試故意觸發的 mocked HTTP 401 已在記錄 console 前濾除）；截圖寫到 `--shots` 指定的資料夾（未指定時寫到暫存資料夾）。流程包含：首頁倒數「143 天／5 月 15 日（六）」、每日任務與 6 冊進度 → 複習 tab 領域篩選（只留生物／理化／地科）→ 科目頁 30 章 → 章節列表書籤收藏／章節頁 visit 記錄（`studied`、`daily.read`、`streak`）→ 下一章與 TopBar 返回 → tab 切換重設堆疊 → 重新整理後狀態保留；章節測驗練習模式故意答錯（「答錯了，正確答案是 X」、解析、錯題本、作答鎖定）→ 第 3、4 題答對 → 75% 結果頁（錯題檢視）→ 再測一次四題全對 → 100% 結果頁；模擬模式「九下 × 數學」5 題（選答不顯示解析、計時器跳動、進度條、交卷前錯題本與 `daily` 不變）→ 交卷 → 80% 結果頁；未完成測驗返回後的續答卡與續答完成；錯題本非空清單 → 錯題複習答對 → 自動清除 → 空狀態；搜尋提示、`絕對值` 建議、gold 底命中標記、多關鍵字 AND、無結果、清除、點結果進章節再返回保留查詢；我的學習三統計、今日任務詳情、最近測驗、課綱說明（9 科／222 章／888 題）；收藏頁移除至空狀態；重設底部 sheet 取消保留資料 → 確認清除 → toast 與首頁歸零；**歷屆試題**：總覽 2923 題與附圖說明、年度切換、115 國文卷「附圖」標籤（q1 無圖對照）、115-chinese-3 原卷圖顯示且 `<img>` 解碼成功 → 過時 note 隱藏 → 圖片選項提示與「正確答案：D」→ 點圖開 `exam-image-modal`（100% → 150% → 200% 寬度加倍 → 縮小 → 關閉）、115-natural-45 原卷選文＋原卷題目雙圖與選文圖 Modal、103-chinese-1 掃描頁面圖（第 2 頁）、章節頁會考列縮圖；英語填空底線 115-english-2 `Rita ______ her dogs`（無殘留 U+2006）、數學根號 115-math-3 `若 √504 的最簡根式為 a √b`、上標編譯 115-math-7 `4x² − 3x − 5`（頁面無 `<sup>`）與解析 `(4x² − 3x − 5)`（無 `4x^2`）、115-math-3 解析 `504 = 2³ × 3² × 7`（無 `2^3`）、104-math-6 選項 `−6x² + 4x`、自然下標 115-natural-19 `CH₄`／`CO₂`（頁面無 `<sub>`）；**刷歷屆試題與章節加入歷屆**：`/quiz` 設定頁與 `/exams` 分頁入口 → `/exams/quiz` 年度 × 科目 × 題數篩選（115 年・自然 50 題可抽 10 題）→ `/quiz/run?from=exam`（會考題・練習模式、原卷 A–D 順序、`retrySpec`）→ 答錯一題顯示解析並記入錯題本 → 其餘答對 → 9/10 結果頁與會考錯題卡（含原卷圖）→ 再測一次重建同範圍 10 題 → 再回 `/exams/quiz` 確認「題數」提示「選『全部』依原卷順序出題；其他題數隨機抽題」與 chip「全部（原卷順序）」，選 115 年・自然・全部（原卷順序）後摘要為「115 年會考・自然」「可抽 50 題・本次抽取 50 題」，開始後 session 50 題順序等於原卷 1～50 題（`retrySpec.count == 0`、選項皆原卷 A–D），頁面顯示 `1 / 50` 與「自然・第 1 題」（截圖 `exams-quiz-setup-all.png`）→ 錯題本顯示會考標籤與原卷連結；章節 `english-9-1-1` 勾選全部 2 題歷屆加入章節測驗（4＋2＝6 題）→ 混合作答（圖片選項會考題顯示原卷圖、提示與 A–D 字母卡）→ 6/6 結果與章節 `retrySpec`；**章節深入解析與觀念對照表**：`history-8-1-6` 顯示「深入解析 5 則」（條約體系、自強運動、戊戌變法、庚子後新政、改革到革命）與「觀念對照表 2 表」（清末三大改革對照表：自強運動／戊戌變法／庚子後新政；清末重要條約對照表），並抽樣檢查 9 科代表章節（國語文／英語文／數學／歷史／地理／公民與社會／生物／理化／地球科學）皆顯示深入解析與至少 1 張對照表，表格可左右滑動；**深色模式與答題音效**：我的「外觀與音效」切換深色 → `capreview.ui.v1` 儲存 `{theme:'dark',sound:true}`、頁框／卡片即時套用深色、首頁維持深色、重新整理後仍為深色 → 章節頁與作答頁深色截圖 → 作答時攔截 `HTMLAudioElement.play`：第 1 題答對立即播放 `correct.wav`，並出現 `correct-effect`／`correct-burst`（12 顆粒子）與「+1」徽章；下一題答錯播放 `wrong.wav` 且不顯示答對特效 → 關閉答題音效後再次答錯不播放音訊 → 切回淺色即時生效（特效截圖 `dark-quiz-celebrate.png`）；**自訂讀書計畫與桌面小工具預覽**：首頁空狀態 CTA → `/plan`（月曆、會考倒數、小工具說明）→ 新增數學（3 章／25 題）→ 新增英文（0 章／10 題，只寫題）→ 編輯數學為 4 章 → 刪除英文（先取消再確認）→ 月曆選明天新增國文（1 章／10 題）→ 「接下來的安排」顯示兩天 → 首頁今日計畫卡顯示 `1 科・讀 4 章・寫 25 題` 與依實際 `daily.read`／`daily.answered` 計算的進度 → 按播放鈕啟動 `數學・今日計畫 25 題` 練習（25 題皆 `math-*`、`/quiz/run`）→ 回 `/plan` 清除全部（確認文案說明不影響已複習章節）→ `plan.days` 為空、學習紀錄保留、小工具預覽與空狀態同步；`chapter/nope` 找不到頁；桌面 1440×900 外圍 `#E7E1D4`、480px 置中畫框與陰影；**雲端題庫與我的題庫（1.4.0）**：`exams/q/115-chinese-3` 的資源請求包含 `/bank/manifest.json`、`/bank/curriculum.<hash>.json`、`/bank/exams.<hash>.json` 與 `/bank/img/...`，且不再請求 `/assets/exams-atlas/`；`/quiz → go-mybank` 進入 `/mybank` 空狀態、tab 高亮測驗 → 手動出題驗證（空白題幹顯示「請輸入題目」）→ 填數學／主題／題幹／四選項／正解 C／解析並儲存 → 卡片顯示「C. 4　✓ 正確答案」與「開始練習（1 題）」→ 編輯題目與正解改 B，`createdAt` 保留、`updatedAt` 遞增 → AI 出題 sheet 選 DeepSeek preset 自動帶入 `https://api.deepseek.com/chat/completions`／`deepseek-chat`，mocked 端點第一次回 HTTP 401 顯示錯誤且不新增題目，第二次成功回 2 題（答案分別為字母 `B` 與數字 `2`），請求含 `Authorization: Bearer ...`、模型、科目、範圍與難度，儲存為 `source:'ai'`／`model:'deepseek-chat'` 且主題帶入「七年級 因數與倍數」，AI 設定存於本機 `capreview.ai.v1` 不在同步 state → 科目篩選（英文顯示空狀態）→ 開始練習 `?from=bank`（3 題，全部 `custom-*`）→ 第一題故意答錯進錯題本、其餘答對 → 結果頁 2/3、自訂 `retrySpec`、錯題卡顯示「我的題庫／自訂題目」且不因無章節而 crash → 再測一次重建 3 題 → 刪除手動題（先取消保留、再確認軟刪除，剩 2 題 AI 題）→ 我的頁 `menu-mybank` 顯示數量 2；**共享題庫（登入限制＋管理後台，1.4.0 更新）**：未登入在 `/mybank → 上傳我的題庫` 只看到「上傳題目前需要先登入」登入提示（無標題／題目輸入框、無送出按鈕、不建立任何本機憑證）→ 以 Playwright 攔截 `/api/shared-banks*` 與 `/api/admin/shared-banks*` 模擬 KV API：未登入公開廣場可載入兩份題庫（無「我分享的」與刪除鈕）、關鍵字搜尋、科目篩選、空搜尋狀態、匯入他人 2 題（`source:'shared'`／來源標題、標籤「共享・同學的英文題庫」、總數 4 題）、重複匯入不新增；`/admin` 不顯示 tab bar，錯誤管理員金鑰顯示 401 錯誤，正確金鑰登入後顯示統計（總分享 2／公開中 2／已隱藏 0／總題數 4／分享者 2）與帳號 email／UID、金鑰只存 `sessionStorage`；後台搜尋（名稱／作者／email）、查看完整題目與解析、隱藏題庫（統計更新、公開廣場不再顯示）、重新載入後由 `sessionStorage` 自動恢復登入、篩選已隱藏、恢復公開、刪除先取消再確認（永久移除、統計更新）、登出清除 session；登入後的上傳表單勾選題目與真實 Google 登入流程未以 Playwright 自動化（以 handler 單元測試與 live API 401/管理 API 實測涵蓋）。 **好友與名片（登入限制＋已登入 UI，1.4.0 更新）**：未登入從 `/me → menu-friends` 進入 `/friends` 只顯示「先登入 Google 帳號」登入提示（有「使用 Google 帳號登入」按鈕、無名片或好友內容，截圖 `friends-login-gate.png`）→ 另以獨立瀏覽器 context 在 IndexedDB 寫入 Firebase Auth 的持久化使用者（不需真實 Google 登入）並以 Playwright 攔截 `/api/friends*` 模擬後端，驗證已登入 UI：`/me` 的「好友與名片」徽章為未讀提醒 2＋好友邀請 1＝3、GET 帶 `Bearer fake-access` → 好友頁顯示自訂名片（好友代碼 ALIC-E234，列上有「點一下複製」與複製圖示）、好友阿博、邀請小美、等待大衛、提醒清單（2 則未讀、已讀標記）與 tab「我的」高亮 → 點擊好友代碼列後 `navigator.clipboard.readText()` 為 `ALIC-E234`、toast 顯示「已複製好友代碼 ALIC-E234」、列上變成「已複製！」（截圖 `friends-code-copied.png`） → 編輯名片先驗證空白暱稱（不呼叫 API）再送出名稱／狀態／頭像／主題（PUT 內容正確、名片即時更新）→ 好友代碼輸入自動格式化為 XXXX-XXXX、無效代碼本地錯誤、有效代碼送出（pending 加入等待列）、互相邀請自動成為好友（accepted）、未知代碼顯示後端錯誤 → 接受小美、取消大衛邀請 → 好友名片 sheet → 提醒阿博（預設訊息、快速訊息 chip、自訂內容皆驗證，POST 內容正確）→ 單筆標記已讀（2→1）→ 全部已讀（沒有未讀）→ 移除小法（先取消保留、再確認後 DELETE 並關閉 sheet）→ 回 `/me` 重新取得 overview、徽章清零；全程所有 API 呼叫都帶 Bearer token，只有刻意測試的 404 與偽 token Firestore 400／offline 警告被濾除，無其他 console／page error。真實 Google 登入 popup 與原生已登入好友 UI 未自動化，API 由 `friends.test.ts` handler 測試與 live 401 實測涵蓋。 Web 版好友頁的「背景通知」卡片顯示「Web 版不支援背景通知」與「僅 Android App」，無切換按鈕（`friends-notify-card`）。
+- **原生打包（JS bundle）**：`npx expo export --platform android --platform ios` 成功產生 Android 與 iOS 的 Hermes bytecode bundle（各約 3.6 MB），代表原生端的模組解析、匯入與 JS 打包沒有錯誤。
+- **Android release APK 建置**：以本機 Android SDK（platform `android-37`、build-tools `37.0.0`、NDK `27.1.12297006`、CMake `3.31.6`）與 OpenJDK 25 直接執行 `gradlew :app:assembleRelease`（`reactNativeArchitectures=armeabi-v7a,arm64-v8a,x86,x86_64`），**建置成功**。正式簽章版產物為 `dist/CAPReview-production.apk`（**98,191,529 bytes，約 93.6 MB**，SHA-256 `2863843D5E19B2328990D38AD2A6AACC03A11F38832CBED5091657C857DA31D5`，versionCode 8／versionName 1.5.1，1452 個 zip 項目；JS bundle 4,523,336 bytes，含 Google 登入上傳、好友與名片、好友代碼點擊複製（expo-clipboard）、讀書提醒、管理後台、刷歷屆「全部」原卷順序與 1.5.0 背景通知（自訂入口、expo-notifications／background-task），四種 ABI 各 27 個 `.so`，APK 內只剩 15 個 WebP（圖示等）與 3 個音效 WAV，**不再包含** 120 張圖集與 60 張 103 年掃描頁，較 1.3.0 的 133,760,190 bytes 減少 35,568,661 bytes／約 26.6%）。以維護者私人 release 簽章金鑰簽署（金鑰與密碼不由本儲存庫提供）；`aapt2 dump badging`：package `tw.capreview.app`、versionCode 8、versionName 1.5.1、minSdk 24、targetSdk 36、compileSdk 37、launchable-activity `tw.capreview.app.MainActivity`。**注意**：若 `assets/` 或靜態匯入的圖片有增刪，增量建置前要先刪除 `android/app/build/generated/res/react/release`（或 `gradlew :app:clean`），否則 `createBundleReleaseJsAndAssets` 會保留已移除的舊資源；本次從 1.3.0 更新時就曾因舊圖集仍留在 `generated/res/react/release` 而只縮到 130.3 MB，清除後才得到 97.4 MB。先前的 debug 簽章版本保留於 `dist/CAPReview-expo-release.apk`（僅供舊機測試）。
+- **EAS 雲端建置（expo.dev）**：`npx eas-cli build -p android --profile production --non-interactive --wait` 在 EAS Build 上**建置成功**（build ID `6325f440-4d6b-4ddc-a6bd-3155fecaff92`，<https://expo.dev/accounts/ipig/projects/capreview/builds/6325f440-4d6b-4ddc-a6bd-3155fecaff92>），產物下載為 `dist/CAPReview-production-eas.apk`（**101,454,871 bytes，約 96.8 MB**，四種 ABI 各 26 個 `.so`，1420 個 zip 項目，versionCode 6／versionName 1.4.0，SHA-256 `7D085043CDB241944CDC405665475C768ACD9216DDB4C621F3F8D4D1FDE6E8C3`，artifact：<https://expo.dev/artifacts/eas/c4Em96U7Y67JqtLZpnwuO6XJogDzXhUpaPFu_YWZ5ns.apk>）。與本機 APK 同樣已移除 120 張圖集＋60 張 103 頁面（EAS 上傳的專案封存僅 2.1 MB，先前含圖集時約 33.9 MB），APK 內只剩 15 個 WebP、3 個 WAV、JS bundle 4,271,816 bytes；`aapt2 dump xmltree` 確認 manifest 仍含 `tw.capreview.widget.StudyPlanWidgetProvider`。EAS 使用 Expo 伺服器管理的 remote Android 簽章設定，與本機 release 簽章不同，兩者不可互相覆蓋安裝；使用哪一個版本散布，就在 Firebase 登錄對應的簽章指紋。此 EAS Build 為 1.4.0 基礎包（runtime `1.4.0`），最新 EAS Update 為 group `27905366-312a-4167-9e62-32441f2ba62d`／Android update `01a2adef-239f-7ccb-836a-5eaa86840aa4`（runtime `1.4.0`、31 Android assets、訊息 `Add friends, custom name cards and study nudges (1.4.0)`；好友／名片／讀書提醒、刷歷屆「全部」原卷順序、選項清理、登入限制、題目勾選與管理後台皆為 JS＋雲端題庫／Cloudflare 後端功能，透過 OTA 推送給已安裝 1.4.0 APK 的裝置，無需重新建置原生包）。 **1.5.0 EAS 雲端建置**（build ID `89b254a7-13e2-4070-9e40-2254c0d2960a`，<https://expo.dev/accounts/ipig/projects/capreview/builds/89b254a7-13e2-4070-9e40-2254c0d2960a>）已**建置完成**，產物下載為 `dist/CAPReview-production-eas.apk`（**102,177,821 bytes，約 97.4 MB**，四種 ABI 各 27 個 `.so`，1451 個 zip 項目，versionCode 7／versionName 1.5.0，SHA-256 `BA3FD342945A4709D8575198466D9FABBEC2721B48D4EA547C97DDA5E1EDAD34`，artifact：<https://expo.dev/artifacts/eas/rQ7GjtKSvEvmva8siVv9p-MKByGI1QQ87JaAC3Qoqtk.apk>；內嵌 JS bundle 4,512,348 bytes、15 個 WebP、3 個 WAV、manifest 含 `POST_NOTIFICATIONS` 與通知服務，使用 Expo remote 簽章，與本機 release APK 簽章不同不可互相覆蓋）。此 EAS 包為 runtime `1.5.0` 基礎包，首次啟動會透過 OTA 取得最新 runtime `1.5.0` EAS Update（group `c6c5d424-5cac-49b0-9bbc-84e18e1cc5ca`／Android update `01a2ae38-b65f-7fa2-9c61-2a4f0720c9cb`，含未登入頁背景通知狀態修正）；1.5.0 內嵌 bundle 已含自訂入口、背景工作與通知套件。先前 1.4.0 EAS 建置（`6325f440-…`、101,454,871 bytes）已被此版本取代。 **1.5.1 EAS 雲端建置**（expo-clipboard 好友代碼複製）已**建置完成**：build ID `d2315ac4-e0cf-4e27-bc9c-f06068588e75`（<https://expo.dev/accounts/ipig/projects/capreview/builds/d2315ac4-e0cf-4e27-bc9c-f06068588e75>），產物下載為 `dist/CAPReview-production-eas.apk`（**102,205,601 bytes，約 97.5 MB**，四種 ABI 各 27 個 `.so`，1452 個 zip 項目，versionCode 8／versionName 1.5.1，SHA-256 `0C9DC33D5C9AC479DF2E6170D3411E980E8A54D80ED4CCBCB30D4791EAC47F4E`，artifact：<https://expo.dev/artifacts/eas/5p3EBmEBaZFffFu5gkl4Cjus-Zkof4jerNsrwwsP240.apk>；內嵌 JS bundle 4,523,336 bytes、15 個 WebP、3 個 WAV、manifest 含 `POST_NOTIFICATIONS` 與通知服務、dex 含 `expo/modules/clipboard`，使用 Expo remote 簽章，與本機 release APK 簽章不同不可互相覆蓋）。此 EAS 包已是 runtime `1.5.1`，已包含 1.5.1 好友代碼複製與背景通知；最新 runtime `1.5.1` EAS Update 為 group `02934ad2-1735-41de-a77e-566fd5d81715`／Android update `01a2b05c-0da5-7ee5-bcb7-22226a3bac1c`（訊息 `Copy friend code with one tap (1.5.1)`）。先前 1.5.0 EAS 建置（`89b254a7-…`、102,177,821 bytes）與 1.4.0 EAS 建置（`6325f440-…`）已被此版本取代。
+- **讀書計畫與桌面小工具原生測試（1.3.0，Android 16、x86_64、1080×2400）**：以最新 `dist/CAPReview-production.apk` `adb install -r` 覆蓋 1.2.0（versionCode 4 → 5）後，以 `adb`／uiautomator 實測：首頁顯示「今日讀書計畫」卡片與「安排今日計畫」→ 進入 `/plan` 顯示月曆、會考倒數 141 天與小工具說明 → 新增「數學 2 章／20 題」、再新增「英文 1 章／10 題」→ 小工具快照同步成功（於 Pixel Launcher 長按 → 小工具 → CAPReview 拖到桌面，預設 `4 × 2` 可調大小）：實際顯示「12/25 週五／今日讀書計畫／2 科・讀 3 章・寫 30 題／距會考 141 天」、兩列科目與「已讀 3/3 章・已寫 0/30 題 →」；點一下小工具以 `capreview:///plan` 直接開讀書計畫頁；清除全部計畫後小工具即時變成「尚未安排，點一下開始規劃」與引導文字，無需重開 App。過程中修掉兩個只在真機出現的問題：`android.view.View` 不允許被 AppWidgetHostView inflate（改用 `ImageView` 作分隔線與色條）以及列數未先全部隱藏導致預覽佔位列殘留（每次更新先 `hideAllRows`）。release R8 建置後本地模組仍正常註冊與同步，logcat 無 `FATAL EXCEPTION`、無 `InflateException`；小工具截圖見 `docs/screenshots-expo/native-plan-widget.png`。
+- **雲端題庫／我的題庫原生測試（1.4.0，Android 16、x86_64、1080×2400）**：以 `dist/CAPReview-production.apk`（versionCode 6／1.4.0）`adb install -r` 覆蓋 1.3.0 後啟動：首次啟動成功從 `https://capreview.pages.dev/bank` 下載 manifest、兩份 JSON 與建立本機快取，首頁正常載入 222 章統計。開飛航模式（`cmd connectivity airplane-mode enable`）強制停止再開，首頁仍由 `capreview-bank/` 快取完整載入（不依賴網路）；關閉飛航後以深層連結 `capreview:///exams/q/115-chinese-3` 開啟題目，原卷題目圖片改由 `/bank/img/exams-atlas/...` 成功載入（截圖 `native-cloud-exam.png`）。`capreview:///mybank` 開啟「我的題庫」空狀態、標題與提示正常；手動出題 sheet 可開啟並顯示科目、主題、題幹、四選項與解析欄位；AI 出題 sheet 可開啟 preset 並在未填金鑰時按「請 AI 出 3 題」顯示「請填寫 API 金鑰」驗證錯誤（未使用真實金鑰呼叫外部 AI）。logcat 無 `FATAL EXCEPTION`、無 JS error。 最新選項清理部署後（雲端題庫 `4a10407e96f497f0`）再以同一 APK 實測：啟動後等待背景下載、強制停止再開，深層連結 `capreview:///exams/q/115-social-21` 的選項 D 已只顯示「《臺灣總督府公文類纂》」（uiautomator 無「圖(八)志：」「類纂：」字樣），背景更新與下次啟動生效流程正常。 最新「全部題數原卷順序」APK（`4F1FC889…`）安裝後以 `capreview:///exams/quiz` 實測：畫面「題數」提示為「選『全部』依原卷順序出題；其他題數隨機抽題」、chip 為「全部（原卷順序）」；依序點選 115、自然、全部（原卷順序）後摘要顯示「115 年會考・自然」「可抽 50 題・本次抽取 50 題」，按「開始刷題」進入作答頁顯示「115 年會考」「自然・第 1 題」「1 / 50」（截圖 `native-exam-all-order.png`），logcat 無 `FATAL EXCEPTION`。 最新好友功能 APK（`EEE14111…`、bundle 4,390,708 bytes）安裝後以 `capreview:///friends` 實測：未登入顯示「先登入 Google 帳號」登入提示與「使用 Google 帳號登入」按鈕，底部 tab「我的」高亮，無好友卡片或名單（截圖 `native-friends-login.png`）；logcat 無 `FATAL EXCEPTION`。 1.5.0 背景通知 APK（受測建置 `FDF40CA1…`；最終交付 `73B9216E…` 僅修正未登入頁的背景通知狀態載入，`versionCode 7`、bundle 4,512,332 bytes）安裝後於 Android 16 模擬器實測（`adb shell pm grant tw.capreview.app android.permission.POST_NOTIFICATIONS`）：`capreview:///friends` 未登入提示頁下方出現「背景通知」卡片（「未開啟」／「開啟背景通知」）→ 點「開啟背景通知」後狀態變「已開啟」、按鈕變「關閉背景通知」並出現「傳送測試通知」；`dumpsys jobscheduler` 可見 `androidx.work.systemjobscheduler@tw.capreview.app/androidx.work.impl.background.systemjob.SystemJobService` 週期工作已排入 → 點「傳送測試通知」後 `dumpsys notification` 顯示 `pkg=tw.capreview.app`、頻道 `friend-nudges`（好友讀書提醒、importance=4）、標題「📚 讀書提醒測試」與內容，通知欄截圖 `native-background-notify.png`；合併後 manifest 含 `POST_NOTIFICATIONS`、`RECEIVE_BOOT_COMPLETED`，logcat 無 `FATAL EXCEPTION`。實際好友提醒的背景輪詢（WorkManager 最短 15 分鐘）需要已登入 Google 帳號，模擬器未登入故以單元測試（去重／上限）與通知排程／測試通知實測涵蓋。 1.5.1 APK（`2863843D…`、versionCode 8、bundle 4,523,336 bytes）安裝後確認 `versionName=1.5.1`、dex 含 `expo/modules/clipboard`／`ExpoClipboard`；`capreview:///friends` 未登入頁正常啟動，背景通知卡片沿用已保存的「已開啟」狀態，logcat 無 `FATAL EXCEPTION`。原生已登入下的好友代碼點擊複製 UI 未自動化（Web E2E 已驗證實際剪貼簿內容；原生使用同一 `expo-clipboard` API）。
+- **共享題庫／管理後台原生測試（1.4.0 更新，Android 16、x86_64、1080×2400，live API）**：安裝重建後的 `dist/CAPReview-production.apk` 後，App 內「我的題庫 → 上傳我的題庫」在未登入時只顯示「上傳題目前需要先登入」與 Google 登入按鈕，沒有上傳表單，符合登入限制。以 `capreview:///admin` 開啟管理後台（底部 tab bar 隱藏），先顯示管理員金鑰登入頁；以 adb 輸入正式 `ADMIN_KEY` 後成功登入 live 後台，顯示五項統計（皆 0）與「目前沒有任何共享題庫」空狀態（live API 實測 `GET /api/admin/shared-banks` 回 200、錯誤金鑰 401、未帶 `ADMIN_KEY` 環境時 503；未登入／無效 token 的 `POST /api/shared-banks` 回 401「請先登入 Google 帳號」）。公開廣場瀏覽與匯入（不需登入）已在前一輪原生測試驗證，API 相容；登入後的實際上傳／勾選題目／更新／刪除 UI 因模擬器沒有可自動化的 Google 帳號未做點擊測試，改由 `sharedBanks.test.ts` 以 Web Crypto 產生 RS256 Firebase ID token（含錯誤簽章／aud／iss／exp／kid 與不同 uid 403）及 admin handler 完整測試，並以 live API 驗證未登入 401 與管理 API。logcat 無 `FATAL EXCEPTION`、無 JS error。
+- **原卷圖片版原生測試（1.2.0，Android 16、x86_64、1080×2400）**：以 `adb install -r` 安裝 `dist/CAPReview-production.apk` 後執行 `native_exams_smoke.py`，**70 / 70 項通過**、logcat 無 `FATAL EXCEPTION` 也無 `ReactNativeJS` error/warning（本輪新增 5 項深色模式／答題音效檢查：我的頁深色開關、切換後「目前使用深色主題」文案、首頁深色模式可正常渲染、答題音效開關、關閉後「已關閉答題提示音」文案；並新增 2 項章節深入解析／觀念對照表檢查：`history-8-1-6` 顯示深入解析與清末三大改革對照表、`math-7-1-1` 顯示深入解析與數線運算規則整理；作答流程實際使用 `expo-audio` 播放音效亦無 crash 或 JS error；原 1.1.1 的 61 項—刷歷屆試題設定頁、章節加入 2 題歷屆、按鈕「本章＋歷屆（6 題）」、混合測驗 1 / 6 等—全數保留通過）（同一流程在圖集版、英語填空底線／數學根號／解析上標版 APK 都重跑通過；截圖確認圖集裁切在原生 Android 的題目卡片、200% 放大 Modal、原卷選文卡、章節縮圖都正確顯示；章節頁連續捲動後 `dumpsys meminfo` 的 Native Heap 約 142 MB、PSS 約 259 MB，`resizeMethod="resize"` 讓縮圖只解碼成螢幕尺寸）。新增圖表／亂碼回歸檢查：`110-social-36` 題幹「影響」與選項 D「俾斯麥推動國家統一」皆乾淨（無舊版快取亂碼字或尾端黏著 `圖(十六)`）、`105-social-51` 選項無 DF 字型亂碼、`115-natural-37` 圖表卡（`原卷圖表`）正常顯示與可點開放大（見 `docs/screenshots-expo/native-exams-q-social-clean.png` 等最新原生截圖）；先前文字修正檢查：`115-english-2` 顯示 `Rita ______ her dogs` 且無不可見 U+2006、`115-math-3` 題幹顯示 `√504`／`a√b` 且解析顯示 `2³ × 3²`（無 `2^3`）、`115-math-7` 顯示 `4x²` 且無 `<sup>`、`104-math-6` 選項顯示 `−6x² + 4x`、`115-natural-19` 顯示 `CH₄`／`CO₂`（無 `<sub>`）、`112-math-9` 解析顯示 `2ᵃ × 3ᵇ`、`111-natural-11` 顯示 `Iᴬ`／`Iᴮ`（Android 實機字型皆正常顯示，見 `native-exams-q-english-blank.png`、`native-exams-q-math-radical.png`、`native-exams-q-natural-subscript.png`、`native-exams-q-math-letter-sup.png`、`native-exams-q-natural-sup.png`）。完整驗證流程：歷屆總覽顯示 2923 題與「附原卷圖表可點開放大」→ 115 國文試卷出現「附圖」標籤 → 第 1 題（無圖）不顯示「附原卷圖」→ 章節頁會考紀錄列顯示縮圖（`109 年國文第 44 題原卷圖`、`115 年國文第 3 題原卷圖`）→ 第 3 題（`optionsFromImage`）：顯示「附原卷圖」、原卷題目圖卡（`原卷題目`／`點圖放大`）、圖片選項提示與「正確答案：D」、無文字選項、不顯示過時缺圖 note → 點圖開啟全螢幕 Modal（標題「原卷題目」、`100%`、＋／－／✕ 按鈕、`150%` → `200%` → 縮小 → 關閉，見 `native-exams-image-modal.png`）→ 第 25 題：原卷選文圖卡＋原卷題目圖卡＋提示「正確答案：A」，兩張圖都能開 Modal → 103 年國文第 1 題：`103 年原卷頁面（第 2 頁）`掃描頁圖卡與文字選項。原生畫面存於 `docs/screenshots-expo/native-exams-*.png`。
+- **Android 模擬器原生測試（舊版 1.1.0，Android 16、x86_64、1080×2400）**：以 `adb install -r` 安裝正式簽章 APK 後，透過 `adb` 操作與螢幕擷取、`android.exe layout --flat --no-idle` 讀取原生元件樹。在 9 科、888 題的新資料集上驗證：科目列表只剩 9 科（健康與體育、藝術已移除）→ 國語文章節頁 → 「測驗本章（4 題）」→ 逐題作答（答對／答錯解析）→ 結果頁（2 / 4、正確率、答對題數、答錯或未答）→ logcat 無 `FATAL EXCEPTION`、無 JS error/warning。較早的完整 104 項原生煙霧測試（含硬體返回鍵、重設 sheet、AsyncStorage 重啟保留等）是在先前的資料集上執行。流程包含：冷啟動首頁（標題、會考倒數、每日任務、`已複習 0 / 318 章`、`連續學習 0 天`、各區塊）→ 複習 tab → 科目頁「國語文」→ 章節頁（摘要／重點整理／解題技巧／常見陷阱／關鍵字）→ 章節測驗練習模式（練習模式標籤、`1 / 2`、四個選項、選答後立即顯示「答對了！」／「答錯了，正確答案是 C。」與解析、下一題、第二題、看結果）→ 結果頁（正確率、答對題數、作答時間、答錯或未答）→ 強制停止再開（AsyncStorage 保留 `已複習 1 / 318 章` 與續答卡）→ 再次進入章節測驗後按**硬體返回鍵**回到 `/quiz` 設定頁並保留「上次測驗還沒完成・已作答 0 / 2 題」續答卡，點續答卡再按返回鍵回設定頁 → 我的頁「重設學習資料」：**硬體返回鍵關閉底部 sheet**、再開改按「先不要」關閉 sheet、再開按「確認重設」顯示「已重設學習資料」toast、回到首頁且進度歸零 → 測驗 tab、錯題本空狀態、回首頁；全程 logcat 無 `FATAL EXCEPTION`、無 `ReactNativeJS` error/warning。
+- **尚未驗證**：實體 arm64 手機（POCO X8 Pro Max）尚未在可安裝時操作；arm64-v8a 原生函式庫與全部 JS 已包含在 APK，但實機的觸控手感、系統列安全區域、硬體返回鍵與各廠牌桌面小工具仍建議以 `adb install -r dist/CAPReview-production.apk` 實測。iOS 尚未建置（需 macOS 與 Xcode），桌面小工具目前只提供 Android AppWidget；`bankStore.native.ts` 的 `expo-file-system` 快取在 iOS 上未經實測。AI 出題在 Android 只驗證到表單與驗證錯誤，成功解析路徑由 Playwright mocked 端點與 bun 單元測試涵蓋；尚未以真實供應商金鑰實測（各家 CORS、模型名稱與費率依供應商為準）。
+- Expo 版畫面截圖存於 [`docs/screenshots-expo/`](docs/screenshots-expo)：`native-*.png` 為 Android 16 模擬器實際畫面（首頁、複習、科目、章節、作答、解析、結果、測驗設定、重設 sheet、錯題本空狀態），`native-plan-widget.png` 為 Android 桌面小工具實際畫面（2 科、距會考 141 天與當日進度），`native-plan-home.png` 為 Android 首頁今日計畫卡（2 科、進度條與各科播放鈕），`native-plan-page.png` 為 Android 計畫頁下半部（接下來安排、小工具預覽與桌面設定步驟），`native-cloud-exam.png` 為 1.4.0 從雲端 `/bank/img` 載入原卷圖片的 Android 題目頁；`bank-empty.png`／`bank-manual-editor.png`／`bank-ai-sheet.png`／`bank-filled.png`／`bank-practice.png`／`bank-result.png` 為 1.4.0「我的題庫」手動出題、AI 出題與自訂練習結果的 Web 截圖，`shared-share-modal.png`（未登入登入提示）／`shared-plaza.png`／`shared-imported.png` 與 `admin-login.png`／`admin-dashboard.png`／`admin-detail.png` 為共享題庫與管理後台的 Web 截圖，`friends-login-gate.png`（未登入提示）／`friends-dashboard.png`（已登入名片、好友與提醒清單）／`friends-edit-card.png`／`friends-nudge.png` 與 `native-friends-login.png` 為好友與名片的 Web／Android 截圖，`native-background-notify.png` 為 1.5.0 Android 通知欄的「📚 讀書提醒測試」截圖，`friends-dashboard.png` 已更新為顯示好友代碼「點一下複製」提示、`friends-code-copied.png` 為點擊後顯示「已複製！」與 toast 的 1.5.1 截圖，`exams-*.png` 為原卷圖片與文字修正畫面，`native-home-dark.png`／`native-me-dark.png` 為 1.2.0 深色模式原生截圖，`native-chapter-history-tables.png`／`native-chapter-math-details.png` 為全章節深入解析與觀念對照表的原生截圖，`plan-empty.png`／`plan-editor.png`／`plan-filled.png`／`plan-home-card.png` 為 1.3.0 讀書計畫月曆、新增科目 sheet、已排計畫與小工具預覽、首頁今日計畫卡的 Web 截圖，`dark-*.png` 為 Web 深色模式截圖，其餘為 Web 匯出在 480px 寬、@2x 下的截圖（含桌面置中畫框 `desktop-home.png`）。
+
+---
+
+### 歷屆試題（115～103 年會考）
+
+| 原卷題目＋圖片選項 | 點圖放大（200%） | 原卷選文＋原卷題目 | 103 年掃描頁面 |
+| --- | --- | --- | --- |
+| ![原卷題目](docs/screenshots-expo/exams-q-image.png) | ![放大](docs/screenshots-expo/exams-q-image-zoom.png) | ![原卷選文](docs/screenshots-expo/exams-q-passage-image.png) | ![103 頁面](docs/screenshots-expo/exams-q-103-page.png) |
+
+| 歷屆總覽 | 試卷列表（附圖標籤） | 章節會考紀錄（縮圖） |
+| --- | --- | --- |
+| ![總覽](docs/screenshots-expo/exams-index.png) | ![試卷](docs/screenshots-expo/exams-paper.png) | ![章節紀錄](docs/screenshots-expo/exams-chapter-records.png) |
+
+| 英語填空底線（Web） | 數學根號＋解析上標（Web） | 英語填空底線（Android） | 數學根號＋解析上標（Android） |
+| --- | --- | --- | --- |
+| ![英語填空](docs/screenshots-expo/exams-q-english-blank.png) | ![數學根號](docs/screenshots-expo/exams-q-math-radical.png) | ![Android 英語填空](docs/screenshots-expo/native-exams-q-english-blank.png) | ![Android 數學根號](docs/screenshots-expo/native-exams-q-math-radical.png) |
+
+| 自然下標 CH₄／CO₂（Android） | 上標字母 2ᵃ × 3ᵇ（Android） | 上標字母 Iᴬ／Iᴮ（Android） |
+| --- | --- | --- |
+| ![Android 自然下標](docs/screenshots-expo/native-exams-q-natural-subscript.png) | ![Android 上標字母](docs/screenshots-expo/native-exams-q-math-letter-sup.png) | ![Android 血型上標](docs/screenshots-expo/native-exams-q-natural-sup.png) |
+
+- **分區**：底部第五個「歷屆」分頁。選年度（115→103）→ 選科目（國文／英語／數學／社會／自然）→ 題目列表 → 題目詳解（原卷選文圖、原卷題目／圖表、選項、正解、解析、對應章節）。附圖可點一下開全螢幕 Modal，以 ＋／－ 按鈕放大縮小（100%～400%）並拖曳捲動。
+- **章節對照**：每個章節頁新增「歷屆會考出現紀錄」，列出對應年度的會考題、解析與原卷縮圖；點擊可開啟完整題目。
+- **規模**：13 個年度（115～103）共 65 份試卷、**2923 題**，涵蓋 217 / 222 章；每題都有年度、科目、章節、正解與解析。其中 **1898 題附原卷圖片**（166 題僅有選文圖）、**437 題的選項含圖片**（以原卷題目圖呈現並標示正確答案字母）；811 題原本文字擷取不完整的 `usable:false` 題目全部有原卷圖。
+- **圖片**：題目詳解頁有圖時顯示「附原卷圖」標籤、原卷選文與題目圖片卡，並隱藏已過時的缺圖 note；圖片選項題以「本題選項為圖片，請對照上方原卷題目作答。」＋正解字母（`exam-answer`）取代文字選項；103 年直接顯示掃描原卷頁面（`103-{subject}-pNN`）。試卷列表有圖的題目顯示「附圖」標籤，無圖且不可用才顯示「需看原卷」。
+- **資料與圖片流程**：官方試題 PDF（cap.rcpet.edu.tw）→ 文字解析＋原卷圖片裁切 → 逐題分類到課綱章節。
+  - `tools/fetch_cap_exams.py`：下載各年度試題與答案。
+  - `tools/extract_cap_text.py`：擷取文字（保留上標、去除頁碼頁尾、依版面座標排序）；英語試題本依向量底線將填空空白還原為 `______`（104～115 共 186 題，排除中文／社會／自然科的排版底線），數學依填色根號字形＋上方橫線還原 `√`（104～115 共 100 個，被開方數非單一數字或變數時加括號，例如 `√504`、`√((−5)<sup>6</sup>)`、`√(b<sup>2</sup> − 4 a c)`）。
+  - `tools/build_cap_exams.py`：解析題幹、選項、答案與題組選文 → `cap_exams/raw/`。
+  - 分類與解析 → `cap_exams/classified/`（規則見 `cap_exams/CLASSIFY_TASK.md`）。
+  - `tools/extract_exam_images.py`：以 PyMuPDF 逐頁定位題號與圖形，記憶體移除 104～106 年粉紅浮水印，裁切原卷題目（`-full`）、圖表（`-fig`）與題組選文（`passageImages`）→ `cap_exams/source/exams/`（抽取來源，不直接打包）；判定圖片選項（空／重複／超長選項或不可用且缺選項）並標記 `optionsFromImage`；103 年使用去浮水印整頁掃描 PNG。輸出 **1748 檔／32.3 MB**（188 選文、1051 全題、449 圖表、60 張 103 頁面），清單寫入 `cap_exams/images.json`。
+  - `tools/pack_exam_atlases.py`：把 1688 張逐題圖片排進 120 張圖集（每張 2048×≤2048、2px 白邊、灰階 WebP，共 29.2 MB）→ `mobile/assets/exams-atlas/atlas-NNN.webp` 與 `cap_exams/atlases.json`（每張圖的 `atlas`／`x`／`y`）；103 年 60 張掃描頁不進圖集，從 `cap_exams/source/exams/` 複製到 `mobile/assets/exams/`，並清空該目錄其他檔案（抽取來源不在 `mobile/assets/` 下，避免 1688 張原圖被 Metro 一起打包）。會檢查圖集內圖片不重疊、尺寸與 `images.json` 一致、`mobile/assets/exams/` 只有 `103-*.png`。
+  - `tools/compile_exam_data.py`：合併 raw／classified／`images.json`／`atlases.json`，不再略過空或重複選項題（正解無效時 `answer=-1`），並把 raw 的 `<sup>`／`<sub>` 標記與解析的 `^` 次方都轉成可讀文字（`x<sup>2</sup>`→`x²`、`Fe<sup>3+</sup>`→`Fe³⁺`、`10<sup>-2</sup>`→`10⁻²`、`H<sub>2</sub>O`→`H₂O`、`4<sup>th</sup>`→`4th`；解析 `2^3 × 3^2`→`2³ × 3²`、`10^-5`→`10⁻⁵`、`(1.025)^7`→`(1.025)⁷`、`7^(10+2−4)`→`7⁽¹⁰⁺²⁻⁴⁾`、`SO4^2-`→`SO4²⁻`、`2^a × 3^b`→`2ᵃ × 3ᵇ`、`4^k`→`4ᵏ`、`I^A`→`Iᴬ`；下標字母／中文用 `_`，如 `a_n`、`L_甲`；`exams.json` 不留 `<sup>`／`<sub>` 標籤或 `^`），輸出 `mobile/src/data/exams.json` 與 `mobile/src/lib/examImageMap.ts`（1748 個 key → 180 個 `require()`：圖集圖片附 `crop`、103 頁面獨立）。
+  - **亂碼、圖說與選項備註清理修正**：`extract_cap_text.py` 略過 ToUnicode 損壞的 DF ET／MicrosoftJhengHei／Wingdings 等字型，`compile_exam_data.py` 的 `display_text()` 再移除控制／私用區／emoji 字元與被併入題幹或選項尾端的 `圖(...)`／`表(...)` 圖說（例如 105-social-51、110-social-36 已完全乾淨）。`display_option_text()` 進一步清掉選項尾端誤接的圖表註解與名詞解釋（例如 115-social-21 選項 D 只留「《臺灣總督府公文類纂》」，不再附帶「圖(八)志：…類纂：…」；另有 114-social-28、107-social-53 等）、下一大題／題組的閱讀提示與前言（`請閱讀下列…`、`請閱讀並回答…`、`以下…改寫自…`、英文 `第二部分：題組…`，即使沒有空白間隔也切掉，例如 112-chinese-26、115-english-19/43、114-english-19；前一輪已處理 115-chinese-23、114-natural-16、113-math-23 等 16 題文字選項），以及試卷頁尾（`試題結束` 與頁碼 `14 試題結束`，涵蓋選項與 groupText／stem；例如 115-chinese-42、114-english-43、109-natural-54 的純頁尾選項會清成空字串）。少數 PDF 欄位抽取把圖形標號（A/B/C/D、P/E/Q）或表格數字黏在選項後、無法用通用規則安全切割者，以 `OPTION_OVERRIDES` 人工核對原卷答案與解析後覆寫 12 題（例如 110-math-4、110-math-25、105-math-22、105-math-25、105-math-1、109-natural-15、110-social-40、106-social-49、104-social-12、110-social-48、114-social-15、107-social-53）。`extract_exam_images.py` 以圖說引用與 `body_corpus` 排除 L 形圖形外框內的題幹／選項文字（110-natural-22、113-natural-9、106-natural-7、114-social-40 等），保留軸刻度（107-natural-9 的 0.5）、圖例與圖說，並修正 `QNUM_RE` 讓小數刻度不被誤判為題號；僅有圖片選文的題組（如 108-chinese-43/44、112-chinese-25/26、113-english-26/27）保留 `passageImages` 並正確歸到題組。`extract_exam_images.py` 以圖說引用與 `body_corpus` 排除 L 形圖形外框內的題幹／選項文字（110-natural-22、113-natural-9、106-natural-7、114-social-40 等），保留軸刻度（107-natural-9 的 0.5）、圖例與圖說，並修正 `QNUM_RE` 讓小數刻度不被誤判為題號；僅有圖片選文的題組（如 108-chinese-43/44、112-chinese-25/26、113-english-26/27）保留 `passageImages` 並正確歸到題組。最新 1.5.1 部署 `https://f781f21a.capreview.pages.dev`（主站 `https://capreview.pages.dev`）。
+- **限制**：英語聽力（需音檔）、數學非選擇題與寫作測驗未收錄；103 年官方檔案為掃描檔，以頁面圖視覺轉錄，少數冷僻字可能有誤。無圖題目若文字擷取不完整才顯示 note；有原卷圖時不再顯示缺圖說明。選項的圖表註解、閱讀提示與「試題結束」頁尾已清理，並人工覆寫 12 題；但 PDF 欄位抽取仍可能把少數題目的圖表刻度／表格數字黏進選項或題幹（例如部分社會／自然題的圖表數據），如發現可再個別回報。
+- **驗證**：`tools/validate_exam_batch.py` 檢查分類檔；`mobile/src/lib/exams.test.ts` 檢查 2923 題／65 份試卷、所有圖片 key 都在 `EXAM_IMAGE_MAP` 且檔名規則正確、`optionsFromImage` 必有圖、103 年 232 題皆有頁面圖、note 隱藏規則與章節覆蓋 217 章；`exams.test.ts` 另檢查選項清理（115-social-21 選項 D 僅「《臺灣總督府公文類纂》」、16 題文字選項、頁尾「試題結束」不出現在任何選項、所有文字選項不再含閱讀提示或空白分隔圖說、12 題人工覆寫值），以及英語填空底線（186 題 `______`、115-english-2 等）、數學根號（104～115 共 25 題含 `√`、115-math-3／112-math-4／114-math-8／104-math-8、103-math-1）、上／下標與解析次方編譯（`115-math-7` 的 `4x²`、`104-math-6` 的 `(3x − 2)²`、`104-math-10` 的 `O₁`、`115-natural-19` 的 `CH₄`／`CO₂`、`115-natural-30` 的 `S_甲`、解析 `115-math-3` 的 `504 = 2³ × 3² × 7`、`115-math-7` 的 `(4x² − 3x − 5)`、`115-math-8` 的 `10⁵`、`115-math-17` 的 `(1.025)⁷`、`115-math-18` 的 `√(13² − 12²)`、`112-math-9` 的 `2ᵃ × 3ᵇ`、`103-math-2` 的 `2⁵ × 7⁶ × 11⁴`、`111-math-24` 的 `4ᵏ`、`111-natural-11` 的 `Iᴬ`、`106-natural-29` 的 `SO4²⁻`）以及全部 2923 題文字不含 `<sup>`／`<sub>` 或 `^`；`tools/validate_expo.py` 的「Exams」段落以 Playwright 檢查圖片顯示與解碼、圖片選項提示、原卷選文、Modal 縮放、章節縮圖、英語填空底線、數學根號與上／下標顯示。
+
+
+## 資料來源、編寫方式與限制
+
+- 章節骨幹依《十二年國民基本教育課程綱要》總綱與各領域綱要的學習內容條目，並參考公開的版本對照資料與康軒、翰林、南一常見單元架構統整；**未重製任何教科書內文、題庫或圖表**。
+- 每章摘要、重點、技巧、陷阱、關鍵字、題目與解析皆為本專案重新編寫的複習整理與練習題，非會考官方試題，也不保證涵蓋所有命題。實際選文、實驗、教學順序與升學制度請以各校版本、當年各就學區簡章為準。
+- 每章 4 題，以「每章數個觀念檢查」為設計目標；需要大量刷題時可搭配自訂範圍測驗反覆抽題（每次選項順序也會重新打亂）。
+- 部分科目（如生物、理化、地科）依課綱規畫只出現在特定冊別，因此部分冊別的科數較少或完全沒有該科（例如七上、七下沒有理化與地科，八上、八下沒有生物與地科）。
+- 提供明亮與深色兩種主題（「我的 → 外觀與音效」即時切換，預設明亮）；使用系統內建襯線／無襯線字型；未實作朗讀或手寫筆記。
+- 共享題庫廣場需要網路連線（Cloudflare Pages Functions + KV）；**上傳／更新／刪除需登入 Google 帳號**，瀏覽與匯入仍公開。管理後台使用單一靜態 `ADMIN_KEY`（存於 Cloudflare Pages secret，登入後只放 sessionStorage／記憶體），沒有多管理員帳號、角色權限或操作稽核紀錄；金鑰外洩時請立即用 `wrangler pages secret put ADMIN_KEY` 更換。上傳的題庫只做長度／格式／大小與 Firebase 身分驗證，沒有自動內容審核；管理員需自行隱藏或刪除不適當內容。KV 列表為 eventually consistent，剛上傳、隱藏或刪除後列表可能數秒至一分鐘才更新；原上傳者的 `ownerEmail`／`ownerUid` 會存在 KV 並僅供管理後台檢視（公開 API 不輸出）；管理後台目前沒有檢舉佇列或復原垃圾桶，刪除為永久。
+- **好友與名片／背景通知限制**：好友、名片與讀書提醒都需要 Google 登入；**1.5.0 背景通知是本機系統通知＋定期背景輪詢**（`expo-background-task`／Android WorkManager，最短間隔 15 分鐘，Doze／省電模式可能延遲，不是即時推播；EAS 專案未設定 FCM 憑證，因此沒有遠端推播）。需在好友頁手動開啟並允許系統通知權限（Web 版不支援背景通知，仍顯示頁面／徽章未讀）；好友上限 100 人、待確認邀請 30 則、每人保留最新 30 則提醒。只有好友能互相提醒，沒有封鎖／檢舉或管理後台好友審核；KV 為 eventually consistent，剛新增／移除好友或送出提醒後可能需要數秒至一分鐘同步。好友 API 不儲存或回傳 Email，但名片（暱稱、狀態、頭像、主題、好友代碼）會提供給好友與受邀對象；背景通知的已通知 ID 只存在裝置 AsyncStorage。已登入 Web UI 以「IndexedDB 寫入 Firebase 持久化使用者＋Playwright 攔截 `/api/friends*`」自動化驗證；原生已登入好友 UI、真實 Google 登入 popup 與實際背景輪詢送達尚未自動化（由 handler／通知去重單元測試、原生通知排程與測試通知、live 401 實測涵蓋）。好友代碼點一下即可複製到系統剪貼簿（Web 版需瀏覽器允許剪貼簿權限；原生由 `expo-clipboard` 寫入，複製成功提示 2 秒後恢復）。
+- 目前正式簽章 APK 為 `dist/CAPReview-production.apk`（本機簽章，1.5.1／versionCode 8，98,191,529 bytes，含最終 JS bundle 4,523,336 bytes、Google 登入上傳、好友與名片、好友代碼點擊複製、讀書提醒、背景通知、管理後台與刷歷屆「全部」原卷順序 UI）；`dist/CAPReview-expo-release.apk` 是早期 Expo debug 簽章建置（僅供舊機覆蓋測試）。`dist/CAPReview-production-eas.apk` 是 EAS 雲端 production 建置的 1.5.1／versionCode 8 四 ABI 通用包（102,205,601 bytes，SHA-256 `0C9DC33D5C9AC479DF2E6170D3411E980E8A54D80ED4CCBCB30D4791EAC47F4E`，Expo remote 簽章，build ID `d2315ac4-e0cf-4e27-bc9c-f06068588e75`，內嵌 bundle 4,523,336 bytes；latest runtime 1.5.1 EAS Update `02934ad2-1735-41de-a77e-566fd5d81715`（Android update `01a2b05c-0da5-7ee5-bcb7-22226a3bac1c`）提供後續 JS）。
+
+## 授權與致謝
+
+- 課綱內容依據教育部《十二年國民基本教育課程綱要》整理；「108 課綱」相關名稱屬其各自權利人。
+- 圖示、版面、程式碼與答題音效（程式合成的 WAV）為本專案原創。使用 Expo / React Native 生態套件（Expo Router、AsyncStorage、react-native-svg、@expo/vector-icons、expo-linear-gradient、expo-audio 等，依各自授權條款），未內嵌第三方字型檔。
+
+---
+
+版本 1.4.0・臺灣 108 課綱國中複習

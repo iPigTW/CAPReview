@@ -1,0 +1,293 @@
+{
+  "year": 106,
+  "subject": "english",
+  "questions": [
+    {
+      "no": 1,
+      "chapterId": "english-7-1-2",
+      "explain": "本題考位置介系詞：依答案，狗是坐在女士旁邊，用 next to the woman。on the bag（在袋子上）、inside the bag（袋子裡）、between the woman and the bag（在女士和袋子之間）也都是可能的位置說法，但必須看圖才能判斷，原卷圖片未收錄。",
+      "usable": false,
+      "note": "缺少原卷圖片，無法判斷狗的位置。"
+    },
+    {
+      "no": 2,
+      "chapterId": "english-9-2-1",
+      "explain": "前句說姊姊想買車，後句說她錢不夠，前後意思相反，要用表轉折的 but。because 帶出原因、if 表條件、or 表選擇，都無法表達「想買卻買不起」的對比。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 3,
+      "chapterId": "english-9-2-5",
+      "explain": "前句說 Jim 總是忘記我的生日，後句說他問過很多次卻仍然 can't ___ it，可見空格是「記住」，選 remember。answer（回答）、celebrate（慶祝）、understand（了解）都與「忘記」的線索不合。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 4,
+      "chapterId": "english-8-2-2",
+      "explain": "小女孩是「被」卡車撞到而嚴重受傷的人，主詞承受動作，要用被動式 was hit（hit 的三態同形）。led（帶領）、lost（失去）、paid（付錢）既不是被動用法，也無法呼應 was badly hurt。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 5,
+      "chapterId": "english-7-2-3",
+      "explain": "說話者現在急著離開，因為孩子「正在」學校等他，要用現在進行式 are waiting。were waiting 是過去進行式、wait 是現在簡單式、waited 是過去式，都無法表達此刻正在等。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 6,
+      "chapterId": "english-8-1-3",
+      "explain": "父親病重、醫生也束手無策，Amy 到廟裡為他祈禱，pray for him 最符合情境。care 要接 for 且偏重照顧，count（數數）與 look（看，需接 at）都不符。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 7,
+      "chapterId": "english-7-2-3",
+      "explain": "後句說不必擔心上學穿什麼衣服，可見學校要學生穿的是 uniforms（制服）。belts（皮帶）、caps（帽子）、gloves（手套）都只是配件，穿了還是得煩惱衣著。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 8,
+      "chapterId": "english-8-2-5",
+      "explain": "後面說兩人常吵架、在一起並不快樂，這正是沒人知道的「原因」，所以填 why。where 問地點、when 問時間、how 問方式，都無法由「常吵架」推得。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 9,
+      "chapterId": "english-9-2-5",
+      "explain": "空格代替前面複數的 the books，所以用 they，動詞用 look。it 指單數，one 只指其中一本，some 只指「一些」，都無法表達「任何一本都不會讀」的意思。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 10,
+      "chapterId": "english-8-2-2",
+      "explain": "空格要代替單數的主詞 Jenny's bag，並接上 filled with，所以是 it is，表示袋子「被裝滿」玩具車。they are 主詞不一致，there is／there are 是存在句，後面不能接這種補語。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 11,
+      "chapterId": "english-8-1-1",
+      "explain": "這句話是給旅人的建議：到一個新地方時要帶著地圖，祈使句用原形動詞 Take。Have taken 是完成式，Taking 與 To take 不能構成祈使句，句子會缺少主要動詞。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 12,
+      "chapterId": "english-8-1-5",
+      "explain": "in the last few days 表示從過去幾天持續到現在，要用現在完成式 has been。had been 是過去完成式、will be 是未來式、would be 表條件或過去的推移，都不符「最近幾天一直陰雨」的語意。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 13,
+      "chapterId": "english-8-2-4",
+      "explain": "主詞是 All the excuses，Nick made 是省略關係代名詞的關係子句，用來修飾 excuses，主要動詞要用複數的 say。saying、to say 不是限定動詞，which say 會讓整個句子變成沒有主要動詞。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 14,
+      "chapterId": "english-9-2-5",
+      "explain": "後文說她走過時你甚至不會察覺、還懷疑她的腳有沒有碰到地板，可見她走路非常輕，用 lightly。freely（自由地）、shyly（害羞地）、slowly（慢慢地）都無法帶出「輕到沒有聲音」的線索。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 15,
+      "chapterId": "english-9-2-5",
+      "explain": "句意是：以前人們認為上網寄信、看新聞是很 fresh（新奇、前所未有）的想法，如今卻成了生活的一部分。simple（簡單）、popular（流行）、good（好）都無法呼應「過去 vs. 現在」的對比。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 16,
+      "chapterId": "english-9-2-3",
+      "explain": "選文是圖書館的換書活動：帶一本不想要的書到鎮立圖書館，就能免費帶一本書回家，三月二日至十四日換書展卡、三月十六日至三十一日用卡換書，所以活動是為了讓人彼此交換書，選 C。A（賣二手書）不需付錢，B（教人選書）與 D（調查最受歡迎的書）都不是活動目的。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 17,
+      "chapterId": "english-9-2-3",
+      "explain": "選文說除了學校用書、漫畫書和字典以外各類書都收，而且書要完好、乾淨、沒有缺頁或字跡，所以 B 的英文短篇故事集最可能；A 是醫學字典（不收），C 有自己的筆記（有字跡），D 是數學課本（學校用書）。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 18,
+      "chapterId": "english-9-2-3",
+      "explain": "選文說三月十六日至三十一日可用書展卡換書，且週一休館，所以答案要落在這段期間又不是週一。A（三月 3 日）、B（三月 14 日）在換卡期間之前先排除，剩 C、D；依答案為 C（三月 23 日），但要知道 C、D 哪一天是週一，必須看月曆，月曆未收錄。",
+      "usable": false,
+      "note": "缺少題目中的月曆圖片，無法判斷哪一天是週一休館日。"
+    },
+    {
+      "no": 19,
+      "chapterId": "english-9-2-3",
+      "explain": "故事裡的男子在媽媽從遠處大喊後，匆忙消失在黑暗中，所以選 D。文中沒有警察抓到兇手（A），也沒有請陌生人吃晚餐（B），更沒有弟弟跑去求救（C）。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 20,
+      "chapterId": "english-9-2-3",
+      "explain": "男子發現袋裡的東西掉出來後，急忙收好並生氣地瞪著他們，可見他不願讓人看見袋裡的東西，選 D。他沒有攻擊作者（A），作者也沒有跟著他走進黑暗（B）；C 則與作者認定他就是警方要找的兇手相衝。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 21,
+      "chapterId": "english-9-2-3",
+      "explain": "horrendous 是「駭人的、可怕的」，選文也說作者嚇得動彈不得，所以經歷這種事的人會感到 scared。angry、sad、tired 都不是「駭人」最直接的情緒反應。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 22,
+      "chapterId": "english-9-2-3",
+      "explain": "Ruth 先送上球賽門票和餐廳訂位，Nate 覺得好得不尋常，才問 What's the catch?，意思是「有什麼條件？」；之後 Ruth 果然說出想請他照顧狗，所以 catch 指藏在好事背後的問題，選 C。A、B、D 都沒有「好處背後另有代價」的意思。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 23,
+      "chapterId": "english-9-2-3",
+      "explain": "Nate 最後說 I need to think about it，要考慮的就是 Ruth 拜託他的事：下週照顧 Charlie 這隻狗，選 A。與 Jessica 吃晚餐（B）、看球賽（C）都是 Ruth 給的好處，去倫敦（D）是 Ruth 自己的假期。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 24,
+      "chapterId": "english-9-2-3",
+      "explain": "Nate 昨天才打去 Leeds 訂位，對方說今年都客滿，所以 Ruth 說位置已訂到時，他非常驚訝，選 D。Ruth 是星期五出發而非星期六（A）；訂 London 飯店的困難（B）文中沒說；Ruth 說你是我的最後希望，可見她已問過別人，Nate 不是第一個（C）。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 25,
+      "chapterId": "english-9-2-3",
+      "explain": "文章先說醫生常連續工作三十四小時以上、一週上百小時，再比喻長時間工作像酒醉開車，最後邀請大家五月二日到醫院廣場一起上街爭取法律保障，所以目的是要人替醫生站出來發聲，選 B。A（看診規定）、C（如何找好醫生）、D（醫生分享救人經驗）都不是主旨。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 26,
+      "chapterId": "english-9-2-3",
+      "explain": "This problem 指前文不斷提到的醫生超長工時：一週 104 小時、甚至 150 小時，還有人連續 34 小時不睡，所以選 A。與護士的糾紛（B）、一天看不夠多病人（C）、薪水不夠（D）文中都沒提。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 27,
+      "chapterId": "english-9-2-3",
+      "explain": "選文說農夫種的蔬果有兩到四成外觀不美，被超市拒收而直接丟進垃圾桶，Wonky Markt 想改變這件事，所以它在意的是「長相不好看的蔬果被丟掉」，選 C。A 與文章相反（超市不賣），B 與 D 文中也都沒說。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 28,
+      "chapterId": "english-9-2-3",
+      "explain": "每箱 250 元、每箱手續費 50 元，超過 1,000 元才免手續費；買三箱是 750 元，加 150 元手續費共 900 元，所以選 B。A 的 20-40% 是外觀不佳的蔬果比例，不是回購折扣；C 是一箱可挑六種蔬果，不是挑大小形狀；D 要寄煮好的料理照片才能抽食譜書。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 29,
+      "chapterId": "english-9-2-3",
+      "explain": "第 3 條說 Dashing Shuttle 是全國第一家開 Apple City 到 Orange Island 路線的公司，而且從七月一日起才有，所以之前沒有公車往來兩地，選 A。B 錯：往 Mango Island 原本在 Melon City 換車；C 錯：省時的是到 Lemon City 或 Berry City 的路線；D 錯：第 1 條說七月一日起「每天多三班」，表示原本就有車到 Peach City。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 30,
+      "chapterId": "english-9-2-3",
+      "explain": "本題要選出七月一日前的路線圖，依答案為 D。由選文可知當時沒有 Apple City 到 Orange Island 的路線、有 Apple City 到 Grape Town 的路線，往 Mango Island 要在 Melon City 換車；但 A、C 兩個選項是空白，B、D 只有殘缺的路線圖文字，無法逐一比對。",
+      "usable": false,
+      "note": "選項 A、C 缺失，B、D 的公車路線圖未隨題目收錄，無法判斷哪張是七月一日前的路線圖。"
+    },
+    {
+      "no": 31,
+      "chapterId": "english-9-2-3",
+      "explain": "文章說美國電影在海外市場很受歡迎，而五國的國產電影在本國市場表現不佳，也就是全球化改變了各國國內電影市場，選 B。A（改變拍片方式）、C（各國電影工作者合作）文中沒說；D（海外賺的錢比國內多）也沒有這種比較。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 32,
+      "chapterId": "english-9-2-3",
+      "explain": "文章最後說，人們張開雙臂歡迎美國電影時，其實也等於接受了美國的思考方式，所以美國電影受歡迎可能代表美國的思考方式也受歡迎，選 D。A 說美國思考方式被帶到其他國家後會被改變，與文意相反；B（要求政府救國片）與 C（英文普遍）文中都沒說。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 33,
+      "chapterId": "english-9-2-3",
+      "explain": "文章說 Chart 2 顯示五國的國產電影在本國市場表現不佳，依答案為 B（五國的國產電影百分比都下降）。A（西班牙變化最小）、C（英國跌幅最小）、D（國產片下降時美國片上升）都要對照各國實際數字才能判斷，圖表未收錄。",
+      "usable": false,
+      "note": "缺少 Chart 1、Chart 2 的圖表數據，無法判斷各國百分比變化。"
+    },
+    {
+      "no": 34,
+      "chapterId": "english-7-2-4",
+      "explain": "Jerry 曾是生意興隆的刨冰店老闆，如今卻不快樂，空格要表達「過去曾是（現在不是）」，用 used to be。is 只說現在，has been 表示持續到現在，was going to be 是「本來打算成為」，都不符今昔對比。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 35,
+      "chapterId": "english-9-2-3",
+      "explain": "對街的餅乾店搶走一半生意後，這裡接「而且情況並沒有好轉」，因為下一段就說銷量沒隨天氣變熱而成長、Jerry 開始擔心，所以選 A。B（準備放棄）與他後來還想辦法把 Dan 送走不符，C（銷量終於上升）與「沒有成長」相反，D（餅乾店撐不久）也與它搶生意、缺店員的發展相反。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 36,
+      "chapterId": "english-9-2-3",
+      "explain": "下一句說「而且是從對街來的」，接著又說餅乾店在找店員，所以這一天來的好消息就是對街需要人手，選 B。A（唯一的希望死了）、C（更糟的麻煩來了）、D（苦日子過了）都接不上「從對街來、店裡缺人」的發展。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 37,
+      "chapterId": "english-8-1-2",
+      "explain": "故事用過去式敘述，當時餅乾店「正在」找店員，所以用過去進行式 was looking for。used to look for 是過去的習慣，has looked for 是現在完成式，had looked for 是過去完成式，都無法表達「當時正在徵人」這個讓 Jerry 有機會送走 Dan 的情況。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 38,
+      "chapterId": "english-9-2-3",
+      "explain": "前句說第一次遠征讓 Scott 成名，分號後接 the second，對比之下應是悲劇：第二次他丟了性命，選 C（cost him his life）。A（傷了健康）、B（讓他大開眼界）、D（實現夢想）都與後文他和隊員全數喪命的結局不符。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 39,
+      "chapterId": "english-9-2-3",
+      "explain": "後句說他將和挪威的 Amundsen 比賽，可見想當第一個踏上南極點的人不只他一個，選 B。A（不想與人同行）、C（不讓別人搶走獎品）、D（不能錯過讓國家驕傲的機會）都帶不出「還有對手」的轉折。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 40,
+      "chapterId": "english-9-2-3",
+      "explain": "空格後馬上比較兩隊的移動方式：Amundsen 用狗、Scott 用馬，可見空格先點出「移動方式決定勝負」，選 D。A 只說 Scott 的方式受歡迎，B 說出發前有問題要處理，C 說 Amundsen 不如 Scott 了解動物，都接不上後文的對照。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 41,
+      "chapterId": "english-9-2-3",
+      "explain": "Scott 抵達南極點才發現 Amundsen 已先到，很難過，但他不知道更慘的還在後頭：回程遇上惡劣天氣和缺糧，隊員一個接一個死去，他自己也沒能生還，所以選 C（最糟的還沒來）。A（還有希望）與結局相反，B（沒人相信他）、D（Amundsen 不誠實）文中都沒有根據。",
+      "usable": true,
+      "note": null
+    }
+  ]
+}

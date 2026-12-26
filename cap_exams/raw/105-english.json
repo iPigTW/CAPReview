@@ -1,0 +1,707 @@
+{
+ "year": 105,
+ "subject": "english",
+ "label": "英語閱讀",
+ "questions": [
+  {
+   "no": 1,
+   "stem": "Look at the picture. What is the dog doing?",
+   "options": {
+    "A": "Biting the man.",
+    "B": "Crossing the street.",
+    "C": "Running after the bus.",
+    "D": "Sitting on the sidewalk."
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 2,
+   "stem": "Chris: Which ______ looks better on me? Penny: I think purple’s better. You look great in purple.",
+   "options": {
+    "A": "color",
+    "B": "grade",
+    "C": "shape",
+    "D": "size"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 3,
+   "stem": "My cat got excited when it saw the boy ______ the birds.",
+   "options": {
+    "A": "catches",
+    "B": "catching",
+    "C": "to catch",
+    "D": "caught"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 4,
+   "stem": "Mr. Jackson is a very ______ writer; people of all ages enjoy his stories.",
+   "options": {
+    "A": "polite",
+    "B": "popular",
+    "C": "handsome",
+    "D": "honest"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 5,
+   "stem": "Carol sounded happy when we talked on the phone; I could feel joy in her ______.",
+   "options": {
+    "A": "eyes",
+    "B": "mail",
+    "C": "smile",
+    "D": "voice"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 6,
+   "stem": "Mark studies very hard and never ______ classes. He goes to school even when he is sick.",
+   "options": {
+    "A": "loses",
+    "B": "misses",
+    "C": "changes",
+    "D": "forgets"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 7,
+   "stem": "Have you got anything for Joe ______? He’d be happy to get your gift on his birthday.",
+   "options": {
+    "A": "almost",
+    "B": "either",
+    "C": "soon",
+    "D": "yet"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 8,
+   "stem": "Susan bought ______ bread in the supermarket, but she did not buy anything to drink.",
+   "options": {
+    "A": "many",
+    "B": "some",
+    "C": "any",
+    "D": "one"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 9,
+   "stem": "Playing sports at least three times a week ______ good for your health.",
+   "options": {
+    "A": "is",
+    "B": "are",
+    "C": "has",
+    "D": "have"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 10,
+   "stem": "My parents have different hobbies. One enjoys baking; ______ enjoys taking pictures.",
+   "options": {
+    "A": "another",
+    "B": "the next",
+    "C": "the other",
+    "D": "the second"
+   },
+   "answer": "C",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 11,
+   "stem": "My mom told me to take care of ______ in England. She worried that I couldn’t eat or sleep well there.",
+   "options": {
+    "A": "me",
+    "B": "myself",
+    "C": "her",
+    "D": "herself 1 請翻頁繼續作答"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 12,
+   "stem": "The paint on the wall is not as ______ as it was ten years ago. It has changed from white to gray.",
+   "options": {
+    "A": "bright",
+    "B": "heavy",
+    "C": "sure",
+    "D": "young"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 13,
+   "stem": "I told you this road went the wrong way, but you just wouldn’t listen. Now we have to ______ and take another road.",
+   "options": {
+    "A": "go ahead",
+    "B": "move away",
+    "C": "pass by",
+    "D": "turn back"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 14,
+   "stem": "The last five years have not been ______ to Jennie. Her face is covered with lines and she looks much older than she is.",
+   "options": {
+    "A": "kind",
+    "B": "special",
+    "C": "real",
+    "D": "enough"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 15,
+   "stem": "My dog Jimmy loves ______ with a comb. Every time I comb his hair, he will close his eyes and fall asleep.",
+   "options": {
+    "A": "to brush",
+    "B": "brushing",
+    "C": "to be brushing",
+    "D": "being brushed第二部分: 題組 (第16-41 題，共26 題) (16-17) Our Pinky Street, one of the oldest streets in the world, was almost lost to a big fire last night. Most of the old houses on Pinky were burned down. The living history we are proud of is dying. But we should never give up. Pinky is like a parent, always there caring for our town. Now we must do something together to get the old Pinky back. There will be a meeting at 2:00 this Saturday afternoon at Town Office. Anyone who wants to help is welcome. Let’s see what we can do. Adam Bolton, Town Office March 9"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 16,
+   "stem": "What is the reading for?",
+   "options": {
+    "A": "Finding out why the old street was on fire.",
+    "B": "Inviting people to do business on the old street.",
+    "C": "Getting people to find ways to save the old street.",
+    "D": "Asking for help for people who got hurt in the fire."
+   },
+   "answer": "C",
+   "group": [
+    16,
+    17
+   ],
+   "groupText": "Our Pinky Street, one of the oldest streets in the world, was almost lost to\na big fire last night. Most of the old houses on Pinky were burned down. The\nliving history we are proud of is dying. But we should never give up. Pinky is\nlike a parent, always there caring for our town. Now we must do something\ntogether to get the old Pinky back. There will be a meeting at 2:00 this Saturday\nafternoon at Town Office. Anyone who wants to help is welcome. Let’s see what\nwe can do.\nAdam Bolton, Town Office\nMarch 9",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 17,
+   "stem": "Which is NOT used in the reading to talk about the old street?",
+   "options": {
+    "A": "A good friend.",
+    "B": "The old Pinky.",
+    "C": "A parent.",
+    "D": "A living history. (18-20) No idea where to spend your vacation? If you are a big fan of sun, beach, and water sports, then you must join FunGana 2016! Over the years, FunGana has taken people to many places in Gana. This year, we are taking you to Piso Island, one of Gana’s beautiful islands. Piso Island is adjacent to Wako Island, the biggest island in Gana, so it is only 15 minutes away by boat from Wako Island. The best time to visit? All year around, the weather on Piso Island is just wonderful for a vacation. You can sail out to watch whales, or enjoy one of the best mud springs in the world. We will also show you around the island in a special car, the Cocoon Rider. It’s our pleasure to help you enjoy your stay on Piso Island. Find out more about FunGana 2016 at http://www.fungana2016.com.gn."
+   },
+   "answer": "A",
+   "group": [
+    16,
+    17
+   ],
+   "groupText": "Our Pinky Street, one of the oldest streets in the world, was almost lost to\na big fire last night. Most of the old houses on Pinky were burned down. The\nliving history we are proud of is dying. But we should never give up. Pinky is\nlike a parent, always there caring for our town. Now we must do something\ntogether to get the old Pinky back. There will be a meeting at 2:00 this Saturday\nafternoon at Town Office. Anyone who wants to help is welcome. Let’s see what\nwe can do.\nAdam Bolton, Town Office\nMarch 9",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 18,
+   "stem": "What is FunGana 2016 for?",
+   "options": {
+    "A": "Studying sea animals in Gana.",
+    "B": "Giving courses in water sports.",
+    "C": "Giving weather reports in Gana.",
+    "D": "Helping people experience Gana."
+   },
+   "answer": "D",
+   "group": [
+    18,
+    20
+   ],
+   "groupText": "No idea where to spend your vacation? If you are a big fan of sun, beach,\nand water sports, then you must join FunGana 2016!\nOver the years, FunGana has taken people to many places in Gana.\nThis year, we are taking you to Piso Island, one of Gana’s beautiful islands.\nPiso Island is adjacent to Wako Island, the biggest island in Gana, so it is\nonly 15 minutes away by boat from Wako Island. The best time to visit?\nAll year around, the weather on Piso Island is just wonderful for a vacation.\nYou can sail out to watch whales, or enjoy one of the best mud springs in\nthe world. We will also show you around the island in a special car, the\nCocoon Rider. It’s our pleasure to help you enjoy your stay on Piso Island.\nFind out more about FunGana 2016 at http://www.fungana2016.com.gn.\n3 請翻頁繼續作答",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 19,
+   "stem": "What does the reading say about Piso Island?",
+   "options": {
+    "A": "It makes the best cars in Gana.",
+    "B": "It has nice weather in every season.",
+    "C": "It is the most popular island in Gana.",
+    "D": "It has the most mud springs in the world."
+   },
+   "answer": "B",
+   "group": [
+    18,
+    20
+   ],
+   "groupText": "No idea where to spend your vacation? If you are a big fan of sun, beach,\nand water sports, then you must join FunGana 2016!\nOver the years, FunGana has taken people to many places in Gana.\nThis year, we are taking you to Piso Island, one of Gana’s beautiful islands.\nPiso Island is adjacent to Wako Island, the biggest island in Gana, so it is\nonly 15 minutes away by boat from Wako Island. The best time to visit?\nAll year around, the weather on Piso Island is just wonderful for a vacation.\nYou can sail out to watch whales, or enjoy one of the best mud springs in\nthe world. We will also show you around the island in a special car, the\nCocoon Rider. It’s our pleasure to help you enjoy your stay on Piso Island.\nFind out more about FunGana 2016 at http://www.fungana2016.com.gn.\n3 請翻頁繼續作答",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 20,
+   "stem": "What does adjacent to mean?",
+   "options": {
+    "A": "Like.",
+    "B": "Near.",
+    "C": "Bigger than.",
+    "D": "Warmer than. 3 請翻頁繼續作答(21-22) Here is the schedule with the notice of the summer school that Tina goes to. Day Mon. Tues. Wed. Thurs. Fri. Time 09:30 ~ 10:30 English Computer English English Piano 10:40 ~ 11:40 Piano English Painting Dancing Dancing 13:30 ~ 14:30 Tennis Painting Tennis Painting Computer 14:40 ~ 15:40 Baseball Baseball Swimming Basketball Basketball NOTICE The school restaurant is closed during the summer school (7/4~7/31). Please bring your own lunch. If you need to order lunch, please tell your class leader the day before. Dancing shoes can be borrowed with your summer school card. Please find Mr. Shum in Room 117. During the third week, the gym will be used for the High School Ball Games. Please go to the playground for the basketball classes of the week. schedule 課表"
+   },
+   "answer": "B",
+   "group": [
+    18,
+    20
+   ],
+   "groupText": "No idea where to spend your vacation? If you are a big fan of sun, beach,\nand water sports, then you must join FunGana 2016!\nOver the years, FunGana has taken people to many places in Gana.\nThis year, we are taking you to Piso Island, one of Gana’s beautiful islands.\nPiso Island is adjacent to Wako Island, the biggest island in Gana, so it is\nonly 15 minutes away by boat from Wako Island. The best time to visit?\nAll year around, the weather on Piso Island is just wonderful for a vacation.\nYou can sail out to watch whales, or enjoy one of the best mud springs in\nthe world. We will also show you around the island in a special car, the\nCocoon Rider. It’s our pleasure to help you enjoy your stay on Piso Island.\nFind out more about FunGana 2016 at http://www.fungana2016.com.gn.\n3 請翻頁繼續作答",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 21,
+   "stem": "What do we know from the notice?",
+   "options": {
+    "A": "The summer school is three weeks long.",
+    "B": "Students can order lunch from the school restaurant.",
+    "C": "There are basketball classes in the gym every week except the third week.",
+    "D": "Those who need to borrow dancing shoes must tell Mr. Shum the day before."
+   },
+   "answer": "C",
+   "group": [
+    21,
+    22
+   ],
+   "groupText": "Here is the schedule with the notice of the summer school that Tina goes to.\nDay\nMon. Tues. Wed. Thurs. Fri.\nTime\n09:30 ~ 10:30 English Computer English English Piano\n10:40 ~ 11:40 Piano English Painting Dancing Dancing\n13:30 ~ 14:30 Tennis Painting Tennis Painting Computer\n14:40 ~ 15:40 Baseball Baseball Swimming Basketball Basketball\nNOTICE\nThe school restaurant is closed during the summer school (7/4~7/31).\nPlease bring your own lunch. If you need to order lunch, please tell your\nclass leader the day before.\nDancing shoes can be borrowed with your summer school card. Please\nfind Mr. Shum in Room 117.\nDuring the third week, the gym will be used for the High School Ball Games.\nPlease go to the playground for the basketball classes of the week.\nschedule 課表",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 22,
+   "stem": "Below is what Tina told her friends about the classes in her summer school schedule. Mr. Reed was really crazy to give us so many new words at one time. Who can possibly remember all of them in a night? In our art class, when Ms. Grant asked us to draw a picture, I just drew a mad me looking at Mr. Reed. But then I totally forgot about Mr. Reed after two hours of PE classes in the afternoon. I was just too tired to think! Luckily, there was no computer class today to make it a really bad day. Which day was Tina talking about?",
+   "options": {
+    "A": "Monday.",
+    "B": "Tuesday.",
+    "C": "Wednesday.",
+    "D": "Thursday. (23-24) The wind keeps blowing. The door keeps opening. Will you be with me, my dear Lucy, When I look for candy Down there in the dark, dark kitchen? The wind keeps crying. The door keeps shaking. Will you be with me, my dear Lucy, When I pick up my toy puppy Out there on the high, high balcony? Wish you could always be with me And make them go away with your Do-Re-Me. I remember last Halloween They ran away when you started to sing,“ Dear Tommy, my little king, Close your eyes and have a sweet dream.＂So please stay with me and sing To stop them kicking the door, riding the wind, And pulling me down to their house under the ground. They＇ll go away if you sing here for me, In a voice that gets a black cat＇ s hair standing, The strongest legs shaking, and the window glass breaking. poem 詩(ideas from Matthew Sweeney’s poem)"
+   },
+   "answer": "C",
+   "group": [
+    21,
+    22
+   ],
+   "groupText": "Here is the schedule with the notice of the summer school that Tina goes to.\nDay\nMon. Tues. Wed. Thurs. Fri.\nTime\n09:30 ~ 10:30 English Computer English English Piano\n10:40 ~ 11:40 Piano English Painting Dancing Dancing\n13:30 ~ 14:30 Tennis Painting Tennis Painting Computer\n14:40 ~ 15:40 Baseball Baseball Swimming Basketball Basketball\nNOTICE\nThe school restaurant is closed during the summer school (7/4~7/31).\nPlease bring your own lunch. If you need to order lunch, please tell your\nclass leader the day before.\nDancing shoes can be borrowed with your summer school card. Please\nfind Mr. Shum in Room 117.\nDuring the third week, the gym will be used for the High School Ball Games.\nPlease go to the playground for the basketball classes of the week.\nschedule 課表",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 23,
+   "stem": "Which is most likely true about the speaker in the reading? likely 可能",
+   "options": {
+    "A": "He thinks a black cat is hiding somewhere in the house.",
+    "B": "He feels lonely because he is the only child in his family.",
+    "C": "He is looking for something he left somewhere in the house.",
+    "D": "He is afraid of being by himself when he feels ghosts around."
+   },
+   "answer": "D",
+   "group": [
+    23,
+    24
+   ],
+   "groupText": "The wind keeps blowing.\nThe door keeps opening.\nWill you be with me, my dear Lucy,\nWhen I look for candy\nDown there in the dark, dark kitchen?\nThe wind keeps crying.\nThe door keeps shaking.\nWill you be with me, my dear Lucy,\nWhen I pick up my toy puppy\nOut there on the high, high balcony?\nWish you could always be with me\nAnd make them go away with your Do-Re-Me.\nI remember last Halloween\nThey ran away when you started to sing,\n“ Dear Tommy, my little king,\nClose your eyes and have a sweet dream.＂\nSo please stay with me and sing\nTo stop them kicking the door, riding the wind,\nAnd pulling me down to their house under the ground.\nThey＇ll go away if you sing here for me,\nIn a voice that gets a black cat＇ s hair standing,\nThe strongest legs shaking, and the window glass breaking.\npoem 詩\n(ideas from Matthew Sweeney’s poem)\n5 請翻頁繼續作答",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 24,
+   "stem": "What can we learn about Lucy in the reading?",
+   "options": {
+    "A": "She keeps opening the door.",
+    "B": "Her voice makes the speaker feel safe.",
+    "C": "Her candy was hidden in the kitchen.",
+    "D": "She was away from home last Halloween. 5 請翻頁繼續作答(25-27) This job is dangerous. I could die any time I fly. Rule 22 – A soldier can Doctor, how can I get out That’s easy! stop flying airplanes of my dangerous job? only if he is crazy. But he has to MAKE THE DOCTOR BELIEVE IT. Now people use “catch-22,”Really? Think about it. If you are crazy, the name of Joseph Heller’s you won’t worry about your life. Then you book, to mean that someone would never think you should stop flying has a problem like the soldier’s. airplanes. If you ever think you should stop flying, it means that you worry about your life and that you’re not crazy. If you are not crazy, you have to keep flying. You see, you’re caught by Rule 22. You have no way out. You will still need to fly. want to stop get crazy first BUT... already will not want got crazy to stop"
+   },
+   "answer": "B",
+   "group": [
+    23,
+    24
+   ],
+   "groupText": "The wind keeps blowing.\nThe door keeps opening.\nWill you be with me, my dear Lucy,\nWhen I look for candy\nDown there in the dark, dark kitchen?\nThe wind keeps crying.\nThe door keeps shaking.\nWill you be with me, my dear Lucy,\nWhen I pick up my toy puppy\nOut there on the high, high balcony?\nWish you could always be with me\nAnd make them go away with your Do-Re-Me.\nI remember last Halloween\nThey ran away when you started to sing,\n“ Dear Tommy, my little king,\nClose your eyes and have a sweet dream.＂\nSo please stay with me and sing\nTo stop them kicking the door, riding the wind,\nAnd pulling me down to their house under the ground.\nThey＇ll go away if you sing here for me,\nIn a voice that gets a black cat＇ s hair standing,\nThe strongest legs shaking, and the window glass breaking.\npoem 詩\n(ideas from Matthew Sweeney’s poem)\n5 請翻頁繼續作答",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 25,
+   "stem": "What does IT in picture 7 mean?",
+   "options": {
+    "A": "Rule 22 is easy to follow.",
+    "B": "Anyone can die at any time.",
+    "C": "Flying airplanes is dangerous.",
+    "D": "The soldier has become crazy."
+   },
+   "answer": "D",
+   "group": [
+    25,
+    27
+   ],
+   "groupText": "This job is dangerous.\nI could die any time I fly.\nRule 22 – A soldier can\nDoctor, how can I get out\nThat’s easy!\nstop flying airplanes\nof my dangerous job?\nonly if he is crazy. But\nhe has to MAKE THE\nDOCTOR BELIEVE IT.\nNow people use “catch-22,”\nReally? Think about it. If you are crazy,\nthe name of Joseph Heller’s\nyou won’t worry about your life. Then you\nbook, to mean that someone\nwould never think you should stop flying\nhas a problem like the soldier’s.\nairplanes. If you ever think you should stop\nflying, it means that you worry about your\nlife and that you’re not crazy. If you are\nnot crazy, you have to keep flying. You see,\nyou’re caught by Rule 22. You have no way\nout. You will still need to fly.\nwant to stop get crazy first\nBUT...\nalready will not want\ngot crazy to stop\nlikely 可能\nshe wants to go out with me that day.\n7 請翻頁繼續作答",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 26,
+   "stem": "What can we learn from the comics?",
+   "options": {
+    "A": "The doctor tried several ways to help the soldier.",
+    "B": "The soldier cared about his life more than his job.",
+    "C": "The soldier went to ask the doctor about Rule 22.",
+    "D": "The use of “catch-22” appeared before Joseph Heller’s book. likely 可能"
+   },
+   "answer": "B",
+   "group": [
+    25,
+    27
+   ],
+   "groupText": "This job is dangerous.\nI could die any time I fly.\nRule 22 – A soldier can\nDoctor, how can I get out\nThat’s easy!\nstop flying airplanes\nof my dangerous job?\nonly if he is crazy. But\nhe has to MAKE THE\nDOCTOR BELIEVE IT.\nNow people use “catch-22,”\nReally? Think about it. If you are crazy,\nthe name of Joseph Heller’s\nyou won’t worry about your life. Then you\nbook, to mean that someone\nwould never think you should stop flying\nhas a problem like the soldier’s.\nairplanes. If you ever think you should stop\nflying, it means that you worry about your\nlife and that you’re not crazy. If you are\nnot crazy, you have to keep flying. You see,\nyou’re caught by Rule 22. You have no way\nout. You will still need to fly.\nwant to stop get crazy first\nBUT...\nalready will not want\ngot crazy to stop\nlikely 可能\nshe wants to go out with me that day.\n7 請翻頁繼續作答",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 27,
+   "stem": "From the comics, which is most likely an example of “catch-22”?",
+   "options": {
+    "A": "I need to go to hospital, but there are no hospitals near my house.",
+    "B": "I need my key to open the door of my house, but I left my key at school.",
+    "C": "I need some special experience to get this job, but I can’t get this kind of experience except from this job.",
+    "D": "I want to go out with Jennifer on New Year’s Day, but I’m not sure whether she wants to go out with me that day. 7 請翻頁繼續作答(28-31) Alec: So, what do you think about it? Ellie: It’s…interesting. Alec: Oh, no, don’t say that. Ellie: The first thing you should know about Olivia is that she’s scared of anything with six legs. I don’t think she’ll be able to walk past the gate of Buzzing World. Alec: But she loves butterflies! Well, she loved the photos of butterflies I took last time I was there. Ellie: Only when they’re not moving. Alec: Fine. I’ll just take her somewhere else, and that’d be OK. Right? Ellie: Umm, you’re taking her to Wavelength for dinner? Alec: What’s wrong with that?! Ellie: I wouldn’t say a dead fish is really her idea of a nice dinner, and this restaurant sells seafood…Alec: Now you’re wrong about this one. She loved my mom’s fish balls. She had several last time! Ellie: OK, let’s ask someone else. Oh, there’s Lori. Hey, Lori, could you look at Alec’s plan? He’s taking Olivia out. Lori: Wow! Everything’s written down on paper! Hmmm… I thought you wanted her to be your girlfriend. Alec: I do! Lori: If you follow this plan, I’m sure it’ll be your only date with her. seafood 海鮮"
+   },
+   "answer": "C",
+   "group": [
+    25,
+    27
+   ],
+   "groupText": "This job is dangerous.\nI could die any time I fly.\nRule 22 – A soldier can\nDoctor, how can I get out\nThat’s easy!\nstop flying airplanes\nof my dangerous job?\nonly if he is crazy. But\nhe has to MAKE THE\nDOCTOR BELIEVE IT.\nNow people use “catch-22,”\nReally? Think about it. If you are crazy,\nthe name of Joseph Heller’s\nyou won’t worry about your life. Then you\nbook, to mean that someone\nwould never think you should stop flying\nhas a problem like the soldier’s.\nairplanes. If you ever think you should stop\nflying, it means that you worry about your\nlife and that you’re not crazy. If you are\nnot crazy, you have to keep flying. You see,\nyou’re caught by Rule 22. You have no way\nout. You will still need to fly.\nwant to stop get crazy first\nBUT...\nalready will not want\ngot crazy to stop\nlikely 可能\nshe wants to go out with me that day.\n7 請翻頁繼續作答",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 28,
+   "stem": "What does it in the first line mean?",
+   "options": {
+    "A": "The gate of Buzzing World.",
+    "B": "Alec’s butterfly photo.",
+    "C": "Alec’s plan for his date.",
+    "D": "Anything with six legs."
+   },
+   "answer": "C",
+   "group": [
+    28,
+    31
+   ],
+   "groupText": "Alec: So, what do you think about it?\nEllie: It’s…interesting.\nAlec: Oh, no, don’t say that.\nEllie: The first thing you should know about Olivia is that she’s scared of anything\nwith six legs. I don’t think she’ll be able to walk past the gate of Buzzing World.\nAlec: But she loves butterflies! Well, she loved the photos of butterflies I took last\ntime I was there.\nEllie: Only when they’re not moving.\nAlec: Fine. I’ll just take her somewhere else, and that’d be OK. Right?\nEllie: Umm, you’re taking her to Wavelength for dinner?\nAlec: What’s wrong with that?!\nEllie: I wouldn’t say a dead fish is really her idea of a nice dinner, and this restaurant\nsells seafood…\nAlec: Now you’re wrong about this one. She loved my mom’s fish balls. She had\nseveral last time!\nEllie: OK, let’s ask someone else. Oh, there’s Lori. Hey, Lori, could you look at\nAlec’s plan? He’s taking Olivia out.\nLori: Wow! Everything’s written down on paper! Hmmm… I thought you wanted\nher to be your girlfriend.\nAlec: I do!\nLori: If you follow this plan, I’m sure it’ll be your only date with her.\nseafood 海鮮\n9 請翻頁繼續作答",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 29,
+   "stem": "What does this one mean in the dialogue?",
+   "options": {
+    "A": "What food Wavelength sells.",
+    "B": "Why Olivia does not like seafood.",
+    "C": "What Alec thinks about Wavelength.",
+    "D": "What food Olivia does not like to eat."
+   },
+   "answer": "D",
+   "group": [
+    28,
+    31
+   ],
+   "groupText": "Alec: So, what do you think about it?\nEllie: It’s…interesting.\nAlec: Oh, no, don’t say that.\nEllie: The first thing you should know about Olivia is that she’s scared of anything\nwith six legs. I don’t think she’ll be able to walk past the gate of Buzzing World.\nAlec: But she loves butterflies! Well, she loved the photos of butterflies I took last\ntime I was there.\nEllie: Only when they’re not moving.\nAlec: Fine. I’ll just take her somewhere else, and that’d be OK. Right?\nEllie: Umm, you’re taking her to Wavelength for dinner?\nAlec: What’s wrong with that?!\nEllie: I wouldn’t say a dead fish is really her idea of a nice dinner, and this restaurant\nsells seafood…\nAlec: Now you’re wrong about this one. She loved my mom’s fish balls. She had\nseveral last time!\nEllie: OK, let’s ask someone else. Oh, there’s Lori. Hey, Lori, could you look at\nAlec’s plan? He’s taking Olivia out.\nLori: Wow! Everything’s written down on paper! Hmmm… I thought you wanted\nher to be your girlfriend.\nAlec: I do!\nLori: If you follow this plan, I’m sure it’ll be your only date with her.\nseafood 海鮮\n9 請翻頁繼續作答",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 30,
+   "stem": "What can we learn about Alec?",
+   "options": {
+    "A": "He was told that Olivia likes nice surprises.",
+    "B": "He decided to cook Olivia a nice seafood dinner.",
+    "C": "He was happy that Olivia was finally his girlfriend.",
+    "D": "He gave up the idea of taking Olivia to Buzzing World."
+   },
+   "answer": "D",
+   "group": [
+    28,
+    31
+   ],
+   "groupText": "Alec: So, what do you think about it?\nEllie: It’s…interesting.\nAlec: Oh, no, don’t say that.\nEllie: The first thing you should know about Olivia is that she’s scared of anything\nwith six legs. I don’t think she’ll be able to walk past the gate of Buzzing World.\nAlec: But she loves butterflies! Well, she loved the photos of butterflies I took last\ntime I was there.\nEllie: Only when they’re not moving.\nAlec: Fine. I’ll just take her somewhere else, and that’d be OK. Right?\nEllie: Umm, you’re taking her to Wavelength for dinner?\nAlec: What’s wrong with that?!\nEllie: I wouldn’t say a dead fish is really her idea of a nice dinner, and this restaurant\nsells seafood…\nAlec: Now you’re wrong about this one. She loved my mom’s fish balls. She had\nseveral last time!\nEllie: OK, let’s ask someone else. Oh, there’s Lori. Hey, Lori, could you look at\nAlec’s plan? He’s taking Olivia out.\nLori: Wow! Everything’s written down on paper! Hmmm… I thought you wanted\nher to be your girlfriend.\nAlec: I do!\nLori: If you follow this plan, I’m sure it’ll be your only date with her.\nseafood 海鮮\n9 請翻頁繼續作答",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 31,
+   "stem": "Emily is a friend of Olivia’s. If she agrees with Lori, what would she most likely say to Alec? likely 可能",
+   "options": {
+    "A": "“This is just what Olivia would want!”",
+    "B": "“You never know what a girl like Olivia would want.”",
+    "C": "“Make a different plan or have a date with a different girl!”",
+    "D": "“She never cares what she does on a date; she cares who she has a date with.”9 請翻頁繼續作答(32-34) Since the first case of “Cow Cold” was reported in Kirk State in June, this killer cold has moved up north faster than we thought it would. By July, almost every part of the country had been attacked by Cow Cold. In only two months, the number of dead cows has risen to 5,000. Though Cow Cold started in the south, the east of the country is the worst hit area. By this week, 80% of the farms in Osten State have reported cases of Cow Cold. The sale of milk in Osten State has slumped because of Cow Cold. Before Cow Cold, the sale of milk in Osten State was $2.5 million each week; now it is less than $500,000. Odin State is the only area in the north without cases of Cow Cold. Before we know how to deal with Cow Cold, we can only hope Odin State will be lucky enough not to experience the power of this killer cold. (Elaine Baker, City Post) case 案例 area 區域"
+   },
+   "answer": "C",
+   "group": [
+    28,
+    31
+   ],
+   "groupText": "Alec: So, what do you think about it?\nEllie: It’s…interesting.\nAlec: Oh, no, don’t say that.\nEllie: The first thing you should know about Olivia is that she’s scared of anything\nwith six legs. I don’t think she’ll be able to walk past the gate of Buzzing World.\nAlec: But she loves butterflies! Well, she loved the photos of butterflies I took last\ntime I was there.\nEllie: Only when they’re not moving.\nAlec: Fine. I’ll just take her somewhere else, and that’d be OK. Right?\nEllie: Umm, you’re taking her to Wavelength for dinner?\nAlec: What’s wrong with that?!\nEllie: I wouldn’t say a dead fish is really her idea of a nice dinner, and this restaurant\nsells seafood…\nAlec: Now you’re wrong about this one. She loved my mom’s fish balls. She had\nseveral last time!\nEllie: OK, let’s ask someone else. Oh, there’s Lori. Hey, Lori, could you look at\nAlec’s plan? He’s taking Olivia out.\nLori: Wow! Everything’s written down on paper! Hmmm… I thought you wanted\nher to be your girlfriend.\nAlec: I do!\nLori: If you follow this plan, I’m sure it’ll be your only date with her.\nseafood 海鮮\n9 請翻頁繼續作答",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 32,
+   "stem": "What can we learn from the news report?",
+   "options": {
+    "A": "How to deal with Cow Cold.",
+    "B": "Whether people may catch Cow Cold.",
+    "C": "How fast Cow Cold has hit the country.",
+    "D": "How to find out if cows have Cow Cold. likely 可能"
+   },
+   "answer": "C",
+   "group": [
+    32,
+    34
+   ],
+   "groupText": "Since the first case of “Cow Cold” was reported in Kirk State in June,\nthis killer cold has moved up north faster than we thought it would. By July,\nalmost every part of the country had been attacked by Cow Cold. In only\ntwo months, the number of dead cows has risen to 5,000. Though Cow Cold\nstarted in the south, the east of the country is the worst hit area. By this week,\n80% of the farms in Osten State have reported cases of Cow Cold.\nThe sale of milk in Osten State has slumped because of Cow Cold. Before\nCow Cold, the sale of milk in Osten State was $2.5 million each week; now it is\nless than $500,000.\nOdin State is the only area in the north without cases of Cow Cold.\nBefore we know how to deal with Cow Cold, we can only hope Odin State will\nbe lucky enough not to experience the power of this killer cold.\n(Elaine Baker, City Post)\ncase 案例 area 區域\nlikely 可能\n: more than 1000 dead : more than 1000 dead : more than 1000 dead : more than 1000 dead\n: more than 500 dead : more than 500 dead : more than 500 dead : more than 500 dead\n: more than 100 dead : more than 100 dead : more than 100 dead : more than 100 dead\n: more than 50 dead : more than 50 dead : more than 50 dead : more than 50 dead\nSales Sales\n$100,000 $100,000\n$75,000 $75,000\n$50,000 $50,000\n$25,000 $25,000\n$0 $0\nAug. Sept. Oct. Nov. Aug. Sept. Oct. Nov.\nSales Sales\n11 請翻頁繼續作答",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 33,
+   "stem": "Which map will most likely appear with the above news report?",
+   "options": {
+    "A": "",
+    "B": "",
+    "C": "",
+    "D": ": more than 1000 dead : more than 1000 dead : more than 1000 dead : more than 1000 dead : more than 500 dead : more than 500 dead : more than 500 dead : more than 500 dead : more than 100 dead : more than 100 dead : more than 100 dead : more than 100 dead : more than 50 dead : more than 50 dead : more than 50 dead : more than 50 dead"
+   },
+   "answer": "A",
+   "group": [
+    32,
+    34
+   ],
+   "groupText": "Since the first case of “Cow Cold” was reported in Kirk State in June,\nthis killer cold has moved up north faster than we thought it would. By July,\nalmost every part of the country had been attacked by Cow Cold. In only\ntwo months, the number of dead cows has risen to 5,000. Though Cow Cold\nstarted in the south, the east of the country is the worst hit area. By this week,\n80% of the farms in Osten State have reported cases of Cow Cold.\nThe sale of milk in Osten State has slumped because of Cow Cold. Before\nCow Cold, the sale of milk in Osten State was $2.5 million each week; now it is\nless than $500,000.\nOdin State is the only area in the north without cases of Cow Cold.\nBefore we know how to deal with Cow Cold, we can only hope Odin State will\nbe lucky enough not to experience the power of this killer cold.\n(Elaine Baker, City Post)\ncase 案例 area 區域\nlikely 可能\n: more than 1000 dead : more than 1000 dead : more than 1000 dead : more than 1000 dead\n: more than 500 dead : more than 500 dead : more than 500 dead : more than 500 dead\n: more than 100 dead : more than 100 dead : more than 100 dead : more than 100 dead\n: more than 50 dead : more than 50 dead : more than 50 dead : more than 50 dead\nSales Sales\n$100,000 $100,000\n$75,000 $75,000\n$50,000 $50,000\n$25,000 $25,000\n$0 $0\nAug. Sept. Oct. Nov. Aug. Sept. Oct. Nov.\nSales Sales\n11 請翻頁繼續作答",
+   "missingOptions": [
+    "A",
+    "B",
+    "C"
+   ],
+   "figRef": false
+  },
+  {
+   "no": 34,
+   "stem": "If a store’s sales keep slumping, what would the sales chart look like? chart 圖表",
+   "options": {
+    "A": "",
+    "B": "Sales Sales $100,000 $100,000 $75,000 $75,000 $50,000 $50,000 $25,000 $25,000 $0 $0 Aug. Sept. Oct. Nov. Aug. Sept. Oct. Nov. Sales Sales",
+    "C": "",
+    "D": "Sales Sales $100,000 $100,000 $75,000 $75,000 $50,000 $50,000 $25,000 $25,000 $0 $0 Aug. Sept. Oct. Nov. Aug. Sept. Oct. Nov. Sales Sales 11 請翻頁繼續作答(35-38) It was 11 p.m. and Molly walked out of her bakery. She turned and looked at her store one last time. She wanted to remember what it 35 at the moment. A few hours later, people would come and clean out everything in the store. A young man had bought it. He 36 it into a flower shop. Before it was a bakery, this place 37 a small coffee shop. Molly worked in the shop as a waitress. But taking orders was never Molly’s dream; baking was. When she knew her boss planned to sell the shop, she borrowed money and bought it. Her bakery had been open for thirty years. Thirty very wonderful years. However, it would all come to an end tonight. Molly 38 the bakery to be a family business. But her daughter was never interested in baking. Molly did not want her business in a stranger’s hands, so after some serious thinking, she decided to close it.“Goodbye, my dear old friend,” Molly looked at the store, whispering. whisper 低語"
+   },
+   "answer": "A",
+   "group": [
+    32,
+    34
+   ],
+   "groupText": "Since the first case of “Cow Cold” was reported in Kirk State in June,\nthis killer cold has moved up north faster than we thought it would. By July,\nalmost every part of the country had been attacked by Cow Cold. In only\ntwo months, the number of dead cows has risen to 5,000. Though Cow Cold\nstarted in the south, the east of the country is the worst hit area. By this week,\n80% of the farms in Osten State have reported cases of Cow Cold.\nThe sale of milk in Osten State has slumped because of Cow Cold. Before\nCow Cold, the sale of milk in Osten State was $2.5 million each week; now it is\nless than $500,000.\nOdin State is the only area in the north without cases of Cow Cold.\nBefore we know how to deal with Cow Cold, we can only hope Odin State will\nbe lucky enough not to experience the power of this killer cold.\n(Elaine Baker, City Post)\ncase 案例 area 區域\nlikely 可能\n: more than 1000 dead : more than 1000 dead : more than 1000 dead : more than 1000 dead\n: more than 500 dead : more than 500 dead : more than 500 dead : more than 500 dead\n: more than 100 dead : more than 100 dead : more than 100 dead : more than 100 dead\n: more than 50 dead : more than 50 dead : more than 50 dead : more than 50 dead\nSales Sales\n$100,000 $100,000\n$75,000 $75,000\n$50,000 $50,000\n$25,000 $25,000\n$0 $0\nAug. Sept. Oct. Nov. Aug. Sept. Oct. Nov.\nSales Sales\n11 請翻頁繼續作答",
+   "missingOptions": [
+    "A",
+    "C"
+   ],
+   "figRef": false
+  },
+  {
+   "no": 35,
+   "stem": "",
+   "options": {
+    "A": "had looked like",
+    "B": "looked like",
+    "C": "would look like",
+    "D": "has looked like"
+   },
+   "answer": "B",
+   "group": [
+    35,
+    38
+   ],
+   "groupText": "It was 11 p.m. and Molly walked out of her bakery. She turned and looked at\nher store one last time. She wanted to remember what it 35 at the moment. A few\nhours later, people would come and clean out everything in the store. A young man\nhad bought it. He 36 it into a flower shop.\nBefore it was a bakery, this place 37 a small coffee shop. Molly worked\nin the shop as a waitress. But taking orders was never Molly’s dream; baking was.\nWhen she knew her boss planned to sell the shop, she borrowed money and bought it.\nHer bakery had been open for thirty years. Thirty very wonderful years.\nHowever, it would all come to an end tonight. Molly 38 the bakery to be a family\nbusiness. But her daughter was never interested in baking. Molly did not want her\nbusiness in a stranger’s hands, so after some serious thinking, she decided to close it.\n“Goodbye, my dear old friend,” Molly looked at the store, whispering.\nwhisper 低語",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 36,
+   "stem": "",
+   "options": {
+    "A": "had changed",
+    "B": "changed",
+    "C": "was going to change",
+    "D": "has changed"
+   },
+   "answer": "C",
+   "group": [
+    35,
+    38
+   ],
+   "groupText": "It was 11 p.m. and Molly walked out of her bakery. She turned and looked at\nher store one last time. She wanted to remember what it 35 at the moment. A few\nhours later, people would come and clean out everything in the store. A young man\nhad bought it. He 36 it into a flower shop.\nBefore it was a bakery, this place 37 a small coffee shop. Molly worked\nin the shop as a waitress. But taking orders was never Molly’s dream; baking was.\nWhen she knew her boss planned to sell the shop, she borrowed money and bought it.\nHer bakery had been open for thirty years. Thirty very wonderful years.\nHowever, it would all come to an end tonight. Molly 38 the bakery to be a family\nbusiness. But her daughter was never interested in baking. Molly did not want her\nbusiness in a stranger’s hands, so after some serious thinking, she decided to close it.\n“Goodbye, my dear old friend,” Molly looked at the store, whispering.\nwhisper 低語",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 37,
+   "stem": "",
+   "options": {
+    "A": "used to be",
+    "B": "would be",
+    "C": "has been",
+    "D": "is"
+   },
+   "answer": "A",
+   "group": [
+    35,
+    38
+   ],
+   "groupText": "It was 11 p.m. and Molly walked out of her bakery. She turned and looked at\nher store one last time. She wanted to remember what it 35 at the moment. A few\nhours later, people would come and clean out everything in the store. A young man\nhad bought it. He 36 it into a flower shop.\nBefore it was a bakery, this place 37 a small coffee shop. Molly worked\nin the shop as a waitress. But taking orders was never Molly’s dream; baking was.\nWhen she knew her boss planned to sell the shop, she borrowed money and bought it.\nHer bakery had been open for thirty years. Thirty very wonderful years.\nHowever, it would all come to an end tonight. Molly 38 the bakery to be a family\nbusiness. But her daughter was never interested in baking. Molly did not want her\nbusiness in a stranger’s hands, so after some serious thinking, she decided to close it.\n“Goodbye, my dear old friend,” Molly looked at the store, whispering.\nwhisper 低語",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 38,
+   "stem": "",
+   "options": {
+    "A": "had wanted",
+    "B": "has wanted",
+    "C": "would want",
+    "D": "will want (39-41) What does the word family mean to you? An American study in 2006 showed that people today 39 . Over 99% of the people who were interviewed agree that a husband, a wife, and a child are a family. At the same time, 94% see a parent with a child as a family, 91% say a husband and a wife, without children, are a family, and 81% think a man and a woman, with a child, but not married, are a family too. The study also found that 40 is very important in the modern thinking on family. Though 81% think a man and a woman, not married, with a child, are a family, the percentage (%) drops to 40% if the couple doesn’t have a child. This is also true with same-sex couples. About 60% see two men, or two women, with a child, as a family, but only 32% think so when the couple doesn’t have a child. In the study, those who see two men or two women that live together as a family often find it OK for same-sex couples to get married. 41 . However, not everyone opens their arms to same-sex couples: the study said 30% have no problem seeing pets as part of one’s family, but they do not think a same-sex couple is a family. couple 伴侶 same-sex 同性"
+   },
+   "answer": "A",
+   "group": [
+    35,
+    38
+   ],
+   "groupText": "It was 11 p.m. and Molly walked out of her bakery. She turned and looked at\nher store one last time. She wanted to remember what it 35 at the moment. A few\nhours later, people would come and clean out everything in the store. A young man\nhad bought it. He 36 it into a flower shop.\nBefore it was a bakery, this place 37 a small coffee shop. Molly worked\nin the shop as a waitress. But taking orders was never Molly’s dream; baking was.\nWhen she knew her boss planned to sell the shop, she borrowed money and bought it.\nHer bakery had been open for thirty years. Thirty very wonderful years.\nHowever, it would all come to an end tonight. Molly 38 the bakery to be a family\nbusiness. But her daughter was never interested in baking. Molly did not want her\nbusiness in a stranger’s hands, so after some serious thinking, she decided to close it.\n“Goodbye, my dear old friend,” Molly looked at the store, whispering.\nwhisper 低語",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 39,
+   "stem": "",
+   "options": {
+    "A": "think differently about when to start a family",
+    "B": "do not find family as important as their parents did",
+    "C": "want many different things when they start a family",
+    "D": "have several different ideas about what makes a family"
+   },
+   "answer": "D",
+   "group": [
+    39,
+    41
+   ],
+   "groupText": "What does the word family mean to you? An American study in 2006 showed\nthat people today 39 . Over 99% of the people who were interviewed agree that a\nhusband, a wife, and a child are a family. At the same time, 94% see a parent with a\nchild as a family, 91% say a husband and a wife, without children, are a family, and\n81% think a man and a woman, with a child, but not married, are a family too.\nThe study also found that 40 is very important in the modern thinking on family.\nThough 81% think a man and a woman, not married, with a child, are a family, the\npercentage (%) drops to 40% if the couple doesn’t have a child. This is also true with\nsame-sex couples. About 60% see two men, or two women, with a child, as a family,\nbut only 32% think so when the couple doesn’t have a child.\nIn the study, those who see two men or two women that live together as a family\noften find it OK for same-sex couples to get married. 41 . However, not everyone\nopens their arms to same-sex couples: the study said 30% have no problem seeing\npets as part of one’s family, but they do not think a same-sex couple is a family.\ncouple 伴侶 same-sex 同性\n13 試題結束",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 40,
+   "stem": "",
+   "options": {
+    "A": "whether people are married or not",
+    "B": "whether people have a child or not",
+    "C": "whether people live together or not",
+    "D": "whether people love each other or not"
+   },
+   "answer": "B",
+   "group": [
+    39,
+    41
+   ],
+   "groupText": "What does the word family mean to you? An American study in 2006 showed\nthat people today 39 . Over 99% of the people who were interviewed agree that a\nhusband, a wife, and a child are a family. At the same time, 94% see a parent with a\nchild as a family, 91% say a husband and a wife, without children, are a family, and\n81% think a man and a woman, with a child, but not married, are a family too.\nThe study also found that 40 is very important in the modern thinking on family.\nThough 81% think a man and a woman, not married, with a child, are a family, the\npercentage (%) drops to 40% if the couple doesn’t have a child. This is also true with\nsame-sex couples. About 60% see two men, or two women, with a child, as a family,\nbut only 32% think so when the couple doesn’t have a child.\nIn the study, those who see two men or two women that live together as a family\noften find it OK for same-sex couples to get married. 41 . However, not everyone\nopens their arms to same-sex couples: the study said 30% have no problem seeing\npets as part of one’s family, but they do not think a same-sex couple is a family.\ncouple 伴侶 same-sex 同性\n13 試題結束",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 41,
+   "stem": "",
+   "options": {
+    "A": "This is not surprising",
+    "B": "This is not possible everywhere",
+    "C": "It is no good news for everyone",
+    "D": "It cannot be this way for very long 13 試題結束"
+   },
+   "answer": "A",
+   "group": [
+    39,
+    41
+   ],
+   "groupText": "What does the word family mean to you? An American study in 2006 showed\nthat people today 39 . Over 99% of the people who were interviewed agree that a\nhusband, a wife, and a child are a family. At the same time, 94% see a parent with a\nchild as a family, 91% say a husband and a wife, without children, are a family, and\n81% think a man and a woman, with a child, but not married, are a family too.\nThe study also found that 40 is very important in the modern thinking on family.\nThough 81% think a man and a woman, not married, with a child, are a family, the\npercentage (%) drops to 40% if the couple doesn’t have a child. This is also true with\nsame-sex couples. About 60% see two men, or two women, with a child, as a family,\nbut only 32% think so when the couple doesn’t have a child.\nIn the study, those who see two men or two women that live together as a family\noften find it OK for same-sex couples to get married. 41 . However, not everyone\nopens their arms to same-sex couples: the study said 30% have no problem seeing\npets as part of one’s family, but they do not think a same-sex couple is a family.\ncouple 伴侶 same-sex 同性\n13 試題結束",
+   "missingOptions": [],
+   "figRef": false
+  }
+ ]
+}

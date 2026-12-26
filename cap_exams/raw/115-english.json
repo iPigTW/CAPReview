@@ -1,0 +1,724 @@
+{
+ "year": 115,
+ "subject": "english",
+ "label": "英語閱讀",
+ "questions": [
+  {
+   "no": 1,
+   "stem": "Look at the picture. All of the students who are exercising are wearing ______.",
+   "options": {
+    "A": "caps",
+    "B": "glasses",
+    "C": "jackets",
+    "D": "pants"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 2,
+   "stem": "Rita ______ her dogs many times a day. That’s why they’re too fat.",
+   "options": {
+    "A": "feeds",
+    "B": "kisses",
+    "C": "walks",
+    "D": "washes"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 3,
+   "stem": "You can ask Sophia anything about butterflies and bees. She has great ______ of insects.",
+   "options": {
+    "A": "chances",
+    "B": "knowledge",
+    "C": "news",
+    "D": "power"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 4,
+   "stem": "Adam slept ______ last night because he kept waking up from bad dreams.",
+   "options": {
+    "A": "deeply",
+    "B": "early",
+    "C": "terribly",
+    "D": "quickly"
+   },
+   "answer": "C",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 5,
+   "stem": "Tara enjoys being with all kinds of animals; she even ______ a snake as a pet.",
+   "options": {
+    "A": "drops",
+    "B": "gives",
+    "C": "keeps",
+    "D": "makes"
+   },
+   "answer": "C",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 6,
+   "stem": "Little Eric chose the doll ______ big brown eyes because it was the cutest in the store.",
+   "options": {
+    "A": "at",
+    "B": "in",
+    "C": "on",
+    "D": "with"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 7,
+   "stem": "After four hours of mountain climbing, Rosa’s legs got ______, so she took a rest on the top of the mountain.",
+   "options": {
+    "A": "dirty",
+    "B": "sick",
+    "C": "sore",
+    "D": "strong"
+   },
+   "answer": "C",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 8,
+   "stem": "Having three cups of coffee a day can’t be bad for our health, ______?",
+   "options": {
+    "A": "can it",
+    "B": "can they",
+    "C": "is it",
+    "D": "are they"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 9,
+   "stem": "You can’t push that door open with only one hand. It’s too heavy. You have to use ______!",
+   "options": {
+    "A": "all",
+    "B": "another",
+    "C": "both",
+    "D": "one"
+   },
+   "answer": "C",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 10,
+   "stem": "Alan works hard in his new job, and he wants to know ______ his boss feels about him.",
+   "options": {
+    "A": "how",
+    "B": "that",
+    "C": "whether",
+    "D": "why"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 11,
+   "stem": "I thought the girl ______ was Kate, but it was her sister, Candy. They sounded almost the same.",
+   "options": {
+    "A": "answered the phone",
+    "B": "she answered the phone",
+    "C": "who answered the phone",
+    "D": "and answered the phone"
+   },
+   "answer": "C",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 12,
+   "stem": "Ken is going abroad with a woman he met online, though he doesn’t know ______ well.",
+   "options": {
+    "A": "her",
+    "B": "each other",
+    "C": "any",
+    "D": "another"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 13,
+   "stem": "Joe is happy he is not at the ______ of the class now. His grades are better than half of his classmates’ this school year.",
+   "options": {
+    "A": "side",
+    "B": "front",
+    "C": "center",
+    "D": "bottom"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 14,
+   "stem": "Look! There is not a cloud in the sky. I think the chances of getting some rain today are really ______.",
+   "options": {
+    "A": "far",
+    "B": "good",
+    "C": "possible",
+    "D": "small"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 15,
+   "stem": "On windy days, the flowers in my garden ______ like shy children with their heads down.",
+   "options": {
+    "A": "bow",
+    "B": "fall",
+    "C": "rise",
+    "D": "smell"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 16,
+   "stem": "Mr. Olson went to the doctor when he found he ______ his hair. He hoped he would be able to keep his thick hair.",
+   "options": {
+    "A": "was losing",
+    "B": "is losing",
+    "C": "will lose",
+    "D": "has lost"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 17,
+   "stem": "Do you know what Lindsey’s first job was? Before becoming a movie star, she ______ the floors at the supermarket.",
+   "options": {
+    "A": "mops",
+    "B": "is mopping",
+    "C": "has mopped",
+    "D": "mopped"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 18,
+   "stem": "Our dog Lassie hides under the bed every time the moon comes out. She has been ______ for years, but we don’t know why.",
+   "options": {
+    "A": "it",
+    "B": "like this",
+    "C": "like us",
+    "D": "that"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 19,
+   "stem": "Tom: Sam, could you help me in the kitchen now? Sam: No, I ______ TV. It’s the most important game of the season.",
+   "options": {
+    "A": "watch",
+    "B": "watched",
+    "C": "have watched",
+    "D": "am watching第二部分：題組 (第20 - 43題，共24題) (20-21) stir 攪拌"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 20,
+   "stem": "Amanda wants to make fruit tea by following The Best Fruit Tea You Can Make at Home. She has several kinds of fruit in the kitchen: apples, bananas, oranges, papayas, pears, and strawberries. Which are some of the fruits she can use to make the fruit tea?",
+   "options": {
+    "A": "Oranges, papayas and pears.",
+    "B": "Apples, bananas and oranges.",
+    "C": "Apples, oranges and strawberries.",
+    "D": "Bananas, papayas and strawberries."
+   },
+   "answer": "C",
+   "group": [
+    20,
+    21
+   ],
+   "groupText": "stir 攪拌",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 21,
+   "stem": "According to the reading, which is correct when we make the fruit tea?",
+   "options": {
+    "A": "Boiling water with sugar in it.",
+    "B": "Making sure to take out the fruit.",
+    "C": "Putting in the fruit and the lemon juice at the same time.",
+    "D": "Leaving the teabags in the pot of hot water for 2 to 3 minutes. (22-23) In 6<sup>th</sup> grade, I tried to get the students I totally bombed it. to pick me as student leader. I’ll make class hours shorter. And we’ll have only three days of school a week…What? That’s not what a student leader can decide. He doesn’t know anything. I was the best choice, but why didn’t people know that? I became a salesperson when I was 23, I bombed it again. and I believed I could be Number 1. You said you would Hawkins, we don’t need sell 50 cars a month. your service anymore. Don’t worry. But you sold only 1 Go pack your things…I’ll sell 149 cars car in two months. next month. Why ? You said that a year ago."
+   },
+   "answer": "D",
+   "group": [
+    20,
+    21
+   ],
+   "groupText": "stir 攪拌",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 22,
+   "stem": "According to the comics, what kind of person is Hawkins?",
+   "options": {
+    "A": "He sees good things in people.",
+    "B": "He never goes to work on time.",
+    "C": "He blindly follows other people.",
+    "D": "He talks about things he can’t do."
+   },
+   "answer": "D",
+   "group": [
+    22,
+    23
+   ],
+   "groupText": "In 6<sup>th</sup> grade, I tried to get the students\nI totally bombed it.\nto pick me as student leader.\nI’ll make class hours shorter.\nAnd we’ll have only three\ndays of school a week…\nWhat? That’s not\nwhat a student\nleader can decide.\nHe doesn’t\nknow anything. I was the best choice,\nbut why didn’t people\nknow that?\nI became a salesperson when I was 23,\nI bombed it again.\nand I believed I could be Number 1.\nYou said you would\nHawkins, we don’t need\nsell 50 cars a month.\nyour service anymore.\nDon’t worry.\nBut you sold only 1\nGo pack your things…\nI’ll sell 149 cars\ncar in two months.\nnext month.\nWhy ?\nYou said that\na year ago.",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 23,
+   "stem": "What does it mean when we say someone bombed something?",
+   "options": {
+    "A": "They gave it up.",
+    "B": "They failed at it.",
+    "C": "They were fine with it.",
+    "D": "They were careful about it. (24-26) This is a brochure for the Marigolds’ Home. The Marigolds’ Home Opening times: March to October 10:00-17:00 November to February 10:00-16:00 Closed on Mondays To make sure you enjoy your visit to The Marigolds’ Home, we’d like to ask you to follow the rules below: 1. Pets are not allowed in any areas of the Marigolds’ Home. 2. Eating and drinking are not allowed inside the buildings, except in the café. 3. Picture-taking is not allowed inside Sir Archie’s House. 4. Please take off your shoes before entering the Rabbit’s Temple. Become a member and save 10% on tickets and 30% on all items in the gift shops. To join, visit www.themarigoldshome.com. brochure 宣傳手冊"
+   },
+   "answer": "B",
+   "group": [
+    22,
+    23
+   ],
+   "groupText": "In 6<sup>th</sup> grade, I tried to get the students\nI totally bombed it.\nto pick me as student leader.\nI’ll make class hours shorter.\nAnd we’ll have only three\ndays of school a week…\nWhat? That’s not\nwhat a student\nleader can decide.\nHe doesn’t\nknow anything. I was the best choice,\nbut why didn’t people\nknow that?\nI became a salesperson when I was 23,\nI bombed it again.\nand I believed I could be Number 1.\nYou said you would\nHawkins, we don’t need\nsell 50 cars a month.\nyour service anymore.\nDon’t worry.\nBut you sold only 1\nGo pack your things…\nI’ll sell 149 cars\ncar in two months.\nnext month.\nWhy ?\nYou said that\na year ago.",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 24,
+   "stem": "Which question can the brochure answer?",
+   "options": {
+    "A": "Can I order tickets online?",
+    "B": "How much are the tickets?",
+    "C": "How can I get to the Marigolds’ Home?",
+    "D": "When can I visit the Marigolds’ Home?"
+   },
+   "answer": "D",
+   "group": [
+    24,
+    26
+   ],
+   "groupText": "This is a brochure for the Marigolds’ Home.\nThe Marigolds’ Home\nOpening times:\nMarch to October\n10:00-17:00\nNovember to February\n10:00-16:00\nClosed on Mondays\nTo make sure you enjoy your visit to The Marigolds’ Home, we’d like to ask you to follow\nthe rules below:\n1. Pets are not allowed in any areas of the Marigolds’ Home.\n2. Eating and drinking are not allowed inside the buildings, except in the café.\n3. Picture-taking is not allowed inside Sir Archie’s House.\n4. Please take off your shoes before entering the Rabbit’s Temple.\nBecome a member and save 10% on tickets and 30% on all items in the gift shops.\nTo join, visit www.themarigoldshome.com.\nbrochure 宣傳手冊\nand the café.",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 25,
+   "stem": "What breaks the rules for visitors to the Marigolds’ Home?",
+   "options": {
+    "A": "Eating burgers in the Rose Garden.",
+    "B": "Taking pictures in the Main House.",
+    "C": "Entering the Rabbit’s Temple without shoes.",
+    "D": "Taking pet dogs for a walk on the playground."
+   },
+   "answer": "D",
+   "group": [
+    24,
+    26
+   ],
+   "groupText": "This is a brochure for the Marigolds’ Home.\nThe Marigolds’ Home\nOpening times:\nMarch to October\n10:00-17:00\nNovember to February\n10:00-16:00\nClosed on Mondays\nTo make sure you enjoy your visit to The Marigolds’ Home, we’d like to ask you to follow\nthe rules below:\n1. Pets are not allowed in any areas of the Marigolds’ Home.\n2. Eating and drinking are not allowed inside the buildings, except in the café.\n3. Picture-taking is not allowed inside Sir Archie’s House.\n4. Please take off your shoes before entering the Rabbit’s Temple.\nBecome a member and save 10% on tickets and 30% on all items in the gift shops.\nTo join, visit www.themarigoldshome.com.\nbrochure 宣傳手冊\nand the café.",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 26,
+   "stem": "After shopping at the gift shop of the Main House, Lizzy walks out and sees the Family Library in front of her. She wants to visit the Rose Garden. How can she get there?",
+   "options": {
+    "A": "Turn left and walk past the Main House, then go straight and turn right at the corner.",
+    "B": "Turn left and walk past Sir Archie’s House, then turn right and walk past the Main House.",
+    "C": "Turn right and go straight to the Farmyard, then turn right and go straight, then turn left at the corner.",
+    "D": "Turn right and walk through the Butterfly Garden, then walk past the Rabbit’s Temple and the café. (27-28) One summer evening when English cello player Beatrice Harrison was practicing in her garden, she was joined by a visitor she did not expect. The visitor was a nightingale. The small brown bird sang together with Harrison’s cello music, and the birdsong sounded like the piece she was playing. For the next few evenings, her visitor kept coming back, sometimes with several of its friends. Harrison decided that more people should hear the little singers. Photo: Ms. Harrison with the cello So, on May 19, 1924, Harrison worked with the BBC, the UK’s national TV and radio station, and played in her garden. At first, the artist was playing alone. Fifteen minutes before the end of her playing, the nightingales began to sing with the cello. The nightingale show was popular with radio listeners. It was repeated the next week, and for the next twelve years Harrison played on the radio with her garden friends. During this time, she got 50,000 fan letters. People called her “the Nightingale Lady.”"
+   },
+   "answer": "C",
+   "group": [
+    24,
+    26
+   ],
+   "groupText": "This is a brochure for the Marigolds’ Home.\nThe Marigolds’ Home\nOpening times:\nMarch to October\n10:00-17:00\nNovember to February\n10:00-16:00\nClosed on Mondays\nTo make sure you enjoy your visit to The Marigolds’ Home, we’d like to ask you to follow\nthe rules below:\n1. Pets are not allowed in any areas of the Marigolds’ Home.\n2. Eating and drinking are not allowed inside the buildings, except in the café.\n3. Picture-taking is not allowed inside Sir Archie’s House.\n4. Please take off your shoes before entering the Rabbit’s Temple.\nBecome a member and save 10% on tickets and 30% on all items in the gift shops.\nTo join, visit www.themarigoldshome.com.\nbrochure 宣傳手冊\nand the café.",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 27,
+   "stem": "Why was Beatrice Harrison called the Nightingale Lady?",
+   "options": {
+    "A": "She wrote songs about nightingales.",
+    "B": "She sang as beautifully as a nightingale did.",
+    "C": "She taught nightingales to sing in a radio show.",
+    "D": "She was famous for playing music with nightingales."
+   },
+   "answer": "D",
+   "group": [
+    27,
+    28
+   ],
+   "groupText": "One summer evening when English cello player Beatrice\nHarrison was practicing in her garden, she was joined by a\nvisitor she did not expect.\nThe visitor was a nightingale. The small brown bird sang\ntogether with Harrison’s cello music, and the birdsong\nsounded like the piece she was playing. For the next few\nevenings, her visitor kept coming back, sometimes with\nseveral of its friends. Harrison decided that more people\nshould hear the little singers.\nPhoto: Ms. Harrison with the cello\nSo, on May 19, 1924, Harrison worked with the BBC, the UK’s national TV and radio\nstation, and played in her garden. At first, the artist was playing alone. Fifteen minutes\nbefore the end of her playing, the nightingales began to sing with the cello.\nThe nightingale show was popular with radio listeners. It was repeated the next week, and\nfor the next twelve years Harrison played on the radio with her garden friends. During this\ntime, she got 50,000 fan letters. People called her “the Nightingale Lady.”",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 28,
+   "stem": "Which is NOT used in the reading to mean the nightingale(s) ?",
+   "options": {
+    "A": "Her visitor.",
+    "B": "The little singers.",
+    "C": "The artist.",
+    "D": "Her garden friends. (29-31) With heavy hearts, we are here to say goodbye to Rose Lacey, a wonderful writer who will be sadly missed. Rose and I first met in 2010. I was at a party to pick up my wife when I heard Rose explaining to her and her friends why Get Across was a great movie. Her ideas were so interesting that I invited her to write some articles about movies for Action! US. Rose was very excited and agreed right away. Over the next ten years, Rose wrote more than 150 articles. Rose could always bring out something new from movies that we thought we knew so well. People often told me that Rose never failed to surprise them. Her articles often made them think whether they actually saw the same movie, but if they went to see it again, they experienced the movie in a whole new way. In her short life of 40 years, Rose has made her mark on the world of movies with her articles for Action! US. We are lucky to have had her in our lives. She was a very special person. Alex Jackson Head of Action! US article 文章"
+   },
+   "answer": "C",
+   "group": [
+    27,
+    28
+   ],
+   "groupText": "One summer evening when English cello player Beatrice\nHarrison was practicing in her garden, she was joined by a\nvisitor she did not expect.\nThe visitor was a nightingale. The small brown bird sang\ntogether with Harrison’s cello music, and the birdsong\nsounded like the piece she was playing. For the next few\nevenings, her visitor kept coming back, sometimes with\nseveral of its friends. Harrison decided that more people\nshould hear the little singers.\nPhoto: Ms. Harrison with the cello\nSo, on May 19, 1924, Harrison worked with the BBC, the UK’s national TV and radio\nstation, and played in her garden. At first, the artist was playing alone. Fifteen minutes\nbefore the end of her playing, the nightingales began to sing with the cello.\nThe nightingale show was popular with radio listeners. It was repeated the next week, and\nfor the next twelve years Harrison played on the radio with her garden friends. During this\ntime, she got 50,000 fan letters. People called her “the Nightingale Lady.”",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 29,
+   "stem": "Why does Alex Jackson write about Rose Lacey?",
+   "options": {
+    "A": "Because she died.",
+    "B": "Because she is very sick.",
+    "C": "Because she is moving away.",
+    "D": "Because she is leaving for another job."
+   },
+   "answer": "A",
+   "group": [
+    29,
+    31
+   ],
+   "groupText": "With heavy hearts, we are here to say goodbye to Rose Lacey, a wonderful\nwriter who will be sadly missed.\nRose and I first met in 2010. I was at a party to pick up my wife when I heard\nRose explaining to her and her friends why Get Across was a great movie. Her\nideas were so interesting that I invited her to write some articles about movies\nfor Action! US. Rose was very excited and agreed right away.\nOver the next ten years, Rose wrote more than 150 articles. Rose could\nalways bring out something new from movies that we thought we knew so well.\nPeople often told me that Rose never failed to surprise them. Her articles often\nmade them think whether they actually saw the same movie, but if they went\nto see it again, they experienced the movie in a whole new way.\nIn her short life of 40 years, Rose has made her mark on the world of movies\nwith her articles for Action! US. We are lucky to have had her in our lives. She\nwas a very special person.\nAlex Jackson\nHead of Action! US\narticle 文章",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 30,
+   "stem": "How did Rose Lacey and Alex Jackson get to know each other?",
+   "options": {
+    "A": "They met at a party.",
+    "B": "They were relatives.",
+    "C": "They worked in the same office.",
+    "D": "They took a course on movies together."
+   },
+   "answer": "A",
+   "group": [
+    29,
+    31
+   ],
+   "groupText": "With heavy hearts, we are here to say goodbye to Rose Lacey, a wonderful\nwriter who will be sadly missed.\nRose and I first met in 2010. I was at a party to pick up my wife when I heard\nRose explaining to her and her friends why Get Across was a great movie. Her\nideas were so interesting that I invited her to write some articles about movies\nfor Action! US. Rose was very excited and agreed right away.\nOver the next ten years, Rose wrote more than 150 articles. Rose could\nalways bring out something new from movies that we thought we knew so well.\nPeople often told me that Rose never failed to surprise them. Her articles often\nmade them think whether they actually saw the same movie, but if they went\nto see it again, they experienced the movie in a whole new way.\nIn her short life of 40 years, Rose has made her mark on the world of movies\nwith her articles for Action! US. We are lucky to have had her in our lives. She\nwas a very special person.\nAlex Jackson\nHead of Action! US\narticle 文章",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 31,
+   "stem": "What is special about Rose Lacey’s articles?",
+   "options": {
+    "A": "They are important to movie makers.",
+    "B": "They talk about movies from a fresh angle.",
+    "C": "They give interesting information about actors.",
+    "D": "They are good examples of how to write stories. (32-34) SEA GLASS: GLASS BOTTLES’ SECOND LIFE Sea glass is made from the magic of the sea. It usually comes from glass bottles that are thrown into the water. Each piece of sea glass looks different, and sea glass is often seen on art pieces. The pictures below explain how sea glass is born. Glass bottles are thrown as garbage into the sea. When these bottles ride the waves of the sea, they hit each other or other garbage in the sea and break into small pieces of glass. Pieces of glass are pushed by sea water and move along the sea floor. The sharp pieces slowly become rounder and rounder. After tens or hundreds of years in the sea, the pieces of glass grow an ice-like white color on the outside and become sea glass. Sea glass is finally pushed up to the 5 beach. Artists collect pieces of sea glass and put them into their works. However, people now seldom use glass to make bottles and bowls—paper bowls and cups have become more popular these days. This means there are fewer glass items in the sea, so less and less sea glass will be found in the future."
+   },
+   "answer": "B",
+   "group": [
+    29,
+    31
+   ],
+   "groupText": "With heavy hearts, we are here to say goodbye to Rose Lacey, a wonderful\nwriter who will be sadly missed.\nRose and I first met in 2010. I was at a party to pick up my wife when I heard\nRose explaining to her and her friends why Get Across was a great movie. Her\nideas were so interesting that I invited her to write some articles about movies\nfor Action! US. Rose was very excited and agreed right away.\nOver the next ten years, Rose wrote more than 150 articles. Rose could\nalways bring out something new from movies that we thought we knew so well.\nPeople often told me that Rose never failed to surprise them. Her articles often\nmade them think whether they actually saw the same movie, but if they went\nto see it again, they experienced the movie in a whole new way.\nIn her short life of 40 years, Rose has made her mark on the world of movies\nwith her articles for Action! US. We are lucky to have had her in our lives. She\nwas a very special person.\nAlex Jackson\nHead of Action! US\narticle 文章",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 32,
+   "stem": "Why does the title say “Glass Bottles’ Second Life” ? title 標題",
+   "options": {
+    "A": "People collect sea glass and use it to make new glass bottles.",
+    "B": "People collect sea glass at the beach and use it to make wishes.",
+    "C": "Glass bottles that are thrown into the sea become the homes of sea animals.",
+    "D": "Glass bottles that are thrown into the sea become sea glass which is used in art pieces."
+   },
+   "answer": "D",
+   "group": [
+    32,
+    34
+   ],
+   "groupText": "SEA GLASS: GLASS BOTTLES’ SECOND LIFE\nSea glass is made from the magic of the sea. It usually comes from glass bottles\nthat are thrown into the water. Each piece of sea glass looks different, and sea\nglass is often seen on art pieces. The pictures below explain how sea glass is\nborn.\nGlass bottles are thrown as garbage\ninto the sea.\nWhen these bottles ride the waves of\nthe sea, they hit each other or other\ngarbage in the sea and break into\nsmall pieces of glass.\nPieces of glass are pushed by sea water\nand move along the sea floor. The\nsharp pieces slowly become rounder\nand rounder.\nAfter tens or hundreds of years in the\nsea, the pieces of glass grow an ice-like\nwhite color on the outside and become\nsea glass.\nSea glass is finally pushed up to the\n5 beach.\nArtists collect pieces of sea glass and\nput them into their works.\nHowever, people now seldom use glass to make bottles and bowls—paper bowls\nand cups have become more popular these days. This means there are fewer\nglass items in the sea, so less and less sea glass will be found in the future.",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 33,
+   "stem": "According to the reading, how is sea glass made?",
+   "options": {
+    "A": "Sea glass becomes rounder after it is pushed up to the beach.",
+    "B": "Colder sea water helps pieces of glass become sea glass faster.",
+    "C": "Pieces of glass become white on the outside after many years in the sea.",
+    "D": "Glass bottles break into pieces when they are dug out from the sea floor."
+   },
+   "answer": "C",
+   "group": [
+    32,
+    34
+   ],
+   "groupText": "SEA GLASS: GLASS BOTTLES’ SECOND LIFE\nSea glass is made from the magic of the sea. It usually comes from glass bottles\nthat are thrown into the water. Each piece of sea glass looks different, and sea\nglass is often seen on art pieces. The pictures below explain how sea glass is\nborn.\nGlass bottles are thrown as garbage\ninto the sea.\nWhen these bottles ride the waves of\nthe sea, they hit each other or other\ngarbage in the sea and break into\nsmall pieces of glass.\nPieces of glass are pushed by sea water\nand move along the sea floor. The\nsharp pieces slowly become rounder\nand rounder.\nAfter tens or hundreds of years in the\nsea, the pieces of glass grow an ice-like\nwhite color on the outside and become\nsea glass.\nSea glass is finally pushed up to the\n5 beach.\nArtists collect pieces of sea glass and\nput them into their works.\nHowever, people now seldom use glass to make bottles and bowls—paper bowls\nand cups have become more popular these days. This means there are fewer\nglass items in the sea, so less and less sea glass will be found in the future.",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 34,
+   "stem": "According to the reading, why will less sea glass be found in the future?",
+   "options": {
+    "A": "People do not make as many glass items as before.",
+    "B": "People have learned not to throw garbage into the sea.",
+    "C": "Artists are using too much sea glass in their art pieces.",
+    "D": "Waves are not big enough to push sea glass up to the beach. (35-39) The Future of Icelandic Scandinavian News by Anna Adams Icelandic is a language that is spoken only in Iceland. It has a long history. But many Icelanders are worried that they’re losing Icelandic. The reason for their worry is the prevalence of English in Iceland. “I use English when I talk to my housework robot, use my phone, and watch movies,” said Helgi Atlason, an engineer. There is a reason for that. Most of these products use English, and few companies care to change the language into Icelandic because there are only a small number of Icelandic speakers (314,000 people). Actually, you see English everywhere in Iceland. Icelanders also speak and hear more English than Icelandic these days because many foreigners who come to live and work in Iceland speak only English. “We can’t use Icelandic abroad, and we’re not using it much in Iceland, either. How do you expect our kids will want to learn it?” said Eirikur Wilson, a teacher. Will Iceland one day give up Icelandic for English? It may happen soon. Our Future with Icelandic Scandinavian News by Gunnar Eggertsson Many people think Icelandic is a language in its sickbed and that it needs to be saved. I understand their worries, but does the future of our language really look that bad? According to Dr. David Clingingsmith, a language needs at least 35,000 speakers to be “safe” from becoming a dying language. There are now 314,000 Icelandic speakers. Also, every year Iceland spends 51.3 million Icelandic crowns (3.7 million US dollars) teaching Icelandic to machines: phones, computers, and robots. Icelandic is appearing more often in products. Most importantly, schools still teach Icelandic to children. Clearly, we are not giving up our first language. However, I’m not saying that Iceland has done enough for Icelandic. Our country can do a better job at getting more people to speak this beautiful language. One way to do so is to give more language courses to foreigners. With much more work, I’m sure Icelandic can grow and even reach farther into the world. Icelander 冰島人 product 商品"
+   },
+   "answer": "A",
+   "group": [
+    32,
+    34
+   ],
+   "groupText": "SEA GLASS: GLASS BOTTLES’ SECOND LIFE\nSea glass is made from the magic of the sea. It usually comes from glass bottles\nthat are thrown into the water. Each piece of sea glass looks different, and sea\nglass is often seen on art pieces. The pictures below explain how sea glass is\nborn.\nGlass bottles are thrown as garbage\ninto the sea.\nWhen these bottles ride the waves of\nthe sea, they hit each other or other\ngarbage in the sea and break into\nsmall pieces of glass.\nPieces of glass are pushed by sea water\nand move along the sea floor. The\nsharp pieces slowly become rounder\nand rounder.\nAfter tens or hundreds of years in the\nsea, the pieces of glass grow an ice-like\nwhite color on the outside and become\nsea glass.\nSea glass is finally pushed up to the\n5 beach.\nArtists collect pieces of sea glass and\nput them into their works.\nHowever, people now seldom use glass to make bottles and bowls—paper bowls\nand cups have become more popular these days. This means there are fewer\nglass items in the sea, so less and less sea glass will be found in the future.",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 35,
+   "stem": "What does the prevalence of English mean?",
+   "options": {
+    "A": "That English is very common.",
+    "B": "That English is not welcomed.",
+    "C": "That English is easy and simple.",
+    "D": "That English is not a national language."
+   },
+   "answer": "A",
+   "group": [
+    35,
+    39
+   ],
+   "groupText": "The Future of Icelandic Scandinavian News\nby Anna Adams\nIcelandic is a language that is spoken only in Iceland.\nIt has a long history. But many Icelanders are worried that\nthey’re losing Icelandic.\nThe reason for their worry is the prevalence of English\nin Iceland. “I use English when I talk to my housework\nrobot, use my phone, and watch movies,” said Helgi\nAtlason, an engineer. There is a reason for that. Most\nof these products use English, and few companies care to change the language into\nIcelandic because there are only a small number of Icelandic speakers (314,000 people).\nActually, you see English everywhere in Iceland.\nIcelanders also speak and hear more English than Icelandic these days because many\nforeigners who come to live and work in Iceland speak only English. “We can’t use\nIcelandic abroad, and we’re not using it much in Iceland, either. How do you expect our\nkids will want to learn it?” said Eirikur Wilson, a teacher.\nWill Iceland one day give up Icelandic for English? It may happen soon.\nOur Future with Icelandic Scandinavian News\nby Gunnar Eggertsson\nMany people think Icelandic is a language in its\nsickbed and that it needs to be saved. I understand their\nworries, but does the future of our language really look\nthat bad?\nAccording to Dr. David Clingingsmith, a language\nneeds at least 35,000 speakers to be “safe” from becoming\na dying language. There are now 314,000 Icelandic\nspeakers. Also, every year Iceland spends 51.3 million Icelandic crowns (3.7 million\nUS dollars) teaching Icelandic to machines: phones, computers, and robots. Icelandic\nis appearing more often in products. Most importantly, schools still teach Icelandic to\nchildren. Clearly, we are not giving up our first language.\nHowever, I’m not saying that Iceland has done enough for Icelandic. Our country\ncan do a better job at getting more people to speak this beautiful language. One way to\ndo so is to give more language courses to foreigners. With much more work, I’m sure\nIcelandic can grow and even reach farther into the world.\nIcelander 冰島人 product 商品",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 36,
+   "stem": "In the first reading, which is one of the ways that Anna Adams uses to make readers believe in her ideas?",
+   "options": {
+    "A": "Sharing her own life stories.",
+    "B": "Borrowing from people’s experience.",
+    "C": "Using examples from another language.",
+    "D": "Showing information from news reports."
+   },
+   "answer": "B",
+   "group": [
+    35,
+    39
+   ],
+   "groupText": "The Future of Icelandic Scandinavian News\nby Anna Adams\nIcelandic is a language that is spoken only in Iceland.\nIt has a long history. But many Icelanders are worried that\nthey’re losing Icelandic.\nThe reason for their worry is the prevalence of English\nin Iceland. “I use English when I talk to my housework\nrobot, use my phone, and watch movies,” said Helgi\nAtlason, an engineer. There is a reason for that. Most\nof these products use English, and few companies care to change the language into\nIcelandic because there are only a small number of Icelandic speakers (314,000 people).\nActually, you see English everywhere in Iceland.\nIcelanders also speak and hear more English than Icelandic these days because many\nforeigners who come to live and work in Iceland speak only English. “We can’t use\nIcelandic abroad, and we’re not using it much in Iceland, either. How do you expect our\nkids will want to learn it?” said Eirikur Wilson, a teacher.\nWill Iceland one day give up Icelandic for English? It may happen soon.\nOur Future with Icelandic Scandinavian News\nby Gunnar Eggertsson\nMany people think Icelandic is a language in its\nsickbed and that it needs to be saved. I understand their\nworries, but does the future of our language really look\nthat bad?\nAccording to Dr. David Clingingsmith, a language\nneeds at least 35,000 speakers to be “safe” from becoming\na dying language. There are now 314,000 Icelandic\nspeakers. Also, every year Iceland spends 51.3 million Icelandic crowns (3.7 million\nUS dollars) teaching Icelandic to machines: phones, computers, and robots. Icelandic\nis appearing more often in products. Most importantly, schools still teach Icelandic to\nchildren. Clearly, we are not giving up our first language.\nHowever, I’m not saying that Iceland has done enough for Icelandic. Our country\ncan do a better job at getting more people to speak this beautiful language. One way to\ndo so is to give more language courses to foreigners. With much more work, I’m sure\nIcelandic can grow and even reach farther into the world.\nIcelander 冰島人 product 商品",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 37,
+   "stem": "Which words in the second reading are NOT used to describe Icelandic?",
+   "options": {
+    "A": "A language in its sickbed. describe 形容",
+    "B": "A dying language.",
+    "C": "Our first language.",
+    "D": "This beautiful language."
+   },
+   "answer": "B",
+   "group": [
+    35,
+    39
+   ],
+   "groupText": "The Future of Icelandic Scandinavian News\nby Anna Adams\nIcelandic is a language that is spoken only in Iceland.\nIt has a long history. But many Icelanders are worried that\nthey’re losing Icelandic.\nThe reason for their worry is the prevalence of English\nin Iceland. “I use English when I talk to my housework\nrobot, use my phone, and watch movies,” said Helgi\nAtlason, an engineer. There is a reason for that. Most\nof these products use English, and few companies care to change the language into\nIcelandic because there are only a small number of Icelandic speakers (314,000 people).\nActually, you see English everywhere in Iceland.\nIcelanders also speak and hear more English than Icelandic these days because many\nforeigners who come to live and work in Iceland speak only English. “We can’t use\nIcelandic abroad, and we’re not using it much in Iceland, either. How do you expect our\nkids will want to learn it?” said Eirikur Wilson, a teacher.\nWill Iceland one day give up Icelandic for English? It may happen soon.\nOur Future with Icelandic Scandinavian News\nby Gunnar Eggertsson\nMany people think Icelandic is a language in its\nsickbed and that it needs to be saved. I understand their\nworries, but does the future of our language really look\nthat bad?\nAccording to Dr. David Clingingsmith, a language\nneeds at least 35,000 speakers to be “safe” from becoming\na dying language. There are now 314,000 Icelandic\nspeakers. Also, every year Iceland spends 51.3 million Icelandic crowns (3.7 million\nUS dollars) teaching Icelandic to machines: phones, computers, and robots. Icelandic\nis appearing more often in products. Most importantly, schools still teach Icelandic to\nchildren. Clearly, we are not giving up our first language.\nHowever, I’m not saying that Iceland has done enough for Icelandic. Our country\ncan do a better job at getting more people to speak this beautiful language. One way to\ndo so is to give more language courses to foreigners. With much more work, I’m sure\nIcelandic can grow and even reach farther into the world.\nIcelander 冰島人 product 商品",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 38,
+   "stem": "Are Anna Adams and Gunnar Eggertsson worried about the future of Icelandic?",
+   "options": {
+    "A": "No, they are not.",
+    "B": "Yes, they both are.",
+    "C": "Adams is, but Eggertsson is not.",
+    "D": "Adams is not, but Eggertsson is."
+   },
+   "answer": "C",
+   "group": [
+    35,
+    39
+   ],
+   "groupText": "The Future of Icelandic Scandinavian News\nby Anna Adams\nIcelandic is a language that is spoken only in Iceland.\nIt has a long history. But many Icelanders are worried that\nthey’re losing Icelandic.\nThe reason for their worry is the prevalence of English\nin Iceland. “I use English when I talk to my housework\nrobot, use my phone, and watch movies,” said Helgi\nAtlason, an engineer. There is a reason for that. Most\nof these products use English, and few companies care to change the language into\nIcelandic because there are only a small number of Icelandic speakers (314,000 people).\nActually, you see English everywhere in Iceland.\nIcelanders also speak and hear more English than Icelandic these days because many\nforeigners who come to live and work in Iceland speak only English. “We can’t use\nIcelandic abroad, and we’re not using it much in Iceland, either. How do you expect our\nkids will want to learn it?” said Eirikur Wilson, a teacher.\nWill Iceland one day give up Icelandic for English? It may happen soon.\nOur Future with Icelandic Scandinavian News\nby Gunnar Eggertsson\nMany people think Icelandic is a language in its\nsickbed and that it needs to be saved. I understand their\nworries, but does the future of our language really look\nthat bad?\nAccording to Dr. David Clingingsmith, a language\nneeds at least 35,000 speakers to be “safe” from becoming\na dying language. There are now 314,000 Icelandic\nspeakers. Also, every year Iceland spends 51.3 million Icelandic crowns (3.7 million\nUS dollars) teaching Icelandic to machines: phones, computers, and robots. Icelandic\nis appearing more often in products. Most importantly, schools still teach Icelandic to\nchildren. Clearly, we are not giving up our first language.\nHowever, I’m not saying that Iceland has done enough for Icelandic. Our country\ncan do a better job at getting more people to speak this beautiful language. One way to\ndo so is to give more language courses to foreigners. With much more work, I’m sure\nIcelandic can grow and even reach farther into the world.\nIcelander 冰島人 product 商品",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 39,
+   "stem": "Which idea do Anna Adams and Gunnar Eggertsson both talk about in the readings?",
+   "options": {
+    "A": "Whether Icelanders speak better English than Icelandic.",
+    "B": "Whether the number of Icelandic speakers is big enough.",
+    "C": "Whether school subjects should be taught only in Icelandic.",
+    "D": "Whether Iceland should allow more foreigners to work in Iceland. (40-43) A long time ago, there was an old king who had no child of his own. The king was worried that his land would fall into the wrong hands after his death, so he decided to pick a child in his land to take the high seat. One day, he called all the children to his castle and gave each of them a seed. “Come back on New Year’s Day and show me what you have grown,” he said to them, “and I will  40  .”Every child brought their seeds home carefully. One of the children, Wong, planted his seed in a pot. He gave it water every day and made sure there was sun to help it grow.   41  . Then, Sung, the child of the richest family in the land, told people that a small plant was growing from his seed. He was  42  . Everyone excitedly said that he would be king. Soon, one after another, more and more children were also saying that they had something in their pots. But Wong still didn’t find anything in his. On the big day, when Wong brought his pot to the castle, he saw all the other children carrying interesting plants. Some had flowers in the shape of a bird, and some had grasses of different colors. Everyone proudly showed their plants to the king, but the king looked unhappy until he saw Wong’s pot. “I boiled the seeds before I gave them out, so no plants could grow from them.” The king looked seriously at the children. “There is only one child who is 43  enough to be king.”Ten years later, the king died. On his deathbed, he was not worried because he knew Wong would be a good king."
+   },
+   "answer": "B",
+   "group": [
+    35,
+    39
+   ],
+   "groupText": "The Future of Icelandic Scandinavian News\nby Anna Adams\nIcelandic is a language that is spoken only in Iceland.\nIt has a long history. But many Icelanders are worried that\nthey’re losing Icelandic.\nThe reason for their worry is the prevalence of English\nin Iceland. “I use English when I talk to my housework\nrobot, use my phone, and watch movies,” said Helgi\nAtlason, an engineer. There is a reason for that. Most\nof these products use English, and few companies care to change the language into\nIcelandic because there are only a small number of Icelandic speakers (314,000 people).\nActually, you see English everywhere in Iceland.\nIcelanders also speak and hear more English than Icelandic these days because many\nforeigners who come to live and work in Iceland speak only English. “We can’t use\nIcelandic abroad, and we’re not using it much in Iceland, either. How do you expect our\nkids will want to learn it?” said Eirikur Wilson, a teacher.\nWill Iceland one day give up Icelandic for English? It may happen soon.\nOur Future with Icelandic Scandinavian News\nby Gunnar Eggertsson\nMany people think Icelandic is a language in its\nsickbed and that it needs to be saved. I understand their\nworries, but does the future of our language really look\nthat bad?\nAccording to Dr. David Clingingsmith, a language\nneeds at least 35,000 speakers to be “safe” from becoming\na dying language. There are now 314,000 Icelandic\nspeakers. Also, every year Iceland spends 51.3 million Icelandic crowns (3.7 million\nUS dollars) teaching Icelandic to machines: phones, computers, and robots. Icelandic\nis appearing more often in products. Most importantly, schools still teach Icelandic to\nchildren. Clearly, we are not giving up our first language.\nHowever, I’m not saying that Iceland has done enough for Icelandic. Our country\ncan do a better job at getting more people to speak this beautiful language. One way to\ndo so is to give more language courses to foreigners. With much more work, I’m sure\nIcelandic can grow and even reach farther into the world.\nIcelander 冰島人 product 商品",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 40,
+   "stem": "",
+   "options": {
+    "A": "give you a piece of good land",
+    "B": "choose a person to be the next king",
+    "C": "put the beautiful ones in my castle",
+    "D": "decide who will work in my garden"
+   },
+   "answer": "B",
+   "group": [
+    40,
+    43
+   ],
+   "groupText": "A long time ago, there was an old king who had no child of his own.\nThe king was worried that his land would fall into the wrong hands\nafter his death, so he decided to pick a child in his land to take the\nhigh seat. One day, he called all the children to his castle and gave\neach of them a seed. “Come back on New Year’s Day and show me\nwhat you have grown,” he said to them, “and I will  40  .”\nEvery child brought their seeds home carefully. One of the children,\nWong, planted his seed in a pot. He gave it water every day and made\nsure there was sun to help it grow.   41  .\nThen, Sung, the child of the richest family in the land, told people that\na small plant was growing from his seed. He was  42  . Everyone\nexcitedly said that he would be king. Soon, one after another, more\nand more children were also saying that they had something in their\npots. But Wong still didn’t find anything in his.\nOn the big day, when Wong brought his pot to the castle, he saw all\nthe other children carrying interesting plants. Some had flowers\nin the shape of a bird, and some had grasses of different colors.\nEveryone proudly showed their plants to the king, but the king\nlooked unhappy until he saw Wong’s pot. “I boiled the seeds before\nI gave them out, so no plants could grow from them.” The king\nlooked seriously at the children. “There is only one child who is\n43  enough to be king.”\nTen years later, the king died. On his deathbed, he was not worried\nbecause he knew Wong would be a good king.\n試題結束",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 41,
+   "stem": "",
+   "options": {
+    "A": "But he lost his pot a few weeks later",
+    "B": "Months passed but nothing grew from it",
+    "C": "But soon the plant that grew from it died",
+    "D": "The seed grew into a big tree in a short time"
+   },
+   "answer": "B",
+   "group": [
+    40,
+    43
+   ],
+   "groupText": "A long time ago, there was an old king who had no child of his own.\nThe king was worried that his land would fall into the wrong hands\nafter his death, so he decided to pick a child in his land to take the\nhigh seat. One day, he called all the children to his castle and gave\neach of them a seed. “Come back on New Year’s Day and show me\nwhat you have grown,” he said to them, “and I will  40  .”\nEvery child brought their seeds home carefully. One of the children,\nWong, planted his seed in a pot. He gave it water every day and made\nsure there was sun to help it grow.   41  .\nThen, Sung, the child of the richest family in the land, told people that\na small plant was growing from his seed. He was  42  . Everyone\nexcitedly said that he would be king. Soon, one after another, more\nand more children were also saying that they had something in their\npots. But Wong still didn’t find anything in his.\nOn the big day, when Wong brought his pot to the castle, he saw all\nthe other children carrying interesting plants. Some had flowers\nin the shape of a bird, and some had grasses of different colors.\nEveryone proudly showed their plants to the king, but the king\nlooked unhappy until he saw Wong’s pot. “I boiled the seeds before\nI gave them out, so no plants could grow from them.” The king\nlooked seriously at the children. “There is only one child who is\n43  enough to be king.”\nTen years later, the king died. On his deathbed, he was not worried\nbecause he knew Wong would be a good king.\n試題結束",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 42,
+   "stem": "",
+   "options": {
+    "A": "the last one to give up",
+    "B": "the first one to share good news",
+    "C": "the first one to bring his pot to the king",
+    "D": "the only one to take good care of his plant"
+   },
+   "answer": "B",
+   "group": [
+    40,
+    43
+   ],
+   "groupText": "A long time ago, there was an old king who had no child of his own.\nThe king was worried that his land would fall into the wrong hands\nafter his death, so he decided to pick a child in his land to take the\nhigh seat. One day, he called all the children to his castle and gave\neach of them a seed. “Come back on New Year’s Day and show me\nwhat you have grown,” he said to them, “and I will  40  .”\nEvery child brought their seeds home carefully. One of the children,\nWong, planted his seed in a pot. He gave it water every day and made\nsure there was sun to help it grow.   41  .\nThen, Sung, the child of the richest family in the land, told people that\na small plant was growing from his seed. He was  42  . Everyone\nexcitedly said that he would be king. Soon, one after another, more\nand more children were also saying that they had something in their\npots. But Wong still didn’t find anything in his.\nOn the big day, when Wong brought his pot to the castle, he saw all\nthe other children carrying interesting plants. Some had flowers\nin the shape of a bird, and some had grasses of different colors.\nEveryone proudly showed their plants to the king, but the king\nlooked unhappy until he saw Wong’s pot. “I boiled the seeds before\nI gave them out, so no plants could grow from them.” The king\nlooked seriously at the children. “There is only one child who is\n43  enough to be king.”\nTen years later, the king died. On his deathbed, he was not worried\nbecause he knew Wong would be a good king.\n試題結束",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 43,
+   "stem": "",
+   "options": {
+    "A": "wise",
+    "B": "strong",
+    "C": "honest",
+    "D": "popular試題結束"
+   },
+   "answer": "C",
+   "group": [
+    40,
+    43
+   ],
+   "groupText": "A long time ago, there was an old king who had no child of his own.\nThe king was worried that his land would fall into the wrong hands\nafter his death, so he decided to pick a child in his land to take the\nhigh seat. One day, he called all the children to his castle and gave\neach of them a seed. “Come back on New Year’s Day and show me\nwhat you have grown,” he said to them, “and I will  40  .”\nEvery child brought their seeds home carefully. One of the children,\nWong, planted his seed in a pot. He gave it water every day and made\nsure there was sun to help it grow.   41  .\nThen, Sung, the child of the richest family in the land, told people that\na small plant was growing from his seed. He was  42  . Everyone\nexcitedly said that he would be king. Soon, one after another, more\nand more children were also saying that they had something in their\npots. But Wong still didn’t find anything in his.\nOn the big day, when Wong brought his pot to the castle, he saw all\nthe other children carrying interesting plants. Some had flowers\nin the shape of a bird, and some had grasses of different colors.\nEveryone proudly showed their plants to the king, but the king\nlooked unhappy until he saw Wong’s pot. “I boiled the seeds before\nI gave them out, so no plants could grow from them.” The king\nlooked seriously at the children. “There is only one child who is\n43  enough to be king.”\nTen years later, the king died. On his deathbed, he was not worried\nbecause he knew Wong would be a good king.\n試題結束",
+   "missingOptions": [],
+   "figRef": false
+  }
+ ]
+}

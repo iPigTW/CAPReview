@@ -1,0 +1,255 @@
+{
+  "year": 105,
+  "subject": "english",
+  "questions": [
+    {
+      "no": 1,
+      "chapterId": "english-7-2-3",
+      "explain": "本題考現在進行式與動作字彙，四個選項分別是「咬人」、「過馬路」、「追公車」、「坐在人行道」。依正確答案是 B「正在過馬路」，但這些動作都可能出現在圖片裡，單看文字無法確定。",
+      "usable": false,
+      "note": "原題要求看圖片作答，資料中未提供圖片。"
+    },
+    {
+      "no": 2,
+      "chapterId": "english-7-2-3",
+      "explain": "對話在討論穿著搭配：Penny 說紫色比較好看、很適合 Chris，所以問的是 purple 屬於哪一類。purple 是顏色，故選 color；grade（年級、成績）、shape（形狀）、size（大小）都與對話內容不符。",
+      "usable": true
+    },
+    {
+      "no": 3,
+      "chapterId": "english-9-1-2",
+      "explain": "句意是「我的貓看到那個男孩正在抓鳥，變得很興奮」。see（看到）是感官動詞，後面接「受詞 + 現在分詞」，表示看到動作正在進行，故選 catching。catches 是現在式，不能放在 the boy 後面；to catch 是不定詞，感官動詞不接 to；caught 是過去式，也不合。",
+      "usable": true
+    },
+    {
+      "no": 4,
+      "chapterId": "english-7-2-5",
+      "explain": "句意是「Mr. Jackson 是一位很受歡迎的作家，各年齡層的人都喜歡他的故事」。後半句說大家都愛看他的故事，表示他很有名氣，故選 popular（受歡迎的）。polite（有禮貌）、handsome（英俊）、honest（誠實）都無法說明「大家都愛看他的故事」。",
+      "usable": true
+    },
+    {
+      "no": 5,
+      "chapterId": "english-9-2-5",
+      "explain": "句意是「講電話時 Carol 聽起來很快樂，我能從她的聲音感受到喜悅」。講電話時能傳達情緒的是聲音，故選 voice（聲音）。eyes（眼睛）、mail（郵件）、smile（微笑）都不是在電話中能感受到的東西。",
+      "usable": true
+    },
+    {
+      "no": 6,
+      "chapterId": "english-7-1-4",
+      "explain": "句意是「Mark 非常用功，從不缺課，連生病也去學校」。miss classes 是「缺課」，與後句「生病也去上學」互相呼應，故選 misses。loses（失去）、changes（改變）、forgets（忘記）都不能和 classes 搭配成「沒去上課」的意思。",
+      "usable": true
+    },
+    {
+      "no": 7,
+      "chapterId": "english-8-1-5",
+      "explain": "句意是「你已經買了送給 Joe 的東西了嗎？他生日收到你的禮物會很高興」。現在完成式問句 Have you got ...? 常搭配 yet，表示「到目前為止已經……了嗎」，故選 yet。almost（幾乎）、either（也，用於否定）、soon（不久）都不能放在句尾表達這個意思。",
+      "usable": true
+    },
+    {
+      "no": 8,
+      "chapterId": "english-7-2-1",
+      "explain": "句意是「Susan 在超市買了一些麵包，但沒有買任何飲料」。肯定句用 some 修飾不可數名詞 bread，後半句的否定句則用 anything，故選 some。any 用於否定句或疑問句，many 只能修飾可數複數名詞，one 也不合不可數的 bread。",
+      "usable": true
+    },
+    {
+      "no": 9,
+      "chapterId": "english-8-1-3",
+      "explain": "句意是「每週至少運動三次對健康有益」。主詞是動名詞片語 Playing sports at least three times a week，動名詞當主詞視為單數，故用 is；good for your health 表示「對健康有益」。are 與單數主詞不合，has、have 後面缺受詞且語意不通。",
+      "usable": true
+    },
+    {
+      "no": 10,
+      "chapterId": "english-7-1-3",
+      "explain": "句意是「我父母有不同的嗜好，一個喜歡烘焙，另一個喜歡拍照」。只有兩個人時，「一個……另一個」用 one ... the other，故選 the other。another 指不特定的另一個，the next 指下一個（順序），the second 指第二個（順序），都不適合只有兩人的情況。",
+      "usable": true
+    },
+    {
+      "no": 11,
+      "chapterId": "english-8-1-3",
+      "explain": "句意是「媽媽要我一個人在英國時好好照顧自己，她擔心我在那裡吃不好、睡不好」。主詞是 I，動作回到自己身上，要用反身代名詞 myself，故選 myself。me 不是反身用法，her、herself 都指媽媽，不合「照顧自己」的意思。",
+      "usable": true
+    },
+    {
+      "no": 12,
+      "chapterId": "english-7-2-5",
+      "explain": "句意是「牆上的漆不再像十年前那麼明亮，已經從白色變成灰色」。後句的顏色變化提示要選和顏色有關的字，故選 bright（明亮的）。heavy（重的）、sure（確定的）、young（年輕的）都無法形容顏色變暗。",
+      "usable": true
+    },
+    {
+      "no": 13,
+      "chapterId": "english-9-2-5",
+      "explain": "句意是「我早就說這條路走錯方向，你就是不聽；現在我們只好折返，走另一條路」。turn back 是「折返、往回走」，符合走錯路後回頭的情境。go ahead（繼續前進）、move away（搬走）、pass by（經過）都不合。",
+      "usable": true
+    },
+    {
+      "no": 14,
+      "chapterId": "english-7-2-5",
+      "explain": "句意是「過去五年對 Jennie 並不仁慈：她臉上佈滿皺紋，看起來比實際年齡老很多」。be kind to someone 是「善待某人」，故選 kind。special（特別）、real（真實）、enough（足夠）都無法表達歲月對她的無情。",
+      "usable": true
+    },
+    {
+      "no": 15,
+      "chapterId": "english-8-2-2",
+      "explain": "句意是「我的狗 Jimmy 喜歡被梳毛，每次我幫牠梳毛，牠都會閉上眼睛睡著」。主詞 Jimmy 是被梳的對象，love 後接動名詞，且要用被動的 being brushed，故選 being brushed。to brush 是不定詞且為主動，brushing 是主動的「梳別人」，to be brushing 表示「正在梳」的主動進行，都不合。",
+      "usable": true
+    },
+    {
+      "no": 16,
+      "chapterId": "english-9-2-3",
+      "explain": "這篇文章是鎮公所人員寫的說明：老街 Pinky 昨晚遭大火，許多老房子被燒毀，希望大家一起想辦法救回老街，並邀請大家參加星期六的會議，故選 C「促使人們想辦法拯救老街」。A 查明起火原因、B 邀請大家到老街做生意、D 為火災受傷的人求助，都不是文章的目的。",
+      "usable": true
+    },
+    {
+      "no": 17,
+      "chapterId": "english-9-2-3",
+      "explain": "文章用 living history（活的歷史）、like a parent（像父母）、the old Pinky 來描述老街，並沒有用「好朋友」這個說法，故選 A。B、C、D 三個說法都在文章中出現過。",
+      "usable": true
+    },
+    {
+      "no": 18,
+      "chapterId": "english-9-2-3",
+      "explain": "文章說 FunGana 多年來帶人到 Gana 各地旅遊，今年要去 Piso Island，安排賞鯨、泥漿溫泉和特別的車子遊島，可見活動是為了讓人體驗 Gana，故選 D。A 研究海洋動物、B 開設水上運動課程、C 提供天氣預報，都不是它的目的。",
+      "usable": true
+    },
+    {
+      "no": 19,
+      "chapterId": "english-9-2-3",
+      "explain": "文章說 Piso Island「一年到頭天氣都很適合度假」，故選 B。A 說島上製造最好的車子：文中只說用特別的車遊覽；C 說它是最受歡迎的島：文中沒這麼說，只說它美麗且與全國最大的島相鄰；D 說它有世界上最多的泥漿溫泉：文中只說是世界最好的之一。",
+      "usable": true
+    },
+    {
+      "no": 20,
+      "chapterId": "english-9-2-3",
+      "explain": "由前後文「Piso Island 與全國最大的島 Wako Island 相鄰，搭船只要 15 分鐘」可知 adjacent to 是「靠近、鄰接」的意思，故選 Near。Like（像）、Bigger than（比……大）、Warmer than（比……暖）都無法表達距離很近。",
+      "usable": true
+    },
+    {
+      "no": 21,
+      "chapterId": "english-9-2-3",
+      "explain": "通知說第三週體育館要讓給高中球賽使用，那週的籃球課改在操場，故選 C「除了第三週以外，每週籃球課都在體育館」。A 錯：暑期學校是 7/4 到 7/31；B 錯：暑假期間餐廳關閉，要向班長訂午餐；D 錯：借舞鞋是帶暑期學校卡去找 117 室的 Mr. Shum，不是前一天告訴他。",
+      "usable": true
+    },
+    {
+      "no": 22,
+      "chapterId": "english-9-2-3",
+      "explain": "Tina 說今天沒有電腦課、下午有兩小時體育課、美術課畫畫，還有英文老師一次給很多新單字。對照課表，星期三上午有英文和繪畫，下午網球加游泳剛好兩小時，而且整天沒有電腦課，故選 Wednesday。星期一、二、四的體育課都只有一小時，星期二和星期五也有電腦課。",
+      "usable": true
+    },
+    {
+      "no": 23,
+      "chapterId": "english-9-2-3",
+      "explain": "詩中的人不斷拜託 Lucy 陪他、唱歌趕走「他們」，還說自己會被拉進地底，可見他獨自一人時害怕鬼怪，故選 D。A 黑貓只是形容歌聲可怕的比喻，不是說有貓藏在屋裡；B 詩中沒有說他是獨生子；C 找糖果、玩具只是貫串全詩的情境，重點是害怕。",
+      "usable": true
+    },
+    {
+      "no": 24,
+      "chapterId": "english-9-2-3",
+      "explain": "他希望 Lucy 留下來，用歌聲把「他們」趕走，還記得萬聖節她唱歌時那些東西就跑掉了，可見她的聲音讓他感到安全，故選 B。A 打開門的是風；C 詩中沒說糖果是 Lucy 藏的；D 去年萬聖節 Lucy 唱歌給他聽，不能推論她不在家。",
+      "usable": true
+    },
+    {
+      "no": 25,
+      "chapterId": "english-9-2-3",
+      "explain": "醫生說 Rule 22 規定只有「瘋了」的士兵才能停止飛行，但他必須讓醫生相信這件事，所以 IT 指的就是「他已經瘋了」，故選 D。A、B、C 都是故事中提到的其他事實，不是醫生必須被說服的那件事。",
+      "usable": true
+    },
+    {
+      "no": 26,
+      "chapterId": "english-9-2-3",
+      "explain": "士兵說這份工作很危險、每次飛行都可能喪命，並想辦法擺脫它，可見他比工作更在意自己的性命，故選 B。A 錯：醫生只提出 Rule 22 這一招；C 錯：士兵問的是如何離開危險工作，Rule 22 是醫生後來才說的；D 錯：catch-22 這個說法來自 Joseph Heller 的書，不是先於書而出現。",
+      "usable": true
+    },
+    {
+      "no": 27,
+      "chapterId": "english-9-2-3",
+      "explain": "catch-22 指一種「無論怎麼做都逃不掉」的矛盾規定，故選 C：要有特別經驗才能得到這份工作，但這種經驗只能從這份工作得到。A 只是醫院太遠，B 只是鑰匙忘在學校，D 只是不確定對方心意，都有其他解決方法，不是兩難困境。",
+      "usable": true
+    },
+    {
+      "no": 28,
+      "chapterId": "english-9-2-3",
+      "explain": "對話最後 Lori 看著紙上寫的東西，還說 Everything's written down on paper，可見 Alec 一開始問的 it 是指「他的約會計畫」，故選 C。A 園區大門、B 蝴蝶照片、D 六條腿的東西，都不是他問 Ellie「覺得怎麼樣」的東西。",
+      "usable": true
+    },
+    {
+      "no": 29,
+      "chapterId": "english-9-2-3",
+      "explain": "Ellie 認為 Olivia 不會喜歡賣海鮮的餐廳，Alec 卻說這次你錯了，因為她很愛他媽媽做的魚丸，可見 this one 指「Olivia 不喜歡吃的食物」，故選 D。A 餐廳賣什麼、B Olivia 為何不愛海鮮、C Alec 對餐廳的想法，都不符 Alec 反駁的內容。",
+      "usable": true
+    },
+    {
+      "no": 30,
+      "chapterId": "english-9-2-3",
+      "explain": "Ellie 指出 Olivia 怕任何有六條腿的東西，Alec 便說 Fine. I'll just take her somewhere else.，可見他放棄帶 Olivia 去 Buzzing World，故選 D。A 沒有人說 Olivia 喜歡驚喜；B 晚餐是去餐廳，不是他自己煮；C 最後 Lori 還說照計畫只會有一次約會，可見她還不是女朋友。",
+      "usable": true
+    },
+    {
+      "no": 31,
+      "chapterId": "english-9-2-3",
+      "explain": "Lori 認為 Alec 的計畫寫得太死板，還說照這樣做「一定會是你和她唯一的一次約會」，意思是不改計畫就沒有下一次，故選 C「換個計畫，不然換個約會對象」。A 和她的看法相反；B 太消極；D「她不在意做什麼、只在意和誰」也不是 Lori 的意思。",
+      "usable": true
+    },
+    {
+      "no": 32,
+      "chapterId": "english-9-2-3",
+      "explain": "報導說 Cow Cold 比想像中更快往北蔓延、兩個月內死了 5,000 頭牛、Osten 州八成農場都有病例，重點是疫情擴散得又快又廣，故選 C。A 如何治療、B 人會不會感染、D 如何檢驗，文中都沒有說明。",
+      "usable": true
+    },
+    {
+      "no": 33,
+      "chapterId": "english-9-2-3",
+      "explain": "題目要選出最可能隨報導出現的地圖，依正確答案是 A。報導提到疫情從南部開始、東部最嚴重、北部只有 Odin 州沒有病例，必須對照地圖上的位置與死亡數量才能判斷，但選項內容大多是圖片。",
+      "usable": false,
+      "note": "選項 A、B、C 是地圖圖片，資料中只有代號而沒有內容，無法判斷哪一張地圖符合報導。"
+    },
+    {
+      "no": 34,
+      "chapterId": "english-9-2-3",
+      "explain": "題目問「如果一家店的銷售額持續下滑，銷售圖表會長什麼樣子」。選項都是折線圖，依正確答案是 A，但 A、C 沒有內容，無法比較各圖的走勢。",
+      "usable": false,
+      "note": "選項 A、C 是圖表圖片，資料中沒有內容，無法判斷哪個圖表呈現持續下滑。"
+    },
+    {
+      "no": 35,
+      "chapterId": "english-8-1-2",
+      "explain": "故事用過去式敘述 Molly 最後一次看自己的店，她要記住「當時店裡的樣子」。at the moment 指那個過去的時刻，描述當時的狀態用簡單過去式 looked like，故選 B。had looked like 是過去完成式，would look like 是過去未來式，has looked like 是現在完成式，都不符回想那一刻的語境。",
+      "usable": true
+    },
+    {
+      "no": 36,
+      "chapterId": "english-8-1-2",
+      "explain": "前句說有位年輕人已買下這家店（had bought），接著要說他之後打算把店改成花店。從過去的時間點看未來的打算，用 was going to change，故選 C。had changed 是過去完成式（已改好），changed 只是過去式，has changed 是現在完成式，都不合「還沒改、準備要改」的意思。",
+      "usable": true
+    },
+    {
+      "no": 37,
+      "chapterId": "english-7-2-4",
+      "explain": "句意是「在它變成麵包店之前，這個地方曾經是一家小咖啡店」。描述過去的狀態、現在已不是，用 used to be，故選 A。would be 是過去未來式，has been 是現在完成式，is 是現在式，都無法表達「以前是、現在不是」。",
+      "usable": true
+    },
+    {
+      "no": 38,
+      "chapterId": "english-9-1-3",
+      "explain": "句意是「Molly 原本希望麵包店成為家族事業，但女兒從不感興趣」。想望發生在更早的過去，因此在過去式的敘述中用過去完成式 had wanted，故選 A。has wanted 是現在完成式，would want 是過去未來式，will want 是未來式，都不合。",
+      "usable": true
+    },
+    {
+      "no": 39,
+      "chapterId": "english-9-2-3",
+      "explain": "文章整理一項 2006 年美國調查：99% 認為夫妻加小孩是家庭，也有 94%、91%、81% 的人接受單親、頂客族、未婚有小孩等組合，可見現代人對「什麼算家庭」有許多不同看法，故選 D。A 何時成家、B 家庭不再重要、C 成家時想要很多不同東西，都不符文章的數據內容。",
+      "usable": true
+    },
+    {
+      "no": 40,
+      "chapterId": "english-9-2-3",
+      "explain": "後文說同一對伴侶有小孩時 81% 被認為是家庭，沒小孩就降到 40%；同性伴侶也是有小孩 60%、沒小孩 32%，可見「有沒有小孩」是關鍵，故選 B。A 結婚與否、C 是否同住、D 是否相愛，都不是這些百分比落差的原因。",
+      "usable": true
+    },
+    {
+      "no": 41,
+      "chapterId": "english-9-2-3",
+      "explain": "前句說「把同性伴侶視為家庭的人，通常也認為他們可以結婚」，後句用 However 轉折，說不是每個人都這麼開放。A「這並不令人意外」正好承接前句，再帶出轉折。B 不是每個地方都可行、C 對大家都不是好消息、D 這樣不會長久，都與前後語氣不合。",
+      "usable": true
+    }
+  ]
+}

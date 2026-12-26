@@ -1,0 +1,1469 @@
+/**
+ * 「我的題庫」：手動出題 + 透過 OpenAI 相容端點請 AI 出題。
+ * 題目存於 AppState.customQuestions（登入後同步 Firestore）；AI 端點、
+ * 模型與 API 金鑰只存在本機 AsyncStorage，不會上傳到本 App 的雲端。
+ */
+import { useRouter } from 'expo-router';
+import React, { useEffect, useState } from 'react';
+import {
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { Screen } from '@/components/Screen';
+import {
+  AppButton,
+  Card,
+  Chip,
+  Icon,
+  IconButton,
+  PageHead,
+  Tag,
+} from '@/components/ui';
+import {
+  AI_COUNT_OPTIONS,
+  AI_DIFFICULTIES,
+  AI_PROVIDERS,
+  DEFAULT_AI_CONFIG,
+  presetFor,
+  validateAIConfig,
+  type AIConfig,
+  type AIDifficulty,
+  type AIProviderId,
+} from '@/lib/aiQuestions';
+import {
+  QUIZ_KEYS,
+  SHORT_NAME,
+  VOL_KEYS,
+  activeCustomQuestions,
+  customQuizId,
+  subjectMap,
+  subjects,
+  validateCustomQuestionInput,
+  type CustomQuestion,
+  type CustomQuestionSource,
+} from '@/lib/core';
+import {
+  normalizeSharedDraft,
+  sharedQuestionsFromCustom,
+  validateSharedDraft,
+  type SharedBankSummary,
+} from '@/lib/sharedBanks';
+import { fonts, type ThemeColors } from '@/lib/theme';
+import { generateAIQuestions, loadAIConfig, saveAIConfig } from '@/services/aiGenerator';
+import { getIdToken } from '@/services/googleAuth';
+import {
+  createSharedBank,
+  getSharedBank,
+  listSharedBanks,
+  updateSharedBank,
+} from '@/services/sharedBanks';
+import { useStore } from '@/store/store';
+import { useTheme, useThemedStyles } from '@/store/ui';
+
+type ManualDraft = {
+  id?: string;
+  subjectId: string;
+  topic: string;
+  question: string;
+  options: string[];
+  answer: number;
+  explanation: string;
+};
+
+type EditorState = {
+  draft: ManualDraft;
+  error: string;
+  source: CustomQuestionSource;
+};
+
+function blankDraft(subjectId = 'chinese'): ManualDraft {
+  return {
+    subjectId,
+    topic: '',
+    question: '',
+    options: ['', '', '', ''],
+    answer: 0,
+    explanation: '',
+  };
+}
+
+function subjectLabel(id: string): string {
+  return subjectMap[id]?.name ?? id;
+}
+
+function shortSubject(id: string): string {
+  return SHORT_NAME[id] || subjectLabel(id);
+}
+
+function FieldLabel({ label, hint }: { label: string; hint?: string }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStyles);
+  return (
+    <View style={styles.fieldHead}>
+      <Text style={styles.fieldLabel}>{label}</Text>
+      {hint ? <Text style={[styles.fieldHint, { color: colors.muted }]}>{hint}</Text> : null}
+    </View>
+  );
+}
+
+export default function MyBankScreen() {
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStyles);
+  const {
+    state,
+    sync,
+    launchQuiz,
+    showToast,
+    saveCustomQuestion,
+    addCustomQuestions,
+    deleteCustomQuestion,
+  } = useStore();
+
+  const [filter, setFilter] = useState<string>('all');
+  const [editor, setEditor] = useState<EditorState | null>(null);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+
+  const [aiOpen, setAiOpen] = useState(false);
+  const [aiConfig, setAiConfig] = useState<AIConfig>({ ...DEFAULT_AI_CONFIG });
+  const [aiSubjectId, setAiSubjectId] = useState('math');
+  const [aiTopic, setAiTopic] = useState('');
+  const [aiCount, setAiCount] = useState<number>(3);
+  const [aiDifficulty, setAiDifficulty] = useState<AIDifficulty>('medium');
+  const [aiError, setAiError] = useState('');
+  const [generating, setGenerating] = useState(false);
+
+  // Publish / update to the public shared-bank plaza.
+  const [shareOpen, setShareOpen] = useState(false);
+  const [ownedShares, setOwnedShares] = useState<SharedBankSummary[]>([]);
+  const [shareMode, setShareMode] = useState<'new' | string>('new');
+  const [shareTitle, setShareTitle] = useState('');
+  const [shareAuthor, setShareAuthor] = useState('');
+  const [shareDescription, setShareDescription] = useState('');
+  const [shareSelectedIds, setShareSelectedIds] = useState<string[]>([]);
+  const [shareError, setShareError] = useState('');
+  const [sharing, setSharing] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadAIConfig().then((cfg) => {
+      if (!cancelled) setAiConfig(cfg);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const active = activeCustomQuestions(state.customQuestions);
+  const filtered = filter === 'all' ? active : active.filter((q) => q.subjectId === filter);
+  const counts: Record<string, number> = {};
+  for (const q of active) counts[q.subjectId] = (counts[q.subjectId] ?? 0) + 1;
+  const deleting = deleteId ? active.find((q) => q.id === deleteId) : undefined;
+  const selectedShareQuestions = active.filter((q) => shareSelectedIds.includes(q.id));
+  const selectedShareCount = selectedShareQuestions.length;
+  const shareSubjectSummary = Array.from(
+    new Set(selectedShareQuestions.map((q) => shortSubject(q.subjectId))),
+  ).join('、');
+
+  const openCreate = () => {
+    setEditor({
+      draft: blankDraft(filter !== 'all' ? filter : 'chinese'),
+      error: '',
+      source: 'manual',
+    });
+  };
+
+  const openEdit = (q: CustomQuestion) => {
+    setEditor({
+      draft: {
+        id: q.id,
+        subjectId: q.subjectId,
+        topic: q.topic,
+        question: q.question,
+        options: [...q.options],
+        answer: q.answer,
+        explanation: q.explanation,
+      },
+      error: '',
+      source: q.source,
+    });
+  };
+
+  const patchDraft = (patch: Partial<ManualDraft>) => {
+    setEditor((prev) => (prev ? { ...prev, draft: { ...prev.draft, ...patch }, error: '' } : prev));
+  };
+
+  const patchOption = (index: number, text: string) => {
+    setEditor((prev) => {
+      if (!prev) return prev;
+      const options = prev.draft.options.slice();
+      options[index] = text;
+      return { ...prev, draft: { ...prev.draft, options }, error: '' };
+    });
+  };
+
+  const saveEditor = () => {
+    if (!editor) return;
+    const d = editor.draft;
+    const input = {
+      ...(d.id ? { id: d.id } : {}),
+      subjectId: d.subjectId,
+      topic: d.topic,
+      question: d.question,
+      options: d.options,
+      answer: d.answer,
+      explanation: d.explanation,
+      source: editor.source,
+    };
+    const err = validateCustomQuestionInput(input);
+    if (err) {
+      setEditor({ ...editor, error: err });
+      return;
+    }
+    saveCustomQuestion(input);
+    setEditor(null);
+    showToast(d.id ? '已更新題目' : '已儲存題目');
+  };
+
+  const confirmDelete = () => {
+    if (!deleteId) return;
+    deleteCustomQuestion(deleteId);
+    setDeleteId(null);
+    showToast('已刪除題目');
+  };
+
+  const startPractice = (questions: CustomQuestion[]) => {
+    if (!questions.length) {
+      showToast('這個範圍還沒有題目');
+      return;
+    }
+    const questionIds = questions.map((q) => customQuizId(q.id));
+    const ok = launchQuiz({
+      mode: 'practice',
+      vols: VOL_KEYS.slice(),
+      subjectIds: [],
+      count: questionIds.length,
+      explicitIds: questionIds,
+      label: `我的題庫・${questionIds.length} 題`,
+      retrySpec: { kind: 'custom', questionIds },
+    });
+    if (ok) router.push('/quiz/run?from=bank');
+    else showToast('無法開始練習，請再試一次');
+  };
+
+  const openAI = () => {
+    setAiError('');
+    setAiOpen(true);
+  };
+
+  const chooseProvider = (id: AIProviderId) => {
+    const preset = presetFor(id);
+    setAiConfig((prev) => ({
+      ...prev,
+      provider: id,
+      baseUrl: id === 'custom' ? prev.baseUrl : preset.baseUrl,
+      model: id === 'custom' ? prev.model : preset.defaultModel,
+    }));
+    setAiError('');
+  };
+
+  const runAI = async () => {
+    if (generating) return;
+    setAiError('');
+    const validation = validateAIConfig(aiConfig);
+    if (validation) {
+      setAiError(validation);
+      return;
+    }
+    setGenerating(true);
+    try {
+      await saveAIConfig(aiConfig);
+      const inputs = await generateAIQuestions(aiConfig, {
+        subjectId: aiSubjectId,
+        topic: aiTopic,
+        count: aiCount,
+        difficulty: aiDifficulty,
+      });
+      addCustomQuestions(inputs);
+      setAiOpen(false);
+      showToast(`AI 已新增 ${inputs.length} 題`);
+      if (filter !== 'all' && filter !== aiSubjectId) setFilter('all');
+    } catch (err) {
+      setAiError(err instanceof Error && err.message ? err.message : 'AI 出題失敗，請稍後再試');
+    } finally {
+      setGenerating(false);
+    }
+  };
+
+  const defaultShareTitle = () => `我的複習題庫（${active.length} 題）`;
+
+  const loadOwnedShares = async (): Promise<void> => {
+    try {
+      const token = await getIdToken();
+      if (!token) {
+        setOwnedShares([]);
+        return;
+      }
+      const list = await listSharedBanks(token);
+      setOwnedShares(list.filter((b) => b.mine === true));
+    } catch {
+      setOwnedShares([]);
+    }
+  };
+
+  const openShare = async () => {
+    if (!active.length) {
+      showToast('先建立或匯入題目再分享');
+      return;
+    }
+    setOwnedShares([]);
+    setShareMode('new');
+    setShareTitle(defaultShareTitle());
+    setShareAuthor(sync.user?.displayName?.trim().slice(0, 30) || '匿名同學');
+    setShareDescription('');
+    setShareSelectedIds(active.map((q) => q.id));
+    setShareError('');
+    setShareOpen(true);
+    if (sync.user) void loadOwnedShares();
+  };
+
+  const toggleShareQuestion = (id: string) => {
+    setShareError('');
+    setShareSelectedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
+
+  const handleShareLogin = async () => {
+    setShareError('');
+    await sync.signIn();
+    await loadOwnedShares();
+  };
+
+  const selectShareMode = async (mode: 'new' | string) => {
+    setShareMode(mode);
+    setShareError('');
+    if (mode === 'new') {
+      setShareTitle(defaultShareTitle());
+      setShareDescription('');
+      setShareAuthor(sync.user?.displayName?.trim().slice(0, 30) || '匿名同學');
+      return;
+    }
+    const summary = ownedShares.find((o) => o.id === mode);
+    if (summary) {
+      setShareTitle(summary.title);
+      setShareAuthor(summary.author || '匿名同學');
+      setShareDescription(summary.description || '');
+    }
+    try {
+      const pack = await getSharedBank(mode);
+      setShareTitle(pack.title);
+      setShareAuthor(pack.author || '匿名同學');
+      setShareDescription(pack.description || '');
+    } catch {
+      // Keep the summary fields if the detail fetch fails.
+    }
+  };
+
+  const runShare = async () => {
+    if (sharing) return;
+    setShareError('');
+    if (!sync.user) {
+      setShareError('請先登入 Google 帳號才能上傳題目');
+      return;
+    }
+    const raw = {
+      title: shareTitle,
+      description: shareDescription,
+      author: shareAuthor,
+      questions: sharedQuestionsFromCustom(selectedShareQuestions),
+    };
+    const validation = validateSharedDraft(raw);
+    if (validation) {
+      setShareError(validation);
+      return;
+    }
+    const draft = normalizeSharedDraft(raw);
+    if (!draft) {
+      setShareError('題庫內容格式不正確');
+      return;
+    }
+    setSharing(true);
+    try {
+      const token = await getIdToken();
+      if (!token) throw new Error('登入狀態已失效，請重新登入 Google 帳號');
+      if (shareMode === 'new') {
+        await createSharedBank(draft, token);
+        setShareOpen(false);
+        showToast(`已分享「${draft.title}」到共享廣場`);
+      } else {
+        const owned = ownedShares.find((o) => o.id === shareMode);
+        if (!owned) throw new Error('找不到這份分享，請改用「建立新分享」');
+        await updateSharedBank(owned.id, draft, token);
+        setShareOpen(false);
+        showToast('已更新共享題庫');
+      }
+    } catch (err) {
+      setShareError(err instanceof Error && err.message ? err.message : '上傳失敗，請稍後再試');
+    } finally {
+      setSharing(false);
+    }
+  };
+
+  return (
+    <Screen contentStyle={{ paddingBottom: 34 }}>
+      <PageHead
+        title="我的題庫"
+        subtitle="自己出題或請 AI 幫忙出題，存進專屬題庫後就能直接開始練習；答錯也會自動進錯題本。"
+      />
+
+      <View style={{ paddingHorizontal: 18 }}>
+        {/* Summary + primary actions */}
+        <Card style={styles.hero} testID="bank-hero">
+          <View style={styles.heroTop}>
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Text style={styles.heroKicker}>自訂與 AI 題目</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 4 }}>
+                <Text style={styles.heroNum}>{active.length}</Text>
+                <Text style={styles.heroUnit}>題</Text>
+              </View>
+              <Text style={styles.heroHint}>
+                {active.length
+                  ? '登入 Google 帳號時會同步到雲端，換裝置也能練習。'
+                  : '手動命題最可控；AI 出題可接 OpenAI、DeepSeek、Gemini 等相容端點。'}
+              </Text>
+            </View>
+            <View style={styles.heroIcon}>
+              <Icon name="library-outline" size={26} color={colors.goldInk} />
+            </View>
+          </View>
+          <View style={styles.heroActs}>
+            <AppButton
+              variant="accent"
+              icon="create-outline"
+              onPress={openCreate}
+              testID="bank-add-manual"
+              style={{ flex: 1 }}
+            >
+              自己出題
+            </AppButton>
+            <AppButton
+              variant="brand"
+              icon="sparkles-outline"
+              onPress={openAI}
+              testID="bank-open-ai"
+              style={{ flex: 1 }}
+            >
+              AI 出題
+            </AppButton>
+          </View>
+          <View style={styles.heroSecondary}>
+            <AppButton
+              variant="soft"
+              size="sm"
+              icon="globe-outline"
+              onPress={() => router.push('/shared')}
+              testID="bank-open-shared"
+              style={{ flex: 1 }}
+            >
+              共享題庫廣場
+            </AppButton>
+            <AppButton
+              variant="soft"
+              size="sm"
+              icon="cloud-upload-outline"
+              disabled={active.length === 0}
+              onPress={() => void openShare()}
+              testID="bank-open-share"
+              style={{ flex: 1 }}
+            >
+              上傳我的題庫
+            </AppButton>
+          </View>
+          {filtered.length > 0 ? (
+            <AppButton
+              variant="soft"
+              icon="play"
+              onPress={() => startPractice(filtered)}
+              testID="bank-start-practice"
+              style={{ marginTop: 10 }}
+            >
+              開始練習{filter === 'all' ? `（${filtered.length} 題）` : `・${shortSubject(filter)}（${filtered.length} 題）`}
+            </AppButton>
+          ) : null}
+        </Card>
+      </View>
+
+      {/* Subject filters */}
+      {active.length > 0 ? (
+        <View style={{ paddingHorizontal: 18, marginTop: 18 }}>
+          <View style={styles.chipWrap}>
+            <Chip
+              label="全部"
+              count={`${active.length}`}
+              active={filter === 'all'}
+              onPress={() => setFilter('all')}
+              testID="bank-filter-all"
+            />
+            {subjects.map((s) => (
+              <Chip
+                key={s.id}
+                label={shortSubject(s.id)}
+                count={`${counts[s.id] ?? 0}`}
+                active={filter === s.id}
+                onPress={() => setFilter(s.id)}
+                testID={`bank-filter-${s.id}`}
+              />
+            ))}
+          </View>
+        </View>
+      ) : null}
+
+      {/* List / empty */}
+      <View style={{ paddingHorizontal: 18, marginTop: 18 }}>
+        {active.length === 0 ? (
+          <Card style={styles.emptyCard} testID="bank-empty">
+            <View style={styles.emptyIcon}>
+              <Icon name="sparkles-outline" size={28} color={colors.brand} />
+            </View>
+            <Text style={styles.emptyTitle}>題庫還是空的</Text>
+            <Text style={styles.emptyText}>
+              按「自己出題」輸入題幹、四個選項與詳解；或按「AI 出題」設定一次 API 端點與模型，讓 AI 依科目與範圍產生四選一題目。
+            </Text>
+          </Card>
+        ) : filtered.length === 0 ? (
+          <Card style={styles.emptyCard} testID="bank-filter-empty">
+            <Text style={styles.emptyTitle}>{subjectLabel(filter)}還沒有自訂題目</Text>
+            <Text style={styles.emptyText}>可以切回「全部」，或按上方按鈕新增這個科目的題目。</Text>
+          </Card>
+        ) : (
+          <View style={{ gap: 12 }}>
+            {filtered.map((q) => {
+              const subject = subjectMap[q.subjectId];
+              return (
+                <Card key={q.id} style={styles.qCard} testID={`bank-card-${q.id}`}>
+                  <View style={styles.qMeta}>
+                    <Tag
+                      label={subjectLabel(q.subjectId)}
+                      bg={subject?.tint}
+                      color={subject?.color}
+                    />
+                    {q.source === 'ai' ? (
+                      <Tag label={`AI・${q.model || '模型'}`} variant="soft" />
+                    ) : q.source === 'shared' ? (
+                      <Tag label={`共享・${q.sourceTitle || '共享題庫'}`} variant="soft" />
+                    ) : (
+                      <Tag label="自己出題" variant="gold" />
+                    )}
+                    {q.topic ? <Tag label={q.topic} variant="gray" /> : null}
+                  </View>
+                  <Text style={styles.qStem}>{q.question}</Text>
+                  <View style={{ gap: 6, marginTop: 10 }}>
+                    {q.options.map((opt, i) => {
+                      const ok = i === q.answer;
+                      return (
+                        <View
+                          key={i}
+                          style={[styles.optLine, ok && { backgroundColor: colors.okSoft, borderColor: colors.okSoft }]}
+                        >
+                          <Text style={[styles.optLineText, ok && { color: colors.ok, fontWeight: '700' }]}>
+                            {QUIZ_KEYS[i]}. {opt}
+                            {ok ? '　✓ 正確答案' : ''}
+                          </Text>
+                        </View>
+                      );
+                    })}
+                  </View>
+                  {q.explanation ? (
+                    <Text style={styles.qExp}>
+                      <Text style={{ fontWeight: '800', color: colors.ink2 }}>解析：</Text>
+                      {q.explanation}
+                    </Text>
+                  ) : null}
+                  <View style={styles.qActs}>
+                    <AppButton
+                      variant="soft"
+                      size="sm"
+                      icon="create-outline"
+                      onPress={() => openEdit(q)}
+                      testID={`bank-edit-${q.id}`}
+                    >
+                      編輯
+                    </AppButton>
+                    <AppButton
+                      variant="dangerSoft"
+                      size="sm"
+                      icon="trash-outline"
+                      onPress={() => setDeleteId(q.id)}
+                      testID={`bank-delete-${q.id}`}
+                    >
+                      刪除
+                    </AppButton>
+                  </View>
+                </Card>
+              );
+            })}
+          </View>
+        )}
+
+        <Text style={styles.footNote}>
+          AI 出題的端點、模型與 API 金鑰只保存在這台裝置（{Platform.OS === 'web' ? '瀏覽器 localStorage' : 'App 本機儲存'}），不會同步到 CAPReview 雲端；題目本身會隨學習進度同步。
+        </Text>
+      </View>
+
+      {/* Manual editor sheet */}
+      <Modal
+        visible={!!editor}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setEditor(null)}
+        statusBarTranslucent
+      >
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          style={styles.backdrop}
+        >
+          <Pressable style={styles.backdropFill} onPress={() => setEditor(null)}>
+            <Pressable
+              style={[styles.sheet, { paddingBottom: 16 + insets.bottom }]}
+              onPress={(e) => e.stopPropagation()}
+            >
+              <View style={styles.sheetHandle} />
+              <View style={styles.sheetHead}>
+                <View style={{ flex: 1, minWidth: 0 }}>
+                  <Text style={styles.sheetTitle}>{editor?.draft.id ? '編輯題目' : '自己出題'}</Text>
+                  <Text style={styles.sheetSub}>
+                    {editor?.source === 'ai'
+                      ? 'AI 生成・可再手動調整'
+                      : editor?.source === 'shared'
+                        ? '從共享題庫匯入・可再手動調整'
+                        : '四選一單選題，儲存後可立即練習'}
+                  </Text>
+                </View>
+                <IconButton
+                  name="close"
+                  accessibilityLabel="關閉"
+                  onPress={() => setEditor(null)}
+                  testID="manual-close"
+                  buttonSize={36}
+                />
+              </View>
+              {editor ? (
+                <ScrollView
+                  showsVerticalScrollIndicator={false}
+                  keyboardShouldPersistTaps="handled"
+                  contentContainerStyle={{ paddingBottom: 6 }}
+                >
+                  <FieldLabel label="科目" />
+                  <View style={styles.chipWrap}>
+                    {subjects.map((s) => (
+                      <Chip
+                        key={s.id}
+                        label={shortSubject(s.id)}
+                        active={editor.draft.subjectId === s.id}
+                        onPress={() => patchDraft({ subjectId: s.id })}
+                        testID={`manual-subject-${s.id}`}
+                      />
+                    ))}
+                  </View>
+
+                  <FieldLabel label="主題／章節範圍" hint="選填，例如：七上 一元一次方程式" />
+                  <TextInput
+                    value={editor.draft.topic}
+                    onChangeText={(topic) => patchDraft({ topic })}
+                    placeholder="例如：八年級 酸鹼鹽"
+                    placeholderTextColor={colors.placeholder}
+                    selectionColor={colors.brand}
+                    style={styles.input}
+                    testID="manual-topic"
+                    maxLength={120}
+                  />
+
+                  <FieldLabel label="題目" />
+                  <TextInput
+                    value={editor.draft.question}
+                    onChangeText={(question) => patchDraft({ question })}
+                    placeholder="輸入完整題幹…"
+                    placeholderTextColor={colors.placeholder}
+                    selectionColor={colors.brand}
+                    style={[styles.input, styles.inputMulti]}
+                    multiline
+                    textAlignVertical="top"
+                    testID="manual-question"
+                    maxLength={1500}
+                  />
+
+                  <FieldLabel label="四個選項" hint="點右側「正解」標記正確答案" />
+                  {editor.draft.options.map((opt, i) => {
+                    const ok = editor.draft.answer === i;
+                    return (
+                      <View key={i} style={styles.optionEditRow}>
+                        <View style={[styles.optionLetter, ok && { backgroundColor: colors.okSoft }]}>
+                          <Text style={[styles.optionLetterText, ok && { color: colors.ok }]}>
+                            {QUIZ_KEYS[i]}
+                          </Text>
+                        </View>
+                        <TextInput
+                          value={opt}
+                          onChangeText={(text) => patchOption(i, text)}
+                          placeholder={`選項 ${QUIZ_KEYS[i]}`}
+                          placeholderTextColor={colors.placeholder}
+                          selectionColor={colors.brand}
+                          style={[styles.input, { flex: 1, marginBottom: 0 }]}
+                          testID={`manual-option-${i}`}
+                          maxLength={300}
+                        />
+                        <Pressable
+                          onPress={() => patchDraft({ answer: i })}
+                          accessibilityRole="button"
+                          accessibilityLabel={`設選項 ${QUIZ_KEYS[i]} 為正確答案`}
+                          accessibilityState={{ selected: ok }}
+                          testID={`manual-answer-${i}`}
+                          style={[styles.answerBtn, ok && { backgroundColor: colors.okSoft, borderColor: colors.ok }]}
+                        >
+                          <Icon
+                            name={ok ? 'checkmark-circle' : 'ellipse-outline'}
+                            size={16}
+                            color={ok ? colors.ok : colors.muted}
+                          />
+                          <Text style={[styles.answerBtnText, ok && { color: colors.ok }]}>正解</Text>
+                        </Pressable>
+                      </View>
+                    );
+                  })}
+
+                  <FieldLabel label="解析" hint="選填，說明為什麼選這個答案" />
+                  <TextInput
+                    value={editor.draft.explanation}
+                    onChangeText={(explanation) => patchDraft({ explanation })}
+                    placeholder="寫下解題關鍵或常見陷阱…"
+                    placeholderTextColor={colors.placeholder}
+                    selectionColor={colors.brand}
+                    style={[styles.input, styles.inputMulti]}
+                    multiline
+                    textAlignVertical="top"
+                    testID="manual-explanation"
+                    maxLength={1200}
+                  />
+
+                  {editor.error ? (
+                    <View style={styles.errorBox} testID="manual-error">
+                      <Icon name="warning-outline" size={16} color={colors.bad} />
+                      <Text style={styles.errorText}>{editor.error}</Text>
+                    </View>
+                  ) : null}
+
+                  <AppButton
+                    variant="accent"
+                    size="lg"
+                    block
+                    icon="checkmark"
+                    onPress={saveEditor}
+                    testID="manual-save"
+                    style={{ marginTop: 16 }}
+                  >
+                    儲存題目
+                  </AppButton>
+                </ScrollView>
+              ) : null}
+            </Pressable>
+          </Pressable>
+        </KeyboardAvoidingView>
+      </Modal>
+
+      {/* AI generation sheet */}
+      <Modal
+        visible={aiOpen}
+        transparent
+        animationType="slide"
+        onRequestClose={() => (generating ? undefined : setAiOpen(false))}
+        statusBarTranslucent
+      >
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          style={styles.backdrop}
+        >
+          <Pressable style={styles.backdropFill} onPress={() => (generating ? undefined : setAiOpen(false))}>
+            <Pressable
+              style={[styles.sheet, { paddingBottom: 16 + insets.bottom }]}
+              onPress={(e) => e.stopPropagation()}
+            >
+              <View style={styles.sheetHandle} />
+              <View style={styles.sheetHead}>
+                <View style={{ flex: 1, minWidth: 0 }}>
+                  <Text style={styles.sheetTitle}>AI 出題</Text>
+                  <Text style={styles.sheetSub}>OpenAI 相容的 Chat Completions 端點</Text>
+                </View>
+                <IconButton
+                  name="close"
+                  accessibilityLabel="關閉"
+                  onPress={() => (generating ? undefined : setAiOpen(false))}
+                  testID="ai-close"
+                  buttonSize={36}
+                />
+              </View>
+              <ScrollView
+                showsVerticalScrollIndicator={false}
+                keyboardShouldPersistTaps="handled"
+                contentContainerStyle={{ paddingBottom: 6 }}
+              >
+                <FieldLabel label="AI 供應商" hint="選 preset 會自動帶入端點與預設模型" />
+                <View style={styles.chipWrap}>
+                  {AI_PROVIDERS.map((p) => (
+                    <Chip
+                      key={p.id}
+                      label={p.label}
+                      active={aiConfig.provider === p.id}
+                      onPress={() => chooseProvider(p.id)}
+                      testID={`ai-provider-${p.id}`}
+                    />
+                  ))}
+                </View>
+                <Text style={styles.providerHint}>{presetFor(aiConfig.provider).hint}</Text>
+
+                <FieldLabel label="API Base URL" hint="完整 /chat/completions 網址" />
+                <TextInput
+                  value={aiConfig.baseUrl}
+                  onChangeText={(baseUrl) => setAiConfig((prev) => ({ ...prev, baseUrl }))}
+                  placeholder="https://api.openai.com/v1/chat/completions"
+                  placeholderTextColor={colors.placeholder}
+                  selectionColor={colors.brand}
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  style={styles.input}
+                  testID="ai-base-url"
+                />
+
+                <FieldLabel label="模型名稱" hint="依供應商支援的模型為準" />
+                <TextInput
+                  value={aiConfig.model}
+                  onChangeText={(model) => setAiConfig((prev) => ({ ...prev, model }))}
+                  placeholder="例如：gpt-4o-mini、deepseek-chat"
+                  placeholderTextColor={colors.placeholder}
+                  selectionColor={colors.brand}
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  style={styles.input}
+                  testID="ai-model"
+                />
+
+                <FieldLabel label="API 金鑰" hint="只存在本機、不會同步" />
+                <TextInput
+                  value={aiConfig.apiKey}
+                  onChangeText={(apiKey) => setAiConfig((prev) => ({ ...prev, apiKey }))}
+                  placeholder="sk-..."
+                  placeholderTextColor={colors.placeholder}
+                  selectionColor={colors.brand}
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  secureTextEntry
+                  style={styles.input}
+                  testID="ai-key"
+                />
+
+                <FieldLabel label="出題科目" />
+                <View style={styles.chipWrap}>
+                  {subjects.map((s) => (
+                    <Chip
+                      key={s.id}
+                      label={shortSubject(s.id)}
+                      active={aiSubjectId === s.id}
+                      onPress={() => setAiSubjectId(s.id)}
+                      testID={`ai-subject-${s.id}`}
+                    />
+                  ))}
+                </View>
+
+                <FieldLabel label="範圍／主題" hint="選填；留空代表該科核心觀念" />
+                <TextInput
+                  value={aiTopic}
+                  onChangeText={setAiTopic}
+                  placeholder="例如：七年級 整數與數線"
+                  placeholderTextColor={colors.placeholder}
+                  selectionColor={colors.brand}
+                  style={styles.input}
+                  testID="ai-topic"
+                />
+
+                <FieldLabel label="難度" />
+                <View style={styles.chipWrap}>
+                  {AI_DIFFICULTIES.map((d) => (
+                    <Chip
+                      key={d.id}
+                      label={d.label}
+                      active={aiDifficulty === d.id}
+                      onPress={() => setAiDifficulty(d.id)}
+                      testID={`ai-difficulty-${d.id}`}
+                    />
+                  ))}
+                </View>
+                <Text style={styles.providerHint}>
+                  {AI_DIFFICULTIES.find((d) => d.id === aiDifficulty)?.hint}
+                </Text>
+
+                <FieldLabel label="題數" />
+                <View style={styles.chipWrap}>
+                  {AI_COUNT_OPTIONS.map((n) => (
+                    <Chip
+                      key={n}
+                      label={`${n} 題`}
+                      active={aiCount === n}
+                      onPress={() => setAiCount(n)}
+                      testID={`ai-count-${n}`}
+                    />
+                  ))}
+                </View>
+
+                {aiError ? (
+                  <View style={styles.errorBox} testID="ai-error">
+                    <Icon name="warning-outline" size={16} color={colors.bad} />
+                    <Text style={styles.errorText}>{aiError}</Text>
+                  </View>
+                ) : null}
+
+                <AppButton
+                  variant="brand"
+                  size="lg"
+                  block
+                  icon="sparkles-outline"
+                  loading={generating}
+                  onPress={() => void runAI()}
+                  testID="ai-generate"
+                  style={{ marginTop: 16 }}
+                >
+                  {generating ? 'AI 正在出題…' : `請 AI 出 ${aiCount} 題`}
+                </AppButton>
+                <Text style={styles.securityNote}>
+                  出題時會把你填的科目、範圍與難度送到你設定的 AI 端點；API 金鑰只存在這台裝置，不會經過 CAPReview 伺服器。若使用本機模型，端點可用 http://localhost 或 http://10.0.2.2。
+                </Text>
+              </ScrollView>
+            </Pressable>
+          </Pressable>
+        </KeyboardAvoidingView>
+      </Modal>
+
+      {/* Publish to shared-bank plaza */}
+      <Modal
+        visible={shareOpen}
+        transparent
+        animationType="slide"
+        onRequestClose={() => (sharing ? undefined : setShareOpen(false))}
+        statusBarTranslucent
+      >
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          style={styles.backdrop}
+        >
+          <Pressable style={styles.backdropFill} onPress={() => (sharing ? undefined : setShareOpen(false))}>
+            <Pressable
+              style={[styles.sheet, { paddingBottom: 16 + insets.bottom }]}
+              onPress={(e) => e.stopPropagation()}
+            >
+              <View style={styles.sheetHandle} />
+              <View style={styles.sheetHead}>
+                <View style={{ flex: 1, minWidth: 0 }}>
+                  <Text style={styles.sheetTitle}>上傳到共享題庫</Text>
+                  <Text style={styles.sheetSub}>公開給所有 CAPReview 使用者瀏覽與匯入</Text>
+                </View>
+                <IconButton
+                  name="close"
+                  accessibilityLabel="關閉"
+                  onPress={() => (sharing ? undefined : setShareOpen(false))}
+                  testID="share-close"
+                  buttonSize={36}
+                />
+              </View>
+              <ScrollView
+                showsVerticalScrollIndicator={false}
+                keyboardShouldPersistTaps="handled"
+                contentContainerStyle={{ paddingBottom: 6 }}
+              >
+                {!sync.user ? (
+                  <View style={styles.shareGate} testID="share-login-gate">
+                    <View style={styles.shareGateIcon}>
+                      <Icon name="logo-google" size={26} color={colors.brand} />
+                    </View>
+                    <Text style={styles.shareGateTitle}>上傳題目前需要先登入</Text>
+                    <Text style={styles.shareGateText}>
+                      {sync.configured
+                        ? '為了避免匿名濫用，並讓你可以在任何裝置登入同一個 Google 帳號管理分享，上傳、更新與刪除共享題庫都需要先登入。瀏覽與匯入其他人的題庫不需要登入。'
+                        : '目前版本尚未設定 Firebase 登入，因此無法上傳分享；瀏覽與匯入共享題庫仍可使用。'}
+                    </Text>
+                    {shareError ? (
+                      <View style={styles.errorBox} testID="share-error">
+                        <Icon name="warning-outline" size={16} color={colors.bad} />
+                        <Text style={styles.errorText}>{shareError}</Text>
+                      </View>
+                    ) : null}
+                    <AppButton
+                      variant="brand"
+                      size="lg"
+                      block
+                      icon="logo-google"
+                      loading={sync.status === 'signing-in'}
+                      disabled={!sync.configured}
+                      onPress={() => void handleShareLogin()}
+                      testID="share-login"
+                    >
+                      使用 Google 帳號登入
+                    </AppButton>
+                    <Text style={styles.shareGateHint}>
+                      登入後即可填寫名稱、說明並上傳目前題庫的 {active.length} 題。
+                    </Text>
+                  </View>
+                ) : null}
+                {sync.user ? (
+                  <>
+                {ownedShares.length > 0 ? (
+                  <>
+                    <FieldLabel label="分享方式" hint="可建立新分享，或更新你帳號上傳過的題庫" />
+                    <View style={styles.chipWrap}>
+                      <Chip
+                        label="建立新分享"
+                        active={shareMode === 'new'}
+                        onPress={() => selectShareMode('new')}
+                        testID="share-mode-new"
+                      />
+                      {ownedShares.map((o) => (
+                        <Chip
+                          key={o.id}
+                          label={o.title}
+                          active={shareMode === o.id}
+                          onPress={() => selectShareMode(o.id)}
+                          testID={`share-mode-${o.id}`}
+                        />
+                      ))}
+                    </View>
+                  </>
+                ) : null}
+
+                <FieldLabel label="題庫名稱" hint="必填，最多 60 字" />
+                <TextInput
+                  value={shareTitle}
+                  onChangeText={(title) => {
+                    setShareTitle(title);
+                    setShareError('');
+                  }}
+                  placeholder="例如：會考數學高頻題 30 回"
+                  placeholderTextColor={colors.placeholder}
+                  selectionColor={colors.brand}
+                  style={styles.input}
+                  testID="share-title"
+                  maxLength={60}
+                />
+
+                <FieldLabel label="作者／暱稱" hint="選填，最多 30 字" />
+                <TextInput
+                  value={shareAuthor}
+                  onChangeText={(author) => {
+                    setShareAuthor(author);
+                    setShareError('');
+                  }}
+                  placeholder="匿名同學"
+                  placeholderTextColor={colors.placeholder}
+                  selectionColor={colors.brand}
+                  style={styles.input}
+                  testID="share-author"
+                  maxLength={30}
+                />
+
+                <FieldLabel label="題庫說明" hint="選填，最多 300 字" />
+                <TextInput
+                  value={shareDescription}
+                  onChangeText={(description) => {
+                    setShareDescription(description);
+                    setShareError('');
+                  }}
+                  placeholder="適合誰練習？涵蓋哪些單元？"
+                  placeholderTextColor={colors.placeholder}
+                  selectionColor={colors.brand}
+                  style={[styles.input, styles.inputMulti]}
+                  multiline
+                  textAlignVertical="top"
+                  testID="share-description"
+                  maxLength={300}
+                />
+
+                <FieldLabel
+                  label="選擇要分享的題目"
+                  hint={`已選 ${selectedShareCount} / ${active.length} 題`}
+                />
+                <View style={styles.sharePickTools}>
+                  <Pressable
+                    onPress={() => {
+                      setShareError('');
+                      setShareSelectedIds(active.map((q) => q.id));
+                    }}
+                    accessibilityRole="button"
+                    testID="share-select-all"
+                    style={({ pressed }) => [styles.sharePickTool, pressed && { opacity: 0.7 }]}
+                  >
+                    <Icon name="checkbox-outline" size={15} color={colors.brand} />
+                    <Text style={styles.sharePickToolText}>全選</Text>
+                  </Pressable>
+                  <Pressable
+                    onPress={() => {
+                      setShareError('');
+                      setShareSelectedIds([]);
+                    }}
+                    accessibilityRole="button"
+                    testID="share-select-none"
+                    style={({ pressed }) => [styles.sharePickTool, pressed && { opacity: 0.7 }]}
+                  >
+                    <Icon name="square-outline" size={15} color={colors.muted} />
+                    <Text style={[styles.sharePickToolText, { color: colors.muted }]}>全部取消</Text>
+                  </Pressable>
+                  <Text style={styles.sharePickHint}>預設全選，點一下題目可取消</Text>
+                </View>
+                <View style={styles.sharePickList} testID="share-question-list">
+                  {active.map((q, idx) => {
+                    const on = shareSelectedIds.includes(q.id);
+                    const sourceLabel =
+                      q.source === 'ai' ? 'AI 出題' : q.source === 'shared' ? '共享匯入' : '自己出題';
+                    return (
+                      <Pressable
+                        key={q.id}
+                        onPress={() => toggleShareQuestion(q.id)}
+                        accessibilityRole="checkbox"
+                        accessibilityState={{ checked: on }}
+                        accessibilityLabel={`${on ? '已選取' : '未選取'}第 ${idx + 1} 題：${q.question}`}
+                        testID={`share-question-${q.id}`}
+                        style={({ pressed }) => [
+                          styles.sharePickRow,
+                          on && { backgroundColor: colors.brandSoft, borderColor: colors.brandSoft },
+                          pressed && { opacity: 0.8 },
+                        ]}
+                      >
+                        <Icon
+                          name={on ? 'checkbox' : 'square-outline'}
+                          size={20}
+                          color={on ? colors.brand : colors.muted}
+                        />
+                        <View style={{ flex: 1, minWidth: 0 }}>
+                          <Text style={styles.sharePickStem} numberOfLines={2}>
+                            {idx + 1}. {q.question}
+                          </Text>
+                          <Text style={styles.sharePickMeta} numberOfLines={1}>
+                            {subjectLabel(q.subjectId)}
+                            {q.topic ? `・${q.topic}` : ''}・{sourceLabel}
+                          </Text>
+                        </View>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+
+                <View style={styles.shareBox} testID="share-summary">
+                  <Icon name="cloud-upload-outline" size={20} color={colors.brand} />
+                  <View style={{ flex: 1, minWidth: 0 }}>
+                    <Text style={styles.shareBoxTitle}>
+                      {selectedShareCount > 0
+                        ? `將分享已選的 ${selectedShareCount} 題（題庫共 ${active.length} 題）`
+                        : `尚未選擇題目（題庫共 ${active.length} 題）`}
+                    </Text>
+                    <Text style={styles.shareBoxText}>科目：{shareSubjectSummary || '—'}</Text>
+                    {shareMode !== 'new' ? (
+                      <Text style={styles.shareBoxText}>更新模式：以本機目前選取的題目覆蓋這份雲端分享</Text>
+                    ) : null}
+                  </View>
+                </View>
+
+                <View style={styles.shareWarn}>
+                  <Icon name="warning-outline" size={16} color={colors.goldInk} />
+                  <Text style={styles.shareWarnText}>
+                    上傳後，任何開啟 CAPReview 的人都能在共享廣場看到並匯入這份題庫；請勿上傳個人資料、侵權或誤導內容。同一個 Google 帳號可在任何裝置登入後更新或刪除自己的分享，未登入者只能瀏覽與匯入。
+                  </Text>
+                </View>
+
+                {shareError ? (
+                  <View style={styles.errorBox} testID="share-error">
+                    <Icon name="warning-outline" size={16} color={colors.bad} />
+                    <Text style={styles.errorText}>{shareError}</Text>
+                  </View>
+                ) : null}
+
+                <AppButton
+                  variant="brand"
+                  size="lg"
+                  block
+                  icon="cloud-upload-outline"
+                  loading={sharing}
+                  onPress={() => void runShare()}
+                  testID="share-publish"
+                  style={{ marginTop: 16 }}
+                >
+                  {sharing ? '上傳中…' : shareMode === 'new' ? '上傳並公開分享' : '更新這份分享'}
+                </AppButton>
+                  </>
+                ) : null}
+              </ScrollView>
+            </Pressable>
+          </Pressable>
+        </KeyboardAvoidingView>
+      </Modal>
+
+      {/* Delete confirmation */}
+      <Modal
+        visible={!!deleteId}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setDeleteId(null)}
+        statusBarTranslucent
+      >
+        <Pressable style={styles.backdropFill} onPress={() => setDeleteId(null)} accessibilityLabel="關閉">
+          <Pressable
+            style={[styles.confirmSheet, { paddingBottom: 22 + insets.bottom }]}
+            onPress={(e) => e.stopPropagation()}
+          >
+            <Text style={styles.confirmTitle}>刪除這道題目？</Text>
+            <Text style={styles.confirmBody}>
+              {deleting
+                ? `「${deleting.question.slice(0, 64)}${deleting.question.length > 64 ? '…' : ''}」刪除後不會再出現在我的題庫與練習中；若已登入 Google，雲端同步也會移除。`
+                : '刪除後不會再出現在我的題庫與練習中。'}
+            </Text>
+            <View style={styles.confirmActs}>
+              <AppButton
+                variant="ghost"
+                style={{ flex: 1 }}
+                onPress={() => setDeleteId(null)}
+                testID="bank-delete-cancel"
+              >
+                先不要
+              </AppButton>
+              <AppButton
+                variant="accent"
+                style={{ flex: 1 }}
+                onPress={confirmDelete}
+                testID="bank-delete-confirm"
+              >
+                刪除題目
+              </AppButton>
+            </View>
+          </Pressable>
+        </Pressable>
+      </Modal>
+    </Screen>
+  );
+}
+
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
+  hero: {
+    marginTop: 16,
+    padding: 16,
+    borderRadius: 22,
+    backgroundColor: colors.card,
+  },
+  heroTop: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
+  heroKicker: { fontSize: 12.5, fontWeight: '800', color: colors.brand, letterSpacing: 0.4 },
+  heroNum: { fontFamily: fonts.serif, fontSize: 34, fontWeight: '900', color: colors.ink, lineHeight: 40 },
+  heroUnit: { fontSize: 13, fontWeight: '700', color: colors.muted },
+  heroHint: { fontSize: 12, color: colors.muted, lineHeight: 19, marginTop: 4 },
+  heroIcon: {
+    width: 52,
+    height: 52,
+    borderRadius: 17,
+    backgroundColor: colors.goldSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+  },
+  heroActs: { flexDirection: 'row', gap: 10, marginTop: 14 },
+  heroSecondary: { flexDirection: 'row', gap: 8, marginTop: 9 },
+  shareGate: { alignItems: 'center', paddingVertical: 20, paddingHorizontal: 6 },
+  shareGateIcon: {
+    width: 62,
+    height: 62,
+    borderRadius: 20,
+    backgroundColor: colors.brandSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 14,
+  },
+  shareGateTitle: { fontFamily: fonts.serif, fontSize: 18, fontWeight: '900', color: colors.ink, textAlign: 'center' },
+  shareGateText: { fontSize: 13, color: colors.ink2, lineHeight: 22, textAlign: 'center', marginTop: 8, marginBottom: 18 },
+  shareGateHint: { fontSize: 11.5, color: colors.muted, lineHeight: 18, textAlign: 'center', marginTop: 12 },
+  sharePickTools: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2, marginBottom: 7, flexWrap: 'wrap' },
+  sharePickTool: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    paddingVertical: 5,
+    paddingHorizontal: 8,
+    borderRadius: 999,
+    backgroundColor: colors.cardAlt,
+    borderWidth: 1,
+    borderColor: colors.lineSoft,
+  },
+  sharePickToolText: { fontSize: 11.5, fontWeight: '700', color: colors.brand },
+  sharePickHint: { fontSize: 10.5, color: colors.muted, marginLeft: 2 },
+  sharePickList: { gap: 6 },
+  sharePickRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 8,
+    paddingVertical: 9,
+    paddingHorizontal: 10,
+    borderRadius: 13,
+    borderWidth: 1,
+    borderColor: colors.lineSoft,
+    backgroundColor: colors.cardAlt,
+  },
+  sharePickStem: { fontSize: 12.5, fontWeight: '600', color: colors.ink, lineHeight: 18 },
+  sharePickMeta: { fontSize: 10.5, color: colors.muted, marginTop: 3 },
+  shareBox: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 10,
+    marginTop: 14,
+    paddingVertical: 12,
+    paddingHorizontal: 13,
+    borderRadius: 15,
+    backgroundColor: colors.brandSoft,
+  },
+  shareBoxTitle: { fontSize: 13.5, fontWeight: '800', color: colors.brand },
+  shareBoxText: { fontSize: 12, color: colors.ink2, lineHeight: 18, marginTop: 2 },
+  shareWarn: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 7,
+    marginTop: 10,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderRadius: 13,
+    backgroundColor: colors.goldSoft,
+  },
+  shareWarnText: { flex: 1, fontSize: 11.5, color: colors.goldInk, lineHeight: 18 },
+  chipWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  emptyCard: { alignItems: 'center', paddingVertical: 28, paddingHorizontal: 20, borderRadius: 22 },
+  emptyIcon: {
+    width: 58,
+    height: 58,
+    borderRadius: 19,
+    backgroundColor: colors.brandSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 12,
+  },
+  emptyTitle: { fontSize: 16, fontWeight: '800', color: colors.ink, textAlign: 'center' },
+  emptyText: { fontSize: 13, color: colors.muted, lineHeight: 21, textAlign: 'center', marginTop: 6 },
+  qCard: { padding: 16, borderRadius: 20 },
+  qMeta: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 },
+  qStem: { fontSize: 14.5, fontWeight: '700', color: colors.ink, lineHeight: 23, marginTop: 10 },
+  optLine: {
+    paddingVertical: 7,
+    paddingHorizontal: 10,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: colors.lineSoft,
+    backgroundColor: colors.cardAlt,
+  },
+  optLineText: { fontSize: 12.5, color: colors.ink2, lineHeight: 18 },
+  qExp: { fontSize: 12.5, color: colors.muted, lineHeight: 20, marginTop: 10 },
+  qActs: { flexDirection: 'row', gap: 8, marginTop: 14 },
+  footNote: { fontSize: 11.5, color: colors.muted, lineHeight: 18, marginTop: 18, textAlign: 'center' },
+
+  backdrop: { flex: 1, backgroundColor: 'rgba(18, 32, 30, 0.5)' },
+  backdropFill: { flex: 1, justifyContent: 'flex-end', alignItems: 'center' },
+  sheet: {
+    width: '100%',
+    maxWidth: 480,
+    maxHeight: '92%',
+    backgroundColor: colors.card,
+    borderTopLeftRadius: 26,
+    borderTopRightRadius: 26,
+    paddingHorizontal: 20,
+    paddingTop: 10,
+  },
+  sheetHandle: {
+    alignSelf: 'center',
+    width: 38,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: colors.line,
+    marginBottom: 10,
+  },
+  sheetHead: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 14 },
+  sheetTitle: { fontFamily: fonts.serif, fontSize: 20, fontWeight: '900', color: colors.ink },
+  sheetSub: { fontSize: 12, color: colors.muted, marginTop: 3 },
+  fieldHead: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    gap: 8,
+    marginTop: 14,
+    marginBottom: 7,
+  },
+  fieldLabel: { fontSize: 13, fontWeight: '800', color: colors.ink2 },
+  fieldHint: { fontSize: 10.5, flexShrink: 1, textAlign: 'right' },
+  input: {
+    minHeight: 44,
+    borderRadius: 13,
+    borderWidth: 1,
+    borderColor: colors.line,
+    backgroundColor: colors.cardAlt,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: 14,
+    color: colors.ink,
+    marginBottom: 2,
+  },
+  inputMulti: { minHeight: 88, paddingTop: 11 },
+  optionEditRow: { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 8 },
+  optionLetter: {
+    width: 32,
+    height: 44,
+    borderRadius: 11,
+    backgroundColor: colors.surfaceMuted,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+  },
+  optionLetterText: { fontSize: 14, fontWeight: '900', color: colors.ink2 },
+  answerBtn: {
+    height: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    paddingHorizontal: 8,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.line,
+    backgroundColor: colors.card,
+    flexShrink: 0,
+  },
+  answerBtnText: { fontSize: 11.5, fontWeight: '800', color: colors.muted },
+  errorBox: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 7,
+    marginTop: 12,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderRadius: 12,
+    backgroundColor: colors.badSoft,
+  },
+  errorText: { flex: 1, fontSize: 12.5, lineHeight: 19, color: colors.bad, fontWeight: '600' },
+  providerHint: { fontSize: 11, color: colors.muted, lineHeight: 17, marginTop: 6 },
+  securityNote: { fontSize: 11, color: colors.muted, lineHeight: 17, marginTop: 10 },
+
+  confirmSheet: {
+    width: '100%',
+    maxWidth: 480,
+    backgroundColor: colors.card,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    paddingHorizontal: 20,
+    paddingTop: 22,
+  },
+  confirmTitle: { fontFamily: fonts.serif, fontSize: 19, fontWeight: '900', color: colors.ink, marginBottom: 8 },
+  confirmBody: { fontSize: 13.5, color: colors.ink2, lineHeight: 23.5, marginBottom: 18 },
+  confirmActs: { flexDirection: 'row', gap: 10 },
+});

@@ -1,0 +1,293 @@
+{
+  "year": 110,
+  "subject": "english",
+  "questions": [
+    {
+      "no": 1,
+      "chapterId": "english-7-1-1",
+      "explain": "本題要求看圖選出男孩對老人的動作，答案為 D（bowing to，向……鞠躬）。但圖片未提供，smiling at（對……微笑）、dancing with（和……跳舞）、cheering for（為……加油）在語意上也都有可能，無法判斷。",
+      "usable": false,
+      "note": "缺少題目圖片，無法判斷男孩對老人做的動作。"
+    },
+    {
+      "no": 2,
+      "chapterId": "english-7-2-3",
+      "explain": "Listen! 表示事情正在發生，而且後句要人進去看看，所以用現在進行式 is crying，答案 C。cried 是過去式、cries 是簡單現在式（習慣）、will cry 是未來式，都不符合「正在哭」的語境。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 3,
+      "chapterId": "english-7-2-5",
+      "explain": "公園因音樂祭關閉，Jill 無法去慢跑，應該感到「不高興」，答案 D（unhappy）。excited（興奮）、proud（驕傲）、scared（害怕）都不符合不能慢跑的心情。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 4,
+      "chapterId": "english-7-2-1",
+      "explain": "空格後說他喜歡看人享用他做的食物，可見他想當廚師，答案 A（cook）。doctor、driver、farmer 都不是準備食物給人吃的工作。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 5,
+      "chapterId": "english-8-1-5",
+      "explain": "since he came to work in Taiwan a year ago 表示從過去持續到現在，要用現在完成式 hasn't seen，答案 C。didn't see 是過去式、doesn't see 是現在習慣、won't see 是未來式，都無法表達「一年來都沒見到」。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 6,
+      "chapterId": "english-9-2-2",
+      "explain": "seldom 是否定意味的頻率副詞，but when she does 用助動詞 does 代替前面的 laughs，表示「當她真的笑的時候」，答案 B。can、has、will 都對應不到 laughs 這個一般動詞。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 7,
+      "chapterId": "english-8-1-1",
+      "explain": "姊姊今天要來，而且會待上一週，這是未來的安排，用 will stay，答案 D。stays 是現在習慣、stayed 是過去式、has stayed 是現在完成式，都不指未來。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 8,
+      "chapterId": "english-9-2-5",
+      "explain": "當了十年電腦工程師的經歷，對他後來開店很有幫助，答案 B（experience，經驗）。chance（機會）、hobby（嗜好）、knowledge（知識）中，knowledge 最誘人，但「十年工作」強調的是實際經歷，不只是知識。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 9,
+      "chapterId": "english-8-2-5",
+      "explain": "if 子句之後是祈使句，空格要填原形動詞 call，表示「就打這個電話找 Ms. Lee」，答案 B。calling、to call 不是祈使句的動詞形式，and call 則缺少可連接的主詞與動詞。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 10,
+      "chapterId": "english-8-1-4",
+      "explain": "前後句意相反：爸爸已經拉他好幾次，Jimmy 還是不起床，所以要填 although（雖然），答案 A。because 表原因、if 表條件、until 表直到，都無法表達讓步的轉折。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 11,
+      "chapterId": "english-9-2-5",
+      "explain": "後文說生意一直沒好轉、最後只好關店，可見他花光積蓄是想「挽救」媽媽留下的書店，答案 C（save）。build（建造）、buy（買）、start（開始）都不符合書店本來就是媽媽留下的、而且情況越來越糟的情境。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 12,
+      "chapterId": "english-8-2-4",
+      "explain": "句子要表達「Fiona 喜歡聽孩子唱他們在學校學的歌」，songs 後面接關係子句，先行詞 songs 是 learned 的受詞，可用 that/which 或省略，答案 C（they learned）。that learned 會變成「歌學會了」，are learned 是被動且主詞不一致，that they are learned 多了 be 動詞。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 13,
+      "chapterId": "english-7-1-4",
+      "explain": "她吃零食吃到正餐吃不下，可見零食是在兩餐之間吃的，答案 B（between，在……之間）。after 是餐後、during 是用餐期間、from 不表示區間，與 mealtimes 的因果關係都不如 between 直接。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 14,
+      "chapterId": "english-9-2-5",
+      "explain": "問句「能不能在裡面找到一些（工具）」用 any，答案 A。it 指單數的特定物、others 需要已知的複數對象、those 需要明確指涉，都不適合這裡。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 15,
+      "chapterId": "english-9-2-3",
+      "explain": "這則廣告是 e-BeautiMed（BeautiMed 的線上商店）的活動說明，列出加入會員、購物集點、抽獎等驚喜，主要是在告訴大家現在可以上網向 BeautiMed 購物，答案 B。A 只是其中一部分，C 不是在邀人分享購物經驗，D 的 7/1-8/31 是抽獎活動期間，不是特賣。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 16,
+      "chapterId": "english-9-2-3",
+      "explain": "廣告中，線上加入會員可得 2000 點、在 e-BeautiMed 購物可得 500 點、邀請朋友加入則雙方各得 1000 點；輸入會員卡號是在 8/31 前領取免費贈品，不會得到點數，答案 D。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 17,
+      "chapterId": "english-9-2-3",
+      "explain": "依答案為 B：Lynn 說在 Caldron 得自己煮、食物都在同一鍋煮所以味道都一樣，照片最可能是大家圍著鍋子煮東西的畫面。但選項 A、C、D 都是圖片且未提供，B 也只有單字註解，無法判斷哪張照片才是。",
+      "usable": false,
+      "note": "缺少選項圖片（A、C、D），無法判斷哪張照片最可能是在 Tom 的派對拍的。"
+    },
+    {
+      "no": 18,
+      "chapterId": "english-9-2-3",
+      "explain": "Lynn 說在 Caldron 要自己煮、食物味道都一樣，還不知自己丟進鍋裡的是什麼，可見她不喜歡那裡的餐點，答案 C。A 錯：她只是不愛外出用餐還得自己煮；B 錯：她說自己不覺得有趣；D 錯：最後她說和 Joey 對「好經驗」的看法不同，並沒有改變他的想法。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 19,
+      "chapterId": "english-9-2-3",
+      "explain": "日記說 Woollie 四歲離家、六年後才被找到，而剪羊毛那天正是 Katie 出生之日，可見 Woollie 至少比她大十歲，答案 A。B 錯：羊毛賣得的錢是給生病的孩子，不是帶牠去探望；C 錯：文中沒說牠離家時生病；D 錯：牠是毛太長時不像羊，不是剪毛後看起來奇怪。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 20,
+      "chapterId": "english-9-2-3",
+      "explain": "本題問哪張圖是日記中談到的 Woollie 與 Ms. Clark；日記說 Woollie 曾被帶去見當時的市長 Ms. Clark，兩人甚至可能一起喝過茶，依答案為 C。但四個選項都是圖片且未提供，無法判斷哪一張才對。",
+      "usable": false,
+      "note": "選項 A-D 都是圖片且未提供，無法判斷哪張圖符合日記內容。"
+    },
+    {
+      "no": 21,
+      "chapterId": "english-9-2-3",
+      "explain": "put down 在這個情境是「讓動物安樂死」，日記說 Woollie 病得太重、已經沒有辦法救，只好被 put down，Katie 因此哭了，答案 C（He died）。A 錯：被賣掉的是羊毛；B、D 也不符合牠因病離世的結局。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 22,
+      "chapterId": "english-9-2-3",
+      "explain": "文章說 Matisse 在 1916 年作畫，當時 Pierre 已 16 歲且離家從軍，Matisse 不知他能否回來，才把兒子畫得更小、藉此懷念過去，答案 A。B 錯：椅上的女子其實出自另一幅作品；C 錯：灰色才是在表現兒子的心情；D 錯：蠟燭快燒完表示課已經上很久了。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 23,
+      "chapterId": "english-9-2-3",
+      "explain": "前文說畫中的女子其實是 Matisse 的另一幅作品，接著說他很愛 do that，後文又指出畫裡還有他的雕塑，可見 do that 是指「把舊作品畫進新畫裡」，答案 D。A、C 與文中內容不符，B 是把最後一段「懷念舊日」誤會成代名詞的意思。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 24,
+      "chapterId": "english-9-2-3",
+      "explain": "文中用 the painter、the artist 稱呼 Matisse，最後也用 a worried father 形容他；the poor kid 指的是畫中他的兒子 Pierre，不是在指 Matisse，答案 C。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 25,
+      "chapterId": "english-9-2-3",
+      "explain": "文章先說課本教的是教師節感謝老師、紀念孔子，接著說明 1930 年第一次教師節其實是教師們為待遇差、不受尊重而發聲，重點在說明教師節最初為什麼慶祝，答案 B。A、D 談的是現代的情況，文中沒有；C 只是開頭的背景。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 26,
+      "chapterId": "english-9-2-3",
+      "explain": "文章提到 1930 年 6 月 6 日、1939 年改為 8 月 27 日，1952 年後又改為孔子真正生日 9 月 28 日，可見教師節曾用不同日期慶祝，答案 A。B 錯：是教師發起而非學生；C 錯：教師節並非慶祝 2,500 年；D 錯：定在 8 月 27 日是政府的決定。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 27,
+      "chapterId": "english-9-2-3",
+      "explain": "hail 是「歡呼、歡迎」，前文說政府把教師節訂在 8 月 27 日，接著說「不是每個人都 hail 這個決定」，因為教師節本來就與孔子無關，答案 B（不是每個人都歡迎這個決定）。care、hear、remember 都不是 hail 的意思。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 28,
+      "chapterId": "english-9-2-3",
+      "explain": "全文說明教師節的由來與日期演變，還指出政府曾弄錯孔子生日，這些是課本沒教、多數人不知道的歷史，答案 C。A 的無人注意的問題、B 的有趣經驗、D 的難懂想法都不是作者的目的。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 29,
+      "chapterId": "english-9-2-3",
+      "explain": "信中說因上月颱風，Sand Town–Spring Town 線在 8/14-28 封閉，期間有些火車會改線、不停部分車站，並以免費巴士接駁，這是寫信的主要目的，答案 D。A 沒有票價特賣，B 封閉在 8 月不是 7 月，C 是暫時封閉而非新開路線。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 30,
+      "chapterId": "english-9-2-3",
+      "explain": "信上說往來 Green City 與 Cloud City 的火車改走 Smoke Town–Spring Town 線，而且每站都停，Hill Town 在這條路線上，所以任何這類火車都能到，答案 D。A 錯：還有列車開到 Spring Town；B 錯：例如 RL102 只到 Spring Town；C 錯：免費巴士只在 Green City、Spring Town 等候，且信上註明 Gray Village 不停靠。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 31,
+      "chapterId": "english-9-2-3",
+      "explain": "封閉期間由免費巴士接駁，巴士在 Green City（南下）與 Spring Town（北上）等候；依答案 A，James 應搭往 Green City 的 RL202，在 Green City 下車轉免費巴士到 Black Town。B 錯：RL103 是從 Green City 開往 Cloud City，並非開往 Green City；C 的 RL201 是往 Green City，且沒有轉乘巴士到 Black Town；D 錯：免費巴士不在 Cloud City 等候。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 32,
+      "chapterId": "english-9-2-3",
+      "explain": "文章先介紹 Darayya 的圖書館與它特別的地方（秘密、地下）（c），再寫戰爭帶來的轟炸與停課等問題（a），接著說明 Anas Ahmad 和朋友如何開始建館（b），最後談圖書館如何讓人忘掉現實、懷抱希望（d），順序是 c→a→b→d，答案 D。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 33,
+      "chapterId": "english-9-2-3",
+      "explain": "文中引用使用者說「身體需要食物，心靈需要書」，並說閱讀能讓人忘記外面的戰火、生活不那麼苦，還能夢想戰後更好的生活，所以他們在閱讀中找到快樂與希望，答案 B。A 錯：書不是免費食物（那是比喻）；C 錯：文中沒教如何打勝仗；D 錯：學校已關閉，也沒有老師到圖書館授課。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 34,
+      "chapterId": "english-9-2-3",
+      "explain": "文章說戰爭肆虐、房屋被炸、學校關閉，Anas Ahmad 和友人為了孩子的學習，把圖書館建在地下以避開轟炸，可見它是在戰爭期間蓋的，答案 A。B 錯：文中沒說圖書館被炸過；C 錯：它是為了幫孩子學習，不是紀念死者；D 錯：書多是從 Darayya 被炸的屋子裡找來的。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 35,
+      "chapterId": "english-9-2-3",
+      "explain": "依答案為 D（Northbank Park）：信中原先告訴對方派對會在舊家旁的 Northbank Park，但他們搬到 Carlton City，才改到 Mosman Garden 並提醒不要去那裡。A（Victor Zoo）、B（Carlton City）、C（Mosman Garden）都不是「之前說的地點」。本題缺少電子郵件選文，無法完整確認。",
+      "usable": false,
+      "note": "缺少電子郵件選文，且題幹為空，無法判斷空格所在句子。"
+    },
+    {
+      "no": 36,
+      "chapterId": "english-9-2-3",
+      "explain": "依答案為 A（we have a plan if this happens）：週末可能下雨，後文接著說「如果下雨就把派對移到室內」，表示已經想好備案。B（等雨停）、C（雨不大就沒事）、D（會再通知是否舉行）都與後面直接說明備案不連貫。本題缺少選文，無法完整確認上下文。",
+      "usable": false,
+      "note": "缺少電子郵件選文，且題幹為空，無法判斷空格所在句子。"
+    },
+    {
+      "no": 37,
+      "chapterId": "english-9-2-3",
+      "explain": "依答案為 B（good）：句子說若下雨就改到室內，但「如果我們 ___ 而且天氣不錯」，仍會在花園辦派對，good 表示一切順利、沒問題。crazy、lucky、strong 與 and it is fine 的搭配都不如 good 合理。本題缺少選文，無法完整確認上下文。",
+      "usable": false,
+      "note": "缺少電子郵件選文，且題幹為空，無法判斷空格所在句子。"
+    },
+    {
+      "no": 38,
+      "chapterId": "english-8-1-2",
+      "explain": "故事用過去式描述（I saw、my heart fell），at this moment 指當時那一刻，腦中正浮現聽過的傳說，要用過去進行式 were all coming，答案 C。are all coming 是現在進行式，have all come 是現在完成式，would all come 表過去習慣或條件，都不符合。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 39,
+      "chapterId": "english-9-2-5",
+      "explain": "前文說走進公園是今晚「第一件」蠢事，這裡是「另一件」蠢事，another 表示 an + other，後接單數名詞 stupid thing，答案 A。the other 指剩下那一個，one 與 the last 都無法表達「又一件」。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 40,
+      "chapterId": "english-9-2-2",
+      "explain": "空格代替前面「樹木擋住一些雨」的動詞詞組，用助動詞 did 表示「它們確實有做到」，答案 B。have、had 是完成式助動詞，would 表條件或過去習慣，都與前面期待的內容對不上。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 41,
+      "chapterId": "english-8-1-2",
+      "explain": "故事是過去式，男子當時正追上來想把掉落的袋子還給「我」，動作在過去那一刻正在進行，用過去進行式 was trying，答案 A。try 是現在式，would try 表過去習慣或條件，will try 是未來式，都不符合。",
+      "usable": true,
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+tw.capreview.widget.study-plan-widget-pngs-0 D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\build\generated\res\pngs\release
+tw.capreview.widget.study-plan-widget-updated_navigation_xml-1 D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\build\generated\updated_navigation_xml\release
+tw.capreview.widget.study-plan-widget-mergeReleaseResources-2 D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\build\intermediates\incremental\release\mergeReleaseResources\merged.dir
+tw.capreview.widget.study-plan-widget-mergeReleaseResources-3 D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\build\intermediates\incremental\release\mergeReleaseResources\stripped.dir
+tw.capreview.widget.study-plan-widget-release-4 D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\build\intermediates\merged_res\release\mergeReleaseResources
+tw.capreview.widget.study-plan-widget-release-5 D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\build\intermediates\packaged_res\release\packageReleaseResources
+tw.capreview.widget.study-plan-widget-main-6 D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\res
+tw.capreview.widget.study-plan-widget-release-7 D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\release\res
+gradleHome-0 C:\Users\diego\.gradle

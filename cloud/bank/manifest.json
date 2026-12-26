@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "version": "4a10407e96f497f0",
+  "generatedAt": "2026-12-25T13:23:14Z",
+  "curriculum": {
+    "path": "curriculum.2ba9d16803.json",
+    "bytes": 1376540,
+    "sha256": "2ba9d16803e2b1b9719b131ebed9e1a0e5b5d6f445930490277f15d7f09e99c2"
+  },
+  "exams": {
+    "path": "exams.b7d1cdabc6.json",
+    "bytes": 3661691,
+    "sha256": "b7d1cdabc6cc2b6b55e480b126355344277a43b78e77cd5127096638f4b0d560"
+  },
+  "images": {
+    "base": "img/",
+    "files": 180,
+    "bytes": 33833348
+  }
+}

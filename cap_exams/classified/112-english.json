@@ -1,0 +1,307 @@
+{
+  "year": 112,
+  "subject": "english",
+  "questions": [
+    {
+      "no": 1,
+      "chapterId": "english-7-2-1",
+      "explain": "本題考查食物容器字彙，依題意應選出裝葡萄的容器，答案為 B（basket，籃子）。題幹要求看圖作答，但圖片未提供；bag、bowl、box 在語意上也都可能裝葡萄，少了圖片無法判斷哪一個才是正確答案。",
+      "usable": false,
+      "note": "缺少題目圖片，無法判斷裝葡萄的容器。"
+    },
+    {
+      "no": 2,
+      "chapterId": "english-7-1-5",
+      "explain": "題幹說 Dennis 以自己美妙的聲音（beautiful voice）為傲，空格應填與聲音有關的活動，答案為 D（singing，唱歌）。dancing（跳舞）、drawing（畫畫）、shopping（購物）都與「聲音」無關。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 3,
+      "chapterId": "english-8-1-3",
+      "explain": "題幹說 Mrs. Johnson 聽力不好（can't hear very well），和她說話時必須「大聲喊」，答案為 D（shout）。listen 是「聆聽」、hurry 是「趕快」、explain 是「解釋」，都不符合她聽不清楚的情境。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 4,
+      "chapterId": "english-9-1-2",
+      "explain": "感官動詞 watch 的句型是「watch + 受詞 + V-ing／原形動詞」，此處表示看到 Ms. Smith 當時正在跳舞，答案為 B（dancing）。danced、has danced 是限定動詞，不能放在受詞後；to dance 則表示看到整個動作，與「派對上大家很興奮」正在進行的情境不合。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 5,
+      "chapterId": "english-7-2-2",
+      "explain": "後半句說「白色那雙穿起來最好看」，可見前面是在比較鞋子的「顏色」，答案為 A（colors）。prices（價格）、shapes（形狀）、sizes（尺寸）都無法和「白色」對應。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 6,
+      "chapterId": "english-8-1-2",
+      "explain": "地震發生在過去某一時刻（this morning），at the time 指「當時」，表示那一刻正在公園慢跑，需用過去進行式，答案為 B（was jogging）。jogged 是單純過去式、has jogged 是現在完成式、would jog 表過去習慣或條件，皆不符合。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 7,
+      "chapterId": "english-8-1-5",
+      "explain": "前半句 has worked 是現在完成式，表示工作從過去持續到現在；後半句說他從沒想過「換」工作，答案為 A（changing）。finding（找到）、remembering（記得）、starting（開始）都不合語意，而且 think about 之後要接動名詞。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 8,
+      "chapterId": "english-7-1-4",
+      "explain": "後句說「座位都被坐滿、很多學生站著」，可知公車上是「客滿」的，答案為 C（full）。dirty（髒）、fast（快）、wrong（錯誤）都無法由這些線索推得。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 9,
+      "chapterId": "english-9-2-1",
+      "explain": "本句是「祈使句 + or」的句型，or 在此表示「否則」，即「不要離開廚房，否則食物可能會燒焦」，答案為 C。but 表轉折、if 表條件、so 表結果，皆不符。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 10,
+      "chapterId": "english-8-2-5",
+      "explain": "後半句說「沒有人給他一個好理由」，說明 Jerry 想問的是「為什麼」被踢出足球隊，答案為 D（why）。where（哪裡）、when（何時）不合；whether 雖可接在 wanted to know 之後表示「是否」，但與「理由」無關。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 11,
+      "chapterId": "english-7-1-3",
+      "explain": "Jenny 四十歲、沒有工作又常替父母添麻煩，所以對父母而言她是個「令人頭痛的人」，答案為 D（headache）。daughter 雖然事實上是女兒，但無法表達「麻煩」的意思；example、gift 也不符。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 12,
+      "chapterId": "english-8-1-1",
+      "explain": "this weekend 是未來時間，且因為週末要去露營，必須在週五前寫完作業，表示已安排好的未來計畫，答案為 C（are going）。went、were going、have gone 都是過去或完成式。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 13,
+      "chapterId": "english-8-2-2",
+      "explain": "since 子句描述過去的事件；耳朵（ears）是被老鼠咬的對象，須用被動語態，答案為 C（were bitten）。bit、bite、have bitten 都是主動用法，主詞會變成「咬人的一方」。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 14,
+      "chapterId": "english-8-2-5",
+      "explain": "If 引導條件句，主要子句用未來式；there 是虛主詞，後面要接 be 動詞，表示「會有更多樂趣」，答案為 C（will be）。will have 需要真正的主詞表示「擁有」；are、has 的時態不符。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 15,
+      "chapterId": "english-7-2-2",
+      "explain": "後半句說「寄信詢問卻沒得到任何回覆」，可知這家店的「服務」不好，答案為 D（service）。price（價格）、item（商品）、business（生意）都不能說明沒有回覆這件事。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 16,
+      "chapterId": "english-9-2-5",
+      "explain": "晴天都不容易看清那些島，陰天就更「不可能」看清，答案為 C（possible）。difficult 是最誘人的錯誤選項，但 less difficult 會變成「更容易」，和句意相反；lucky、special 也放不進句子。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 17,
+      "chapterId": "english-9-2-5",
+      "explain": "找了好幾個月的 CD 終於在小店找到，語氣強調「好不容易」，答案為 C（finally）。almost（幾乎）、even（甚至）、still（仍然）都不符合終於找到的心情。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 18,
+      "chapterId": "english-7-2-5",
+      "explain": "Jane 的店生意已經不好，對街又開了新超市，只會讓情況「更糟」，答案為 B（worse）。easier、more convenient 是正面詞，more boring 也不符合生意受影響的語意。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 19,
+      "chapterId": "english-8-2-4",
+      "explain": "空格要連接先行詞 the one 與後面的子句，並在子句中當主詞，表示「就是那位把他從起火的車裡拉出來的女士」，答案為 D（the one who）。只填 who 缺先行詞，the one 缺關係代名詞，the one she 的主格錯誤。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 20,
+      "chapterId": "english-8-2-1",
+      "explain": "句中已有明確的過去時間 before I went to this high school，且動作在過去已結束，不能再用現在完成式，答案為 C（practiced）。have practiced 與過去時間衝突；am practicing 是現在進行式；would practice 表過去的習慣，但這裡是在描述一段已結束的經歷。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 21,
+      "chapterId": "english-9-1-5",
+      "explain": "Frank Kane 在電影中表現很好，所以很多人「預期」他會拿下最佳男主角獎，答案為 A（expect）。expect 後面可接 that 子句；forget、notice 語意不合，plan 的主詞通常是自己要去做的計畫。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 22,
+      "chapterId": "english-8-1-5",
+      "explain": "句子的主詞是 the new medicine，that just came out on the market 只是修飾它的關係子句，主要動詞從缺；表示新藥「已經拯救」了數千條生命，答案為 B（has saved）。and saved 缺少可連接的結構，saving、to save 不是主要動詞。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 23,
+      "chapterId": "english-7-2-4",
+      "explain": "開頭的 Now I often think of those days 表示是在回憶「那些日子」，也就是過去的習慣，答案為 D（used to come and sit）。will come and sit、comes and sits 是現在的習慣；has come and sat 是現在完成式，皆與「那些日子」不符。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 24,
+      "chapterId": "english-7-2-1",
+      "explain": "本題要依點的餐（兩個 Garden Sandwiches、一份 Autumn Wind、一份 Winter Snow）算出總價，再扣掉星星折抵，答案為 B（$230）。菜單與折抵規則未提供，無法驗算金額。",
+      "usable": false,
+      "note": "缺少餐廳菜單價格與星星折抵規則。"
+    },
+    {
+      "no": 25,
+      "chapterId": "english-7-1-4",
+      "explain": "本題要從日曆與店家營業時間找出可以前往的時間，答案為 B（8月11日下午5點）。日曆與營業時間未提供，無法說明其他選項為何不能選。",
+      "usable": false,
+      "note": "缺少日曆與店家營業時間。"
+    },
+    {
+      "no": 26,
+      "chapterId": "english-9-2-3",
+      "explain": "本題是閱讀測驗，要從幼鳥救援筆記中挑出「錯誤」的做法，答案為 A（先餵食再送醫）。筆記全文未提供，groupText 只有 nest、feather 的單字註解，無法對照其他選項。",
+      "usable": false,
+      "note": "缺少幼鳥救援筆記全文。"
+    },
+    {
+      "no": 27,
+      "chapterId": "english-9-2-3",
+      "explain": "本題問「幼鳥身上有人類氣味時，鳥媽媽會怎麼做」，答案為 A（繼續照顧牠們）。筆記全文未提供，無法從現有資訊進一步驗證。",
+      "usable": false,
+      "note": "缺少幼鳥救援筆記全文。"
+    },
+    {
+      "no": 28,
+      "chapterId": "english-9-2-3",
+      "explain": "本題問造成食物浪費的原因之一，答案為 C（卡車上沒有冰箱保鮮）。對應的選文未提供，groupText 只有 stage、waste、percentage 的單字註解與殘句，無法說明其他選項為何不對。",
+      "usable": false,
+      "note": "缺少食物浪費的選文內容。"
+    },
+    {
+      "no": 29,
+      "chapterId": "english-9-2-3",
+      "explain": "本題要比較三個地區在各階段的食物浪費百分比，答案為 D（South & Southeast Asia 在 Stage 4 的比例高於另外兩區）。所需圖表未提供，無法逐一檢核 A、B、C。",
+      "usable": false,
+      "note": "缺少各階段食物浪費百分比的圖表。"
+    },
+    {
+      "no": 30,
+      "chapterId": "english-9-2-3",
+      "explain": "文章說蚊子被雨滴擊中時，會和雨滴一起下落，約落下 6 公分後「從雨滴上滾開飛走」，答案為 B。A 的快速抖動身體文中未提；C 說在雨滴後面推開它，與文意相反；D 說騎著雨滴落地，那正是會喪命的情況。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 31,
+      "chapterId": "english-9-2-3",
+      "explain": "文章說蚊子只有 0.002 公克，因為「很輕」，被雨滴打到時承受的力量不足以致命，答案為 A（It is very light）。C 說和雨滴一樣大，文中雖提到體積相近，但保命的關鍵是輕；D 說力氣足以對抗雨滴，與文章說的「不會承受致命力量」不同。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 32,
+      "chapterId": "english-9-2-3",
+      "explain": "文章最後說，若被雨滴擊中時飛得太低，來不及飛離，就會撞到地面而死，答案為 A（飛得離地面太近）。B 的雨勢是所有蚊子都會面對的情況；C 被擊中太多次，文中說每 20 秒就被打一次卻大多沒事；D 落下超過 6 公分，6 公分正是讓牠有時間脫身的距離。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 33,
+      "chapterId": "english-9-2-3",
+      "explain": "三個故事分別說貝多芬為了向 Röckel 道別、為了心愛的 Malfatti、以及為了幫 Malfatti 教學而寫下這首曲子，共同的焦點是「他為什麼寫」，答案為 D。A 只有第二個故事談到；B、C 文中都沒有討論。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 34,
+      "chapterId": "english-9-2-3",
+      "explain": "文章說手稿在 1867 年被發現，距貝多芬去世已 40 年，答案為 C。A 錯，Fidelio 是 Elisabeth 唱過的歌劇，不是這首曲子的出處；B 錯，Elise 是誰都只是猜測；D 錯，文中沒說手稿保存在維也納市。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 35,
+      "chapterId": "english-9-2-3",
+      "explain": "文章說 Elisabeth Röckel 與貝多芬成為非常好的朋友，答案為 B。A 錯，只有 Röckel 被貝多芬暱稱為 Elise；C 錯，是貝多芬在手稿上寫了 For Therese，不是 Malfatti 改的；D 錯，Barensfeld 是向 Malfatti 學鋼琴。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 36,
+      "chapterId": "english-9-2-3",
+      "explain": "Jesse Cohen 在文中說「這個規則對孩子不好」，並主張孩子應該玩各種玩具，才能發現自己的興趣與能力，答案為 D（不該讓性別決定孩子玩什麼玩具）。A 錯，文章說不同玩具各有助益；B 的年齡問題文中未談；C 錯，文章認為學習性別反而造成限制。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 37,
+      "chapterId": "english-9-2-3",
+      "explain": "第三段說只玩一種玩具會讓孩子「失去重要的機會」，也就是失去發現自己真正喜歡什麼、擅長什麼的機會，答案為 D。A 共用玩具文中未談；B 是對規則有誤解，不是作者的意思；C 錯，文章說玩玩具能學到東西。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 38,
+      "chapterId": "english-9-2-3",
+      "explain": "前一句說「不同玩具教孩子不同的東西」，接著用「娃娃有助早期語言、積木有助數學與科學」來舉例說明，答案為 B。A 是論點本身，C 是醫生的擔憂，D 是延伸的後果。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 39,
+      "chapterId": "english-9-2-3",
+      "explain": "全文從 Colvin 立志當記者、進入報社、到各地採訪、寫作風格，一直到殉職，都圍繞著她的記者工作，答案為 B。A 的戰地報導只涵蓋部分；C 的耶魯校園只有一句；D 的 Homs 經歷只在最後一段。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 40,
+      "chapterId": "english-9-2-5",
+      "explain": "文章說她的報導讓人強烈感受到那些人的故事「就像自己的故事」，可見 empathy 是指能理解他人感受，答案為 C。A（擅長拍戰爭照片）、B（喜歡讀別人的故事）、D（擅長幫人改變人生）都不是 empathy 的意思。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 41,
+      "chapterId": "english-9-2-3",
+      "explain": "文章說她在斯里蘭卡失去左眼，但這「never stopped her」，她仍前往危險的地方、在別人離開時留下來，可見這段經歷沒有改變她的報導方式，答案為 B。A 錯，她去耶魯在加入報社之前；C 錯，她是在住處被攻擊時喪命；D 錯，她大學時就決定當記者。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 42,
+      "chapterId": "english-9-1-5",
+      "explain": "下文的例子是同一樣東西（運動鞋）在美國各地有 tennis shoes、sneakers、gym shoes 等不同名稱，所以這本書談的是「東西被叫什麼」，答案為 A。B 運動怎麼玩、C 為何說不同語言、D 哪些字常拼錯，都與例子不符。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 43,
+      "chapterId": "english-9-1-5",
+      "explain": "作者、祖父和女兒都住在紐約，卻分別說 sneakers、plimsolls、kicks，差別來自不同世代，也就是年齡，答案為 A。C「在哪裡長大」最誘人，但文章特別強調全家自祖父母起就住在紐約，位置無法解釋這樣的差異；B、D 文中也沒有依據。",
+      "usable": true,
+      "note": null
+    }
+  ]
+}

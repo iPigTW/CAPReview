@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="study_widget_name">CAPReview 今日讀書計畫</string>
+  <string name="study_widget_description">顯示今天的讀書計畫與距離國中教育會考的天數</string>
+</resources>

@@ -1,0 +1,3 @@
+# Overrides wrangler's default ignore list (which drops any path containing
+# "node_modules"). Expo web exports keep fonts/images under assets/node_modules/,
+# so nothing here should be excluded. Add patterns here to exclude files.

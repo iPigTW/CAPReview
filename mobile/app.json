@@ -1,0 +1,90 @@
+{
+  "expo": {
+    "name": "CAPReview 國中複習",
+    "slug": "capreview",
+    "version": "1.5.1",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "capreview",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F7F4EE",
+    "android": {
+      "package": "tw.capreview.app",
+      "versionCode": 8,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#133F3C"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "ios": {
+      "bundleIdentifier": "tw.capreview.app",
+      "supportsTablet": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png",
+      "name": "CAPReview 國中複習",
+      "shortName": "CAPReview",
+      "themeColor": "#F7F4EE",
+      "backgroundColor": "#F7F4EE"
+    },
+    "plugins": [
+      "./plugins/withAndroidCmake",
+      "./plugins/withAndroidSigning",
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#133F3C",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "resizeMode": "contain"
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundRecording": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#164E4A",
+          "defaultChannel": "friend-nudges"
+        }
+      ],
+      "expo-background-task"
+    ],
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/3cdf709c-aefc-46bd-9bc3-1290b79bd778",
+      "requestHeaders": {
+        "expo-channel-name": "production"
+      }
+    },
+    "experiments": {
+      "typedRoutes": false,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "3cdf709c-aefc-46bd-9bc3-1290b79bd778"
+      }
+    }
+  }
+}

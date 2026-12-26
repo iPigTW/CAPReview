@@ -1,0 +1,700 @@
+{
+ "year": 107,
+ "subject": "english",
+ "label": "英語閱讀",
+ "questions": [
+  {
+   "no": 1,
+   "stem": "Look at the picture. The girl is ______ the clothes.",
+   "options": {
+    "A": "making",
+    "B": "packing",
+    "C": "showing",
+    "D": "washing"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 2,
+   "stem": "The ______ is so strong today that my hair keeps blowing in the air.",
+   "options": {
+    "A": "rain",
+    "B": "snow",
+    "C": "sun",
+    "D": "wind"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 3,
+   "stem": "When the baby cried, Mr. Wu ______ in the kitchen and did not hear it.",
+   "options": {
+    "A": "cooked",
+    "B": "was cooking",
+    "C": "has cooked",
+    "D": "is going to cook"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 4,
+   "stem": "I don’t have any money with me because I ______ my wallet this morning.",
+   "options": {
+    "A": "had lost",
+    "B": "would lose",
+    "C": "lost",
+    "D": "was losing"
+   },
+   "answer": "C",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 5,
+   "stem": "You need not only good luck but also hard work to become a ______ baseball player.",
+   "options": {
+    "A": "young",
+    "B": "successful",
+    "C": "happy",
+    "D": "friendly"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 6,
+   "stem": "The woman who lives next door to Ken is a ______ to him. They have never met and he doesn’t even know her name.",
+   "options": {
+    "A": "daughter",
+    "B": "friend",
+    "C": "stranger",
+    "D": "teacher"
+   },
+   "answer": "C",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 7,
+   "stem": "With the new bus line, it is much more ______ for Fanny to go to school. It saves her a lot of time now.",
+   "options": {
+    "A": "useful",
+    "B": "possible",
+    "C": "interesting",
+    "D": "convenient"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 8,
+   "stem": "Dad: Have you brushed your teeth yet? Ann: No, but I ______ before I go to bed.",
+   "options": {
+    "A": "haven’t",
+    "B": "have",
+    "C": "won’t",
+    "D": "will"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 9,
+   "stem": "Alice: Do you know ______ Grandma is going to visit us? Willy: It’s next week. She told me on the phone. And we’ll take her to the national park.",
+   "options": {
+    "A": "where",
+    "B": "when",
+    "C": "whether",
+    "D": "why"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 10,
+   "stem": "It took the police lots of time ______ who entered Liu’s house and killed her one year ago.",
+   "options": {
+    "A": "and found out",
+    "B": "find out",
+    "C": "finding out",
+    "D": "to find out"
+   },
+   "answer": "D",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 11,
+   "stem": "Many famous people visit this restaurant. Popular singers like A-mei and Jay Chou ______ here with their friends.",
+   "options": {
+    "A": "to be often seen",
+    "B": "often seen",
+    "C": "are often seen",
+    "D": "and are often seen"
+   },
+   "answer": "C",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 12,
+   "stem": "The factory has been throwing trash into the river for years. Now ______ must be taken to stop this.",
+   "options": {
+    "A": "action",
+    "B": "chances",
+    "C": "exercise",
+    "D": "notes"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 13,
+   "stem": "The beach party tonight ______ the end of our summer vacation. Tomorrow we are all going back home and getting ready for school.",
+   "options": {
+    "A": "changes",
+    "B": "marks",
+    "C": "passes",
+    "D": "saves"
+   },
+   "answer": "B",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 14,
+   "stem": "Anyone who reads Loren’s business plan will quickly see some serious problems in it, or ______ feel something is not right.",
+   "options": {
+    "A": "at least",
+    "B": "even",
+    "C": "in fact",
+    "D": "still"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 15,
+   "stem": "I’ve wanted to read The Diary of a Young Girl for months, ______ today I finally borrowed the book from the library.",
+   "options": {
+    "A": "and",
+    "B": "since",
+    "C": "so",
+    "D": "until第二部分: 題組 (第16-41題，共26題) (16-18) Robert likes to take a walk in the park after work. One day when he was walking in the park, he heard a woman calling his name. He stopped to look around, but didn’t see anything     16    . Shortly after Robert saw it, it was gone. Though Robert felt a little strange, he did not think about it too much and sat down for a rest on a bench in the park. Then he noticed the snake he had just seen 17    . Robert was too afraid to move away from the bench. Right at this moment, a woman behind him shouted, “Come here, Robert. You can’t stay on the bench like that.     18    .”In surprise, Robert turned around and said to the woman, “Excuse me, but that’s not a very nice thing to say, and in fact some people say I’m handsome.”“I’m not talking to you,” said the woman. “I’m telling Robert, my pet snake, to get down from the bench, not you.”"
+   },
+   "answer": "A",
+   "group": null,
+   "groupText": null,
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 16,
+   "stem": "",
+   "options": {
+    "A": "like a snake",
+    "B": "that could move",
+    "C": "except a little snake",
+    "D": "that could make noise"
+   },
+   "answer": "C",
+   "group": [
+    16,
+    18
+   ],
+   "groupText": "Robert likes to take a walk in the park after work. One day when he was walking\nin the park, he heard a woman calling his name. He stopped to look around, but\ndidn’t see anything     16    . Shortly after Robert saw it, it was gone.\nThough Robert felt a little strange, he did not think about it too much and sat\ndown for a rest on a bench in the park. Then he noticed the snake he had just seen\n17    . Robert was too afraid to move away from the bench. Right at this moment,\na woman behind him shouted, “Come here, Robert. You can’t stay on the bench like\nthat.     18    .”\nIn surprise, Robert turned around and said to the woman, “Excuse me, but that’s\nnot a very nice thing to say, and in fact some people\nsay I’m handsome.”\n“I’m not talking to you,” said the woman. “I’m\ntelling Robert, my pet snake, to get down from the\nbench, not you.”",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 17,
+   "stem": "",
+   "options": {
+    "A": "climbing up the bench",
+    "B": "running after a woman",
+    "C": "stopping beside his feet",
+    "D": "falling down from a tree"
+   },
+   "answer": "A",
+   "group": [
+    16,
+    18
+   ],
+   "groupText": "Robert likes to take a walk in the park after work. One day when he was walking\nin the park, he heard a woman calling his name. He stopped to look around, but\ndidn’t see anything     16    . Shortly after Robert saw it, it was gone.\nThough Robert felt a little strange, he did not think about it too much and sat\ndown for a rest on a bench in the park. Then he noticed the snake he had just seen\n17    . Robert was too afraid to move away from the bench. Right at this moment,\na woman behind him shouted, “Come here, Robert. You can’t stay on the bench like\nthat.     18    .”\nIn surprise, Robert turned around and said to the woman, “Excuse me, but that’s\nnot a very nice thing to say, and in fact some people\nsay I’m handsome.”\n“I’m not talking to you,” said the woman. “I’m\ntelling Robert, my pet snake, to get down from the\nbench, not you.”",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 18,
+   "stem": "",
+   "options": {
+    "A": "The bench is broken",
+    "B": "The seat has been taken",
+    "C": "People will be scared by you",
+    "D": "The paint of the bench is still wet (19-21) If you cannot live without your car, Zurich might be the last city you would like to visit. In Zurich, people are welcome, but cars are not! Over the past 20 years, this city has used smart ways     19    . One is to keep the same total number of parking spaces. For example, if 50 new parking spaces are built in one part of the city, then 50 old spaces in other parts are taken away for other uses. So the total number does not change. Some are unhappy that there are never enough spaces. That is just what the city has in mind: If people find parking more difficult, they will drive less. 20    , the total number of cars in the city is counted. Over 3,500 little computers are put under Zurich roads to check the number of cars that enter the city. If the number is higher than the city can deal with, the traffic lights on the roads that enter the city will be kept red. So drivers who are traveling into Zurich have to stop and wait until there are fewer cars in the city. Now, you may wonder     21    . The answer is simple: The city wants to make more space for its people."
+   },
+   "answer": "C",
+   "group": [
+    16,
+    18
+   ],
+   "groupText": "Robert likes to take a walk in the park after work. One day when he was walking\nin the park, he heard a woman calling his name. He stopped to look around, but\ndidn’t see anything     16    . Shortly after Robert saw it, it was gone.\nThough Robert felt a little strange, he did not think about it too much and sat\ndown for a rest on a bench in the park. Then he noticed the snake he had just seen\n17    . Robert was too afraid to move away from the bench. Right at this moment,\na woman behind him shouted, “Come here, Robert. You can’t stay on the bench like\nthat.     18    .”\nIn surprise, Robert turned around and said to the woman, “Excuse me, but that’s\nnot a very nice thing to say, and in fact some people\nsay I’m handsome.”\n“I’m not talking to you,” said the woman. “I’m\ntelling Robert, my pet snake, to get down from the\nbench, not you.”",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 19,
+   "stem": "",
+   "options": {
+    "A": "to make traffic lighter",
+    "B": "to invite people to visit",
+    "C": "to make itself a famous city",
+    "D": "to build more parking spaces"
+   },
+   "answer": "A",
+   "group": [
+    19,
+    21
+   ],
+   "groupText": "If you cannot live without your car, Zurich might be the last city you would like\nto visit. In Zurich, people are welcome, but cars are not! Over the past 20 years, this\ncity has used smart ways     19    . One is to keep the same total number of parking\nspaces. For example, if 50 new parking spaces are built in one part of the city, then\n50 old spaces in other parts are taken away for other uses. So the total number does\nnot change. Some are unhappy that there are never enough spaces. That is just what\nthe city has in mind: If people find parking more difficult, they will drive less.\n20    , the total number of cars in the city is counted. Over 3,500 little\ncomputers are put under Zurich roads to check the number of cars that enter the city.\nIf the number is higher than the city can deal with, the traffic lights on the roads that\nenter the city will be kept red. So drivers who are traveling into Zurich have to stop\nand wait until there are fewer cars in the city. Now, you may wonder     21    . The\nanswer is simple: The city wants to make more space for its people.",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 20,
+   "stem": "",
+   "options": {
+    "A": "This way",
+    "B": "However",
+    "C": "For example",
+    "D": "Also"
+   },
+   "answer": "D",
+   "group": [
+    19,
+    21
+   ],
+   "groupText": "If you cannot live without your car, Zurich might be the last city you would like\nto visit. In Zurich, people are welcome, but cars are not! Over the past 20 years, this\ncity has used smart ways     19    . One is to keep the same total number of parking\nspaces. For example, if 50 new parking spaces are built in one part of the city, then\n50 old spaces in other parts are taken away for other uses. So the total number does\nnot change. Some are unhappy that there are never enough spaces. That is just what\nthe city has in mind: If people find parking more difficult, they will drive less.\n20    , the total number of cars in the city is counted. Over 3,500 little\ncomputers are put under Zurich roads to check the number of cars that enter the city.\nIf the number is higher than the city can deal with, the traffic lights on the roads that\nenter the city will be kept red. So drivers who are traveling into Zurich have to stop\nand wait until there are fewer cars in the city. Now, you may wonder     21    . The\nanswer is simple: The city wants to make more space for its people.",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 21,
+   "stem": "",
+   "options": {
+    "A": "why Zurich is doing this",
+    "B": "what all this has cost Zurich",
+    "C": "if Zurich should try other ways",
+    "D": "if Zurich can deal with angry drivers (22-24) Edward's Travel Tips What kind of place do you usually choose to stay for the night during a trip? Expensive hotels that may make you feel like you don’t get what you pay for? Or cheap hostels that put you and five other strangers in the same bedroom? If both choices sound terrible to you, here’s something new: holiday apartments. In a holiday apartment, you have more space than what a hotel room can give you. Everything in the apartment is at your disposal. The living room, the kitchen, the study, and, of course, the bedrooms are all for your own use. Some apartments even have a lovely garden or a game room. You’ll feel at home in the holiday apartment. The best thing is, a holiday apartment is not expensive. The price for a holiday apartment is for two people, and the apartment is often cheaper than a hotel room for two. You only need to pay a little more for a third or fourth person. If you travel with friends or your family, a holiday apartment will be your best choice! hostel (提供廉價食宿的)旅舍"
+   },
+   "answer": "A",
+   "group": [
+    19,
+    21
+   ],
+   "groupText": "If you cannot live without your car, Zurich might be the last city you would like\nto visit. In Zurich, people are welcome, but cars are not! Over the past 20 years, this\ncity has used smart ways     19    . One is to keep the same total number of parking\nspaces. For example, if 50 new parking spaces are built in one part of the city, then\n50 old spaces in other parts are taken away for other uses. So the total number does\nnot change. Some are unhappy that there are never enough spaces. That is just what\nthe city has in mind: If people find parking more difficult, they will drive less.\n20    , the total number of cars in the city is counted. Over 3,500 little\ncomputers are put under Zurich roads to check the number of cars that enter the city.\nIf the number is higher than the city can deal with, the traffic lights on the roads that\nenter the city will be kept red. So drivers who are traveling into Zurich have to stop\nand wait until there are fewer cars in the city. Now, you may wonder     21    . The\nanswer is simple: The city wants to make more space for its people.",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 22,
+   "stem": "What is the reading mostly about?",
+   "options": {
+    "A": "Where to find a nice holiday apartment.",
+    "B": "How to choose a nice holiday apartment.",
+    "C": "Why one should choose a holiday apartment.",
+    "D": "How one can change their house into a holiday apartment."
+   },
+   "answer": "C",
+   "group": [
+    22,
+    24
+   ],
+   "groupText": "Edward's Travel Tips\nWhat kind of place do you usually choose to stay for the night during a\ntrip? Expensive hotels that may make you feel like you don’t get what you\npay for? Or cheap hostels that put you and five other strangers in the same\nbedroom? If both choices sound terrible to you, here’s something new: holiday\napartments.\nIn a holiday apartment, you have more space than what a hotel room can\ngive you. Everything in the apartment is at your disposal. The living room,\nthe kitchen, the study, and, of course, the bedrooms are all for your own\nuse. Some apartments even have a lovely garden or a game room. You’ll feel\nat home in the holiday apartment. The best thing is, a holiday apartment is\nnot expensive. The price for a holiday apartment is for two people, and the\napartment is often cheaper than a hotel room for two. You only need to pay a\nlittle more for a third or fourth person. If you travel with friends or your family,\na holiday apartment will be your best choice!\nhostel (提供廉價食宿的)旅舍",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 23,
+   "stem": "From the reading, what can we learn about holiday apartments?",
+   "options": {
+    "A": "They are good for people who like to take one-day trips.",
+    "B": "They are good for people who travel in a group of three or more.",
+    "C": "They are good for people who want to make new friends when traveling.",
+    "D": "They are good for people who like to spend their holidays in the country."
+   },
+   "answer": "B",
+   "group": [
+    22,
+    24
+   ],
+   "groupText": "Edward's Travel Tips\nWhat kind of place do you usually choose to stay for the night during a\ntrip? Expensive hotels that may make you feel like you don’t get what you\npay for? Or cheap hostels that put you and five other strangers in the same\nbedroom? If both choices sound terrible to you, here’s something new: holiday\napartments.\nIn a holiday apartment, you have more space than what a hotel room can\ngive you. Everything in the apartment is at your disposal. The living room,\nthe kitchen, the study, and, of course, the bedrooms are all for your own\nuse. Some apartments even have a lovely garden or a game room. You’ll feel\nat home in the holiday apartment. The best thing is, a holiday apartment is\nnot expensive. The price for a holiday apartment is for two people, and the\napartment is often cheaper than a hotel room for two. You only need to pay a\nlittle more for a third or fourth person. If you travel with friends or your family,\na holiday apartment will be your best choice!\nhostel (提供廉價食宿的)旅舍",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 24,
+   "stem": "What does it mean to say that something is at your disposal?",
+   "options": {
+    "A": "You are free to use it.",
+    "B": "You can find it everywhere.",
+    "C": "You know everything about it.",
+    "D": "You can buy it at a lower price. (25-26) SHARP WEAR: A T-shirt like no other! First time here? Don’t worry! Here is our quick lesson for you! 1. What kind of T-shirt do you like? (4 kinds of T-shirts to choose from!) 2. What color for the T-shirt? (We have as many as 16 colors!) 3. Want a picture on your T-shirt? No, thank you. Oh yes! (Now choose from one of our 72 pictures or send us your own!) 4. Pocket? No pocket? I don’t need one. Of course! What kind of pocket then? (We’ve got 4 shapes for you!) 5. How about a different color for the pocket? No, thank you. Why not? Same color as the T-shirt. (Choose from the 16 colors AGAIN!) 6. Your size? (7 sizes for you!) 7. How many T-shirts do you want? 8. Finally, you can pay!"
+   },
+   "answer": "A",
+   "group": [
+    22,
+    24
+   ],
+   "groupText": "Edward's Travel Tips\nWhat kind of place do you usually choose to stay for the night during a\ntrip? Expensive hotels that may make you feel like you don’t get what you\npay for? Or cheap hostels that put you and five other strangers in the same\nbedroom? If both choices sound terrible to you, here’s something new: holiday\napartments.\nIn a holiday apartment, you have more space than what a hotel room can\ngive you. Everything in the apartment is at your disposal. The living room,\nthe kitchen, the study, and, of course, the bedrooms are all for your own\nuse. Some apartments even have a lovely garden or a game room. You’ll feel\nat home in the holiday apartment. The best thing is, a holiday apartment is\nnot expensive. The price for a holiday apartment is for two people, and the\napartment is often cheaper than a hotel room for two. You only need to pay a\nlittle more for a third or fourth person. If you travel with friends or your family,\na holiday apartment will be your best choice!\nhostel (提供廉價食宿的)旅舍",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 25,
+   "stem": "What is the quick lesson of SHARP WEAR about?",
+   "options": {
+    "A": "How to get to one of SHARP WEAR’s stores.",
+    "B": "How to send back a T-shirt to SHARP WEAR.",
+    "C": "How to shop for a T-shirt from SHARP WEAR.",
+    "D": "How to take care of a T-shirt from SHARP WEAR."
+   },
+   "answer": "C",
+   "group": [
+    25,
+    26
+   ],
+   "groupText": "SHARP WEAR: A T-shirt like no other!\nFirst time here? Don’t worry! Here is our quick lesson for you!\n1. What kind of T-shirt do you like?\n(4 kinds of T-shirts to choose from!)\n2. What color for the T-shirt?\n(We have as many as 16 colors!)\n3. Want a picture on your T-shirt?\nNo, thank you. Oh yes!\n(Now choose from one of our 72 pictures or send us your own!)\n4. Pocket? No pocket?\nI don’t need one. Of course! What kind of pocket then?\n(We’ve got 4 shapes for you!)\n5. How about a different color for the pocket?\nNo, thank you. Why not?\nSame color as the T-shirt. (Choose from the 16 colors AGAIN!)\n6. Your size?\n(7 sizes for you!)\n7. How many T-shirts do you want?\n8. Finally, you can pay!",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 26,
+   "stem": "What can we learn about SHARP WEAR?",
+   "options": {
+    "A": "You have to order at least four T-shirts each time.",
+    "B": "You can choose from sixteen colors for both the T-shirt and the pocket.",
+    "C": "Some of the T-shirts have pictures on both the front side and the back side.",
+    "D": "T-shirts in the wrong sizes cannot be sent back if they have pictures or pockets on them. (27-28) The sky is turning bright and clear. The earth is wearing red and green. Winter is gone; spring has come. The air smells fresh and sweet. The summer heat is not yet here; A little fox comes out to play. A bird is busy in a tree Waking a daisy from her sleep. Little daisy, little daisy, People call the flower the “day’s eye.”When she opens her eye, The springtime brings us cheer."
+   },
+   "answer": "B",
+   "group": [
+    25,
+    26
+   ],
+   "groupText": "SHARP WEAR: A T-shirt like no other!\nFirst time here? Don’t worry! Here is our quick lesson for you!\n1. What kind of T-shirt do you like?\n(4 kinds of T-shirts to choose from!)\n2. What color for the T-shirt?\n(We have as many as 16 colors!)\n3. Want a picture on your T-shirt?\nNo, thank you. Oh yes!\n(Now choose from one of our 72 pictures or send us your own!)\n4. Pocket? No pocket?\nI don’t need one. Of course! What kind of pocket then?\n(We’ve got 4 shapes for you!)\n5. How about a different color for the pocket?\nNo, thank you. Why not?\nSame color as the T-shirt. (Choose from the 16 colors AGAIN!)\n6. Your size?\n(7 sizes for you!)\n7. How many T-shirts do you want?\n8. Finally, you can pay!",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 27,
+   "stem": "Which season is this poem about? poem 詩",
+   "options": {
+    "A": "Spring.",
+    "B": "Summer.",
+    "C": "Autumn.",
+    "D": "Winter."
+   },
+   "answer": "A",
+   "group": [
+    27,
+    28
+   ],
+   "groupText": "The sky is turning bright and clear.\nThe earth is wearing red and green.\nWinter is gone; spring has come.\nThe air smells fresh and sweet.\nThe summer heat is not yet here;\nA little fox comes out to play.\nA bird is busy in a tree\nWaking a daisy from her sleep.\nLittle daisy, little daisy,\nPeople call the flower the “day’s eye.”\nWhen she opens her eye,\nThe springtime brings us cheer.",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 28,
+   "stem": "What is a daisy?",
+   "options": {
+    "A": "A body part.",
+    "B": "A kind of bird.",
+    "C": "A kind of flower.",
+    "D": "A kind of smell. (29-31) When we get wet, we need a towel to get ourselves dry. When a dog gets wet, all it needs is to shake its body. A study in 2010 showed that a wet dog can throw off half the water on its body by shaking for less than a second. In fact, this common act of dogs works better than a washing machine. The study found that animal shaking begins with the head and ends with the tail. During a shake, the animal’s head, body and skin all move. Smaller animals must shake faster than bigger animals to get water off. For example, in one second, a rat can shake 18 times, a dog 6 times, and a bear 4 times. Bigger animals can get their bodies dry with fewer shakes. For animals, shaking is not just about getting themselves dry. It is also about saving their lives. Being wet makes animals heavier, and that makes it harder to run. In the animal world, how fast an animal can run often decides whether it will live or not. Maybe that’s why the “wet-dog shake” has become a common habit of many animals. skin 皮膚"
+   },
+   "answer": "C",
+   "group": [
+    27,
+    28
+   ],
+   "groupText": "The sky is turning bright and clear.\nThe earth is wearing red and green.\nWinter is gone; spring has come.\nThe air smells fresh and sweet.\nThe summer heat is not yet here;\nA little fox comes out to play.\nA bird is busy in a tree\nWaking a daisy from her sleep.\nLittle daisy, little daisy,\nPeople call the flower the “day’s eye.”\nWhen she opens her eye,\nThe springtime brings us cheer.",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 29,
+   "stem": "What does the reading say about shaking?",
+   "options": {
+    "A": "Different animals’ shaking begins with different body parts.",
+    "B": "Shaking is a way that animals use to make other animals scared.",
+    "C": "Animals that are not kept as pets do the shaking better than those that are.",
+    "D": "Shaking themselves dry may help animals run faster in dangerous moments."
+   },
+   "answer": "D",
+   "group": [
+    29,
+    31
+   ],
+   "groupText": "When we get wet, we need a towel to get ourselves dry.\nWhen a dog gets wet, all it needs is to shake its body. A study\nin 2010 showed that a wet dog can throw off half the water\non its body by shaking for less than a second. In fact, this\ncommon act of dogs works better than a washing machine.\nThe study found that animal shaking begins with the head\nand ends with the tail. During a shake, the animal’s head, body and skin all move.\nSmaller animals must shake faster than bigger animals to get water off. For example,\nin one second, a rat can shake 18 times, a dog 6 times, and a bear 4 times. Bigger\nanimals can get their bodies dry with fewer shakes.\nFor animals, shaking is not just about getting themselves dry. It is also about\nsaving their lives. Being wet makes animals heavier, and that makes it harder to run.\nIn the animal world, how fast an animal can run often decides whether it will live or\nnot. Maybe that’s why the “wet-dog shake” has become a common habit of many\nanimals.\nskin 皮膚\nHow fast can animals shake?\nNumber of shakes\nin a second 25\ntiger cat mouse",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 30,
+   "stem": "What can we learn from the reading?",
+   "options": {
+    "A": "The animal’s tail can help it run more quickly and easily.",
+    "B": "Some animals shake more than they need to get water off.",
+    "C": "The idea of washing machines came from the shaking of dogs.",
+    "D": "Larger animals get themselves drier at each shake than smaller animals."
+   },
+   "answer": "D",
+   "group": [
+    29,
+    31
+   ],
+   "groupText": "When we get wet, we need a towel to get ourselves dry.\nWhen a dog gets wet, all it needs is to shake its body. A study\nin 2010 showed that a wet dog can throw off half the water\non its body by shaking for less than a second. In fact, this\ncommon act of dogs works better than a washing machine.\nThe study found that animal shaking begins with the head\nand ends with the tail. During a shake, the animal’s head, body and skin all move.\nSmaller animals must shake faster than bigger animals to get water off. For example,\nin one second, a rat can shake 18 times, a dog 6 times, and a bear 4 times. Bigger\nanimals can get their bodies dry with fewer shakes.\nFor animals, shaking is not just about getting themselves dry. It is also about\nsaving their lives. Being wet makes animals heavier, and that makes it harder to run.\nIn the animal world, how fast an animal can run often decides whether it will live or\nnot. Maybe that’s why the “wet-dog shake” has become a common habit of many\nanimals.\nskin 皮膚\nHow fast can animals shake?\nNumber of shakes\nin a second 25\ntiger cat mouse",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 31,
+   "stem": "The four pictures below show how fast tigers, cats and mice can shake. From the reading, which picture is most likely correct? likely 可能",
+   "options": {
+    "A": "How fast can animals shake? Number of shakes in a second tiger cat mouse",
+    "B": "How fast can animals shake? Number of shakes in a second tiger cat mouse",
+    "C": "How fast can animals shake? Number of shakes in a second tiger cat mouse",
+    "D": "How fast can animals shake? Number of shakes in a second 25 tiger cat mouse (32-34) Josh: Do you know about “pay it forward coffee” at Flora Café? Eric: You mean you pay for a cup of coffee for someone poor to have it later? Josh: Yeah. A cup of coffee is not much, but on cold winter days like today, it might warm them up a little. And maybe their hearts too. Eric: But will Flora Café really give this cup of coffee to someone later? Josh: Come on. I’ve known the shopkeeper well. He’s an honest man. He’s got a blackboard in the shop that says how many cups are paid for and how many have been given out. Eric: But how will they know who to give? Anyone can ask for it, even if they’re not poor. Josh: True, but then I guess they’ll just have to believe in people. Eric: Perhaps. But will poor people go and ask for a free coffee? Won’t they worry about losing face? Josh: Why do you always say things like that? Eric: Well, it may happen. Josh: Yeah, I know, but I still think it’s a good thing to do, and it gets people to care about others."
+   },
+   "answer": "B",
+   "group": [
+    29,
+    31
+   ],
+   "groupText": "When we get wet, we need a towel to get ourselves dry.\nWhen a dog gets wet, all it needs is to shake its body. A study\nin 2010 showed that a wet dog can throw off half the water\non its body by shaking for less than a second. In fact, this\ncommon act of dogs works better than a washing machine.\nThe study found that animal shaking begins with the head\nand ends with the tail. During a shake, the animal’s head, body and skin all move.\nSmaller animals must shake faster than bigger animals to get water off. For example,\nin one second, a rat can shake 18 times, a dog 6 times, and a bear 4 times. Bigger\nanimals can get their bodies dry with fewer shakes.\nFor animals, shaking is not just about getting themselves dry. It is also about\nsaving their lives. Being wet makes animals heavier, and that makes it harder to run.\nIn the animal world, how fast an animal can run often decides whether it will live or\nnot. Maybe that’s why the “wet-dog shake” has become a common habit of many\nanimals.\nskin 皮膚\nHow fast can animals shake?\nNumber of shakes\nin a second 25\ntiger cat mouse",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 32,
+   "stem": "What does things like that mean?",
+   "options": {
+    "A": "Problems about the free coffee plan.",
+    "B": "Trouble for people who go to Flora Café.",
+    "C": "Ways to make the free coffee plan successful.",
+    "D": "Good things free coffee will bring to Flora Café."
+   },
+   "answer": "A",
+   "group": [
+    32,
+    34
+   ],
+   "groupText": "Josh: Do you know about “pay it forward coffee” at Flora Café?\nEric: You mean you pay for a cup of coffee for someone poor to have it later?\nJosh: Yeah. A cup of coffee is not much, but on cold winter days like today, it might\nwarm them up a little. And maybe their hearts too.\nEric: But will Flora Café really give this cup of coffee to someone later?\nJosh: Come on. I’ve known the shopkeeper well. He’s an honest man. He’s got a\nblackboard in the shop that says how many cups are paid for and how many\nhave been given out.\nEric: But how will they know who to give? Anyone can ask for it, even if they’re not poor.\nJosh: True, but then I guess they’ll just have to believe in people.\nEric: Perhaps. But will poor people go and ask for a free coffee? Won’t they worry\nabout losing face?\nJosh: Why do you always say things like that?\nEric: Well, it may happen.\nJosh: Yeah, I know, but I still think it’s a good thing to do, and it gets people to care\nabout others.",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 33,
+   "stem": "What can we learn about Josh and Eric?",
+   "options": {
+    "A": "Josh was not able to change Eric’s mind about free coffee.",
+    "B": "Eric has more hope for the free coffee plan than Josh does.",
+    "C": "They found a way to make people feel OK to take free coffee.",
+    "D": "They do not know whether Flora Café will do business honestly."
+   },
+   "answer": "A",
+   "group": [
+    32,
+    34
+   ],
+   "groupText": "Josh: Do you know about “pay it forward coffee” at Flora Café?\nEric: You mean you pay for a cup of coffee for someone poor to have it later?\nJosh: Yeah. A cup of coffee is not much, but on cold winter days like today, it might\nwarm them up a little. And maybe their hearts too.\nEric: But will Flora Café really give this cup of coffee to someone later?\nJosh: Come on. I’ve known the shopkeeper well. He’s an honest man. He’s got a\nblackboard in the shop that says how many cups are paid for and how many\nhave been given out.\nEric: But how will they know who to give? Anyone can ask for it, even if they’re not poor.\nJosh: True, but then I guess they’ll just have to believe in people.\nEric: Perhaps. But will poor people go and ask for a free coffee? Won’t they worry\nabout losing face?\nJosh: Why do you always say things like that?\nEric: Well, it may happen.\nJosh: Yeah, I know, but I still think it’s a good thing to do, and it gets people to care\nabout others.",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 34,
+   "stem": "What do we know about Flora Café from the dialogue?",
+   "options": {
+    "A": "It has a way to know who really is poor.",
+    "B": "Free coffee has brought it more business.",
+    "C": "People pay less for free coffee than other coffee.",
+    "D": "Its blackboard shows if there are free coffees to be taken. (35-37) Over the years, the number of whales has dropped sharply. From 1946 to 1986, about 340,000 whales were killed. People worry that children in the future can only see whales in pictures. They believe all kinds of whaling (whale hunting) should be stopped before it’s too late. Some people are trying to stop whaling all over the world. But they fail to notice one fact: Whaling was going on for a long time before the number of whales went down and became a problem. Whaling started as early as 1,500 years ago. This was how tribespeople fed their families. They hunted whales for meat because almost nothing could grow on their land. They also made whale fat into oil and used it to make candles or oil lamps. Over the years, whaling became their way of living, and even part of who they are. Tribe whaling is not the thing we should worry about. Of all the whales that were killed over the past forty years, only 10% were hunted by tribespeople. The other 90% died at the hands of the money-making whaling business. When we try to stop all kinds of whaling, we should think what we are asking tribespeople to give up and whether this is the best answer to the problem of whaling. tribe 部落 fat 脂肪"
+   },
+   "answer": "D",
+   "group": [
+    32,
+    34
+   ],
+   "groupText": "Josh: Do you know about “pay it forward coffee” at Flora Café?\nEric: You mean you pay for a cup of coffee for someone poor to have it later?\nJosh: Yeah. A cup of coffee is not much, but on cold winter days like today, it might\nwarm them up a little. And maybe their hearts too.\nEric: But will Flora Café really give this cup of coffee to someone later?\nJosh: Come on. I’ve known the shopkeeper well. He’s an honest man. He’s got a\nblackboard in the shop that says how many cups are paid for and how many\nhave been given out.\nEric: But how will they know who to give? Anyone can ask for it, even if they’re not poor.\nJosh: True, but then I guess they’ll just have to believe in people.\nEric: Perhaps. But will poor people go and ask for a free coffee? Won’t they worry\nabout losing face?\nJosh: Why do you always say things like that?\nEric: Well, it may happen.\nJosh: Yeah, I know, but I still think it’s a good thing to do, and it gets people to care\nabout others.",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 35,
+   "stem": "Below are the writer’s points in the reading: a. Whether we should stop tribespeople whaling b. The problem of whaling c. Whaling as a way of life order 順序In what order does the writer talk about his points?",
+   "options": {
+    "A": "a   c   b.",
+    "B": "b   c   a.",
+    "C": "c   a   b.",
+    "D": "c   b   a."
+   },
+   "answer": "B",
+   "group": [
+    35,
+    37
+   ],
+   "groupText": "Over the years, the number of whales has dropped sharply. From 1946\nto 1986, about 340,000 whales were killed. People worry that children in the\nfuture can only see whales in pictures. They believe all kinds of whaling (whale\nhunting) should be stopped before it’s too late.\nSome people are trying to stop whaling all over the world. But they fail\nto notice one fact: Whaling was going on for a long time before the number of\nwhales went down and became a problem.\nWhaling started as early as 1,500 years ago. This was how tribespeople fed\ntheir families. They hunted whales for meat because almost nothing could grow\non their land. They also made whale fat into oil and used it to make candles or\noil lamps. Over the years, whaling became their way of living, and even part of\nwho they are.\nTribe whaling is not the thing we should worry about. Of all the whales that\nwere killed over the past forty years, only 10% were hunted by tribespeople. The\nother 90% died at the hands of the money-making whaling business. When we\ntry to stop all kinds of whaling, we should think what we are asking tribespeople\nto give up and whether this is the best answer to the problem of whaling.\ntribe 部落 fat 脂肪",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 36,
+   "stem": "Which idea may the writer agree with?",
+   "options": {
+    "A": "We should stop all kinds of whale hunting.",
+    "B": "We should not worry about the number of whales.",
+    "C": "Tribespeople’s way of living is as important as animal lives.",
+    "D": "Working with the whaling business can make tribespeople’s lives better."
+   },
+   "answer": "C",
+   "group": [
+    35,
+    37
+   ],
+   "groupText": "Over the years, the number of whales has dropped sharply. From 1946\nto 1986, about 340,000 whales were killed. People worry that children in the\nfuture can only see whales in pictures. They believe all kinds of whaling (whale\nhunting) should be stopped before it’s too late.\nSome people are trying to stop whaling all over the world. But they fail\nto notice one fact: Whaling was going on for a long time before the number of\nwhales went down and became a problem.\nWhaling started as early as 1,500 years ago. This was how tribespeople fed\ntheir families. They hunted whales for meat because almost nothing could grow\non their land. They also made whale fat into oil and used it to make candles or\noil lamps. Over the years, whaling became their way of living, and even part of\nwho they are.\nTribe whaling is not the thing we should worry about. Of all the whales that\nwere killed over the past forty years, only 10% were hunted by tribespeople. The\nother 90% died at the hands of the money-making whaling business. When we\ntry to stop all kinds of whaling, we should think what we are asking tribespeople\nto give up and whether this is the best answer to the problem of whaling.\ntribe 部落 fat 脂肪",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 37,
+   "stem": "What can we learn from the reading?",
+   "options": {
+    "A": "Tribespeople believe whales bring good luck.",
+    "B": "Tribespeople become rich by selling whale oil.",
+    "C": "Whaling was not a problem until 1,500 years ago.",
+    "D": "Whaling helped tribespeople’s lives in different ways. (38-41) N B N NEWS Ryan Kim 7/15/2013 Guesses about Carolyn Cole have been flying around since last week, and now things have taken a new turn. Last week Carolyn Cole won the Inscriber Prize, the country’s biggest book prize, with her book Paper Soldier. Cole herself did not show up for the prize. It was not only the first time in history that a first-time writer won the prize, but also the first time that the winner did not appear. Now here comes another “first time” for the Inscriber: Cole is not real. “She” is in fact Thomas Goode. Goode is known for his picture books. His best-known book, Blue Moon, won him two national book prizes and sold over one million copies. Goode had tried to write “serious” books before. His first try was Parent, which came out in 2006. Sadly, Goode’s big name did not help, and there was little interest in Parent. Goode’s friend told NBN that he wanted to write a book under a different name. Goode thought that people might treat his book seriously if they did not know it was from a picture book writer. For the moment, there has been no word from Goode yet."
+   },
+   "answer": "D",
+   "group": [
+    35,
+    37
+   ],
+   "groupText": "Over the years, the number of whales has dropped sharply. From 1946\nto 1986, about 340,000 whales were killed. People worry that children in the\nfuture can only see whales in pictures. They believe all kinds of whaling (whale\nhunting) should be stopped before it’s too late.\nSome people are trying to stop whaling all over the world. But they fail\nto notice one fact: Whaling was going on for a long time before the number of\nwhales went down and became a problem.\nWhaling started as early as 1,500 years ago. This was how tribespeople fed\ntheir families. They hunted whales for meat because almost nothing could grow\non their land. They also made whale fat into oil and used it to make candles or\noil lamps. Over the years, whaling became their way of living, and even part of\nwho they are.\nTribe whaling is not the thing we should worry about. Of all the whales that\nwere killed over the past forty years, only 10% were hunted by tribespeople. The\nother 90% died at the hands of the money-making whaling business. When we\ntry to stop all kinds of whaling, we should think what we are asking tribespeople\nto give up and whether this is the best answer to the problem of whaling.\ntribe 部落 fat 脂肪",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 38,
+   "stem": "From the news story, which fact is seen as a new turn?",
+   "options": {
+    "A": "Carolyn Cole is a first-time writer.",
+    "B": "Carolyn Cole won the Inscriber Prize.",
+    "C": "Carolyn Cole is not the winner’s real name.",
+    "D": "Carolyn Cole did not appear for the Inscriber Prize."
+   },
+   "answer": "C",
+   "group": [
+    38,
+    41
+   ],
+   "groupText": "N B N NEWS\nRyan Kim 7/15/2013\nGuesses about Carolyn Cole have been flying around since last\nweek, and now things have taken a new turn.\nLast week Carolyn Cole won the Inscriber Prize, the country’s\nbiggest book prize, with her book Paper Soldier. Cole herself did not\nshow up for the prize. It was not only the first time in history that a\nfirst-time writer won the prize, but also the first time that the winner did\nnot appear.\nNow here comes another “first time” for the Inscriber: Cole is not\nreal. “She” is in fact Thomas Goode. Goode is known for his picture\nbooks. His best-known book, Blue Moon, won him two national book\nprizes and sold over one million copies.\nGoode had tried to write “serious” books before. His first try was\nParent, which came out in 2006. Sadly, Goode’s big name did not help,\nand there was little interest in Parent. Goode’s friend told NBN that he\nwanted to write a book under a different name. Goode thought that\npeople might treat his book seriously if they did not know it was from a\npicture book writer.\nFor the moment, there has been no word from Goode yet.\n試題結束",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 39,
+   "stem": "Which is most likely true about the Inscriber Prize? likely 可能",
+   "options": {
+    "A": "It was started by NBN News.",
+    "B": "It is a new prize for picture books.",
+    "C": "It is a prize only for first-time writers.",
+    "D": "It is treated seriously by writers in the country."
+   },
+   "answer": "D",
+   "group": [
+    38,
+    41
+   ],
+   "groupText": "N B N NEWS\nRyan Kim 7/15/2013\nGuesses about Carolyn Cole have been flying around since last\nweek, and now things have taken a new turn.\nLast week Carolyn Cole won the Inscriber Prize, the country’s\nbiggest book prize, with her book Paper Soldier. Cole herself did not\nshow up for the prize. It was not only the first time in history that a\nfirst-time writer won the prize, but also the first time that the winner did\nnot appear.\nNow here comes another “first time” for the Inscriber: Cole is not\nreal. “She” is in fact Thomas Goode. Goode is known for his picture\nbooks. His best-known book, Blue Moon, won him two national book\nprizes and sold over one million copies.\nGoode had tried to write “serious” books before. His first try was\nParent, which came out in 2006. Sadly, Goode’s big name did not help,\nand there was little interest in Parent. Goode’s friend told NBN that he\nwanted to write a book under a different name. Goode thought that\npeople might treat his book seriously if they did not know it was from a\npicture book writer.\nFor the moment, there has been no word from Goode yet.\n試題結束",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 40,
+   "stem": "What can we learn about Thomas Goode?",
+   "options": {
+    "A": "He has won the Inscriber Prize twice.",
+    "B": "He told NBN that Paper Soldier was his work.",
+    "C": "He wants to be more than just a picture book writer.",
+    "D": "His life as a picture book writer has not been successful."
+   },
+   "answer": "C",
+   "group": [
+    38,
+    41
+   ],
+   "groupText": "N B N NEWS\nRyan Kim 7/15/2013\nGuesses about Carolyn Cole have been flying around since last\nweek, and now things have taken a new turn.\nLast week Carolyn Cole won the Inscriber Prize, the country’s\nbiggest book prize, with her book Paper Soldier. Cole herself did not\nshow up for the prize. It was not only the first time in history that a\nfirst-time writer won the prize, but also the first time that the winner did\nnot appear.\nNow here comes another “first time” for the Inscriber: Cole is not\nreal. “She” is in fact Thomas Goode. Goode is known for his picture\nbooks. His best-known book, Blue Moon, won him two national book\nprizes and sold over one million copies.\nGoode had tried to write “serious” books before. His first try was\nParent, which came out in 2006. Sadly, Goode’s big name did not help,\nand there was little interest in Parent. Goode’s friend told NBN that he\nwanted to write a book under a different name. Goode thought that\npeople might treat his book seriously if they did not know it was from a\npicture book writer.\nFor the moment, there has been no word from Goode yet.\n試題結束",
+   "missingOptions": [],
+   "figRef": false
+  },
+  {
+   "no": 41,
+   "stem": "What do we know about Thomas Goode’s books?",
+   "options": {
+    "A": "The sales of Parent were bad.",
+    "B": "Paper Soldier is his best-selling book.",
+    "C": "His first picture book came out in 2006.",
+    "D": "Blue Moon was written under a different name.試題結束"
+   },
+   "answer": "A",
+   "group": [
+    38,
+    41
+   ],
+   "groupText": "N B N NEWS\nRyan Kim 7/15/2013\nGuesses about Carolyn Cole have been flying around since last\nweek, and now things have taken a new turn.\nLast week Carolyn Cole won the Inscriber Prize, the country’s\nbiggest book prize, with her book Paper Soldier. Cole herself did not\nshow up for the prize. It was not only the first time in history that a\nfirst-time writer won the prize, but also the first time that the winner did\nnot appear.\nNow here comes another “first time” for the Inscriber: Cole is not\nreal. “She” is in fact Thomas Goode. Goode is known for his picture\nbooks. His best-known book, Blue Moon, won him two national book\nprizes and sold over one million copies.\nGoode had tried to write “serious” books before. His first try was\nParent, which came out in 2006. Sadly, Goode’s big name did not help,\nand there was little interest in Parent. Goode’s friend told NBN that he\nwanted to write a book under a different name. Goode thought that\npeople might treat his book seriously if they did not know it was from a\npicture book writer.\nFor the moment, there has been no word from Goode yet.\n試題結束",
+   "missingOptions": [],
+   "figRef": false
+  }
+ ]
+}

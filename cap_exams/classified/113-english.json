@@ -1,0 +1,270 @@
+{
+  "year": 113,
+  "subject": "english",
+  "questions": [
+    {
+      "no": 1,
+      "chapterId": "english-7-1-2",
+      "explain": "本題要求看圖指出門下的物品，但資料中沒有附圖，無法判斷是信封、植物、標示牌或雨傘。四個選項都可能出現在門下，單憑文字無法作答。",
+      "usable": false,
+      "note": "缺少題目圖片，需看圖才能判斷門下的物品。"
+    },
+    {
+      "no": 2,
+      "chapterId": "english-8-1-3",
+      "explain": "從「連頭都轉不了」可知不舒服的部位是脖子，所以選 neck。arm（手臂）、knee（膝蓋）與 stomach（肚子）都和轉頭無關。",
+      "usable": true
+    },
+    {
+      "no": 3,
+      "chapterId": "english-7-2-5",
+      "explain": "校隊拿下全國賽勝利，全隊應是「以球員為榮」，故用 proud of。popular with 是「受歡迎」、sorry for 是「為…感到難過」、worried about 是「擔心」，都不符合贏球後的氣氛。",
+      "usable": true
+    },
+    {
+      "no": 4,
+      "chapterId": "english-9-2-5",
+      "explain": "前一句說明天是 Sam 在辦公室的最後一天，代表他即將離開這份工作，所以選 leave。hide（躲藏）、pack（打包）、walk（走路）都不能說明「最後一天」的原因。",
+      "usable": true
+    },
+    {
+      "no": 5,
+      "chapterId": "english-7-2-3",
+      "explain": "颱風天去爬山很危險，要等颱風離開，空格指的是「壞天氣」，所以選 weather。chance（機會）、dream（夢想）、habit（習慣）都無法和 typhoon 呼應。",
+      "usable": true
+    },
+    {
+      "no": 6,
+      "chapterId": "english-7-1-5",
+      "explain": "空格代替前面提到的「在雪天散步」這件事，視為單一概念，用 it。them 需要複數名詞當先行詞，one 用來代替可數名詞，so 則用於「也是如此」的倒裝句，皆不合。",
+      "usable": true
+    },
+    {
+      "no": 7,
+      "chapterId": "english-9-2-2",
+      "explain": "likes 是一般動詞，附和「我也是」時用 so + 助動詞 do + 主詞。am、have、will 都不是 likes 所對應的助動詞。",
+      "usable": true
+    },
+    {
+      "no": 8,
+      "chapterId": "english-9-2-1",
+      "explain": "冰箱現在不該再發出噪音，但「如果仍然如此」就打電話給他，still 表示情況持續。already（已經）、even（甚至）、finally（終於）都不符合語意。",
+      "usable": true
+    },
+    {
+      "no": 9,
+      "chapterId": "english-9-2-5",
+      "explain": "Jay 在牌局贏了錢後決定再玩一次，覺得自己第二次也可能「幸運」，用 lucky 最合理。famous（有名）、interested（有興趣）、ready（準備好）都不能呼應贏錢的情境。",
+      "usable": true
+    },
+    {
+      "no": 10,
+      "chapterId": "english-7-2-5",
+      "explain": "刀切不動東西，表示不像以前那麼「鋒利」，用 sharp。bright（明亮）、heavy（重）、quick（快）都不能形容刀口利不利。",
+      "usable": true
+    },
+    {
+      "no": 11,
+      "chapterId": "english-9-2-1",
+      "explain": "until 引導時間副詞子句，表達未來的事時，子句要用現在式代替未來式，故選 finds。will find、would find、found 都不符合這個用法。",
+      "usable": true
+    },
+    {
+      "no": 12,
+      "chapterId": "english-8-2-4",
+      "explain": "空格所在的是修飾 Students 的形容詞子句，需要關係代名詞 who 當主詞，所以選 who want。want 會讓句子出現兩個動詞，who they want 語序錯誤，what 則不能指人。",
+      "usable": true
+    },
+    {
+      "no": 13,
+      "chapterId": "english-7-1-2",
+      "explain": "山上的寺院高度是海拔「海平面之上」3,000 公尺，故用 above。at sea level 指剛好位在海平面；below 是「之下」，in 也不與這種高度說法搭配。",
+      "usable": true
+    },
+    {
+      "no": 14,
+      "chapterId": "english-9-2-1",
+      "explain": "Patty 花了好幾天計畫邀 Charlie 吃飯，見面時卻一句話都說不出來，前後是轉折關係，用 but。if（條件）、or（選擇）、so（因果）都不通。",
+      "usable": true
+    },
+    {
+      "no": 15,
+      "chapterId": "english-8-1-5",
+      "explain": "說不出對電影的看法，是因為「還沒看過」，用現在完成式 haven't seen。am not seeing、don't see 只表示現在沒看；won't see 是未來不看，和星期六要去看的計畫矛盾。",
+      "usable": true
+    },
+    {
+      "no": 16,
+      "chapterId": "english-7-2-5",
+      "explain": "他接電話時聲音沒有高低起伏，讓人分不出開心還是難過，最像「機器人」。father、foreigner 指人的身分，radio 也不會像人一樣應答，都不合。",
+      "usable": true
+    },
+    {
+      "no": 17,
+      "chapterId": "english-9-2-5",
+      "explain": "Jasmine 原本計畫在鄉下過暑假，卻一到那裡就開始「想念」城市的噪音，用 miss 才能表達 but 的轉折。enjoy（享受）、mind（介意）、notice（注意到）都不合語意。",
+      "usable": true
+    },
+    {
+      "no": 18,
+      "chapterId": "english-7-2-5",
+      "explain": "老闆知道你走到公司只要五分鐘，還用「塞車」當遲到理由，大概是最糟糕的藉口，用 worst。easiest、oldest、smartest 都不合「最說不過去」的意思。",
+      "usable": true
+    },
+    {
+      "no": 19,
+      "chapterId": "english-8-2-2",
+      "explain": "主詞 housework 是不可數名詞，搭配單數動詞；家事是由家人「被分擔」，要用被動式 is shared。are shared 主詞與動詞不一致，shares、share 是主動用法，意思會變成家事自己分擔。",
+      "usable": true
+    },
+    {
+      "no": 20,
+      "chapterId": "english-9-2-5",
+      "explain": "空格代替「我的牙醫」，要用所有格代名詞 mine。I 是主格、me 是受格、myself 是反身代名詞，都不能表示「我的牙醫」。",
+      "usable": true
+    },
+    {
+      "no": 21,
+      "chapterId": "english-8-1-5",
+      "explain": "Linda 說「今天下午做了大部分」，this afternoon 已是過去的時間，用過去式 I did。I was doing 表示當時正在做，I would do、I'll do 也和下午已完成的事不符。",
+      "usable": true
+    },
+    {
+      "no": 22,
+      "chapterId": "english-8-1-2",
+      "explain": "選文提到 Jason 肚子餓一直哭，Philip 不會煮飯，於是決定帶弟弟出去買吃的；因此他出門是為了幫弟弟買食物。找爸爸、向警察求助都不是他出門的原因。",
+      "usable": true
+    },
+    {
+      "no": 23,
+      "chapterId": "english-8-1-2",
+      "explain": "父親一直喊著「我沒做錯事」，但警察不相信他，直到 Philip 出來解釋，所以讓他生氣的是「警察不信他說的話」。忘記帶鑰匙只是整件事的起因，不是他生氣的對象。",
+      "usable": true
+    },
+    {
+      "no": 24,
+      "chapterId": "english-9-2-3",
+      "explain": "本題需要 Baker's Kitchen 的營業時間與各類麵包的出爐時間，才能判斷白麵包、農場麵包、貝果與 challah 最早何時能一起買到；原題的表格目前缺失，無法作答。",
+      "usable": false,
+      "note": "缺少 Baker's Kitchen 的營業時間與麵包品項表（原題為圖表）。"
+    },
+    {
+      "no": 25,
+      "chapterId": "english-9-2-3",
+      "explain": "本題需要 Baker's Kitchen 的廣告資訊，例如營業日、折扣時段、販售商品與會員優惠，才能判斷哪個選項正確；目前資料只剩單字註解，無從判斷。",
+      "usable": false,
+      "note": "缺少 Baker's Kitchen 的販售資訊表（原題為圖表）。"
+    },
+    {
+      "no": 26,
+      "chapterId": "english-9-2-3",
+      "explain": "本題需要園遊會的宣傳內容（例如交通建議、開放時間、入口位置），才能知道主辦單位建議遊客怎麼前往；目前完全沒有選文資料，無法作答。",
+      "usable": false,
+      "note": "缺少園遊會宣傳單內容（原題為圖文）。"
+    },
+    {
+      "no": 27,
+      "chapterId": "english-9-2-3",
+      "explain": "本題明確要求「從地圖」判斷農夫市集的位置、公車路線與最近的捷運站；沒有地圖就無法比較各選項，只能確定無法作答。",
+      "usable": false,
+      "note": "缺少園遊會地圖。"
+    },
+    {
+      "no": 28,
+      "chapterId": "english-9-2-3",
+      "explain": "Yan 只端出一小盤小魚，Chang 明明養了許多雞鴨卻說沒東西請客，朋友因此認為他們「不喜歡分享」。第二則故事中朋友說要殺馬、再借雞鴨騎回家，正是用來諷刺 Chang 小氣。",
+      "usable": true
+    },
+    {
+      "no": 29,
+      "chapterId": "english-9-2-3",
+      "explain": "朋友說要殺「騎來的馬」當午餐，Chang 問他沒有馬怎麼回家，朋友回答要借雞鴨騎回去，所以 it 指那匹馬。大刀子只是朋友開口借的工具。",
+      "usable": true
+    },
+    {
+      "no": 30,
+      "chapterId": "english-9-2-3",
+      "explain": "作者把大圖書館與博物館比作醫院，把 Chen 的書店比作健康中心：前者處理嚴重的舊書問題，Chen 則處理小問題的書，目的是說明 Chen 提供的服務。未來計畫、愛書之情都不是這個比喻的重點。",
+      "usable": true
+    },
+    {
+      "no": 31,
+      "chapterId": "english-9-2-3",
+      "explain": "Chen 修好那本科學書後，主人非常驚訝，覺得自己回到和老師相處的日子；可見這份工作的重要是幫人想起過去的特別時刻。讓人拿到贈書、省錢、給人追夢的希望，都不是文中提到的效果。",
+      "usable": true
+    },
+    {
+      "no": 32,
+      "chapterId": "english-9-2-3",
+      "explain": "前文說 Chen 能把破損的書修好、讓書重生，最後又說「那樣的微笑正是他的魔法所在」；真正的魔法是修書，讓主人露出微笑是結果，不是魔法本身。",
+      "usable": true
+    },
+    {
+      "no": 33,
+      "chapterId": "english-9-2-3",
+      "explain": "選文說 Rohla 與 Kreytenberg 從與難民共事的經驗出發，希望幫難民在奧地利開始新生活，因此開餐廳是為了讓難民過得更好。籌錢幫敘利亞打仗、幫難民回國，都與文意相反。",
+      "usable": true
+    },
+    {
+      "no": 34,
+      "chapterId": "english-9-2-3",
+      "explain": "文中說他們希望最優秀的員工最後能買下這家餐廳，所以「餐廳可能最後賣給員工」。餐廳不是從敘利亞搬來的，烹飪課與聚會場所文中也沒有提到。",
+      "usable": true
+    },
+    {
+      "no": 35,
+      "chapterId": "english-9-2-3",
+      "explain": "前文說有些人把難民當成問題，Rohla 與 Kreytenberg 卻「不敢苟同」，所以 beg to differ 是不贊同、意見不同的意思。長得不同、不能替別人說話，都是把 differ 誤解了。",
+      "usable": true
+    },
+    {
+      "no": 36,
+      "chapterId": "english-9-2-3",
+      "explain": "從 Smith 主張把絕種動物帶回來，還說「必須盡一切努力」，可知 advocate 是指相信某件事是好的、應該去做的人。說得多做得少、有過壞經驗、是第一批做的人，都不符上下文。",
+      "usable": true
+    },
+    {
+      "no": 37,
+      "chapterId": "english-9-2-3",
+      "explain": "Smith 提到一種在胃裡孕育蝌蚪的絕種青蛙，並認為研究牠可能找到保住婦女寶寶的新方法，所以牠特別之處是可能幫助解決健康問題。A、C、D 都不是文中對這隻青蛙的描述。",
+      "usable": true
+    },
+    {
+      "no": 38,
+      "chapterId": "english-9-2-3",
+      "explain": "Zimmer 引用 Wang 博士「把錢花在不該花的地方」的說法，是為了支持自己對這項研究的質疑，讓她的想法更清楚。她不是在開新話題、分享夢想或邀請大家行動。",
+      "usable": true
+    },
+    {
+      "no": 39,
+      "chapterId": "english-9-2-3",
+      "explain": "Zimmer 質疑沒人知道動物能不能真的回來，還說花了十年、數百萬美元只得到幾顆死卵，最後反問「還要繼續走這條路嗎」，可見她認為這件事「不可能」。她並沒有說它危險或不危險。",
+      "usable": true
+    },
+    {
+      "no": 40,
+      "chapterId": "english-9-2-3",
+      "explain": "下一句說 1918 年美國的流感大流行就廣泛使用過社交距離，所以空格應是「不是新想法」。是否有效、是否帶來問題、是否受歡迎，都不是後文「In fact…」要補充的意思。",
+      "usable": true
+    },
+    {
+      "no": 41,
+      "chapterId": "english-9-2-3",
+      "explain": "本題要求從圖表看出哪個城市最早開始保持社交距離；單靠文章無法知道是哪一個城市，必須有圖才能作答。",
+      "usable": false,
+      "note": "缺少各城市保持社交距離的圖表。"
+    },
+    {
+      "no": 42,
+      "chapterId": "english-9-2-3",
+      "explain": "前文說「持續得夠久」也很重要，Portland 與 Denver 前幾週做得不錯，但死亡人數又上升，可見兩市太早停止社交距離。死亡人數較高只是結果，文中也沒有提到第二次開始或天數最多。",
+      "usable": true
+    },
+    {
+      "no": 43,
+      "chapterId": "english-9-2-3",
+      "explain": "空格後面列出三項做法：病人與健康的人隔開、停課、禁止公共活動，這些是前面「同時使用多種方法」的例子，所以用 For example。Also、At first、However 都不能帶出例子。",
+      "usable": true
+    }
+  ]
+}

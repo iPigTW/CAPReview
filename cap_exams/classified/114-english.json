@@ -1,0 +1,307 @@
+{
+  "year": 114,
+  "subject": "english",
+  "questions": [
+    {
+      "no": 1,
+      "chapterId": "english-9-2-5",
+      "explain": "本題考字彙辨義，答案為 plane（飛機）。句子描述有東西飛過房屋上方；bird、butterfly、kite 雖然也會飛，但都不像 plane 那樣是常見於高空的大型交通工具。",
+      "usable": false,
+      "note": "缺少原卷圖片，四個選項都可能飛過房屋上方，無法判斷正確答案。"
+    },
+    {
+      "no": 2,
+      "chapterId": "english-7-2-5",
+      "explain": "由後句「現在和別人說話比較容易」可知，說話者以前很害羞，前後形成對比，故選 shy。happy、lazy、popular 都無法和「不敢與人交談」的轉變相呼應。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 3,
+      "chapterId": "english-7-1-5",
+      "explain": "關鍵線索是「怕水」，四個活動中只有 sailing（航海、帆船）會在水上進行，故選 C。dancing、hiking、shopping 都不需要接觸水。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 4,
+      "chapterId": "english-7-1-5",
+      "explain": "enjoy 後面要接動名詞，且「聽爸爸說故事」是 listen to，故選 listening to。to listen to 與 listen to 是原形或不定詞，不能放在 enjoy 之後；listens to 多了第三人稱單數 s，也不對。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 5,
+      "chapterId": "english-7-2-1",
+      "explain": "爸爸在廚房忙著煮飯，十分鐘後晚餐就會「好了」，故選 ready。free（有空）、full（吃飽的）、medium（中等的）都不能表示餐點已經完成。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 6,
+      "chapterId": "english-7-1-1",
+      "explain": "後句說要花時間記住「誰是誰」，可知空格指的是辦公室裡的新面孔（新同事），故選 faces。ideas、rules、tools 都不會讓人需要辨認誰是誰。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 7,
+      "chapterId": "english-9-2-5",
+      "explain": "找了幾個小時的鑰匙其實一直在口袋裡，讓人覺得自己像個「傻瓜」，故選 fool。ghost、king、stranger 都和這種白忙一場的感受無關。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 8,
+      "chapterId": "english-7-1-3",
+      "explain": "吳家有三個女兒，兩個念高中，剩下「那一個」念小學，故選 the other（剩下的另一個）。each 指每一個，the one 沒有「剩下的」意思，the next 指下一個，皆不合。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 9,
+      "chapterId": "english-7-2-3",
+      "explain": "海邊的風很強，樹木很難「生長」，故選 grow。blow 雖與風有關，但主詞是 trees，不是風；build、follow 也都不能說明樹木在惡劣環境下存活的困難。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 10,
+      "chapterId": "english-8-1-1",
+      "explain": "聖誕節即將到來，用現在進行式 is coming 表示「快到了」的未來意思，故選 C。came 是過去式，comes 是簡單式，was coming 是過去進行式，都不符「還在等、還沒到」的語境。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 11,
+      "chapterId": "english-8-2-5",
+      "explain": "so 之後是祈使句，動詞用原形 make（make sure 表示「確保」），故選 A。you 已隱含在祈使句中，不需要加 s 或用 is；to make 也不能單獨構成祈使句。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 12,
+      "chapterId": "english-8-1-1",
+      "explain": "後句說這段時間常有許多汽車和公車，可知是交通壅塞，故選 traffic（交通）。experience、machine、service 都無法同時解釋「開車很久」和「車很多」。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 13,
+      "chapterId": "english-8-2-3",
+      "explain": "句意是「未來或許會有比 Stephen Curry 更偉大的球員，但現在我們相信他是最棒的」，空格需要表示推測的副詞，故選 perhaps（或許）。never（從不會）太絕對，already、again 也不是表示推測。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 14,
+      "chapterId": "english-7-1-2",
+      "explain": "廚房漏水，因為除了廚房那一扇，其他窗戶都是關著的，故選 All。Both 只指兩扇，Most 和 Some 也無法表達「除了一扇以外全部」的意思。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 15,
+      "chapterId": "english-8-1-4",
+      "explain": "前半說機器長久以來用來採水果，後半說幾年前才用在草莓園，前後是讓步關係，故選 Although（雖然）。Because 表原因、Before 表時間先後、If 表條件，都不符。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 16,
+      "chapterId": "english-8-1-3",
+      "explain": "跟著線上影片在家運動，就能省下上健身房的一趟路和花費，故選 save（節省）。cost 是「花費」，意思相反；give、keep 也無法和 a trip to the gym 搭配成「省下」的意思。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 17,
+      "chapterId": "english-7-1-3",
+      "explain": "mine 指「我的父母」，是複數，且空格後接形容詞補語 less so（較不快樂），需要複數 be 動詞，故選 are。is 與複數主詞不合；do、does 後面不能接 less so 這類補語。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 18,
+      "chapterId": "english-9-2-1",
+      "explain": "Before 引導的時間子句用現在式代替未來式，主詞 she 是第三人稱單數，故選 asks。asked、was asking 是過去式，will ask 不可用在這種時間子句。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 19,
+      "chapterId": "english-8-2-2",
+      "explain": "空格前的 were blown away 已是過去式被動，空格後要接「（衣服）掉進池塘」這個過去的動作，需用過去式 fell，並以 and 與前面對等連接，故選 and fell。fallen 是過去分詞，不能單獨作述詞；fell 少了 and，無法和前面的子句連接。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 20,
+      "chapterId": "english-9-2-3",
+      "explain": "選文說 Rex 被車撞到而住院，因此是「受傷了」，故選 He got hurt。文中沒有他走失、咬人或吃太多的描述。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 21,
+      "chapterId": "english-9-2-3",
+      "explain": "作者和同學每天傍晚帶 Rex 散步，因為運動讓他更健康強壯，故選 By making him exercise。雖然他們曾到醫院探望 Rex，但那是探視，不是帶他去看醫生；文中也沒有報警或幫他找新家。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 22,
+      "chapterId": "english-9-2-3",
+      "explain": "依正確答案，Mark 的言行讓 Linda 不高興，故選 He made Linda unhappy。其餘選項（新工作、蛋糕、與 Jenny 結婚）都無法由現有文字驗證。",
+      "usable": false,
+      "note": "22-23 題組的對話選文缺失（groupText 只剩「we chose.」片段），無法判斷對話內容。"
+    },
+    {
+      "no": 23,
+      "chapterId": "english-9-2-5",
+      "explain": "steal someone's thunder 指搶走別人正要獲得的注意或功勞。Ivy 正在講自己寶寶的事，Jeff 卻選在這時向大家宣布要出國，正好把焦點搶走，故選 C。A 是凡事聽太太的、B 是對不同人說不同的話、D 是口是心非，都不是「搶風頭」。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 24,
+      "chapterId": "english-9-2-3",
+      "explain": "選文第一點說用 Card 可以無限次搭地鐵、公車或火車遊城市，故選 D。A 的 20% 折扣是博物館門票，不是兒童火車票；B 博物館是打折不是免費；C 則超出 Card 只限三個 zone 以內的規定。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 25,
+      "chapterId": "english-9-2-3",
+      "explain": "依正確答案 C：星期五是平日，用 Zone 1 的 1-day Card；星期六是週末，要用涵蓋到 Zone 2 的 Weekend Card。A 的三日券只限平日且只到 Zone 1，B 的週末券不含星期五，D 的一日券多買到 Zones 1-2 更貴，所以 C 最省。",
+      "usable": false,
+      "note": "缺少標示各景點所在分區（zone）的地圖，無法確定哪種票券能涵蓋行程並比較花費。"
+    },
+    {
+      "no": 26,
+      "chapterId": "english-9-2-3",
+      "explain": "選文說 Rolling Acres 原本是養羊的農場，現在有果樹、菜園和各種動物，成了家庭度假的熱門地點，故選 A vacation farm。它不是動物園、露營地或家庭餐廳。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 27,
+      "chapterId": "english-9-2-3",
+      "explain": "第一段描述 Libby 一早拖地、拿信件和報紙、準備接待訪客，還提到她會教小朋友餵小羊，所以我們得知她在農場做什麼，故選 A。B 是訪客的想法、C 是祖父母為何開農場（第一段只說 1970 年創立，沒說原因）、D 是家族對農場的計畫，都不符。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 28,
+      "chapterId": "english-9-2-5",
+      "explain": "後文說 Libby 想睡到中午、想和朋友一樣去夏令營，卻因工作無法參加，可見 making sacrifices 是指為了某事放棄自己重視的事，故選 D。A、B、C 都不是文中意思：她不是在學理財，也不是在替失敗找藉口。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 29,
+      "chapterId": "english-9-2-3",
+      "explain": "全篇說復活節島居民砍光樹木後，土地變乾、缺水和食物而互相爭鬥，最後還說「別讓地球成為另一個復活節島」，可見主旨是要我們及時保護地球，故選 C。A、B 都與這則環境警訊不符，D 是人際相處的道理。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 30,
+      "chapterId": "english-9-2-3",
+      "explain": "文中說居民為了水和食物起衝突後，把雕像搬到「打架場」以展現權力，故選 D。A 文中沒有先升火再打架的描述；B 他們是缺乏資源才抗爭，不是一直爭地；C 也沒有祈禱或大火的情節。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 31,
+      "chapterId": "english-9-2-3",
+      "explain": "由前一句可知 did it 指「砍下最後的樹木」：那些人明明知道樹木有多重要，卻還是砍了，故選 B。A 是樹倒下的結果，C 是搬到打架場的雕像，D 是他們理解到的事，都不是 did 的動作。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 32,
+      "chapterId": "english-9-2-3",
+      "explain": "第二段說 Ariely 想知道是否有人和他有相同感受，於是設計了摺紙研究，故選 D。A 想阻止 IKEA 效應、B 為何愛摺紙、C IKEA 為何有名，都不是研究目的。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 33,
+      "chapterId": "english-9-2-3",
+      "explain": "文中說買家只願意出五分錢，製作者自己卻願意出 25 分錢，故選 A。B 錯，只有製作者為自己的作品定價；C 錯，製作者反而以為別人會覺得作品值那麼多；D 錯，文中沒有買家知道製作過程後會加價的內容。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 34,
+      "chapterId": "english-9-2-3",
+      "explain": "IKEA 效應是指人更喜愛自己動手做的東西，所以應讓 Mia 參與煮蔬菜，她才會更願意吃自己做的菜，故選 B。A 只是討好、C 用糖果交換、D 只依她的喜好挑菜，都沒有讓她動手做。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 35,
+      "chapterId": "english-9-2-3",
+      "explain": "整篇由一張 1970 年代英國電力工人的照片談起，敘述 1972 年與隔年的兩次加薪抗爭、政府的因應和對民生的影響，故選 C。A 只談如何用圖片說故事、B 只談電力帶來的改變、D 把工人說成一位名人，都不符主旨。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 36,
+      "chapterId": "english-9-2-3",
+      "explain": "文章說人們在這段「黑暗」時期付出代價：暖氣不足、醫院點蠟燭、工廠停擺、很多人失業，而工人又第二次要求加薪，可推知人們認為他們要求太多、不知節制，故選 C。文中沒有說他們不夠勇敢或不顧健康。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 37,
+      "chapterId": "english-9-2-3",
+      "explain": "那段時間既缺電、少燈光，人民生活也很艱苦，引號表示 dark 同時指「沒有燈光的日子」和「黑暗的生活處境」，故選 C。不是說那段時間其實不黑（A），也不是引用政府的話（B）；D 說雙方都輸也不對，因為工人最後得到加薪。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 38,
+      "chapterId": "english-7-2-4",
+      "explain": "這裡敘述他國中一年級時開始這項習慣，是過去發生的事，故用過去式 started。starts 是現在式，has started 需要現在完成式的語境，will start 指未來，皆不合。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 39,
+      "chapterId": "english-9-2-3",
+      "explain": "後兩句「生小孩的媽媽多勇敢！還好我不用生」正是他腦中縈繞的兩件事，故選 he couldn't stop thinking about two things。他不是害怕兩件事，也不是做了兩件事；still couldn't understand 與他後來抱住媽媽、決定送禮的轉變不符。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 40,
+      "chapterId": "english-8-2-3",
+      "explain": "他想到媽媽懷他九個月都很辛苦，自己卻什麼都沒做，便認為生日不該是為他，而該是為媽媽，故選 should not be about him, but about his mom。其他選項如只幫媽媽一天、慶祝九個月、迎接新開始，都不是文中的想法。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 41,
+      "chapterId": "english-9-2-5",
+      "explain": "他準備的「第一份」生日禮物是自己烤的餅乾，之後（今年）還做了洋裝，故選 first。last 與後來的洋裝矛盾，only 與他每年都送的做法不合，other 在此語意不通。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 42,
+      "chapterId": "english-9-2-5",
+      "explain": "媽媽說那袋餅乾是她收過最好的禮物，聽到這句話讓他心裡充滿快樂，故選 made his heart sing。頭痛、改變主意、放棄烘焙都不符後文「比收到禮物更好」的心情。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 43,
+      "chapterId": "english-8-1-1",
+      "explain": "洋裝雖然已完成，但還掛在他房門後，尚未送出，所以用 is going to give 表示「今年即將送給媽媽」，故選 A。gives 是習慣、has given 表示已送出、gave 是過去式，皆不合。",
+      "usable": true,
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "year": 103,
+  "subject": "english",
+  "questions": [
+    {
+      "no": 21,
+      "chapterId": "english-9-2-1",
+      "explain": "本題考連接詞。空格前是「現在必須去趕公車」，空格後是「會錯過哥哥的生日派對」，or 在這裡表示「否則、不然」（= otherwise），意思是現在不去趕公車就會錯過派對。and 只是並列，because 表示原因，until 表示「直到」，都無法表達「否則就會……」的取捨關係。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 22,
+      "chapterId": "english-9-2-5",
+      "explain": "後一句說 Oliver「一直大聲說：I love you guys!」，可見他看到最愛的樂團時興奮得大叫，shouted（大喊）最符合語意。waited（等待）與 listened（聆聽，需接 to）都無法帶出「大聲說話」的線索，agreed（同意）也和見到樂團的興奮無關。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 23,
+      "chapterId": "english-7-2-5",
+      "explain": "後句說 Ms. Lee 把作者上週留在桌上的錢包還給他；撿到錢包願意歸還失主，代表她為人誠實，因此選 honest。famous（有名的）、important（重要的）、smart（聰明的）都無法由「歸還錢包」這件事推得。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 24,
+      "chapterId": "english-7-1-5",
+      "explain": "後句說 Lexie 即使拿著地圖，在外國城市還是找不到路，可見她看地圖有困難；has trouble reading maps 表示「看地圖有困難」，trouble 後面接動名詞。is good at（擅長）與 has fun（覺得有趣）的意思和「找不到路」相反，is careful about（小心）也解釋不了她迷路的結果。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 25,
+      "chapterId": "english-9-2-5",
+      "explain": "前句說農場裡生病的牛越來越多，後句說農場明天起就要關閉，可見問題非常嚴重；so serious that 是「如此嚴重，以致於……」的句型。heavy（沉重）、popular（受歡迎）、strong（強壯）都不能用來形容問題的嚴重程度。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 26,
+      "chapterId": "english-9-2-5",
+      "explain": "前句說有些歌很快被遺忘，接著說真正好的歌能通過考驗、被記住很多年；能讓人記住多年的正是「時間」，pass the test of time 即「經得起時間考驗」。knowledge（知識）、sound（聲音）、weather（天氣）都無法與「被記住很多年」呼應。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 27,
+      "chapterId": "english-8-2-5",
+      "explain": "第一個 if 是「是否」的名詞子句，Kevin 今天早上會不會來還是未來的事，所以用 will come in；後半句 if he does 是條件子句，用現在式代替未來式。comes in、has come in、came in 都無法同時表達「還不確定」以及之後才要去告訴他的時間關係。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 28,
+      "chapterId": "english-7-2-5",
+      "explain": "說話者認為路已經到盡頭，不會再「更遠」了，所以問要不要回頭；farther 是 far 的比較級，表示距離更遠。closer（更近）、faster（更快）、longer（更長）都不符合「路已到底」的意思。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 29,
+      "chapterId": "english-9-2-5",
+      "explain": "第一句說慢跑是作者「唯一」喜歡的運動，所以其他種類的運動他「全部」都覺得無聊；all other kinds 表示其餘所有種類。few、many、some 都只指部分，無法呼應 only 的意思。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 30,
+      "chapterId": "english-9-2-2",
+      "explain": "主詞是節目名稱 Smart Head（單數），one of the hottest TV programs these days 只是補充說明的同位語，不影響單複數，所以主要動詞要用單數的 gives；give people tickets 是授予動詞「給某人某物」的用法。have given 是複數形，giving 與 to give 不是限定動詞，句子會沒有主要動詞。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 31,
+      "chapterId": "english-9-2-5",
+      "explain": "Helen 請 Troy 關掉電視，因為她無法讀書，干擾她的正是電視的「聲音」；Troy 回答「回房間就聽不到」，也證明說的是聽得到的東西，所以選 noise。heat（熱）、power（電力）、light（光）都不是「聽得到」的。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 32,
+      "chapterId": "english-9-1-5",
+      "explain": "Shirley 想知道 Carson 為什麼說明天還要見 Phoebe，而 Phoebe 回答「我們要去野餐」，這正是理由，所以問句要用 Why。What 問事物、When 問時間（tomorrow 已在句中）、Where 問地點，都無法帶出「去野餐」這個回答。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 33,
+      "chapterId": "english-9-2-3",
+      "explain": "空格要修飾 need，而資料顯示世界吃肉量從 1960 年的 6400 萬公噸（每人約 21 公斤）增加到 2007 年的 2 億 6800 萬公噸（每人約 40 公斤），代表需求「日益增加」，故選 growing。falling（下降的）與資料相反，special（特別的）、common（常見的）也無法表達需求逐年成長。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 34,
+      "chapterId": "english-9-2-3",
+      "explain": "空格後接著說 1960 年代牛肉最受歡迎，2007 年換豬肉當家、家禽比例也從 12% 升到 32%，可見「最受歡迎的肉類名單有變化」，選 C。A 說烹調方式改變、B 說市場出現新的肉類、D 說醫生擔心大家吃肉過多，都與後文只談各種肉類占比消長的內容不符。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 35,
+      "chapterId": "english-9-2-3",
+      "explain": "後文回答 Luxembourg，並說 2007 年每位盧森堡人平均吃了約 137 公斤的肉，是世界最高，所以問句是「哪個國家每人用掉最多肉」。A、C 問哪裡有好吃的肉，後文談的是數字不是味道；B 問最大的產肉國，文中比較的卻是每人平均消費量。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 36,
+      "chapterId": "english-9-2-3",
+      "explain": "信一開頭說「我們一個月前搬進鄉間的新房子，孩子們計畫在新家辦派對」，後文又詳細說明怎麼走到她家，可見邀請朋友是為了讓他們看看新家。雞舍、火車、橋只是指路的地標，不是邀請的目的，信中也沒有提到野餐。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 37,
+      "chapterId": "english-9-2-3",
+      "explain": "依 Angelica 的信，從火車站出發沿站前道路直走，會依序經過雞舍、橋；過橋後大樹在左邊，走過大樹後第一個路口右轉，再走五分鐘，房子就在路底、河邊，解答為 D。但選項 A～D 是地圖上的位置，原卷地圖未收錄，無法確認 D 點在哪裡，也無法逐一說明其他三點為何不對。",
+      "usable": false,
+      "note": "缺少原卷地圖，無法判斷 A～D 各點的位置。"
+    },
+    {
+      "no": 38,
+      "chapterId": "english-9-2-3",
+      "explain": "讀者提到價格從 450 元降到 199 元（B）、有人說它語言簡單清楚、各年齡都能讀（C）、也有人說第二部分讓他覺得無聊（D），只有「它說的是真實故事」（A）沒有人說過；讀者說的 true love 是指書帶來的感受，不是指故事是真的。題目問 NOT，所以選 A。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 39,
+      "chapterId": "english-9-2-3",
+      "explain": "讀者 Candy 說這本書「讓我用全新的眼光看周圍的世界」，所以讀者最可能從書中學到的是「看待世界的新方式」。書不是教人當漫畫家（B）；Sam 提到的是家庭問題而非工作問題（C）；上網買書（D）只是廣告的購買資訊，不是書的內容。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 40,
+      "chapterId": "english-9-2-3",
+      "explain": "首頁介紹的是今年在 Lynden City 舉辦的賽車，城市相關連結也都是 Lynden City；Finn City 只是去年的舉辦地，沒有交通或城市導覽資訊，所以想在 Finn City 移動的 Betty 最用不到。想查票價的 Abby 有 Buy Tickets Now，想分享看法的 Cindy 可寄 Email Us，想收集車手新聞的 Debby 有 Race Teams 與新聞專區。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 41,
+      "chapterId": "english-9-2-3",
+      "explain": "Linda 看到的頁面是在「邀請」大家參與賽車活動：賽前賽後清潔賽道、照顧外地球手、帶人逛城市、當比賽記者，這些都是招募工作人員的內容，所以她是從首頁的 Join Our Work Team 點進來。2014 Game Programs 是賽程、City Planning 是城市規劃、Shop in the City 是購物，都不會連到這種招募頁面。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 42,
+      "chapterId": "english-9-2-3",
+      "explain": "Gloria 提到她曾「把 Eddie 從做衣服的夢想中叫醒」，結果 Eddie 大哭、一個月不跟她說話，可見朋友不喜歡他做的衣服，他才會這麼受傷。對話只說他們一起上舞蹈課，沒人說他舞跳得好（A）；Eddie 是烘焙派對的主人，不是在上烘焙課（B）；Gloria 抱怨的是自己總要當壞人，不是 Eddie 不會拒絕朋友（D）。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 43,
+      "chapterId": "english-9-2-3",
+      "explain": "Gloria 一聽到試吃派對就說「我再也不去他的試吃派對！」，可見她不想去，答案 D。A 錯：一個月不說話的是 Eddie 對 Gloria，不是 Cecilia；B 錯：上次派對後不舒服的是 Gloria（躺了三天）；C 錯：對話中沒有說 Gloria 把蛋糕分給其他朋友。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 44,
+      "chapterId": "english-9-2-3",
+      "explain": "對話在討論誰去把「不要再辦試吃派對」的想法告訴 Eddie：Gloria 不想再當壞人，Cecilia 也擔心之後上舞蹈課會尷尬，所以 You do it this time 是請 Cecilia 去把烘焙的事告訴 Eddie。B（叫 Eddie 別說謊）、C（教他如何從烘焙找到樂趣）、D（要他別為小事哭）都不是這句話的意思。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 45,
+      "chapterId": "english-9-2-3",
+      "explain": "筆記中她照顧車禍受傷的孩子、處理斷腿的年輕人，Howell 也常來找她（他替人開刀），聖誕節還有許多受傷的人來求助，可見她是醫護人員，在醫院工作。學校是那對母子的事，文中也沒有餐廳或警局的線索，警官只是把傷者送來的人。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 46,
+      "chapterId": "english-9-2-3",
+      "explain": "1 月 3 日寫道 Howell 在她吃午餐時來找她，而她最不想在吃三明治時聽到他又切開了多少人的頭，可見她不喜歡 Howell 午餐時聊的話題。A 錯：聖誕節她仍在工作；C 錯：失去小男孩的是那位老師媽媽；D 錯：她覺得 Lonnie 想穿白衣的念頭瘋了，並不喜歡。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 47,
+      "chapterId": "english-9-2-3",
+      "explain": "年輕人說他進別人房子只是想「借鍋子」，但 Officer Clarke 說他已向陌生人「借」過很多鍋子，語氣明顯不相信，答案 D。A 文中沒說卡車司機死亡；B 吃牛肉三明治的是 Josie；C 文中也沒說 Lonnie 不想跟 Josie 去派對。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 48,
+      "chapterId": "english-9-2-3",
+      "explain": "報導依序寫 Nathan Lang 從 1970 年代出道、因 Young Hours 爆紅、陸續拍片得獎，到 1980 年代失去光環、電影掉出前 20 名，最後一部片雖得獎卻沒能讓粉絲回到戲院，正是演藝事業的「興起與衰落」。報導不是談他對家庭的愛恨（A）、不是在評論電影好壞（B），也沒有多談他當演員之前的生活（D）。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 49,
+      "chapterId": "english-9-2-3",
+      "explain": "前後文說女性想要像他那樣的丈夫、男性想要像他那樣的兄弟，粉絲還叫他 Forever Justin，可見 swoon over 是為他著迷、為他瘋狂，答案 B（go crazy about）。A（關上門）、C（分享喜悅）、D（努力應付）都不符合粉絲崇拜的語境。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 50,
+      "chapterId": "english-9-2-3",
+      "explain": "報導說 Dreams 讓他得到兩座最佳男主角，卻沒能把粉絲帶回戲院；C 說觀眾看到的是片中可憐的老人而不是演員本人、好演技也救不了票房，最符合。A 說他沒做功課、首週進不了前十，B 說是他第二賣座、還可能再得獎，D 說故事新鮮但演技差、靠帥臉大賣，都與「得獎但票房不好」的內容不符。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 51,
+      "chapterId": "english-9-2-3",
+      "explain": "報告提到「從去年第二名升上第一」、「去年第一名被擠下」、「唯一下了五年仍在前三」，可見這不是第二年的報告，D 不正確。A、B、C 都能在報告中找到：各城市有其著名之處與待處理的問題（如 Cowtown 要清淨空氣），綠地也一再被強調（公園、花園城市）。題目問 NOT，所以選 D。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 52,
+      "chapterId": "english-9-2-3",
+      "explain": "Sharkville 是「東部第二好的選擇」且今年排第六，代表東部第一名的城市名次更前面、必在前五名之中。B 錯：Oxtown 是著名的商業城市；C 錯：Lionville 是北方第一座進前五的城市；D 錯：Goosetown 是生活品質排名第一，不是第二大城。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 53,
+      "chapterId": "english-9-2-3",
+      "explain": "今年 Goosetown 從去年第二名升上第一、Tigerville 讓出第一，所以去年應是 ① Tigerville ② Goosetown，B、C 都以 Goosetown 為第一而錯。Goatville 今年掉兩名到第八，去年應是第六；Cowtown 從第七名掉到第十；Duckland 五年來都保持前三，去年也該在前三名，只有 D 全部符合（A 把 Cowtown 放在第三、Duckland 放在第五，與這些線索不符）。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 54,
+      "chapterId": "english-9-2-3",
+      "explain": "Jasmine 說他們和鄰居開了很多次會、努力讓大家了解屋頂花園的好處，Wilber 也說她很會讓大家樂意出錢，可見有人參與了屋頂花園的計畫。A 錯：Samuel 就抱怨蟲子和泥巴；B 錯：是大家出錢，不是他們被付錢；C 錯：David、Rosie、Flora 說的都是花園建成後的好處。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 55,
+      "chapterId": "english-9-2-3",
+      "explain": "訪談中提到花園讓大家變成朋友（A）、夏天房子更涼（C）、能在屋頂種番茄（D），但沒有人提到利用屋頂的雨水，所以答案為 B。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 56,
+      "chapterId": "english-9-2-3",
+      "explain": "Wilber 說「整個事情一開始並不簡單，但 Jasmine 幫了很多忙，她很會讓大家樂意為花園出錢」，前面也提到和鄰居開會、說明花園的好處，可見 the whole thing 指的是讓大家同意並支持建花園這件事。A（在花園開會）、B（每天照顧花園）、D（邀人多使用花園）都不是他指的事。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 57,
+      "chapterId": "english-7-2-4",
+      "explain": "後文說現在「I enjoy the ride every day」，可見作者以前討厭尖峰時間的公車，現在不討厭了；表示過去的習慣或狀態要用 used to + 原形動詞，所以選 used to hate。hate 只陳述現在，have hated 表示一直討厭到現在，would hate 多用於假設，都不符合「以前討厭、現在喜歡」的轉變。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 58,
+      "chapterId": "english-8-1-1",
+      "explain": "故事發生在兩個月前：作者原本打算和 Neal 去看表演，後來 Neal 打電話說不能來，所以用 was going to meet 表示「當時打算、後來沒做到」的計畫。used to meet 是過去的習慣，have met 與 had met 表示已經見面，都無法表達計畫落空。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 59,
+      "chapterId": "english-9-1-3",
+      "explain": "作者認出老鄰居 Hui-ting 時，發現自己「好幾年沒見到她」；沒見到是發生在認出她（過去）之前的事，所以用過去完成式 hadn't seen。haven't seen 是以現在為基準，won't see 與 wouldn't see 也都不能表達「在過去某個時間點之前就沒再見面」。",
+      "usable": true,
+      "note": null
+    },
+    {
+      "no": 60,
+      "chapterId": "english-8-1-5",
+      "explain": "有了 Hui-ting 之後，公車之旅「已經變成」作者最愛的事，而且她現在每天都很享受，所以用現在完成式 has become，表示過去發生、結果延續到現在。had become 是過去某個時間點之前完成，will become 與 would become 都不符合「到現在仍然喜歡」的意思。",
+      "usable": true,
+      "note": null
+    }
+  ]
+}

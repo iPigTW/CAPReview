@@ -1,0 +1,268 @@
+{
+ "year": 115,
+ "subject": "english",
+ "questions": [
+  {
+   "no": 1,
+   "chapterId": "english-7-2-3",
+   "explain": "本題考現在進行式 are wearing 與衣著字彙。glasses 在此為複數名詞，指「眼鏡」，是正確答案；caps（帽子）、jackets（外套）、pants（褲子）也都是衣著類名詞，但與正答不同。",
+   "usable": false,
+   "note": "原題需看圖片才能作答，資料中未提供圖片。"
+  },
+  {
+   "no": 2,
+   "chapterId": "english-7-1-4",
+   "explain": "句意是「Rita 一天餵她的狗好幾次，難怪牠們太胖了」。空格後接 her dogs，又要說明狗變胖的原因，feeds（餵食）最合理；walks（遛狗）不會讓狗變胖，kisses（親吻）與 washes（清洗）也與「太胖」無關。",
+   "usable": true
+  },
+  {
+   "no": 3,
+   "chapterId": "english-7-1-5",
+   "explain": "句意是「蝴蝶和蜜蜂的事都可以問 Sophia，因為她對昆蟲很有 knowledge（了解）」。knowledge of insects 指對昆蟲的知識；chances（機會）、news（消息）、power（力量）都不能表達「懂得很多」。",
+   "usable": true
+  },
+  {
+   "no": 4,
+   "chapterId": "english-7-1-4",
+   "explain": "句意是「Adam 昨晚睡得很糟，因為他一直做惡夢醒來」。slept 需要副詞修飾，terribly（很糟地）最符合情境；deeply（深沉地）與 early（早）都無法說明「一直醒來」，quickly（快速地）也不合。",
+   "usable": true
+  },
+  {
+   "no": 5,
+   "chapterId": "english-7-1-5",
+   "explain": "句意是「Tara 喜歡和各種動物相處，她甚至養了一條蛇當寵物」。keep ... as a pet 是「把……當寵物飼養」的固定說法；drops（放下）、gives（給）、makes（製作）都不能這樣用。",
+   "usable": true
+  },
+  {
+   "no": 6,
+   "chapterId": "english-7-1-2",
+   "explain": "句意是「小 Eric 選了有大大的棕色眼睛的娃娃，因為那是店裡最可愛的」。with 在此表示「有著、帶有」，用來說明娃娃的特徵；at、in、on 是位置介系詞，無法表達「具有大眼睛」。",
+   "usable": true
+  },
+  {
+   "no": 7,
+   "chapterId": "english-8-1-3",
+   "explain": "句意是「爬了四個小時的山之後，Rosa 的腿很 sore（痠痛），所以她在山頂休息」。sore 指肌肉痠痛，符合大量運動後的狀況；dirty（髒）、sick（生病）、strong（強壯）都不會讓人需要停下來休息。",
+   "usable": true
+  },
+  {
+   "no": 8,
+   "chapterId": "english-8-2-3",
+   "explain": "句意是「一天喝三杯咖啡不可能對健康不好，對吧？」。主要子句是否定的 can't be，附加問句要用肯定的 can it；主詞是動名詞片語 Having three cups of coffee，以 it 代稱。因此 can they、is it、are they 都不對。",
+   "usable": true
+  },
+  {
+   "no": 9,
+   "chapterId": "english-9-2-5",
+   "explain": "句意是「你一隻手推不開那扇門，太重了，你得用兩隻手才行」。both 指「兩者都」，對應前文的 one hand；all 用於三者以上，another 指另一個，one 指一個，都不合。",
+   "usable": true
+  },
+  {
+   "no": 10,
+   "chapterId": "english-8-2-5",
+   "explain": "句意是「Alan 在新工作很努力，他想知道老闆對他的感覺如何」。know 後面接間接問句，how 表示「如何、怎麼樣」，how his boss feels about him 語意完整；that 只帶出陳述，whether 是「是否」，why 是「為什麼」，都不合。",
+   "usable": true
+  },
+  {
+   "no": 11,
+   "chapterId": "english-8-2-4",
+   "explain": "句意是「我以為接電話的女孩是 Kate，但其實是她的妹妹 Candy」。who answered the phone 是關係子句，who 代替 the girl 當子句的主詞。answered the phone 缺主詞，she answered the phone 多了與 the girl 重複的 she，and answered the phone 會變成兩個動作，都不對。",
+   "usable": true
+  },
+  {
+   "no": 12,
+   "chapterId": "english-9-1-1",
+   "explain": "句意是「Ken 要和一個在網路上認識的女子出國，雖然他對她並不熟」。a woman he met online 是省略關係代名詞的關係子句，空格處的 her 指的就是這位女子，當 know 的受詞。each other 需要複數主詞，any 與 another 都無法指特定的她。",
+   "usable": true
+  },
+  {
+   "no": 13,
+   "chapterId": "english-7-2-5",
+   "explain": "句意是「Joe 很高興現在不再是班上的 bottom（最後一名）」，因為他的成績比一半的同學好。at the bottom of the class 指班上排名墊底；side、front、center 都是位置字，不能表示排名。",
+   "usable": true
+  },
+  {
+   "no": 14,
+   "chapterId": "english-7-2-3",
+   "explain": "句意是「天空中一朵雲都沒有，我覺得今天下雨的機率真的很 small（小）」。chances 常與 small、good 這類形容詞搭配，沒有雲代表機率低；possible 不能這樣直接修飾 chances，far 與 good 也不合語意。",
+   "usable": true
+  },
+  {
+   "no": 15,
+   "chapterId": "english-7-2-5",
+   "explain": "句意是「起風的日子，花園裡的花會 bow（低垂彎下），像害羞的孩子低著頭」。bow 指彎身、低頭，與 like shy children with their heads down 的比喻相符；rise（升起）方向相反，fall（掉落）與 smell（聞起來）也不合這個擬人化的意象。",
+   "usable": true
+  },
+  {
+   "no": 16,
+   "chapterId": "english-8-1-2",
+   "explain": "句意是「Mr. Olson 發現自己正在掉頭髮時去看了醫生」。found 是過去式，表示當時正在掉髮，因此用過去進行式 was losing；is losing、will lose、has lost 的時態都與過去的時間點不符。",
+   "usable": true
+  },
+  {
+   "no": 17,
+   "chapterId": "english-7-2-4",
+   "explain": "句意是「你知道 Lindsey 的第一份工作是什麼嗎？當電影明星之前，她在超市拖地板」。描述過去的第一份工作要用過去式 mopped；mops 是現在式，is mopping 是現在進行式，has mopped 是現在完成式，都不合。",
+   "usable": true
+  },
+  {
+   "no": 18,
+   "chapterId": "english-8-1-5",
+   "explain": "句意是「我們的狗 Lassie 每次月亮出來就躲在床下，多年來一直是 like this（這樣），但我們不知道原因」。like this 代替前面「躲在床下」的行為，has been 是現在完成式，表示持續多年。it、that 無法表達這種狀態，like us（像我們）語意不通。",
+   "usable": true
+  },
+  {
+   "no": 19,
+   "chapterId": "english-7-2-3",
+   "explain": "句意是「Tom 請 Sam 到廚房幫忙，Sam 說不行，他正在看電視，這是本季最重要的一場比賽」。回答此刻正在做的事要用現在進行式 am watching；watch 是現在式，watched 是過去式，have watched 是現在完成式，都不合。",
+   "usable": true
+  },
+  {
+   "no": 20,
+   "chapterId": "english-9-2-3",
+   "explain": "本題要求依食譜從題幹列出的水果中挑出可用來做水果茶的組合，正確答案是 C：apples、oranges 與 strawberries。A 多了 papayas 與 pears，B 多了 bananas，D 則是 bananas、papayas 與 strawberries，差別就在這些水果是否可用。",
+   "usable": false,
+   "note": "原題選文（水果茶食譜）未提供，只有「stir 攪拌」的提示，無法核對水果種類。"
+  },
+  {
+   "no": 21,
+   "chapterId": "english-9-2-3",
+   "explain": "本題問依照食譜製作水果茶時哪個做法正確，答案 D 是「讓茶包在熱水中浸泡 2 到 3 分鐘」。A 是把水和糖煮滾，B 是確定把水果取出，C 是水果與檸檬汁同時放入，三個步驟都與正答不同。",
+   "usable": false,
+   "note": "原題選文（水果茶食譜）未提供，無法判斷製作步驟。"
+  },
+  {
+   "no": 22,
+   "chapterId": "english-9-2-3",
+   "explain": "漫畫中 Hawkins 說要縮短上課時數、一週只上三天課，還說下個月要賣出 149 輛車，但這些都不是他能決定的，甚至被人吐槽「他什麼都不懂」。可見他是只會說自己做不到的事的人，答案為 D。A（能看到別人的優點）、B（從不準時上班）、C（盲從別人）都不合。",
+   "usable": true
+  },
+  {
+   "no": 23,
+   "chapterId": "english-9-2-3",
+   "explain": "Hawkins 想選班長卻說 I totally bombed it，後來當業務又 bombed it again，都是失敗的意思。因此 bombed 指「搞砸、失敗了」，答案為 B。A（放棄）、C（覺得還可以）、D（很小心）都不合。",
+   "usable": true
+  },
+  {
+   "no": 24,
+   "chapterId": "english-9-2-3",
+   "explain": "這篇是 The Marigolds' Home 的宣傳手冊，內容有開放時間（例如三月到十月 10:00-17:00、週一休園）、參觀規則和加入會員的優惠。因此它能回答「什麼時候可以參觀？」（D）；票價、線上訂票和交通方式都沒有提到。",
+   "usable": true
+  },
+  {
+   "no": 25,
+   "chapterId": "english-9-2-3",
+   "explain": "手冊第一條規則說園區任何區域都不准帶寵物，所以帶寵物狗去散步（D）明顯違規。禁止拍照的地方是 Sir Archie's House，不是 Main House；進入 Rabbit's Temple 本來就要脫鞋；飲食限制則只針對建築物內。",
+   "usable": true
+  },
+  {
+   "no": 26,
+   "chapterId": "english-9-2-3",
+   "explain": "本題要求從 Main House 禮品店出來、面對 Family Library 時前往 Rose Garden 的路線，正確答案 C 是先向右直走經過 Farmyard，再向右直走，最後在轉角向左轉。A 會經過 Main House，B 會經過 Sir Archie's House，D 會穿過 Butterfly Garden 並經過 Rabbit's Temple 與 café，路線各不相同。",
+   "usable": false,
+   "note": "原題需要園區地圖（各館位置）才能判斷路線，資料中未提供地圖。"
+  },
+  {
+   "no": 27,
+   "chapterId": "english-9-2-3",
+   "explain": "文章說夜鶯和 Harrison 的大提琴一起鳴唱，她的廣播節目很受歡迎，持續了十二年，還收到五萬封粉絲信，人們因此稱她 the Nightingale Lady。答案 D 是「她因與夜鶯一起演奏音樂而出名」。A、B、C 都不是文章內容：她沒有寫關於夜鶯的歌、不是她唱得像夜鶯、也沒有教夜鶯唱歌。",
+   "usable": true
+  },
+  {
+   "no": 28,
+   "chapterId": "english-9-2-3",
+   "explain": "文章用 her visitor、the little singers、her garden friends 來指夜鶯；the artist 指的則是演奏大提琴的 Beatrice Harrison。因此 the artist 不是用來指夜鶯的說法，答案 C。",
+   "usable": true
+  },
+  {
+   "no": 29,
+   "chapterId": "english-9-2-3",
+   "explain": "文章開頭說「我們在此向 Rose Lacey 道別」，並提到她短短四十年的人生，可見她已經過世，Alex Jackson 才寫這篇文章悼念她，答案 A。B（病重）、C（搬走）、D（離職）都不符合這種道別的語氣。",
+   "usable": true
+  },
+  {
+   "no": 30,
+   "chapterId": "english-9-2-3",
+   "explain": "Alex 說 2010 年他在一場派對上（原本是去接太太）聽到 Rose 向別人說明某部電影為什麼好看，覺得她的想法很有趣，才邀她寫文章。因此兩人是在派對認識的，答案 A。B（親戚）、C（同辦公室）、D（一起上電影課）都不合。",
+   "usable": true
+  },
+  {
+   "no": 31,
+   "chapterId": "english-9-2-3",
+   "explain": "文中說 Rose 總能從大家自以為熟悉的電影裡 bring out something new，讓讀者用全新的方式再看一次。這表示她的文章從新的角度談電影，答案 B。A（對電影製作者很重要）、C（提供演員資訊）、D（寫故事的範例）文中都沒有提到。",
+   "usable": true
+  },
+  {
+   "no": 32,
+   "chapterId": "english-9-2-3",
+   "explain": "文章說海玻璃原本是被人丟進海裡的玻璃瓶，經海水沖擊、磨圓，最後被沖上沙灘，藝術家再把它用在作品裡。標題「玻璃瓶的第二生命」就是這個意思，答案 D。A 說把海玻璃做成新瓶子、B 說拿來許願、C 說變成海動物的家，都不正確。",
+   "usable": true
+  },
+  {
+   "no": 33,
+   "chapterId": "english-9-2-3",
+   "explain": "文章說明玻璃碎片被海水推動、在海床上越磨越圓，在海裡待了數十年到數百年後，外表長出像冰一樣的白色，才成為海玻璃，答案 C。A 的順序相反（變圓是在被沖上沙灘之前），B 說海水越冷越快，文中沒說，D 說從海床挖出來才破裂也不對。",
+   "usable": true
+  },
+  {
+   "no": 34,
+   "chapterId": "english-9-2-3",
+   "explain": "文章最後說現在人們很少用玻璃做瓶子和碗，紙碗、紙杯更流行，海裡的玻璃物件變少，海玻璃自然會越來越少，答案 A。B（人們不再丟垃圾）與 C（藝術家用太多）文中沒說，D（海浪不夠大）也不符合文章說明。",
+   "usable": true
+  },
+  {
+   "no": 35,
+   "chapterId": "english-9-2-3",
+   "explain": "從上下文「英文在冰島到處可見」以及人們使用英文的產品和場合可知，prevalence 是指英文非常普遍，答案 A。B（不受歡迎）、C（簡單）、D（不是官方語言）都不是這個字的意思。",
+   "usable": true
+  },
+  {
+   "no": 36,
+   "chapterId": "english-9-2-3",
+   "explain": "Anna Adams 引用工程師 Helgi Atlason 與老師 Eirikur Wilson 的說法和經驗，讓讀者相信她的觀點，答案 B。她沒有分享自己的故事（A），也沒有從其他語言舉例（C）或引用新聞報導（D）。",
+   "usable": true
+  },
+  {
+   "no": 37,
+   "chapterId": "english-9-2-3",
+   "explain": "第二篇文章稱 Icelandic 為 in its sickbed、our first language、this beautiful language；a dying language 則出現在「一個語言至少要有 35,000 名使用者，才不會變成瀕危語言」的說明裡，不是拿來形容 Icelandic（作者正想反駁它會消失）。答案 B。",
+   "usable": true
+  },
+  {
+   "no": 38,
+   "chapterId": "english-9-2-3",
+   "explain": "Anna Adams 說 Will Iceland one day give up Icelandic? It may happen soon，對未來充滿擔憂；Gunnar Eggertsson 則說 Clearly, we are not giving up our first language，態度較樂觀。因此答案是 C：Adams 擔心，Eggertsson 不擔心。",
+   "usable": true
+  },
+  {
+   "no": 39,
+   "chapterId": "english-9-2-3",
+   "explain": "Adams 提到冰島語使用者只有 314,000 人、市場太小；Eggertsson 也談到 314,000 位使用者相對於 35,000 人的「安全」門檻。兩人都討論到冰島語使用者數量夠不夠，答案 B。A、C、D 都不是兩篇同時討論的主題。",
+   "usable": true
+  },
+  {
+   "no": 40,
+   "chapterId": "english-9-2-3",
+   "explain": "國王沒有自己的孩子，擔心土地落入他人手中，所以決定從全國的孩子裡挑一個接王位。空格前是國王對孩子們說的話 I will ___，答案 B「選一個人當下一位國王」最符合上下文。A（給你一塊好地）、C（把漂亮的放進城堡）、D（決定誰到花園工作）都不合。",
+   "usable": true
+  },
+  {
+   "no": 41,
+   "chapterId": "english-9-2-3",
+   "explain": "Wong 每天澆水、曬太陽，但後面接著說 Sung 等人的盆子裡有植物，而 Wong 的盆子裡「還是什麼都沒有」。因此答案 B「幾個月過去，卻什麼也沒長出來」最連貫。A（幾週後把盆子弄丟）、C（長出的植物很快死掉）、D（種子很快長成大樹）都不合。",
+   "usable": true
+  },
+  {
+   "no": 42,
+   "chapterId": "english-9-2-3",
+   "explain": "Sung 是第一個向大家宣稱他的種子長出小植物的人，其他孩子之後才跟著說自己也有。答案 B「第一個分享好消息的人」符合文意。A（最後放棄的人）、C（第一個把盆子帶給國王的人）、D（唯一好好照顧植物的人）都不合。",
+   "usable": true
+  },
+  {
+   "no": 43,
+   "chapterId": "english-9-2-3",
+   "explain": "國王說種子其實煮過、不可能發芽，那些捧著漂亮植物來的孩子其實在撒謊，只有 Wong 誠實地拿空盆子來。因此答案 C honest（誠實），國王才會說只有他夠資格當國王。A wise（聰明）、B strong（強壯）、D popular（受歡迎）都不是故事強調的特質。",
+   "usable": true
+  }
+ ]
+}

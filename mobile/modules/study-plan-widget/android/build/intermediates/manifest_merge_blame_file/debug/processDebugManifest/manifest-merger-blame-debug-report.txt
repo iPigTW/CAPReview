@@ -1,0 +1,50 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="tw.capreview.widget" >
+4
+5    <uses-sdk android:minSdkVersion="24" />
+5-->INJECTED
+5-->INJECTED
+6
+7    <application>
+7-->D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:2:3-19:17
+8        <receiver
+8-->D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:3:5-18:16
+9            android:name="tw.capreview.widget.StudyPlanWidgetProvider"
+9-->D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:4:7-65
+10            android:exported="true"
+10-->D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:5:7-30
+11            android:label="@string/study_widget_name" >
+11-->D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:6:7-48
+12            <intent-filter>
+12-->D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:7:7-14:23
+13                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+13-->D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:8:9-76
+13-->D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:8:17-73
+14                <action android:name="android.intent.action.DATE_CHANGED" />
+14-->D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:9:9-69
+14-->D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:9:17-66
+15                <action android:name="android.intent.action.TIME_SET" />
+15-->D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:10:9-65
+15-->D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:10:17-62
+16                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+16-->D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:11:9-73
+16-->D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:11:17-70
+17                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+17-->D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:12:9-76
+17-->D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:12:17-73
+18                <action android:name="tw.capreview.app.action.REFRESH_STUDY_WIDGET" />
+18-->D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:13:9-79
+18-->D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:13:17-76
+19            </intent-filter>
+20
+21            <meta-data
+21-->D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:15:7-17:53
+22                android:name="android.appwidget.provider"
+22-->D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:16:9-50
+23                android:resource="@xml/study_widget_info" />
+23-->D:\Programming\OpenCode\CAPReview\mobile\modules\study-plan-widget\android\src\main\AndroidManifest.xml:17:9-50
+24        </receiver>
+25    </application>
+26
+27</manifest>
