@@ -10,6 +10,7 @@
  * `X-Admin-Key` header on Web (session only, never stored in synced state).
  */
 import {
+  ADMIN_ME_API_URL,
   ADMIN_SHARED_BANKS_API_URL,
   SHARED_BANKS_API_URL,
 } from '@/config/content';
@@ -197,6 +198,24 @@ export async function deleteSharedBank(id: string, idToken: string | null | unde
 /* ------------------------------------------------------------------ */
 /* Admin moderation API                                               */
 /* ------------------------------------------------------------------ */
+
+/**
+ * Ask the server whether the signed-in Google account is an admin. Admin
+ * emails live in Cloudflare KV (`admin:emails`), so the client never decides
+ * from a hardcoded or bundled email list. Returns false on any error.
+ */
+export async function getAdminStatus(idToken: string | null | undefined): Promise<boolean> {
+  if (!idToken) return false;
+  try {
+    const data = await request(ADMIN_ME_API_URL, {
+      method: 'GET',
+      headers: bearer(idToken),
+    });
+    return isRecord(data) && data.admin === true;
+  } catch {
+    return false;
+  }
+}
 
 export async function adminListSharedBanks(auth: string | AdminAuth): Promise<AdminListResult> {
   const data = await adminRequest('', auth, { method: 'GET' });

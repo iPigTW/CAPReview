@@ -34,7 +34,6 @@ import {
   subjectMap,
 } from '@/lib/core';
 import { fonts, type ThemeColors } from '@/lib/theme';
-import { isAdminAccount } from '@/lib/sharedBanks';
 import { getIdToken } from '@/services/googleAuth';
 import {
   adminDeleteSharedBank,
@@ -107,7 +106,6 @@ export default function AdminScreen() {
   const styles = useThemedStyles(createStyles);
   const { showToast, sync } = useStore();
   const isWeb = Platform.OS === 'web';
-  const accountAllowed = !!sync.user && isAdminAccount(sync.user);
 
   const [keyInput, setKeyInput] = useState('');
   const [adminKey, setAdminKey] = useState('');
@@ -115,6 +113,7 @@ export default function AdminScreen() {
   const [authed, setAuthed] = useState(false);
   const [loginLoading, setLoginLoading] = useState(false);
   const [loginError, setLoginError] = useState('');
+  const [accountDenied, setAccountDenied] = useState(false);
 
   const [banks, setBanks] = useState<AdminBankSummary[]>([]);
   const [stats, setStats] = useState<AdminStats | null>(null);
@@ -144,6 +143,7 @@ export default function AdminScreen() {
     setDetail(null);
     setDeleteTarget(null);
     setLoginError(message);
+    setAccountDenied(false);
     rememberKey(null);
   }, []);
 
@@ -151,7 +151,7 @@ export default function AdminScreen() {
     msg.includes('管理員金鑰') || msg.includes('管理員權限') || msg.includes('登入狀態已失效');
 
   const resolveAuth = async (): Promise<AdminAuth | null> => {
-    if (authMode === 'account' && accountAllowed) {
+    if (authMode === 'account') {
       const idToken = await getIdToken();
       if (idToken) return { idToken };
     }
@@ -160,7 +160,7 @@ export default function AdminScreen() {
   };
 
   const loadWithAccount = useCallback(async () => {
-    if (!accountAllowed) return;
+    if (!sync.user) return;
     setLoginLoading(true);
     setLoginError('');
     try {
@@ -171,36 +171,38 @@ export default function AdminScreen() {
       setAuthMode('account');
       setAuthed(true);
       setActionError('');
+      setAccountDenied(false);
     } catch (err) {
       setAuthed(false);
       setAuthMode(null);
-      setLoginError(errText(err, '管理員帳號驗證失敗，請稍後再試'));
+      const msg = errText(err, '管理員帳號驗證失敗，請稍後再試');
+      setAccountDenied(msg.includes('管理員權限'));
+      setLoginError(msg);
     } finally {
       setLoginLoading(false);
     }
-  }, [accountAllowed]);
+  }, [sync.user]);
 
-  // Automatically authenticate when signed in with the authorized admin account.
+  // Automatically try to authenticate whenever a Google account signs in.
+  // The server checks admin emails/UIDs stored in Cloudflare KV; the client
+  // never decides admin status from a bundled or hardcoded email.
   useEffect(() => {
-    if (!accountAllowed) {
-      if (authMode === 'account') {
-        queueMicrotask(() => forceLogout(''));
-      }
-      return;
-    }
+    if (!sync.user || authed) return;
     let cancelled = false;
-    void Promise.resolve().then(async () => {
-      if (cancelled) return;
-      await loadWithAccount();
-    });
+    const timer = setTimeout(() => {
+      if (!cancelled) void loadWithAccount();
+    }, 0);
     return () => {
       cancelled = true;
+      clearTimeout(timer);
     };
-  }, [accountAllowed, sync.user?.uid, authMode, loadWithAccount, forceLogout]);
+  }, [sync.user, authed, loadWithAccount]);
 
-  // Restore an existing admin-key session for this browser tab (Web fallback only).
+  // Restore an existing admin-key session for this browser tab (Web fallback).
+  // Skip while signed in with a Google account unless it was denied admin
+  // access (then the web key remains usable as a fallback).
   useEffect(() => {
-    if (!isWeb || accountAllowed) return;
+    if (!isWeb || authed || (sync.user && !accountDenied)) return;
     let cancelled = false;
     const saved = readRememberedKey();
     if (!saved) return;
@@ -221,7 +223,7 @@ export default function AdminScreen() {
     return () => {
       cancelled = true;
     };
-  }, [isWeb, accountAllowed]);
+  }, [isWeb, authed, sync.user, accountDenied]);
 
   const login = async () => {
     if (!isWeb) return;
@@ -379,39 +381,43 @@ export default function AdminScreen() {
     return (
       <Screen title="管理後台">
         <View style={{ paddingHorizontal: 18, marginTop: 10 }}>
-          {accountAllowed && loginLoading ? (
+          {sync.user && loginLoading ? (
             <Card style={styles.loginCard} testID="admin-account-loading">
               <View style={styles.loginIcon}>
                 <Icon name="shield-checkmark-outline" size={30} color={colors.brand} />
               </View>
               <Text style={styles.loginTitle}>正在驗證管理員帳號</Text>
               <Text style={styles.loginText}>
-                已登入 {sync.user?.email}，正在載入共享題庫管理後台…
+                已登入 {sync.user.email || sync.user.uid}，正在向伺服器確認管理員權限並載入共享題庫管理後台…
               </Text>
               <ActivityIndicator color={colors.brand} />
             </Card>
           ) : (
             <Card style={styles.loginCard} testID="admin-account-gate">
-              <View style={[styles.loginIcon, sync.user && !accountAllowed && { backgroundColor: colors.badSoft }]}>
+              <View style={[styles.loginIcon, sync.user && accountDenied && { backgroundColor: colors.badSoft }]}>
                 <Icon
-                  name={sync.user && !accountAllowed ? 'lock-closed-outline' : 'shield-checkmark-outline'}
+                  name={sync.user && accountDenied ? 'lock-closed-outline' : 'shield-checkmark-outline'}
                   size={30}
-                  color={sync.user && !accountAllowed ? colors.bad : colors.brand}
+                  color={sync.user && accountDenied ? colors.bad : colors.brand}
                 />
               </View>
               <Text style={styles.loginTitle}>
-                {accountAllowed
-                  ? '管理員帳號驗證失敗'
-                  : sync.user
+                {!sync.user
+                  ? '請先登入管理員帳號'
+                  : accountDenied
                     ? '僅限管理員帳號進入'
-                    : '請先登入管理員帳號'}
+                    : loginError
+                      ? '管理員帳號驗證失敗'
+                      : '正在驗證管理員帳號'}
               </Text>
               <Text style={styles.loginText}>
-                {accountAllowed
-                  ? `目前已登入 ${sync.user?.email}，但無法載入管理後台。`
-                  : sync.user
-                    ? `目前登入的帳號（${sync.user.email || sync.user.uid}）沒有管理員權限，僅限指定的管理員 Google 帳號進入。`
-                    : '共享題庫管理後台僅限管理員 Google 帳號登入後使用。'}
+                {!sync.user
+                  ? '共享題庫管理後台僅限管理員 Google 帳號登入後使用；管理員名單由伺服器（Cloudflare KV）判定。'
+                  : accountDenied
+                    ? `目前登入的帳號（${sync.user.email || sync.user.uid}）沒有管理員權限，僅限管理員名單中的 Google 帳號進入。`
+                    : loginError
+                      ? `目前已登入 ${sync.user.email || sync.user.uid}，但無法載入管理後台。`
+                      : '正在向伺服器確認這個 Google 帳號是否為管理員…'}
               </Text>
               {loginError ? (
                 <View style={styles.errorBox} testID="admin-login-error">
@@ -432,7 +438,7 @@ export default function AdminScreen() {
                 >
                   使用 Google 帳號登入
                 </AppButton>
-              ) : accountAllowed ? (
+              ) : sync.user ? (
                 <AppButton
                   variant="brand"
                   size="lg"
@@ -457,6 +463,19 @@ export default function AdminScreen() {
                   返回上一頁
                 </AppButton>
               )}
+              {sync.user ? (
+                <AppButton
+                  variant="ghost"
+                  size="md"
+                  block
+                  icon="arrow-back"
+                  onPress={() => router.back()}
+                  testID="admin-back"
+                  style={{ marginTop: 8 }}
+                >
+                  返回上一頁
+                </AppButton>
+              ) : null}
             </Card>
           )}
 

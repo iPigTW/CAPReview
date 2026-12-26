@@ -1475,15 +1475,43 @@ def run():
         tid(page, 'ai-provider-deepseek').click()
         wait(page, 200)
         check('provider preset fills endpoint and default model', tid(page, 'ai-base-url').input_value() == 'https://api.deepseek.com/chat/completions' and tid(page, 'ai-model').input_value() == 'deepseek-chat')
-        shot(page, 'bank-ai-sheet.png')
         tid(page, 'ai-key').fill('sk-e2e-test-key')
-        tid(page, 'ai-topic').fill('七年級 因數與倍數')
+        check('AI sheet uses chapter picker instead of free-text scope', tid(page, 'ai-topic').count() == 0 and tid(page, 'ai-chapters-toggle').count() == 1 and '未選取章節' in tid(page, 'ai-chapters-toggle').inner_text(), body(page)[:500])
+        tid(page, 'ai-chapters-toggle').click()
+        wait(page, 250)
+        check('AI chapter picker lists chapters of selected subject', tid(page, 'ai-chapters-panel').count() == 1 and tid(page, 'ai-chapter-math-7-1-1').count() == 1 and tid(page, 'ai-chapter-math-7-1-2').count() == 1 and '數與數線' in body(page), body(page)[:500])
+        tid(page, 'ai-chapter-math-7-1-1').click()
+        wait(page, 150)
+        check('selecting an AI chapter updates scope summary', '已選 1 章：數與數線' in tid(page, 'ai-chapters-toggle').inner_text() and tid(page, 'ai-chapters-clear').count() == 1, tid(page, 'ai-chapters-toggle').inner_text())
+        tid(page, 'ai-subject-english').click()
+        wait(page, 250)
+        check('AI chapter picker follows subject and resets selections', tid(page, 'ai-chapter-english-7-1-1').count() == 1 and tid(page, 'ai-chapter-math-7-1-1').count() == 0 and '未選取章節' in tid(page, 'ai-chapters-toggle').inner_text(), tid(page, 'ai-chapters-toggle').inner_text())
+        tid(page, 'ai-subject-math').click()
+        wait(page, 250)
+        tid(page, 'ai-chapter-math-7-1-1').click()
+        wait(page, 150)
+        check('scope selection survives returning to the subject', '已選 1 章：數與數線' in tid(page, 'ai-chapters-toggle').inner_text(), tid(page, 'ai-chapters-toggle').inner_text())
+        tid(page, 'ai-chapters-toggle').click()
+        wait(page, 200)
+        check('AI chapter picker collapses while keeping selection', tid(page, 'ai-chapters-panel').count() == 0 and '已選 1 章：數與數線' in tid(page, 'ai-chapters-toggle').inner_text(), tid(page, 'ai-chapters-toggle').inner_text())
+        check('AI sheet includes custom numeric count input with default 3', tid(page, 'ai-count-input').count() == 1 and tid(page, 'ai-count-input').input_value() == '3' and '請 AI 出 3 題' in body(page), body(page)[:500])
         tid(page, 'ai-count-2').click()
+        wait(page, 150)
+        check('AI count preset fills custom input', tid(page, 'ai-count-input').input_value() == '2' and '請 AI 出 2 題' in body(page), tid(page, 'ai-count-input').input_value())
         tid(page, 'ai-difficulty-basic').click()
+        tid(page, 'ai-count-input').fill('99')
+        wait(page, 150)
+        tid(page, 'ai-generate').click()
+        wait(page, 300)
+        check('AI custom count rejects values above max without API call', tid(page, 'ai-error').count() == 1 and '1–20' in tid(page, 'ai-error').inner_text() and len(ai_requests) == 0, tid(page, 'ai-error').inner_text() if tid(page, 'ai-error').count() else 'no error')
+        tid(page, 'ai-count-input').fill('6')
+        wait(page, 200)
+        check('AI custom count updates generate button label', tid(page, 'ai-count-input').input_value() == '6' and '請 AI 出 6 題' in body(page) and tid(page, 'ai-error').count() == 0, body(page)[:500])
+        shot(page, 'bank-ai-sheet.png')
         tid(page, 'ai-generate').click()
         wait(page, 900)
         check('AI HTTP error is shown without adding questions', tid(page, 'ai-error').count() == 1 and 'HTTP 401' in tid(page, 'ai-error').inner_text() and 'invalid api key' in tid(page, 'ai-error').inner_text() and len(state(page)['customQuestions']) == 1, tid(page, 'ai-error').inner_text() if tid(page, 'ai-error').count() else 'no error box')
-        check('AI request uses model, bearer key and prompt scope', len(ai_requests) == 1 and json.loads(ai_requests[0]['body'])['model'] == 'deepseek-chat' and ai_requests[0]['headers'].get('authorization') == 'Bearer sk-e2e-test-key' and '七年級 因數與倍數' in ai_requests[0]['body'] and '科目：數學' in ai_requests[0]['body'] and '難度：基礎' in ai_requests[0]['body'] and '題數：2' in ai_requests[0]['body'], str(ai_requests[0])[:400])
+        check('AI request uses custom count, selected chapter scope, model, bearer key and prompt scope', len(ai_requests) == 1 and json.loads(ai_requests[0]['body'])['model'] == 'deepseek-chat' and ai_requests[0]['headers'].get('authorization') == 'Bearer sk-e2e-test-key' and '範圍／主題：數與數線' in ai_requests[0]['body'] and '科目：數學' in ai_requests[0]['body'] and '難度：基礎' in ai_requests[0]['body'] and '題數：6' in ai_requests[0]['body'] and '七年級 因數與倍數' not in ai_requests[0]['body'], str(ai_requests[0])[:400])
         # The mocked 401 is intentionally triggered to test error handling; the browser logs it as a failed resource.
         logs = [l for l in logs if not ('Failed to load resource' in l and '401' in l)]
 
@@ -1492,7 +1520,7 @@ def run():
         wait(page, 1300)
         st_ai = state(page)
         ai_qs = [q for q in st_ai['customQuestions'] if q.get('source') == 'ai']
-        check('AI questions parsed, validated and saved from mocked response', len(ai_qs) == 2 and all(q['subjectId'] == 'math' and q['model'] == 'deepseek-chat' and q['topic'] == '七年級 因數與倍數' for q in ai_qs) and sorted(q['answer'] for q in ai_qs) == [1, 2], str(ai_qs)[:500])
+        check('AI questions parsed, validated and saved from mocked response', len(ai_qs) == 2 and all(q['subjectId'] == 'math' and q['model'] == 'deepseek-chat' and q['topic'] == '數與數線' for q in ai_qs) and sorted(q['answer'] for q in ai_qs) == [1, 2], str(ai_qs)[:500])
         check('AI answers mapped from letter B and numeric 2', any(q['answer'] == 1 and q['question'].startswith('下列哪一個數') for q in ai_qs) and any(q['answer'] == 2 and q['question'].startswith('若 3x') for q in ai_qs), str([(q['answer'], q['question'][:16]) for q in ai_qs]))
         ai_pref = json.loads(page.evaluate("() => localStorage.getItem('capreview.ai.v1')"))
         check('AI provider config saved locally (not in synced state)', ai_pref == {'provider': 'deepseek', 'baseUrl': 'https://api.deepseek.com/chat/completions', 'model': 'deepseek-chat', 'apiKey': 'sk-e2e-test-key'} and 'aiConfig' not in st_ai, str(ai_pref))
@@ -1772,7 +1800,7 @@ def run():
         # Admin dashboard: login gate, stats, search/filter, detail, hide/restore, delete.
         page.goto(BASE + 'admin', wait_until='networkidle')
         page.wait_for_timeout(1000)
-        check('admin login gate renders without app tabs', tid(page, 'admin-key').count() == 1 and tid(page, 'admin-login').count() == 1 and '管理員登入' in body(page) and tid(page, 'tab-home').count() == 0, body(page)[:300])
+        check('admin login gate renders without app tabs', tid(page, 'admin-key').count() == 1 and tid(page, 'admin-login').count() == 1 and '請先登入管理員帳號' in body(page) and '管理員名單由伺服器（Cloudflare KV）判定' in body(page) and tid(page, 'tab-home').count() == 0, body(page)[:400])
         shot(page, 'admin-login.png')
         tid(page, 'admin-key').fill('wrong-key')
         tid(page, 'admin-login').click()
@@ -1842,6 +1870,8 @@ def run():
         check('admin logout returns to login gate and clears session', tid(page, 'admin-login').count() == 1 and tid(page, 'admin-logout').count() == 0 and page.evaluate("() => sessionStorage.getItem('capreview.admin.key')") is None)
 
         run_friends_signed_in(browser)
+
+        run_admin_signed_in(browser)
 
         section('Not found + desktop frame')
         page.goto(BASE + 'chapter/nope', wait_until='networkidle')
@@ -2232,6 +2262,149 @@ def run_friends_signed_in(browser):
     check('friends flow has no unexpected console/page errors', not unexpected, str(unexpected[:4]))
     check('all friends API calls carried the Firebase bearer token', all(c['auth'] == 'Bearer fake-access' for c in f_calls) and len(f_calls) >= 12, str([(c['method'], c['tail'], c['auth']) for c in f_calls[:6]]))
     fctx.close()
+
+
+def run_admin_signed_in(browser):
+    """Admin account gating via server `/api/admin/me` + KV-backed admin API.
+
+    Seeds Firebase Auth's persisted IndexedDB user in dedicated contexts (the
+    real Google popup cannot be automated) and mocks the admin endpoints for
+    an admin account and a non-admin account. Backend KV behavior itself is
+    covered by sharedBanks.test.ts and live KV checks.
+    """
+    section('Admin account check via Cloudflare KV (signed-in UI)')
+    env = load_env_file(os.path.join(REPO, 'mobile', '.env'))
+    api_key = env.get('EXPO_PUBLIC_FIREBASE_API_KEY', '')
+    if not api_key:
+        print('  (skipped: mobile/.env missing EXPO_PUBLIC_FIREBASE_API_KEY)')
+        return
+
+    def make_context(uid, email, display_name, is_admin):
+        ctx = browser.new_context(viewport={'width': 480, 'height': 940}, device_scale_factor=2, is_mobile=True, has_touch=True)
+        calls = []
+        card = {
+            'uid': uid, 'code': 'ADMI-N234' if is_admin else 'BOBB-2345', 'displayName': display_name,
+            'motto': '', 'emoji': '📚', 'theme': 'teal', 'createdAt': 1790000000000, 'updatedAt': 1790000000000,
+        }
+
+        def me_handler(route):
+            auth = route.request.headers.get('authorization', '')
+            calls.append({'kind': 'me', 'auth': auth})
+            if auth != 'Bearer fake-access':
+                route.fulfill(status=401, content_type='application/json', body=json.dumps({'error': '請先登入 Google 帳號'}))
+                return
+            route.fulfill(status=200, content_type='application/json', body=json.dumps({'admin': is_admin}))
+
+        def admin_handler(route):
+            req = route.request
+            auth = req.headers.get('authorization', '')
+            key = req.headers.get('x-admin-key', '')
+            calls.append({'kind': 'admin', 'method': req.method, 'url': req.url, 'auth': auth, 'key': key})
+            if auth != 'Bearer fake-access':
+                route.fulfill(status=401, content_type='application/json', body=json.dumps({'error': '請先登入 Google 帳號'}))
+                return
+            if not is_admin:
+                route.fulfill(status=403, content_type='application/json', body=json.dumps({'error': '此帳號沒有管理員權限'}))
+                return
+            if req.method == 'GET':
+                route.fulfill(status=200, content_type='application/json', body=json.dumps({'banks': [], 'stats': {'total': 0, 'active': 0, 'hidden': 0, 'totalQuestions': 0, 'owners': 0}}))
+                return
+            route.fulfill(status=200, content_type='application/json', body=json.dumps({'ok': True}))
+
+        def friends_handler(route):
+            req = route.request
+            if req.headers.get('authorization', '') != 'Bearer fake-access':
+                route.fulfill(status=401, content_type='application/json', body=json.dumps({'error': '請先登入 Google 帳號'}))
+                return
+            route.fulfill(status=200, content_type='application/json', body=json.dumps({
+                'card': card, 'friends': [], 'incoming': [], 'outgoing': [], 'nudges': [], 'unread': 0,
+            }))
+
+        ctx.route(re.compile(r'.*/api/admin/me.*'), me_handler)
+        ctx.route(re.compile(r'.*/api/admin/shared-banks.*'), admin_handler)
+        ctx.route(re.compile(r'.*/api/friends.*'), friends_handler)
+        page = ctx.new_page()
+        logs = []
+        page.on('console', lambda m: logs.append(f'[{m.type}] {m.text}') if m.type == 'error' else None)
+        page.on('pageerror', lambda e: logs.append(f'[pageerror] {e}'))
+        return ctx, page, logs, calls
+
+    def seed(page, uid, email, display_name):
+        now_ms = int(time.time() * 1000)
+        user_obj = {
+            'uid': uid, 'email': email, 'emailVerified': True, 'displayName': display_name,
+            'isAnonymous': False, 'photoURL': None, 'phoneNumber': None, 'tenantId': None,
+            'providerData': [{'providerId': 'google.com', 'uid': 'e2e-google', 'displayName': display_name, 'email': email, 'phoneNumber': None, 'photoURL': None}],
+            'stsTokenManager': {'refreshToken': 'fake-refresh', 'accessToken': 'fake-access', 'expirationTime': now_ms + 3600 * 1000},
+            '_redirectEventId': None, 'createdAt': str(now_ms), 'lastLoginAt': str(now_ms),
+            'apiKey': api_key, 'appName': '[DEFAULT]',
+        }
+        page.evaluate(
+            """async ({apiKey, user}) => {
+                const db = await new Promise((resolve, reject) => {
+                    const req = indexedDB.open('firebaseLocalStorageDb', 1);
+                    req.onupgradeneeded = () => {
+                        if (!req.result.objectStoreNames.contains('firebaseLocalStorage')) {
+                            req.result.createObjectStore('firebaseLocalStorage', { keyPath: 'fbase_key' });
+                        }
+                    };
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                });
+                await new Promise((resolve, reject) => {
+                    const tx = db.transaction('firebaseLocalStorage', 'readwrite');
+                    tx.objectStore('firebaseLocalStorage').put({ fbase_key: `firebase:authUser:${apiKey}:[DEFAULT]`, value: user });
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => reject(tx.error);
+                });
+                db.close();
+                return 'seeded';
+            }""",
+            {'apiKey': api_key, 'user': user_obj},
+        )
+
+    # Authorized admin account (server returns admin: true from mocked KV check).
+    actx, apage, alogs, acalls = make_context('uid-e2e-admin', 'admin@example.com', 'Admin', True)
+    apage.goto(BASE + 'home', wait_until='domcontentloaded')
+    wait(apage, 2500)
+    seed(apage, 'uid-e2e-admin', 'admin@example.com', 'Admin')
+    apage.goto(BASE + 'me', wait_until='domcontentloaded')
+    apage.wait_for_selector('[data-testid="menu-admin"]', timeout=15000)
+    wait(apage, 500)
+    check('signed-in admin sees admin menu after server admin check', tid(apage, 'menu-admin').count() == 1 and '共享題庫管理後台' in tid(apage, 'menu-admin').inner_text() and any(c['kind'] == 'me' and c['auth'] == 'Bearer fake-access' for c in acalls), str(acalls[:4]))
+    tid(apage, 'menu-admin').click()
+    apage.wait_for_selector('[data-testid="admin-stats"]', timeout=15000)
+    wait(apage, 500)
+    t = body(apage)
+    admin_calls = [c for c in acalls if c['kind'] == 'admin' and c['method'] == 'GET' and '/shared-banks' in c['url']]
+    check('admin page auto-authenticates with Bearer token (no key input needed)', url(apage) == '/admin' and '管理後台' in t and tid(apage, 'admin-stats').count() == 1 and tid(apage, 'admin-logout').count() == 0 and '以金鑰登入管理後台' not in t, t[:400])
+    check('admin account API used Authorization Bearer, not X-Admin-Key', bool(admin_calls) and all(c['auth'] == 'Bearer fake-access' and not c['key'] for c in admin_calls), str(admin_calls[:3]))
+    unexpected_a = [l for l in alogs if not ('@firebase/firestore' in l or ('Failed to load resource' in l and ('400' in l or '404' in l)))]
+    check('admin account flow has no unexpected console/page errors', not unexpected_a, str(unexpected_a[:4]))
+    actx.close()
+
+    # Non-admin signed-in Google account: menu hidden; /admin denied by server.
+    bctx, bpage, blogs, bcalls = make_context('uid-e2e-bob', 'bob@example.com', 'Bob', False)
+    bpage.goto(BASE + 'home', wait_until='domcontentloaded')
+    wait(bpage, 2500)
+    seed(bpage, 'uid-e2e-bob', 'bob@example.com', 'Bob')
+    bpage.goto(BASE + 'me', wait_until='domcontentloaded')
+    bpage.wait_for_selector('[data-testid="menu-friends"]', timeout=15000)
+    wait(bpage, 2000)
+    check('non-admin account does not see admin menu', tid(bpage, 'menu-admin').count() == 0 and any(c['kind'] == 'me' and c['auth'] == 'Bearer fake-access' for c in bcalls), str(bcalls[:5]))
+    bpage.goto(BASE + 'admin', wait_until='domcontentloaded')
+    bpage.wait_for_selector('[data-testid="admin-account-gate"]', timeout=15000)
+    bpage.wait_for_selector('[data-testid="admin-login-error"]', timeout=15000)
+    wait(bpage, 300)
+    t = body(bpage)
+    denied_calls = [c for c in bcalls if c['kind'] == 'admin' and c['method'] == 'GET' and '/shared-banks' in c['url']]
+    check('non-admin admin page shows KV-denied gate', url(bpage) == '/admin' and '僅限管理員帳號進入' in t and '此帳號沒有管理員權限' in t, t[:500])
+    check('non-admin admin gate has retry + web key fallback', tid(bpage, 'admin-account-retry').count() == 1 and tid(bpage, 'admin-key-fallback').count() == 1 and tid(bpage, 'admin-key').count() == 1, t[:500])
+    check('non-admin admin API called with Bearer token and received 403', bool(denied_calls) and all(c['auth'] == 'Bearer fake-access' and not c['key'] for c in denied_calls), str(denied_calls[:3]))
+    shot(bpage, 'admin-account-denied.png')
+    unexpected_b = [l for l in blogs if not ('@firebase/firestore' in l or ('Failed to load resource' in l and ('400' in l or '403' in l or '404' in l)))]
+    check('non-admin admin flow has no unexpected console/page errors', not unexpected_b, str(unexpected_b[:4]))
+    bctx.close()
 
 
 def main():

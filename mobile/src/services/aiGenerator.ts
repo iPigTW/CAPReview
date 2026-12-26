@@ -6,10 +6,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import {
+  AI_TOPIC_MAX,
   DEFAULT_AI_CONFIG,
   buildAIQuestionPrompt,
   extractAIContent,
   normalizeAIConfig,
+  normalizeAICount,
   parseAIQuestions,
   validateAIConfig,
   type AIConfig,
@@ -72,7 +74,7 @@ export async function generateAIQuestions(
   const validation = validateAIConfig(cfg);
   if (validation) throw new Error(validation);
   const prompt = buildAIQuestionPrompt(opts);
-  const count = Math.min(5, Math.max(1, Math.floor(opts.count || 1)));
+  const count = normalizeAICount(opts.count, 1);
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 90000);
@@ -115,6 +117,6 @@ export async function generateAIQuestions(
   }
   const content = extractAIContent(data);
   const questions = parseAIQuestions(content, { subjectId: opts.subjectId, model: cfg.model, count });
-  const topic = opts.topic.trim().slice(0, 120);
+  const topic = opts.topic.trim().slice(0, AI_TOPIC_MAX);
   return questions.map((q) => ({ ...q, topic: q.topic || topic }));
 }

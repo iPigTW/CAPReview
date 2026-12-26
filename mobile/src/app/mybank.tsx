@@ -29,10 +29,14 @@ import {
   Tag,
 } from '@/components/ui';
 import {
+  AI_COUNT_MAX,
+  AI_COUNT_MIN,
   AI_COUNT_OPTIONS,
   AI_DIFFICULTIES,
   AI_PROVIDERS,
   DEFAULT_AI_CONFIG,
+  formatAIChapterScope,
+  parseAICount,
   presetFor,
   validateAIConfig,
   type AIConfig,
@@ -43,6 +47,7 @@ import {
   QUIZ_KEYS,
   SHORT_NAME,
   VOL_KEYS,
+  VOL_LABEL,
   activeCustomQuestions,
   customQuizId,
   subjectMap,
@@ -137,8 +142,10 @@ export default function MyBankScreen() {
   const [aiOpen, setAiOpen] = useState(false);
   const [aiConfig, setAiConfig] = useState<AIConfig>({ ...DEFAULT_AI_CONFIG });
   const [aiSubjectId, setAiSubjectId] = useState('math');
-  const [aiTopic, setAiTopic] = useState('');
-  const [aiCount, setAiCount] = useState<number>(3);
+  const [aiChapterIds, setAiChapterIds] = useState<string[]>([]);
+  const [aiChaptersOpen, setAiChaptersOpen] = useState(false);
+  const [aiCountInput, setAiCountInput] = useState('3');
+  const aiCount = parseAICount(aiCountInput);
   const [aiDifficulty, setAiDifficulty] = useState<AIDifficulty>('medium');
   const [aiError, setAiError] = useState('');
   const [generating, setGenerating] = useState(false);
@@ -277,6 +284,27 @@ export default function MyBankScreen() {
     setAiError('');
   };
 
+  const aiSubject = subjectMap[aiSubjectId];
+  const aiChapters = aiSubject?.chapters ?? [];
+  const aiChapterGroups = VOL_KEYS.map((vol) => ({
+    vol,
+    label: VOL_LABEL[vol],
+    chapters: aiChapters.filter((ch) => ch.vol === vol),
+  })).filter((group) => group.chapters.length > 0);
+  const aiSelectedChapters = aiChapters.filter((ch) => aiChapterIds.includes(ch.id));
+  const aiTopic = formatAIChapterScope(aiSelectedChapters);
+
+  const chooseAISubject = (id: string) => {
+    setAiSubjectId(id);
+    setAiChapterIds([]);
+    setAiError('');
+  };
+
+  const toggleAIChapter = (id: string) => {
+    setAiChapterIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+    if (aiError) setAiError('');
+  };
+
   const runAI = async () => {
     if (generating) return;
     setAiError('');
@@ -285,13 +313,18 @@ export default function MyBankScreen() {
       setAiError(validation);
       return;
     }
+    const count = parseAICount(aiCountInput);
+    if (count === null) {
+      setAiError(`請輸入 ${AI_COUNT_MIN}–${AI_COUNT_MAX} 的整數題數`);
+      return;
+    }
     setGenerating(true);
     try {
       await saveAIConfig(aiConfig);
       const inputs = await generateAIQuestions(aiConfig, {
         subjectId: aiSubjectId,
         topic: aiTopic,
-        count: aiCount,
+        count,
         difficulty: aiDifficulty,
       });
       addCustomQuestions(inputs);
@@ -876,22 +909,71 @@ export default function MyBankScreen() {
                       key={s.id}
                       label={shortSubject(s.id)}
                       active={aiSubjectId === s.id}
-                      onPress={() => setAiSubjectId(s.id)}
+                      onPress={() => chooseAISubject(s.id)}
                       testID={`ai-subject-${s.id}`}
                     />
                   ))}
                 </View>
 
-                <FieldLabel label="範圍／主題" hint="選填；留空代表該科核心觀念" />
-                <TextInput
-                  value={aiTopic}
-                  onChangeText={setAiTopic}
-                  placeholder="例如：七年級 整數與數線"
-                  placeholderTextColor={colors.placeholder}
-                  selectionColor={colors.brand}
-                  style={styles.input}
-                  testID="ai-topic"
-                />
+                <FieldLabel label="範圍／章節" hint="從所選科目選取章節；不選代表該科核心觀念" />
+                <Pressable
+                  style={styles.aiChapterPicker}
+                  onPress={() => setAiChaptersOpen((open) => !open)}
+                  accessibilityRole="button"
+                  accessibilityLabel="選取 AI 出題章節"
+                  testID="ai-chapters-toggle"
+                >
+                  <Text
+                    style={[
+                      styles.aiChapterPickerText,
+                      aiSelectedChapters.length === 0 && { color: colors.muted },
+                    ]}
+                    numberOfLines={2}
+                  >
+                    {aiSelectedChapters.length > 0
+                      ? `已選 ${aiSelectedChapters.length} 章：${aiSelectedChapters.map((ch) => ch.title).join('、')}`
+                      : '未選取章節（依該科核心觀念出題）'}
+                  </Text>
+                  <Icon
+                    name={aiChaptersOpen ? 'chevron-up' : 'chevron-down'}
+                    size={18}
+                    color={colors.muted}
+                  />
+                </Pressable>
+                {aiChaptersOpen ? (
+                  <View style={styles.aiChapterBox} testID="ai-chapters-panel">
+                    {aiChapterGroups.map((group) => (
+                      <View key={group.vol} style={{ marginTop: 8 }}>
+                        <Text style={styles.aiChapterGroupLabel}>{group.label}</Text>
+                        <View style={styles.chipWrap}>
+                          {group.chapters.map((ch) => (
+                            <Chip
+                              key={ch.id}
+                              label={ch.title}
+                              active={aiChapterIds.includes(ch.id)}
+                              onPress={() => toggleAIChapter(ch.id)}
+                              testID={`ai-chapter-${ch.id}`}
+                            />
+                          ))}
+                        </View>
+                      </View>
+                    ))}
+                    {aiSelectedChapters.length > 0 ? (
+                      <Pressable
+                        style={styles.aiChapterClear}
+                        onPress={() => {
+                          setAiChapterIds([]);
+                          setAiError('');
+                        }}
+                        accessibilityRole="button"
+                        testID="ai-chapters-clear"
+                      >
+                        <Icon name="close-circle-outline" size={16} color={colors.muted} />
+                        <Text style={styles.aiChapterClearText}>清除已選章節</Text>
+                      </Pressable>
+                    ) : null}
+                  </View>
+                ) : null}
 
                 <FieldLabel label="難度" />
                 <View style={styles.chipWrap}>
@@ -909,14 +991,37 @@ export default function MyBankScreen() {
                   {AI_DIFFICULTIES.find((d) => d.id === aiDifficulty)?.hint}
                 </Text>
 
-                <FieldLabel label="題數" />
-                <View style={styles.chipWrap}>
+                <FieldLabel label="題數" hint={`可自行輸入 ${AI_COUNT_MIN}–${AI_COUNT_MAX} 題`} />
+                <View style={styles.aiCountRow}>
+                  <TextInput
+                    value={aiCountInput}
+                    onChangeText={(text) => {
+                      setAiCountInput(text.replace(/[^\d]/g, '').slice(0, 3));
+                      if (aiError) setAiError('');
+                    }}
+                    placeholder="自訂題數"
+                    placeholderTextColor={colors.placeholder}
+                    selectionColor={colors.brand}
+                    keyboardType="number-pad"
+                    maxLength={3}
+                    style={[styles.input, styles.aiCountInput]}
+                    testID="ai-count-input"
+                    accessibilityLabel="AI 出題題數"
+                  />
+                  <Text style={styles.aiCountUnit}>
+                    題（{AI_COUNT_MIN}–{AI_COUNT_MAX}）
+                  </Text>
+                </View>
+                <View style={[styles.chipWrap, { marginTop: 8 }]}>
                   {AI_COUNT_OPTIONS.map((n) => (
                     <Chip
                       key={n}
                       label={`${n} 題`}
-                      active={aiCount === n}
-                      onPress={() => setAiCount(n)}
+                      active={aiCountInput === String(n)}
+                      onPress={() => {
+                        setAiCountInput(String(n));
+                        if (aiError) setAiError('');
+                      }}
                       testID={`ai-count-${n}`}
                     />
                   ))}
@@ -939,7 +1044,7 @@ export default function MyBankScreen() {
                   testID="ai-generate"
                   style={{ marginTop: 16 }}
                 >
-                  {generating ? 'AI 正在出題…' : `請 AI 出 ${aiCount} 題`}
+                  {generating ? 'AI 正在出題…' : aiCount !== null ? `請 AI 出 ${aiCount} 題` : `請輸入 ${AI_COUNT_MIN}–${AI_COUNT_MAX} 題`}
                 </AppButton>
                 <Text style={styles.securityNote}>
                   出題時會把你填的科目、範圍與難度送到你設定的 AI 端點；API 金鑰只存在這台裝置，不會經過 CAPReview 伺服器。若使用本機模型，端點可用 http://localhost 或 http://10.0.2.2。
@@ -1416,6 +1521,67 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     marginBottom: 2,
   },
   inputMulti: { minHeight: 88, paddingTop: 11 },
+  aiCountRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  aiCountInput: {
+    width: 96,
+    textAlign: 'center',
+    fontSize: 16,
+    fontWeight: '700',
+  },
+  aiCountUnit: {
+    fontSize: 12,
+    color: colors.muted,
+  },
+  aiChapterPicker: {
+    minHeight: 44,
+    borderRadius: 13,
+    borderWidth: 1,
+    borderColor: colors.line,
+    backgroundColor: colors.cardAlt,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  aiChapterPickerText: {
+    flex: 1,
+    minWidth: 0,
+    fontSize: 14,
+    lineHeight: 20,
+    color: colors.ink,
+  },
+  aiChapterBox: {
+    marginTop: 8,
+    borderRadius: 13,
+    borderWidth: 1,
+    borderColor: colors.line,
+    paddingHorizontal: 10,
+    paddingBottom: 10,
+  },
+  aiChapterGroupLabel: {
+    fontSize: 11,
+    fontWeight: '800',
+    color: colors.muted,
+    marginBottom: 6,
+  },
+  aiChapterClear: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: 4,
+    marginTop: 10,
+    paddingVertical: 4,
+  },
+  aiChapterClearText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: colors.muted,
+  },
   optionEditRow: { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 8 },
   optionLetter: {
     width: 32,

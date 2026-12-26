@@ -3,6 +3,8 @@
  *
  * - verifyFirebaseToken(): verifies a Firebase Auth ID token (RS256 JWT)
  *   against Google's Secure Token service JWKS, audience/issuer/expiry.
+ * - isAdminUser(): checks the verified Firebase account against admin emails /
+ *   UIDs stored in Cloudflare KV (`admin:emails`, `admin:uids`).
  * - isAdminKey(): constant-time comparison against the ADMIN_KEY secret.
  */
 
@@ -117,23 +119,66 @@ export async function isAdminKey(request, env) {
   return constantTimeEqual(provided, expected);
 }
 
-const DEFAULT_ADMIN_EMAILS = ['diegogamingtw@gmail.com'];
+/** Cloudflare KV keys (in the SHARED_BANKS namespace) holding admin accounts. */
+export const ADMIN_EMAILS_KEY = 'admin:emails';
+export const ADMIN_UIDS_KEY = 'admin:uids';
 
-function splitList(raw) {
-  return String(raw || '')
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean);
+/**
+ * Parse a KV list value: a JSON string array (`["a@example.com"]`) or a
+ * comma/newline-separated string (`a@example.com, b@example.com`).
+ */
+function parseAdminList(raw) {
+  if (raw == null) return [];
+  const text = String(raw).trim();
+  if (!text) return [];
+  if (text.startsWith('[')) {
+    try {
+      const parsed = JSON.parse(text);
+      if (Array.isArray(parsed)) {
+        return parsed.filter((item) => typeof item === 'string');
+      }
+    } catch {
+      // Fall through to comma/newline parsing.
+    }
+  }
+  return text.split(/[,\n]+/);
 }
 
-/** True when the verified Firebase user is an authorized admin account. */
-export function isAdminUser(user, env) {
+function normalizeEmails(values) {
+  return values.map((v) => v.trim().toLowerCase()).filter(Boolean);
+}
+
+function normalizeUids(values) {
+  return values.map((v) => v.trim()).filter(Boolean);
+}
+
+/** Read admin emails / UIDs from Cloudflare KV (empty lists when unset). */
+export async function getAdminConfig(env) {
+  const kv = env && env.SHARED_BANKS;
+  if (!kv || typeof kv.get !== 'function') return { emails: [], uids: [] };
+  try {
+    const [emailsRaw, uidsRaw] = await Promise.all([
+      kv.get(ADMIN_EMAILS_KEY),
+      kv.get(ADMIN_UIDS_KEY),
+    ]);
+    return {
+      emails: normalizeEmails(parseAdminList(emailsRaw)),
+      uids: normalizeUids(parseAdminList(uidsRaw)),
+    };
+  } catch {
+    return { emails: [], uids: [] };
+  }
+}
+
+/**
+ * True when the verified Firebase user is an authorized admin account.
+ * Admin emails and UIDs live in Cloudflare KV (`admin:emails` / `admin:uids`),
+ * never hardcoded in source. Emails also require a verified Firebase email.
+ */
+export async function isAdminUser(user, env) {
   if (!user || typeof user.uid !== 'string' || !user.uid) return false;
-  const uids = splitList(env && env.ADMIN_UIDS);
+  const { emails, uids } = await getAdminConfig(env);
   if (uids.includes(user.uid)) return true;
-  const rawEmails = env && typeof env.ADMIN_EMAILS === 'string' && env.ADMIN_EMAILS.trim()
-    ? splitList(env.ADMIN_EMAILS).map((e) => e.toLowerCase())
-    : DEFAULT_ADMIN_EMAILS;
   const email = typeof user.email === 'string' ? user.email.trim().toLowerCase() : '';
-  return user.emailVerified === true && !!email && rawEmails.includes(email);
+  return user.emailVerified === true && !!email && emails.includes(email);
 }

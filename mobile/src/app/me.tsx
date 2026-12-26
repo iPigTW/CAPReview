@@ -29,11 +29,11 @@ import {
 import { useTheme, useThemedStyles } from '@/store/ui';
 import { fonts, type ThemeColors } from '@/lib/theme';
 import { friendsBadgeCount } from '@/lib/friends';
-import { isAdminAccount } from '@/lib/sharedBanks';
 import { checkAndFetchUpdate, reloadToApplyUpdate, useUpdatesState } from '@/services/appUpdates';
 import { notifyNewFriendNudges } from '@/services/friendsNotifications';
 import { getFriendsOverview } from '@/services/friends';
 import { getIdToken } from '@/services/googleAuth';
+import { getAdminStatus } from '@/services/sharedBanks';
 import { useStore } from '@/store/store';
 
 function StatBox({
@@ -116,14 +116,17 @@ export default function MeScreen() {
   const { colors, dark, sound, toggleMode, toggleSound } = useTheme();
   const styles = useThemedStyles(createStyles);
   const [friendsBadge, setFriendsBadge] = useState(0);
+  const [isAdmin, setIsAdmin] = useState(false);
 
-  // Best-effort badge for unread nudges + incoming friend requests; refreshed
-  // whenever "我的" gains focus (e.g. after returning from /friends).
+  // Best-effort badge for unread nudges + incoming friend requests and admin
+  // entry visibility (checked by the server from Cloudflare KV); refreshed
+  // whenever "我的" gains focus.
   useFocusEffect(
     useCallback(() => {
       let cancelled = false;
       if (!sync.configured || !sync.user) {
         setFriendsBadge(0);
+        setIsAdmin(false);
         return () => {
           cancelled = true;
         };
@@ -131,14 +134,27 @@ export default function MeScreen() {
       void (async () => {
         try {
           const token = await getIdToken();
-          if (!token) return;
+          if (!token) {
+            if (!cancelled) {
+              setFriendsBadge(0);
+              setIsAdmin(false);
+            }
+            return;
+          }
+          void getAdminStatus(token)
+            .then((ok) => {
+              if (!cancelled) setIsAdmin(ok);
+            })
+            .catch(() => {
+              if (!cancelled) setIsAdmin(false);
+            });
           const data = await getFriendsOverview(token);
           if (!cancelled) {
             setFriendsBadge(friendsBadgeCount(data));
             void notifyNewFriendNudges(data);
           }
         } catch {
-          // Badge is best-effort; /friends shows detailed errors and retry.
+          // Badge/admin check is best-effort; /friends shows detailed errors and retry.
         }
       })();
       return () => {
@@ -188,7 +204,6 @@ export default function MeScreen() {
   const wc = Object.keys(state.wrong).length;
   const bc = Object.keys(state.bookmarks).length;
   const qc = activeCustomQuestions(state.customQuestions).length;
-  const isAdmin = !!sync.user && isAdminAccount(sync.user);
 
   return (
     <Screen>

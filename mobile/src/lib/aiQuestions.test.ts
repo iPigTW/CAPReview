@@ -1,11 +1,17 @@
 import { describe, expect, test } from 'bun:test';
 
 import {
+  AI_COUNT_MAX,
+  AI_COUNT_MIN,
   AI_PROVIDERS,
   DEFAULT_AI_CONFIG,
   buildAIQuestionPrompt,
   extractAIContent,
+  formatAIChapterScope,
   normalizeAIConfig,
+  normalizeAICount,
+  normalizeAIQuestionOptions,
+  parseAICount,
   parseAIQuestions,
   presetFor,
   validateAIConfig,
@@ -67,13 +73,69 @@ describe('AI question helpers', () => {
     expect(user).toContain('科目：數學');
     expect(user).toContain('範圍／主題：七年級 一元一次方程式');
     expect(user).toContain('難度：進階');
-    expect(user).toContain('題數：5'); // clamped to 5
+    expect(user).toContain('題數：20'); // clamped to AI_COUNT_MAX
     expect(user).toContain('"questions"');
     expect(user).toContain('answer');
     const fallback = buildAIQuestionPrompt({ subjectId: 'unknown', topic: '  ', count: 0, difficulty: 'medium' });
     expect(fallback.user).toContain('科目：國語文');
     expect(fallback.user).toContain('108 課綱國中階段該科核心觀念');
     expect(fallback.user).toContain('題數：1');
+  });
+
+  test('custom AI count input parses 1–20 and normalizes/clamps values', () => {
+    expect(AI_COUNT_MIN).toBe(1);
+    expect(AI_COUNT_MAX).toBe(20);
+    expect(parseAICount('1')).toBe(1);
+    expect(parseAICount('7')).toBe(7);
+    expect(parseAICount('20')).toBe(20);
+    expect(parseAICount(' 12 ')).toBe(12);
+    expect(parseAICount('0')).toBeNull();
+    expect(parseAICount('21')).toBeNull();
+    expect(parseAICount('')).toBeNull();
+    expect(parseAICount('1.5')).toBeNull();
+    expect(parseAICount('abc')).toBeNull();
+    expect(parseAICount('-3')).toBeNull();
+    expect(normalizeAICount(7)).toBe(7);
+    expect(normalizeAICount(99)).toBe(20);
+    expect(normalizeAICount(0)).toBe(1);
+    expect(normalizeAICount('12')).toBe(12);
+    expect(normalizeAICount('abc', 3)).toBe(3);
+    expect(
+      normalizeAIQuestionOptions({ subjectId: 'math', topic: '', count: 15, difficulty: 'medium' }).count,
+    ).toBe(15);
+    const prompt = buildAIQuestionPrompt({ subjectId: 'math', topic: '', count: 7, difficulty: 'medium' });
+    expect(prompt.user).toContain('題數：7');
+    // parseAIQuestions uses the same 1–20 limit for custom counts.
+    const seven = JSON.stringify({
+      questions: Array.from({ length: 8 }, (_, i) => ({
+        question: `題目 ${i + 1}`,
+        options: ['甲', '乙', '丙', '丁'],
+        answer: 0,
+        explanation: '解析',
+      })),
+    });
+    expect(parseAIQuestions(seven, { subjectId: 'math', model: 'm', count: 7 })).toHaveLength(7);
+  });
+
+  test('formatAIChapterScope joins selected chapters and feeds the prompt scope', () => {
+    expect(formatAIChapterScope([])).toBe('');
+    expect(
+      formatAIChapterScope([
+        { title: ' 數與數線 ' },
+        { title: '' },
+        { title: '一元一次方程式' },
+        { title: '數與數線' },
+      ]),
+    ).toBe('數與數線、一元一次方程式');
+    expect(formatAIChapterScope([{ title: '題'.repeat(150) }])).toHaveLength(120);
+    const scope = formatAIChapterScope([{ title: '數與數線' }, { title: '一元一次方程式' }]);
+    const { user } = buildAIQuestionPrompt({
+      subjectId: 'math',
+      topic: scope,
+      count: 4,
+      difficulty: 'basic',
+    });
+    expect(user).toContain('範圍／主題：數與數線、一元一次方程式');
   });
 
   test('extractAIContent supports Chat Completions string, content parts and direct questions', () => {

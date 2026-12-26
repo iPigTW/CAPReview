@@ -9,7 +9,6 @@ import {
 import {
   cleanSharedQuestion,
   filterSharedBanks,
-  isAdminAccount,
   normalizeSharedDraft,
   sharedBankImportInputs,
   sharedQuestionImportKey,
@@ -22,6 +21,8 @@ import {
 import { onRequest } from '../../functions/api/shared-banks/[[path]].js';
 // @ts-expect-error JS Pages Function (no type declarations)
 import { onRequest as adminOnRequest } from '../../functions/api/admin/shared-banks/[[path]].js';
+// @ts-expect-error JS Pages Function (no type declarations)
+import { onRequest as adminMeOnRequest } from '../../functions/api/admin/me.js';
 // @ts-expect-error JS helper (no type declarations)
 import { clearAuthCaches } from '../../functions/_lib/auth.js';
 
@@ -298,6 +299,15 @@ async function callAdmin(
   opts: { body?: unknown; token?: string; adminKey?: string; withAdminKey?: boolean } = {},
 ) {
   const res: Response = await adminOnRequest(makeCtx(kv, method, path, opts));
+  const text = await res.text();
+  return { status: res.status, text, data: text ? JSON.parse(text) : null, headers: res.headers };
+}
+
+async function callAdminMe(
+  kv: MockKV | null,
+  opts: { token?: string } = {},
+) {
+  const res: Response = await adminMeOnRequest(makeCtx(kv, 'GET', '/api/admin/me', opts));
   const text = await res.text();
   return { status: res.status, text, data: text ? JSON.parse(text) : null, headers: res.headers };
 }
@@ -586,26 +596,19 @@ describe('admin shared-bank moderation API', () => {
     expect(preflight.headers.get('Access-Control-Allow-Headers')).toContain('Authorization');
   });
 
-  test('isAdminAccount and Bearer token admin auth', async () => {
-    expect(isAdminAccount({ email: 'diegogamingtw@gmail.com' }, '')).toBe(true);
-    expect(isAdminAccount({ email: ' DiegoGamingTW@gmail.com ' }, '')).toBe(true);
-    expect(isAdminAccount({ email: 'other@gmail.com' }, '')).toBe(false);
-    expect(isAdminAccount(null, '')).toBe(false);
-    expect(isAdminAccount({ email: 'custom@example.com' }, 'custom@example.com, second@example.com')).toBe(true);
-    expect(isAdminAccount({ email: 'diegogamingtw@gmail.com' }, 'custom@example.com')).toBe(false);
-
+  test('Bearer token admin auth reads admin emails/UIDs from KV (no hardcoded email)', async () => {
     const { kv, hiddenId } = await seed();
     const adminToken = await signJwt({
       sub: 'uid-admin',
       user_id: 'uid-admin',
-      email: 'diegogamingtw@gmail.com',
+      email: 'admin@example.com',
       email_verified: true,
       name: 'Admin',
     });
     const unverifiedAdminToken = await signJwt({
       sub: 'uid-admin-unverified',
       user_id: 'uid-admin-unverified',
-      email: 'diegogamingtw@gmail.com',
+      email: 'admin@example.com',
       email_verified: false,
       name: 'Admin',
     });
@@ -617,11 +620,30 @@ describe('admin shared-bank moderation API', () => {
       name: 'Alice',
     });
 
-    expect((await callAdmin(kv, 'GET', '/api/admin/shared-banks', { token: 'bad-token' })).status).toBe(401);
-    expect((await callAdmin(kv, 'GET', '/api/admin/shared-banks', { token: nonAdminToken })).status).toBe(403);
-    expect((await callAdmin(kv, 'GET', '/api/admin/shared-banks', { token: unverifiedAdminToken })).status).toBe(403);
+    // No admin is authorized until the KV allow-list is configured.
+    expect((await callAdminMe(kv, { token: adminToken })).data).toEqual({ admin: false });
+    expect((await callAdmin(kv, 'GET', '/api/admin/shared-banks', { token: adminToken, withAdminKey: false })).status).toBe(403);
+    expect((await callAdminMe(null, { token: adminToken })).data).toEqual({ admin: false });
 
-    // Works with Bearer token even when ADMIN_KEY is not configured.
+    // Token checks on /api/admin/me.
+    expect((await callAdminMe(kv)).status).toBe(401);
+    expect((await callAdminMe(kv, { token: 'bad-token' })).status).toBe(401);
+    expect((await callAdminMe(kv, { token: nonAdminToken })).data).toEqual({ admin: false });
+    expect((await callAdminMe(kv, { token: unverifiedAdminToken })).data).toEqual({ admin: false });
+    const pre = await adminMeOnRequest(makeCtx(kv, 'OPTIONS', '/api/admin/me'));
+    expect(pre.status).toBe(204);
+    expect(pre.headers.get('Access-Control-Allow-Headers')).toContain('Authorization');
+
+    // Store the admin email list in KV as a JSON array (case-insensitive).
+    await kv.put('admin:emails', JSON.stringify([' Admin@Example.com ', 'second@example.com']));
+    expect((await callAdminMe(kv, { token: adminToken })).data).toEqual({ admin: true });
+    expect((await callAdminMe(kv, { token: nonAdminToken })).data).toEqual({ admin: false });
+    expect((await callAdminMe(kv, { token: unverifiedAdminToken })).data).toEqual({ admin: false });
+
+    // Admin API accepts the Bearer token even when ADMIN_KEY is not configured.
+    expect((await callAdmin(kv, 'GET', '/api/admin/shared-banks', { token: 'bad-token', withAdminKey: false })).status).toBe(401);
+    expect((await callAdmin(kv, 'GET', '/api/admin/shared-banks', { token: nonAdminToken, withAdminKey: false })).status).toBe(403);
+    expect((await callAdmin(kv, 'GET', '/api/admin/shared-banks', { token: unverifiedAdminToken, withAdminKey: false })).status).toBe(403);
     const list = await callAdmin(kv, 'GET', '/api/admin/shared-banks', { token: adminToken, withAdminKey: false });
     expect(list.status).toBe(200);
     expect(list.data.stats.total).toBe(3);
@@ -633,6 +655,22 @@ describe('admin shared-bank moderation API', () => {
     });
     expect(patched.status).toBe(200);
     expect(patched.data.bank.status).toBe('hidden');
+
+    // Comma-separated KV values also work.
+    await kv.put('admin:emails', 'admin@example.com, second@example.com');
+    expect((await callAdminMe(kv, { token: adminToken })).data).toEqual({ admin: true });
+
+    // Optional UID allow-list from KV; unverified emails are still rejected.
+    await kv.delete('admin:emails');
+    await kv.put('admin:uids', 'uid-admin, uid-other');
+    expect((await callAdminMe(kv, { token: adminToken })).data).toEqual({ admin: true });
+    expect((await callAdminMe(kv, { token: unverifiedAdminToken })).data).toEqual({ admin: false });
+    expect((await callAdmin(kv, 'GET', '/api/admin/shared-banks', { token: unverifiedAdminToken, withAdminKey: false })).status).toBe(403);
+
+    // Removing the KV config revokes admin access immediately.
+    await kv.delete('admin:uids');
+    expect((await callAdminMe(kv, { token: adminToken })).data).toEqual({ admin: false });
+    expect((await callAdmin(kv, 'GET', '/api/admin/shared-banks', { token: adminToken, withAdminKey: false })).status).toBe(403);
   });
 
   test('list includes hidden packs, owners and accurate stats', async () => {

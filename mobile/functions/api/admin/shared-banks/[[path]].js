@@ -3,7 +3,7 @@
  *
  * All routes require either:
  *   - A verified Firebase ID token (`Authorization: Bearer <token>`) belonging to
- *     an authorized admin account (`ADMIN_EMAILS` / `ADMIN_UIDS`), or
+ *     an admin account stored in Cloudflare KV (`admin:emails` / `admin:uids`), or
  *   - The `X-Admin-Key` header matching the `ADMIN_KEY` secret (fallback):
  *   GET    /api/admin/shared-banks          list every pack (incl. hidden) + stats
  *   GET    /api/admin/shared-banks/:id      full pack with questions + owner meta
@@ -35,7 +35,7 @@ async function requireAdmin(request, env) {
   if (/^Bearer\s+/i.test(authHeader)) {
     const auth = await verifyFirebaseToken(request, env);
     if ('error' in auth) return fail(auth.error, auth.status);
-    if (!isAdminUser(auth, env)) return fail('此帳號沒有管理員權限', 403);
+    if (!(await isAdminUser(auth, env))) return fail('此帳號沒有管理員權限', 403);
     return null;
   }
   if (!env.ADMIN_KEY) return fail('管理後台尚未設定管理員金鑰', 503);

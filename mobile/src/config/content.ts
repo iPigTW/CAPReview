@@ -39,4 +39,5 @@ const apiOrigin = /^https?:\/\//i.test(BANK_BASE_URL) ? BANK_BASE_URL.replace(/\
 export const API_BASE_URL = (process.env.EXPO_PUBLIC_API_BASE_URL?.trim() || `${apiOrigin}/api`).replace(/\/+$/, '');
 export const SHARED_BANKS_API_URL = `${API_BASE_URL}/shared-banks`;
 export const ADMIN_SHARED_BANKS_API_URL = `${API_BASE_URL}/admin/shared-banks`;
+export const ADMIN_ME_API_URL = `${API_BASE_URL}/admin/me`;
 export const FRIENDS_API_URL = `${API_BASE_URL}/friends`;

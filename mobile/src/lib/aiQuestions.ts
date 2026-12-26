@@ -78,6 +78,10 @@ export const DEFAULT_AI_CONFIG: AIConfig = {
   apiKey: '',
 };
 
+export const AI_COUNT_MIN = 1;
+export const AI_COUNT_MAX = 20;
+export const AI_TOPIC_MAX = 120;
+/** Quick-pick presets; users may also type any count from 1 to AI_COUNT_MAX. */
 export const AI_COUNT_OPTIONS = [1, 2, 3, 5] as const;
 export const AI_DIFFICULTIES: { id: AIDifficulty; label: string; hint: string }[] = [
   { id: 'basic', label: '基礎', hint: '基本觀念與定義' },
@@ -127,6 +131,37 @@ export type AIQuestionOptions = {
   difficulty: AIDifficulty;
 };
 
+/**
+ * Parse a user-entered question count (digits only). Returns null unless it is
+ * an integer between AI_COUNT_MIN and AI_COUNT_MAX.
+ */
+export function parseAICount(value: string | number): number | null {
+  const text = String(value ?? '').trim();
+  if (!/^\d{1,3}$/.test(text)) return null;
+  const count = Number(text);
+  return count >= AI_COUNT_MIN && count <= AI_COUNT_MAX ? count : null;
+}
+
+/** Normalize a numeric count for prompts/parsing; clamps into the allowed range. */
+export function normalizeAICount(value: unknown, fallback = 3): number {
+  const n = typeof value === 'number' ? Math.floor(value) : Number(String(value ?? '').trim());
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(AI_COUNT_MAX, Math.max(AI_COUNT_MIN, n));
+}
+
+/** Format selected chapter titles into the prompt/topic scope string. */
+export function formatAIChapterScope(chapters: { title: string }[]): string {
+  const seen = new Set<string>();
+  const titles: string[] = [];
+  for (const ch of chapters) {
+    const title = String(ch?.title ?? '').trim();
+    if (!title || seen.has(title)) continue;
+    seen.add(title);
+    titles.push(title);
+  }
+  return titles.join('、').slice(0, AI_TOPIC_MAX);
+}
+
 export function difficultyLabel(d: AIDifficulty): string {
   return AI_DIFFICULTIES.find((x) => x.id === d)?.label ?? '中等';
 }
@@ -134,8 +169,8 @@ export function difficultyLabel(d: AIDifficulty): string {
 export function normalizeAIQuestionOptions(opts: AIQuestionOptions): AIQuestionOptions {
   return {
     subjectId: subjectMap[opts.subjectId] ? opts.subjectId : 'chinese',
-    topic: opts.topic.trim().slice(0, 120),
-    count: Math.min(5, Math.max(1, Math.floor(Number(opts.count) || 1))),
+    topic: opts.topic.trim().slice(0, AI_TOPIC_MAX),
+    count: normalizeAICount(opts.count, 1),
     difficulty: ['basic', 'medium', 'advanced'].includes(opts.difficulty) ? opts.difficulty : 'medium',
   };
 }
@@ -252,7 +287,7 @@ export function parseAIQuestions(content: string, opts: {
       : parsed && typeof parsed === 'object' && 'question' in parsed
         ? [parsed]
         : [];
-  const limit = Math.max(1, Math.min(5, opts.count ?? rawList.length));
+  const limit = normalizeAICount(opts.count ?? rawList.length, 1);
   const out: CustomQuestionInput[] = [];
   for (const raw of rawList) {
     if (out.length >= limit) break;
