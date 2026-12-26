@@ -9,6 +9,7 @@ import {
 import {
   cleanSharedQuestion,
   filterSharedBanks,
+  isAdminAccount,
   normalizeSharedDraft,
   sharedBankImportInputs,
   sharedQuestionImportKey,
@@ -294,7 +295,7 @@ async function callAdmin(
   kv: MockKV | null,
   method: string,
   path: string,
-  opts: { body?: unknown; adminKey?: string; withAdminKey?: boolean } = {},
+  opts: { body?: unknown; token?: string; adminKey?: string; withAdminKey?: boolean } = {},
 ) {
   const res: Response = await adminOnRequest(makeCtx(kv, method, path, opts));
   const text = await res.text();
@@ -582,6 +583,56 @@ describe('admin shared-bank moderation API', () => {
     const preflight = await callAdmin(kv, 'OPTIONS', '/api/admin/shared-banks');
     expect(preflight.status).toBe(204);
     expect(preflight.headers.get('Access-Control-Allow-Headers')).toContain('X-Admin-Key');
+    expect(preflight.headers.get('Access-Control-Allow-Headers')).toContain('Authorization');
+  });
+
+  test('isAdminAccount and Bearer token admin auth', async () => {
+    expect(isAdminAccount({ email: 'diegogamingtw@gmail.com' }, '')).toBe(true);
+    expect(isAdminAccount({ email: ' DiegoGamingTW@gmail.com ' }, '')).toBe(true);
+    expect(isAdminAccount({ email: 'other@gmail.com' }, '')).toBe(false);
+    expect(isAdminAccount(null, '')).toBe(false);
+    expect(isAdminAccount({ email: 'custom@example.com' }, 'custom@example.com, second@example.com')).toBe(true);
+    expect(isAdminAccount({ email: 'diegogamingtw@gmail.com' }, 'custom@example.com')).toBe(false);
+
+    const { kv, hiddenId } = await seed();
+    const adminToken = await signJwt({
+      sub: 'uid-admin',
+      user_id: 'uid-admin',
+      email: 'diegogamingtw@gmail.com',
+      email_verified: true,
+      name: 'Admin',
+    });
+    const unverifiedAdminToken = await signJwt({
+      sub: 'uid-admin-unverified',
+      user_id: 'uid-admin-unverified',
+      email: 'diegogamingtw@gmail.com',
+      email_verified: false,
+      name: 'Admin',
+    });
+    const nonAdminToken = await signJwt({
+      sub: 'uid-alice',
+      user_id: 'uid-alice',
+      email: 'alice@example.com',
+      email_verified: true,
+      name: 'Alice',
+    });
+
+    expect((await callAdmin(kv, 'GET', '/api/admin/shared-banks', { token: 'bad-token' })).status).toBe(401);
+    expect((await callAdmin(kv, 'GET', '/api/admin/shared-banks', { token: nonAdminToken })).status).toBe(403);
+    expect((await callAdmin(kv, 'GET', '/api/admin/shared-banks', { token: unverifiedAdminToken })).status).toBe(403);
+
+    // Works with Bearer token even when ADMIN_KEY is not configured.
+    const list = await callAdmin(kv, 'GET', '/api/admin/shared-banks', { token: adminToken, withAdminKey: false });
+    expect(list.status).toBe(200);
+    expect(list.data.stats.total).toBe(3);
+
+    const patched = await callAdmin(kv, 'PATCH', `/api/admin/shared-banks/${hiddenId}`, {
+      token: adminToken,
+      withAdminKey: false,
+      body: { status: 'hidden' },
+    });
+    expect(patched.status).toBe(200);
+    expect(patched.data.bank.status).toBe('hidden');
   });
 
   test('list includes hidden packs, owners and accurate stats', async () => {

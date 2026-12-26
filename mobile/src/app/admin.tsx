@@ -1,9 +1,10 @@
 /**
- * 共享題庫管理後台（/admin）：以管理員金鑰登入後，可查看所有使用者上傳的
- * 題庫內容、隱藏／恢復公開、刪除題庫。金鑰只存在目前分頁的 sessionStorage
- * （Web）或記憶體（原生），不會寫入學習資料或同步到 Firestore。
+ * 共享題庫管理後台（/admin）：
+ * - 原生 App 與網頁版皆可透過授權的管理員 Google 帳號（Firebase ID Token）直接進入。
+ * - 網頁版另保留管理員金鑰（X-Admin-Key）作為備援登入方式（僅存於目前分頁 sessionStorage）。
  */
-import React, { useEffect, useState } from 'react';
+import { useRouter } from 'expo-router';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Modal,
@@ -24,7 +25,6 @@ import {
   Chip,
   Icon,
   IconButton,
-  PageHead,
   Tag,
 } from '@/components/ui';
 import {
@@ -34,11 +34,14 @@ import {
   subjectMap,
 } from '@/lib/core';
 import { fonts, type ThemeColors } from '@/lib/theme';
+import { isAdminAccount } from '@/lib/sharedBanks';
+import { getIdToken } from '@/services/googleAuth';
 import {
   adminDeleteSharedBank,
   adminGetSharedBank,
   adminListSharedBanks,
   adminSetSharedBankStatus,
+  type AdminAuth,
   type AdminBankPack,
   type AdminBankStatus,
   type AdminBankSummary,
@@ -98,13 +101,17 @@ function StatBox({ label, value, tone }: { label: string; value: number; tone: '
 }
 
 export default function AdminScreen() {
+  const router = useRouter();
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const styles = useThemedStyles(createStyles);
-  const { showToast } = useStore();
+  const { showToast, sync } = useStore();
+  const isWeb = Platform.OS === 'web';
+  const accountAllowed = !!sync.user && isAdminAccount(sync.user);
 
   const [keyInput, setKeyInput] = useState('');
   const [adminKey, setAdminKey] = useState('');
+  const [authMode, setAuthMode] = useState<'account' | 'key' | null>(null);
   const [authed, setAuthed] = useState(false);
   const [loginLoading, setLoginLoading] = useState(false);
   const [loginError, setLoginError] = useState('');
@@ -128,8 +135,9 @@ export default function AdminScreen() {
     setStats(res.stats);
   };
 
-  const forceLogout = (message: string) => {
+  const forceLogout = useCallback((message: string) => {
     setAuthed(false);
+    setAuthMode(null);
     setAdminKey('');
     setBanks([]);
     setStats(null);
@@ -137,17 +145,70 @@ export default function AdminScreen() {
     setDeleteTarget(null);
     setLoginError(message);
     rememberKey(null);
+  }, []);
+
+  const isAuthFailure = (msg: string) =>
+    msg.includes('管理員金鑰') || msg.includes('管理員權限') || msg.includes('登入狀態已失效');
+
+  const resolveAuth = async (): Promise<AdminAuth | null> => {
+    if (authMode === 'account' && accountAllowed) {
+      const idToken = await getIdToken();
+      if (idToken) return { idToken };
+    }
+    if (isWeb && adminKey) return { adminKey };
+    return null;
   };
 
-  // Restore an existing admin session for this browser tab.
+  const loadWithAccount = useCallback(async () => {
+    if (!accountAllowed) return;
+    setLoginLoading(true);
+    setLoginError('');
+    try {
+      const idToken = await getIdToken();
+      if (!idToken) throw new Error('無法取得 Google 登入憑證，請重新登入');
+      const res = await adminListSharedBanks({ idToken });
+      applyList(res);
+      setAuthMode('account');
+      setAuthed(true);
+      setActionError('');
+    } catch (err) {
+      setAuthed(false);
+      setAuthMode(null);
+      setLoginError(errText(err, '管理員帳號驗證失敗，請稍後再試'));
+    } finally {
+      setLoginLoading(false);
+    }
+  }, [accountAllowed]);
+
+  // Automatically authenticate when signed in with the authorized admin account.
   useEffect(() => {
+    if (!accountAllowed) {
+      if (authMode === 'account') {
+        queueMicrotask(() => forceLogout(''));
+      }
+      return;
+    }
+    let cancelled = false;
+    void Promise.resolve().then(async () => {
+      if (cancelled) return;
+      await loadWithAccount();
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [accountAllowed, sync.user?.uid, authMode, loadWithAccount, forceLogout]);
+
+  // Restore an existing admin-key session for this browser tab (Web fallback only).
+  useEffect(() => {
+    if (!isWeb || accountAllowed) return;
     let cancelled = false;
     const saved = readRememberedKey();
     if (!saved) return;
-    adminListSharedBanks(saved)
+    adminListSharedBanks({ adminKey: saved })
       .then((res) => {
         if (cancelled) return;
         setAdminKey(saved);
+        setAuthMode('key');
         applyList(res);
         setAuthed(true);
         setLoginError('');
@@ -160,9 +221,10 @@ export default function AdminScreen() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [isWeb, accountAllowed]);
 
   const login = async () => {
+    if (!isWeb) return;
     const key = keyInput.trim();
     if (!key) {
       setLoginError('請輸入管理員金鑰');
@@ -171,8 +233,9 @@ export default function AdminScreen() {
     setLoginLoading(true);
     setLoginError('');
     try {
-      const res = await adminListSharedBanks(key);
+      const res = await adminListSharedBanks({ adminKey: key });
       setAdminKey(key);
+      setAuthMode('key');
       applyList(res);
       setAuthed(true);
       setActionError('');
@@ -193,15 +256,16 @@ export default function AdminScreen() {
   };
 
   const refresh = async (silent = false) => {
-    if (!adminKey) return;
+    const auth = await resolveAuth();
+    if (!auth) return;
     if (!silent) setLoading(true);
     setActionError('');
     try {
-      const res = await adminListSharedBanks(adminKey);
+      const res = await adminListSharedBanks(auth);
       applyList(res);
     } catch (err) {
       const msg = errText(err, '無法重新整理，請稍後再試');
-      if (msg.includes('管理員金鑰')) forceLogout(msg);
+      if (isAuthFailure(msg)) forceLogout(msg);
       else setActionError(msg);
     } finally {
       setLoading(false);
@@ -210,12 +274,19 @@ export default function AdminScreen() {
 
   const viewDetail = async (bank: AdminBankSummary) => {
     if (viewingId) return;
+    const auth = await resolveAuth();
+    if (!auth) {
+      forceLogout('登入憑證已失效，請重新驗證');
+      return;
+    }
     setViewingId(bank.id);
     setActionError('');
     try {
-      setDetail(await adminGetSharedBank(bank.id, adminKey));
+      setDetail(await adminGetSharedBank(bank.id, auth));
     } catch (err) {
-      setActionError(errText(err, '無法載入題庫內容'));
+      const msg = errText(err, '無法載入題庫內容');
+      if (isAuthFailure(msg)) forceLogout(msg);
+      else setActionError(msg);
     } finally {
       setViewingId(null);
     }
@@ -223,11 +294,16 @@ export default function AdminScreen() {
 
   const toggleStatus = async (bank: AdminBankSummary) => {
     if (busyId) return;
+    const auth = await resolveAuth();
+    if (!auth) {
+      forceLogout('登入憑證已失效，請重新驗證');
+      return;
+    }
     const next: AdminBankStatus = bank.status === 'hidden' ? 'active' : 'hidden';
     setBusyId(bank.id);
     setActionError('');
     try {
-      const updated = await adminSetSharedBankStatus(bank.id, next, adminKey);
+      const updated = await adminSetSharedBankStatus(bank.id, next, auth);
       const summary: AdminBankSummary = {
         id: updated.id,
         title: updated.title,
@@ -257,7 +333,7 @@ export default function AdminScreen() {
       showToast(next === 'hidden' ? '已隱藏題庫，公開廣場不再顯示' : '已恢復公開');
     } catch (err) {
       const msg = errText(err, '操作失敗，請稍後再試');
-      if (msg.includes('管理員金鑰')) forceLogout(msg);
+      if (isAuthFailure(msg)) forceLogout(msg);
       else setActionError(msg);
     } finally {
       setBusyId(null);
@@ -266,10 +342,15 @@ export default function AdminScreen() {
 
   const confirmDelete = async () => {
     if (!deleteTarget || deleteBusy) return;
+    const auth = await resolveAuth();
+    if (!auth) {
+      setDeleteError('登入憑證已失效，請重新驗證');
+      return;
+    }
     setDeleteBusy(true);
     setDeleteError('');
     try {
-      await adminDeleteSharedBank(deleteTarget.id, adminKey);
+      await adminDeleteSharedBank(deleteTarget.id, auth);
       const removedId = deleteTarget.id;
       setBanks((prev) => prev.filter((b) => b.id !== removedId));
       setStats((prev) => {
@@ -296,52 +377,126 @@ export default function AdminScreen() {
 
   if (!authed) {
     return (
-      <Screen contentStyle={{ paddingBottom: 30 }}>
-        <PageHead title="管理後台" subtitle="CAPReview 共享題庫管理" />
-        <View style={{ paddingHorizontal: 18, marginTop: 18 }}>
-          <Card style={styles.loginCard}>
-            <View style={styles.loginIcon}>
-              <Icon name="shield-checkmark-outline" size={30} color={colors.brand} />
-            </View>
-            <Text style={styles.loginTitle}>管理員登入</Text>
-            <Text style={styles.loginText}>
-              輸入管理員金鑰後即可查看所有使用者上傳的共享題庫，並執行隱藏、恢復公開或刪除。金鑰只保留在目前分頁工作階段，不會寫入學習資料或同步到雲端。
-            </Text>
-            <TextInput
-              value={keyInput}
-              onChangeText={(text) => {
-                setKeyInput(text);
-                setLoginError('');
-              }}
-              placeholder="管理員金鑰"
-              placeholderTextColor={colors.placeholder}
-              selectionColor={colors.brand}
-              secureTextEntry
-              autoCapitalize="none"
-              autoCorrect={false}
-              style={styles.input}
-              testID="admin-key"
-              onSubmitEditing={() => void login()}
-            />
-            {loginError ? (
-              <View style={styles.errorBox} testID="admin-login-error">
-                <Icon name="warning-outline" size={16} color={colors.bad} />
-                <Text style={styles.errorText}>{loginError}</Text>
+      <Screen title="管理後台">
+        <View style={{ paddingHorizontal: 18, marginTop: 10 }}>
+          {accountAllowed && loginLoading ? (
+            <Card style={styles.loginCard} testID="admin-account-loading">
+              <View style={styles.loginIcon}>
+                <Icon name="shield-checkmark-outline" size={30} color={colors.brand} />
               </View>
-            ) : null}
-            <AppButton
-              variant="brand"
-              size="lg"
-              block
-              icon="log-in-outline"
-              loading={loginLoading}
-              onPress={() => void login()}
-              testID="admin-login"
-              style={{ marginTop: 14 }}
-            >
-              登入管理後台
-            </AppButton>
-          </Card>
+              <Text style={styles.loginTitle}>正在驗證管理員帳號</Text>
+              <Text style={styles.loginText}>
+                已登入 {sync.user?.email}，正在載入共享題庫管理後台…
+              </Text>
+              <ActivityIndicator color={colors.brand} />
+            </Card>
+          ) : (
+            <Card style={styles.loginCard} testID="admin-account-gate">
+              <View style={[styles.loginIcon, sync.user && !accountAllowed && { backgroundColor: colors.badSoft }]}>
+                <Icon
+                  name={sync.user && !accountAllowed ? 'lock-closed-outline' : 'shield-checkmark-outline'}
+                  size={30}
+                  color={sync.user && !accountAllowed ? colors.bad : colors.brand}
+                />
+              </View>
+              <Text style={styles.loginTitle}>
+                {accountAllowed
+                  ? '管理員帳號驗證失敗'
+                  : sync.user
+                    ? '僅限管理員帳號進入'
+                    : '請先登入管理員帳號'}
+              </Text>
+              <Text style={styles.loginText}>
+                {accountAllowed
+                  ? `目前已登入 ${sync.user?.email}，但無法載入管理後台。`
+                  : sync.user
+                    ? `目前登入的帳號（${sync.user.email || sync.user.uid}）沒有管理員權限，僅限指定的管理員 Google 帳號進入。`
+                    : '共享題庫管理後台僅限管理員 Google 帳號登入後使用。'}
+              </Text>
+              {loginError ? (
+                <View style={styles.errorBox} testID="admin-login-error">
+                  <Icon name="warning-outline" size={16} color={colors.bad} />
+                  <Text style={styles.errorText}>{loginError}</Text>
+                </View>
+              ) : null}
+              {!sync.user && sync.configured ? (
+                <AppButton
+                  variant="brand"
+                  size="lg"
+                  block
+                  icon="logo-google"
+                  loading={sync.status === 'signing-in'}
+                  onPress={() => void sync.signIn()}
+                  testID="admin-google-signin"
+                  style={{ marginTop: 8 }}
+                >
+                  使用 Google 帳號登入
+                </AppButton>
+              ) : accountAllowed ? (
+                <AppButton
+                  variant="brand"
+                  size="lg"
+                  block
+                  icon="refresh-outline"
+                  onPress={() => void loadWithAccount()}
+                  testID="admin-account-retry"
+                  style={{ marginTop: 8 }}
+                >
+                  重新驗證
+                </AppButton>
+              ) : (
+                <AppButton
+                  variant="soft"
+                  size="lg"
+                  block
+                  icon="arrow-back"
+                  onPress={() => router.back()}
+                  testID="admin-back"
+                  style={{ marginTop: 8 }}
+                >
+                  返回上一頁
+                </AppButton>
+              )}
+            </Card>
+          )}
+
+          {isWeb ? (
+            <Card style={[styles.loginCard, { marginTop: 16 }]} testID="admin-key-fallback">
+              <Text style={styles.loginTitle}>網頁版備援：管理員金鑰</Text>
+              <Text style={styles.loginText}>
+                若未登入管理員 Google 帳號，可在網頁版輸入管理員金鑰登入（僅保留在目前分頁工作階段）。
+              </Text>
+              <TextInput
+                value={keyInput}
+                onChangeText={(text) => {
+                  setKeyInput(text);
+                  setLoginError('');
+                }}
+                placeholder="管理員金鑰"
+                placeholderTextColor={colors.placeholder}
+                selectionColor={colors.brand}
+                secureTextEntry
+                autoCapitalize="none"
+                autoCorrect={false}
+                style={styles.input}
+                testID="admin-key"
+                onSubmitEditing={() => void login()}
+              />
+              <AppButton
+                variant="soft"
+                size="lg"
+                block
+                icon="log-in-outline"
+                loading={loginLoading}
+                onPress={() => void login()}
+                testID="admin-login"
+                style={{ marginTop: 14 }}
+              >
+                以金鑰登入管理後台
+              </AppButton>
+            </Card>
+          ) : null}
+
           <Text style={styles.loginFoot}>
             非管理員請回到 App；共享題庫廣場位於「我的題庫 → 共享題庫廣場」。
           </Text>
@@ -362,12 +517,14 @@ export default function AdminScreen() {
     <Screen
       title="管理後台"
       right={
-        <IconButton
-          name="log-out-outline"
-          accessibilityLabel="登出管理後台"
-          onPress={logout}
-          testID="admin-logout"
-        />
+        authMode === 'key' ? (
+          <IconButton
+            name="log-out-outline"
+            accessibilityLabel="登出管理後台"
+            onPress={logout}
+            testID="admin-logout"
+          />
+        ) : undefined
       }
     >
       <View style={{ paddingHorizontal: 18 }}>

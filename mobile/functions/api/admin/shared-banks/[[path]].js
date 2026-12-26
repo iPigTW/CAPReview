@@ -1,13 +1,16 @@
 /**
  * Cloudflare Pages Function: admin moderation API for shared question banks.
  *
- * All routes require the X-Admin-Key header matching the ADMIN_KEY secret:
+ * All routes require either:
+ *   - A verified Firebase ID token (`Authorization: Bearer <token>`) belonging to
+ *     an authorized admin account (`ADMIN_EMAILS` / `ADMIN_UIDS`), or
+ *   - The `X-Admin-Key` header matching the `ADMIN_KEY` secret (fallback):
  *   GET    /api/admin/shared-banks          list every pack (incl. hidden) + stats
  *   GET    /api/admin/shared-banks/:id      full pack with questions + owner meta
  *   PATCH  /api/admin/shared-banks/:id      { status: 'active' | 'hidden' }
  *   DELETE /api/admin/shared-banks/:id      delete any pack
  */
-import { isAdminKey } from '../../../_lib/auth.js';
+import { isAdminKey, isAdminUser, verifyFirebaseToken } from '../../../_lib/auth.js';
 import {
   KV_PREFIX,
   adminSummary,
@@ -20,7 +23,7 @@ import {
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, PATCH, DELETE, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, X-Admin-Key',
+  'Access-Control-Allow-Headers': 'Content-Type, X-Admin-Key, Authorization',
 };
 
 function adminPack(pack) {
@@ -28,6 +31,13 @@ function adminPack(pack) {
 }
 
 async function requireAdmin(request, env) {
+  const authHeader = (request.headers.get('Authorization') || '').trim();
+  if (/^Bearer\s+/i.test(authHeader)) {
+    const auth = await verifyFirebaseToken(request, env);
+    if ('error' in auth) return fail(auth.error, auth.status);
+    if (!isAdminUser(auth, env)) return fail('此帳號沒有管理員權限', 403);
+    return null;
+  }
   if (!env.ADMIN_KEY) return fail('管理後台尚未設定管理員金鑰', 503);
   if (!(await isAdminKey(request, env))) return fail('管理員金鑰錯誤或未提供', 401);
   return null;

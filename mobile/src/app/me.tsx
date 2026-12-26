@@ -29,6 +29,7 @@ import {
 import { useTheme, useThemedStyles } from '@/store/ui';
 import { fonts, type ThemeColors } from '@/lib/theme';
 import { friendsBadgeCount } from '@/lib/friends';
+import { isAdminAccount } from '@/lib/sharedBanks';
 import { checkAndFetchUpdate, reloadToApplyUpdate, useUpdatesState } from '@/services/appUpdates';
 import { notifyNewFriendNudges } from '@/services/friendsNotifications';
 import { getFriendsOverview } from '@/services/friends';
@@ -187,6 +188,7 @@ export default function MeScreen() {
   const wc = Object.keys(state.wrong).length;
   const bc = Object.keys(state.bookmarks).length;
   const qc = activeCustomQuestions(state.customQuestions).length;
+  const isAdmin = !!sync.user && isAdminAccount(sync.user);
 
   return (
     <Screen>
@@ -323,6 +325,23 @@ export default function MeScreen() {
             />
           </Card>
         </View>
+
+        {isAdmin ? (
+          <View style={{ marginTop: 26 }}>
+            <SectionHead title="管理員" right="專屬後台" />
+            <Card style={{ overflow: 'hidden' }}>
+              <MenuItem
+                icon="shield-checkmark-outline"
+                iconBg={colors.brandSoft}
+                iconColor={colors.brand}
+                label="共享題庫管理後台"
+                last
+                onPress={() => router.push('/admin')}
+                testID="menu-admin"
+              />
+            </Card>
+          </View>
+        ) : null}
 
         {/* Recent quizzes */}
         <View style={{ marginTop: 26 }}>

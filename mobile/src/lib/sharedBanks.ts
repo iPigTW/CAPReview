@@ -190,3 +190,20 @@ export function filterSharedBanks(
     })
     .sort((a, b) => b.updatedAt - a.updatedAt || a.id.localeCompare(b.id));
 }
+
+export const DEFAULT_ADMIN_EMAIL = 'diegogamingtw@gmail.com';
+
+/** True when the signed-in Google account is authorized to open the in-app admin panel. */
+export function isAdminAccount(
+  user: { email?: string | null } | null | undefined,
+  configuredEmails = process.env.EXPO_PUBLIC_ADMIN_EMAILS,
+): boolean {
+  const email = typeof user?.email === 'string' ? user.email.trim().toLowerCase() : '';
+  if (!email) return false;
+  const list = String(configuredEmails || '')
+    .split(',')
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+  const allowed = list.length ? list : [DEFAULT_ADMIN_EMAIL];
+  return allowed.includes(email);
+}

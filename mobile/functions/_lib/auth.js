@@ -87,6 +87,7 @@ export async function verifyFirebaseToken(request, env) {
     return {
       uid,
       email: typeof payload.email === 'string' ? payload.email : '',
+      emailVerified: payload.email_verified === true,
       name: typeof payload.name === 'string' ? payload.name : '',
       picture: typeof payload.picture === 'string' ? payload.picture : '',
     };
@@ -114,4 +115,25 @@ export async function isAdminKey(request, env) {
   const expected = env && typeof env.ADMIN_KEY === 'string' ? env.ADMIN_KEY.trim() : '';
   if (!expected || !provided || provided.length > 256) return false;
   return constantTimeEqual(provided, expected);
+}
+
+const DEFAULT_ADMIN_EMAILS = ['diegogamingtw@gmail.com'];
+
+function splitList(raw) {
+  return String(raw || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/** True when the verified Firebase user is an authorized admin account. */
+export function isAdminUser(user, env) {
+  if (!user || typeof user.uid !== 'string' || !user.uid) return false;
+  const uids = splitList(env && env.ADMIN_UIDS);
+  if (uids.includes(user.uid)) return true;
+  const rawEmails = env && typeof env.ADMIN_EMAILS === 'string' && env.ADMIN_EMAILS.trim()
+    ? splitList(env.ADMIN_EMAILS).map((e) => e.toLowerCase())
+    : DEFAULT_ADMIN_EMAILS;
+  const email = typeof user.email === 'string' ? user.email.trim().toLowerCase() : '';
+  return user.emailVerified === true && !!email && rawEmails.includes(email);
 }

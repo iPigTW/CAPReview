@@ -5,8 +5,9 @@
  * Firebase Auth ID token (`Authorization: Bearer <token>`) from a signed-in
  * Google account; ownership is tied to that account uid on the server.
  *
- * Admin moderation endpoints use the X-Admin-Key header (session only, never
- * stored in the synced app state or bundled into the app).
+ * Admin moderation endpoints accept either a Firebase Auth ID token from an
+ * authorized admin account (`Authorization: Bearer <token>`) or the fallback
+ * `X-Admin-Key` header on Web (session only, never stored in synced state).
  */
 import {
   ADMIN_SHARED_BANKS_API_URL,
@@ -86,10 +87,18 @@ function publicRequest(path: string, init: RequestInit = {}): Promise<unknown> {
   return request(`${SHARED_BANKS_API_URL}${path}`, init);
 }
 
-function adminRequest(path: string, adminKey: string, init: RequestInit = {}): Promise<unknown> {
+export type AdminAuth = { idToken: string } | { adminKey: string };
+
+function adminHeaders(auth: string | AdminAuth): Record<string, string> {
+  if (typeof auth === 'string') return { 'X-Admin-Key': auth.trim() };
+  if ('idToken' in auth) return bearer(auth.idToken);
+  return { 'X-Admin-Key': auth.adminKey.trim() };
+}
+
+function adminRequest(path: string, auth: string | AdminAuth, init: RequestInit = {}): Promise<unknown> {
   return request(`${ADMIN_SHARED_BANKS_API_URL}${path}`, {
     ...init,
-    headers: { ...(init.headers || {}), 'X-Admin-Key': adminKey },
+    headers: { ...(init.headers || {}), ...adminHeaders(auth) },
   });
 }
 
@@ -189,8 +198,8 @@ export async function deleteSharedBank(id: string, idToken: string | null | unde
 /* Admin moderation API                                               */
 /* ------------------------------------------------------------------ */
 
-export async function adminListSharedBanks(adminKey: string): Promise<AdminListResult> {
-  const data = await adminRequest('', adminKey.trim(), { method: 'GET' });
+export async function adminListSharedBanks(auth: string | AdminAuth): Promise<AdminListResult> {
+  const data = await adminRequest('', auth, { method: 'GET' });
   if (!isRecord(data) || !Array.isArray(data.banks) || !isRecord(data.stats)) {
     throw new Error('管理後台列表格式不正確');
   }
@@ -208,8 +217,8 @@ export async function adminListSharedBanks(adminKey: string): Promise<AdminListR
   };
 }
 
-export async function adminGetSharedBank(id: string, adminKey: string): Promise<AdminBankPack> {
-  const data = await adminRequest(`/${encodeURIComponent(id)}`, adminKey.trim(), { method: 'GET' });
+export async function adminGetSharedBank(id: string, auth: string | AdminAuth): Promise<AdminBankPack> {
+  const data = await adminRequest(`/${encodeURIComponent(id)}`, auth, { method: 'GET' });
   if (!isRecord(data)) throw new Error('管理後台題庫格式不正確');
   const summary = normalizeAdminSummary(data.bank);
   const bank = isRecord(data.bank) ? data.bank : null;
@@ -220,9 +229,9 @@ export async function adminGetSharedBank(id: string, adminKey: string): Promise<
 export async function adminSetSharedBankStatus(
   id: string,
   status: AdminBankStatus,
-  adminKey: string,
+  auth: string | AdminAuth,
 ): Promise<AdminBankPack> {
-  const data = await adminRequest(`/${encodeURIComponent(id)}`, adminKey.trim(), {
+  const data = await adminRequest(`/${encodeURIComponent(id)}`, auth, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ status }),
@@ -234,6 +243,6 @@ export async function adminSetSharedBankStatus(
   return { ...summary, questions: (Array.isArray(bank.questions) ? bank.questions : []) as AdminBankPack['questions'] };
 }
 
-export async function adminDeleteSharedBank(id: string, adminKey: string): Promise<void> {
-  await adminRequest(`/${encodeURIComponent(id)}`, adminKey.trim(), { method: 'DELETE' });
+export async function adminDeleteSharedBank(id: string, auth: string | AdminAuth): Promise<void> {
+  await adminRequest(`/${encodeURIComponent(id)}`, auth, { method: 'DELETE' });
 }
