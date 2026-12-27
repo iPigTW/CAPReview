@@ -188,6 +188,8 @@ export type CustomQuestion = {
   subjectId: string;
   /** Optional free-form topic / chapter range (e.g. "七上 一元一次方程式"). */
   topic: string;
+  /** Local question-bank/deck name (empty = 未分類); not included when uploading/sharing. */
+  bank: string;
   question: string;
   options: string[];
   answer: number;
@@ -205,6 +207,7 @@ export type CustomQuestionInput = {
   id?: string;
   subjectId: string;
   topic?: string;
+  bank?: string;
   question: string;
   options: string[];
   answer: number;
@@ -251,6 +254,7 @@ export const MODE_LABEL: Record<Mode, string> = { practice: '練習模式', mock
 export const STORAGE_KEY = 'capreview.state.v1';
 export const APP_VERSION = '1.5.1';
 export const QUIZ_KEYS = ['A', 'B', 'C', 'D'];
+export const CUSTOM_BANK_NAME_MAX = 40;
 export const SEARCH_SUGGESTIONS = ['絕對值', '文言文', '現在完成式', '板塊', '酸鹼', '公民參與', '程式設計', '體適能', '會考'];
 
 const OPTION_LETTERS = 'ABCD';
@@ -984,6 +988,7 @@ export function normalizeCustomQuestion(raw: unknown): CustomQuestion | null {
     id,
     subjectId,
     topic: cleanText(raw.topic),
+    bank: cleanText(raw.bank).slice(0, CUSTOM_BANK_NAME_MAX),
     question,
     options,
     answer,
@@ -1056,6 +1061,7 @@ export function saveCustomQuestionIn(
     id,
     subjectId: cleanText(input.subjectId),
     topic: cleanText(input.topic),
+    bank: cleanText(input.bank ?? existing?.bank ?? '').slice(0, CUSTOM_BANK_NAME_MAX),
     question: cleanText(input.question),
     options: (cleanOptions(input.options) as string[]).slice(),
     answer: input.answer,

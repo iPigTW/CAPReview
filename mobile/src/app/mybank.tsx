@@ -49,6 +49,7 @@ import {
   type AIProviderId,
 } from '@/lib/aiQuestions';
 import {
+  CUSTOM_BANK_NAME_MAX,
   QUIZ_KEYS,
   SHORT_NAME,
   VOL_KEYS,
@@ -61,6 +62,15 @@ import {
   type CustomQuestion,
   type CustomQuestionSource,
 } from '@/lib/core';
+import {
+  BANK_FILTER_ALL,
+  BANK_FILTER_UNCLASSIFIED,
+  bankNameFromFilter,
+  cleanBankName,
+  customBankProgress,
+  listCustomBanks,
+  matchesBankFilter,
+} from '@/lib/customBanks';
 import {
   normalizeSharedDraft,
   sharedQuestionsFromCustom,
@@ -83,6 +93,7 @@ type ManualDraft = {
   id?: string;
   subjectId: string;
   topic: string;
+  bank: string;
   question: string;
   options: string[];
   answer: number;
@@ -95,10 +106,11 @@ type EditorState = {
   source: CustomQuestionSource;
 };
 
-function blankDraft(subjectId = 'chinese'): ManualDraft {
+function blankDraft(subjectId = 'chinese', bank = ''): ManualDraft {
   return {
     subjectId,
     topic: '',
+    bank: cleanBankName(bank),
     question: '',
     options: ['', '', '', ''],
     answer: 0,
@@ -141,6 +153,7 @@ export default function MyBankScreen() {
   } = useStore();
 
   const [filter, setFilter] = useState<string>('all');
+  const [bankFilter, setBankFilter] = useState<string>(BANK_FILTER_ALL);
   const [editor, setEditor] = useState<EditorState | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [revealedBankIds, setRevealedBankIds] = useState<string[]>([]);
@@ -148,6 +161,7 @@ export default function MyBankScreen() {
   const [aiOpen, setAiOpen] = useState(false);
   const [aiConfig, setAiConfig] = useState<AIConfig>({ ...DEFAULT_AI_CONFIG });
   const [aiSubjectId, setAiSubjectId] = useState('math');
+  const [aiBank, setAiBank] = useState('');
   const [aiChapterIds, setAiChapterIds] = useState<string[]>([]);
   const [aiChaptersOpen, setAiChaptersOpen] = useState(false);
   const [aiCountInput, setAiCountInput] = useState('3');
@@ -185,10 +199,33 @@ export default function MyBankScreen() {
   }, []);
 
   const active = activeCustomQuestions(state.customQuestions);
-  const filtered = filter === 'all' ? active : active.filter((q) => q.subjectId === filter);
+  const bankOptions = listCustomBanks(active);
+  const filtered = active.filter(
+    (q) =>
+      (filter === 'all' || q.subjectId === filter) &&
+      matchesBankFilter(q, bankFilter),
+  );
   const counts: Record<string, number> = {};
   for (const q of active) counts[q.subjectId] = (counts[q.subjectId] ?? 0) + 1;
   const deleting = deleteId ? active.find((q) => q.id === deleteId) : undefined;
+  const activeBankDefault =
+    bankFilter !== BANK_FILTER_ALL && bankFilter !== BANK_FILTER_UNCLASSIFIED
+      ? bankNameFromFilter(bankFilter)
+      : '';
+  const progress = customBankProgress(filtered, state.qstats);
+  const progressBankLabel =
+    bankFilter === BANK_FILTER_ALL
+      ? ''
+      : bankFilter === BANK_FILTER_UNCLASSIFIED
+        ? '未分類'
+        : bankNameFromFilter(bankFilter);
+  const progressBankDisplay =
+    progressBankLabel && progressBankLabel !== '未分類' ? `「${progressBankLabel}」` : progressBankLabel;
+  const progressScope =
+    [filter === 'all' ? '' : shortSubject(filter), progressBankDisplay].filter(Boolean).join('・') || '全部題庫';
+  const practiceScope = [filter === 'all' ? '' : shortSubject(filter), progressBankDisplay]
+    .filter(Boolean)
+    .join('・');
   const shareFilteredQuestions = shareFilter === 'all' ? active : active.filter((q) => q.subjectId === shareFilter);
   const selectedShareQuestions = active.filter((q) => shareSelectedIds.includes(q.id));
   const selectedShareCount = selectedShareQuestions.length;
@@ -198,7 +235,7 @@ export default function MyBankScreen() {
 
   const openCreate = () => {
     setEditor({
-      draft: blankDraft(filter !== 'all' ? filter : 'chinese'),
+      draft: blankDraft(filter !== 'all' ? filter : 'chinese', activeBankDefault),
       error: '',
       source: 'manual',
     });
@@ -210,6 +247,7 @@ export default function MyBankScreen() {
         id: q.id,
         subjectId: q.subjectId,
         topic: q.topic,
+        bank: q.bank ?? '',
         question: q.question,
         options: [...q.options],
         answer: q.answer,
@@ -240,6 +278,7 @@ export default function MyBankScreen() {
       ...(d.id ? { id: d.id } : {}),
       subjectId: d.subjectId,
       topic: d.topic,
+      bank: d.bank,
       question: d.question,
       options: d.options,
       answer: d.answer,
@@ -283,6 +322,7 @@ export default function MyBankScreen() {
   };
 
   const openAI = () => {
+    setAiBank(activeBankDefault);
     setAiError('');
     setAiOpen(true);
   };
@@ -348,7 +388,8 @@ export default function MyBankScreen() {
         count,
         difficulty: aiDifficulty,
       });
-      addCustomQuestions(inputs);
+      const bankName = cleanBankName(aiBank);
+      addCustomQuestions(inputs.map((q) => ({ ...q, ...(bankName ? { bank: bankName } : {}) })));
       setAiOpen(false);
       showToast(`AI 已新增 ${inputs.length} 題`);
       if (filter !== 'all' && filter !== aiSubjectId) setFilter('all');
@@ -568,15 +609,44 @@ export default function MyBankScreen() {
               testID="bank-start-practice"
               style={{ marginTop: 10 }}
             >
-              開始練習{filter === 'all' ? `（${filtered.length} 題）` : `・${shortSubject(filter)}（${filtered.length} 題）`}
+              開始練習{practiceScope ? `・${practiceScope}（${filtered.length} 題）` : `（${filtered.length} 題）`}
             </AppButton>
           ) : null}
         </Card>
       </View>
 
-      {/* Subject filters */}
+      {/* Question-bank progress */}
+      {active.length > 0 ? (
+        <View style={{ paddingHorizontal: 18, marginTop: 16 }}>
+          <Card style={styles.progressCard} testID="bank-progress-card">
+            <View style={styles.progressHead}>
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Text style={styles.progressTitle}>{progressScope}進度</Text>
+                <Text style={styles.progressStats} testID="bank-progress-stats">
+                  已寫 {progress.answered}/{progress.total} 題・正確率 {progress.accuracy}%
+                </Text>
+              </View>
+              <Text style={styles.progressPct} testID="bank-progress-percent">
+                {progress.progress}%
+              </Text>
+            </View>
+            <View style={styles.progressTrack} testID="bank-progress-track">
+              <View
+                style={[styles.progressFill, { width: `${progress.progress}%` }]}
+                testID="bank-progress-fill"
+              />
+            </View>
+            <Text style={styles.progressHint}>
+              已答對 {progress.correct} / {progress.total} 題・正確率越高，進度條越滿
+            </Text>
+          </Card>
+        </View>
+      ) : null}
+
+      {/* Subject + question-bank filters */}
       {active.length > 0 ? (
         <View style={{ paddingHorizontal: 18, marginTop: 18 }}>
+          <Text style={styles.filterLabel}>科目</Text>
           <View style={styles.chipWrap}>
             <Chip
               label="全部"
@@ -593,6 +663,26 @@ export default function MyBankScreen() {
                 active={filter === s.id}
                 onPress={() => setFilter(s.id)}
                 testID={`bank-filter-${s.id}`}
+              />
+            ))}
+          </View>
+          <Text style={[styles.filterLabel, { marginTop: 14 }]}>題庫</Text>
+          <View style={styles.chipWrap}>
+            <Chip
+              label="全部題庫"
+              count={`${active.length}`}
+              active={bankFilter === BANK_FILTER_ALL}
+              onPress={() => setBankFilter(BANK_FILTER_ALL)}
+              testID="bank-deck-all"
+            />
+            {bankOptions.map((option, index) => (
+              <Chip
+                key={option.key}
+                label={option.label}
+                count={`${option.count}`}
+                active={bankFilter === option.key}
+                onPress={() => setBankFilter(option.key)}
+                testID={`bank-deck-${index}`}
               />
             ))}
           </View>
@@ -613,8 +703,16 @@ export default function MyBankScreen() {
           </Card>
         ) : filtered.length === 0 ? (
           <Card style={styles.emptyCard} testID="bank-filter-empty">
-            <Text style={styles.emptyTitle}>{subjectLabel(filter)}還沒有自訂題目</Text>
-            <Text style={styles.emptyText}>可以切回「全部」，或按上方按鈕新增這個科目的題目。</Text>
+            <Text style={styles.emptyTitle}>
+              {bankFilter === BANK_FILTER_ALL
+                ? `${subjectLabel(filter)}還沒有自訂題目`
+                : `${progressScope}還沒有題目`}
+            </Text>
+            <Text style={styles.emptyText}>
+              {bankFilter === BANK_FILTER_ALL
+                ? '可以切回「全部」，或按上方按鈕新增這個科目的題目。'
+                : '可以切換其他題庫或科目，或編輯題目的「題庫」欄位把它移到這個題庫。'}
+            </Text>
           </Card>
         ) : (
           <View style={{ gap: 12 }}>
@@ -646,6 +744,7 @@ export default function MyBankScreen() {
                       ) : (
                         <Tag label="自己出題" variant="gold" />
                       )}
+                      {q.bank ? <Tag label={`題庫・${q.bank}`} variant="soft" /> : null}
                       {q.topic ? <Tag label={q.topic} variant="gray" /> : null}
                     </View>
                     <Text style={styles.qStem}>{q.question}</Text>
@@ -784,6 +883,39 @@ export default function MyBankScreen() {
                     testID="manual-topic"
                     maxLength={120}
                   />
+
+                  <FieldLabel label="題庫" hint="選填；可分成不同題庫，不用上傳" />
+                  <TextInput
+                    value={editor.draft.bank}
+                    onChangeText={(bank) => patchDraft({ bank: bank.slice(0, CUSTOM_BANK_NAME_MAX) })}
+                    placeholder="例如：數學複習、會考衝刺（留空為未分類）"
+                    placeholderTextColor={colors.placeholder}
+                    selectionColor={colors.brand}
+                    style={styles.input}
+                    testID="manual-bank"
+                    maxLength={CUSTOM_BANK_NAME_MAX}
+                  />
+                  {bankOptions.some((b) => b.name) ? (
+                    <View style={[styles.chipWrap, { marginBottom: 8 }]}>
+                      {bankOptions
+                        .filter((b) => b.name)
+                        .map((b, idx) => (
+                          <Chip
+                            key={b.key}
+                            label={b.label}
+                            active={cleanBankName(editor.draft.bank) === b.name}
+                            onPress={() => patchDraft({ bank: b.name })}
+                            testID={`manual-bank-pick-${idx}`}
+                          />
+                        ))}
+                      <Chip
+                        label="未分類"
+                        active={!cleanBankName(editor.draft.bank)}
+                        onPress={() => patchDraft({ bank: '' })}
+                        testID="manual-bank-pick-none"
+                      />
+                    </View>
+                  ) : null}
 
                   <FieldLabel label="題目" />
                   <TextInput
@@ -991,6 +1123,42 @@ export default function MyBankScreen() {
                     秒（{AI_TIMEOUT_MIN}–{AI_TIMEOUT_MAX}）
                   </Text>
                 </View>
+
+                <FieldLabel label="儲存到題庫" hint="選填；可分成不同題庫，不用上傳" />
+                <TextInput
+                  value={aiBank}
+                  onChangeText={(bank) => {
+                    setAiBank(bank.slice(0, CUSTOM_BANK_NAME_MAX));
+                    if (aiError) setAiError('');
+                  }}
+                  placeholder="例如：數學複習、會考衝刺（留空為未分類）"
+                  placeholderTextColor={colors.placeholder}
+                  selectionColor={colors.brand}
+                  style={styles.input}
+                  testID="ai-bank"
+                  maxLength={CUSTOM_BANK_NAME_MAX}
+                />
+                {bankOptions.some((b) => b.name) ? (
+                  <View style={[styles.chipWrap, { marginTop: 8 }]}>
+                    {bankOptions
+                      .filter((b) => b.name)
+                      .map((b, idx) => (
+                        <Chip
+                          key={b.key}
+                          label={b.label}
+                          active={cleanBankName(aiBank) === b.name}
+                          onPress={() => setAiBank(b.name)}
+                          testID={`ai-bank-pick-${idx}`}
+                        />
+                      ))}
+                    <Chip
+                      label="未分類"
+                      active={!cleanBankName(aiBank)}
+                      onPress={() => setAiBank('')}
+                      testID="ai-bank-pick-none"
+                    />
+                  </View>
+                ) : null}
 
                 <FieldLabel label="出題科目" />
                 <View style={styles.chipWrap}>
@@ -1528,6 +1696,21 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   },
   heroActs: { flexDirection: 'row', gap: 10, marginTop: 14 },
   heroSecondary: { flexDirection: 'row', gap: 8, marginTop: 9 },
+  filterLabel: { fontSize: 12, fontWeight: '800', color: colors.muted, marginBottom: 7, letterSpacing: 0.4 },
+  progressCard: { paddingVertical: 14, paddingHorizontal: 15 },
+  progressHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  progressTitle: { fontSize: 13.5, fontWeight: '800', color: colors.ink },
+  progressStats: { fontSize: 11.5, color: colors.muted, marginTop: 3, lineHeight: 17 },
+  progressPct: { fontFamily: fonts.serif, fontSize: 22, fontWeight: '900', color: colors.brand },
+  progressTrack: {
+    height: 10,
+    borderRadius: 999,
+    backgroundColor: colors.track,
+    overflow: 'hidden',
+    marginTop: 10,
+  },
+  progressFill: { height: '100%', borderRadius: 999, backgroundColor: colors.ok },
+  progressHint: { fontSize: 11, color: colors.muted, marginTop: 7, lineHeight: 16 },
   shareGate: { alignItems: 'center', paddingVertical: 20, paddingHorizontal: 6 },
   shareGateIcon: {
     width: 62,

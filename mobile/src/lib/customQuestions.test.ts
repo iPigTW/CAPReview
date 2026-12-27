@@ -75,6 +75,7 @@ describe('custom question bank', () => {
       id: 'q1',
       subjectId: 'math',
       topic: '七上 一元一次方程式',
+      bank: '',
       question: '化簡 1+1',
       options: ['1', '2', '3', '4'],
       answer: 2,
