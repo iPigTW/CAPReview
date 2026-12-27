@@ -164,6 +164,11 @@ export default function MyBankScreen() {
   const [editor, setEditor] = useState<EditorState | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [revealedBankIds, setRevealedBankIds] = useState<string[]>([]);
+  const [selectMode, setSelectMode] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [bulkOpen, setBulkOpen] = useState(false);
+  const [bulkBank, setBulkBank] = useState('');
+  const [bulkError, setBulkError] = useState('');
 
   const [aiOpen, setAiOpen] = useState(false);
   const [aiConfig, setAiConfig] = useState<AIConfig>({ ...DEFAULT_AI_CONFIG });
@@ -271,6 +276,8 @@ export default function MyBankScreen() {
   const onlineBankNames = onlineCatalog.names;
   const bankFilterIsOnlineOnly =
     bankFilter !== BANK_FILTER_ALL && !localBankOptions.some((o) => o.key === bankFilter);
+  const selectedQuestions = active.filter((q) => selectedIds.includes(q.id));
+  const selectedQuestionIds = selectedQuestions.map((q) => q.id);
   const pickShareBankKey = (options: CustomBankOption[]): string => {
     const current = options.find((o) => o.key === bankFilter);
     if (current) return current.key;
@@ -344,6 +351,58 @@ export default function MyBankScreen() {
     deleteCustomQuestion(deleteId);
     setDeleteId(null);
     showToast('已刪除題目');
+  };
+
+  const toggleSelectMode = () => {
+    if (selectMode) {
+      setSelectMode(false);
+      setSelectedIds([]);
+      setBulkOpen(false);
+      return;
+    }
+    setSelectMode(true);
+    setSelectedIds([]);
+  };
+
+  const toggleSelectQuestion = (id: string) => {
+    setSelectedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
+
+  const selectAllFilteredQuestions = () => {
+    const ids = filtered.map((q) => q.id);
+    if (!ids.length) return;
+    setSelectedIds((prev) => Array.from(new Set([...prev, ...ids])));
+  };
+
+  const openBulkAssign = () => {
+    if (!selectedQuestionIds.length) {
+      showToast('先選取要放進題庫的題目');
+      return;
+    }
+    setBulkBank(activeBankDefault);
+    setBulkError('');
+    setBulkOpen(true);
+  };
+
+  const saveBulkAssign = () => {
+    const ids = selectedQuestionIds;
+    if (!ids.length) {
+      setBulkError('請先選取至少 1 題');
+      return;
+    }
+    const target = cleanBankName(bulkBank);
+    const changed = selectedQuestions.filter((q) => cleanBankName(q.bank) !== target).length;
+    if (changed) moveCustomQuestionsToBank(ids, target);
+    setBulkOpen(false);
+    setSelectMode(false);
+    setSelectedIds([]);
+    setFilter('all');
+    setBankFilter(bankFilterValue(target));
+    if (changed) {
+      showToast(target ? `已將 ${changed} 題放進題庫「${target}」` : `已將 ${changed} 題移到未分類`);
+    } else {
+      showToast(target ? `這些題目已經在題庫「${target}」` : '這些題目已經在未分類');
+    }
   };
 
   const startPractice = (questions: CustomQuestion[]) => {
@@ -763,6 +822,67 @@ export default function MyBankScreen() {
 
       {/* List / empty */}
       <View style={{ paddingHorizontal: 18, marginTop: 18 }}>
+        {active.length > 0 ? (
+          <View style={styles.selectHead}>
+            <Text style={styles.selectTitle}>我的題目（{filtered.length}）</Text>
+            <Pressable
+              onPress={toggleSelectMode}
+              accessibilityRole="button"
+              accessibilityState={{ selected: selectMode }}
+              testID="bank-select-toggle"
+              style={({ pressed }) => [styles.selectToggle, selectMode && styles.selectToggleOn, pressed && { opacity: 0.75 }]}
+            >
+              <Icon
+                name={selectMode ? 'close-circle-outline' : 'albums-outline'}
+                size={16}
+                color={selectMode ? colors.brand : colors.brand2}
+              />
+              <Text style={[styles.selectToggleText, selectMode && { color: colors.brand }]}>
+                {selectMode ? '結束選取' : '選取題目放入題庫'}
+              </Text>
+            </Pressable>
+          </View>
+        ) : null}
+        {selectMode ? (
+          <Card style={styles.selectBar} testID="bank-select-bar">
+            <View style={{ flex: 1, minWidth: 140 }}>
+              <Text style={styles.selectCount} testID="bank-selected-count">
+                已選 {selectedQuestionIds.length} 題
+              </Text>
+              <Text style={styles.selectHint}>勾選下方題目，再按「放入題庫…」</Text>
+            </View>
+            <View style={styles.selectActs}>
+              <AppButton
+                variant="soft"
+                size="sm"
+                disabled={filtered.length === 0}
+                onPress={selectAllFilteredQuestions}
+                testID="bank-select-all"
+              >
+                全選目前（{filtered.length}）
+              </AppButton>
+              <AppButton
+                variant="ghost"
+                size="sm"
+                disabled={selectedQuestionIds.length === 0}
+                onPress={() => setSelectedIds([])}
+                testID="bank-select-clear"
+              >
+                清除
+              </AppButton>
+              <AppButton
+                variant="brand"
+                size="sm"
+                icon="folder-open-outline"
+                disabled={selectedQuestionIds.length === 0}
+                onPress={openBulkAssign}
+                testID="bank-bulk-open"
+              >
+                放入題庫…
+              </AppButton>
+            </View>
+          </Card>
+        ) : null}
         {active.length === 0 ? (
           <Card style={styles.emptyCard} testID="bank-empty">
             <View style={styles.emptyIcon}>
@@ -797,8 +917,28 @@ export default function MyBankScreen() {
                 setRevealedBankIds((prev) =>
                   prev.includes(q.id) ? prev.filter((id) => id !== q.id) : [...prev, q.id],
                 );
+              const selected = selectedIds.includes(q.id);
               return (
-                <Card key={q.id} style={styles.qCard} testID={`bank-card-${q.id}`}>
+                <Card key={q.id} style={[styles.qCard, selected && styles.qCardSelected]} testID={`bank-card-${q.id}`}>
+                  {selectMode ? (
+                    <Pressable
+                      onPress={() => toggleSelectQuestion(q.id)}
+                      accessibilityRole="checkbox"
+                      accessibilityState={{ checked: selected }}
+                      accessibilityLabel={`${selected ? '取消選取' : '選取'}題目：${q.question}`}
+                      testID={`bank-select-${q.id}`}
+                      style={({ pressed }) => [styles.qSelectRow, pressed && { opacity: 0.7 }]}
+                    >
+                      <Icon
+                        name={selected ? 'checkbox' : 'square-outline'}
+                        size={21}
+                        color={selected ? colors.brand : colors.muted}
+                      />
+                      <Text style={[styles.qSelectText, selected && { color: colors.brand }]}>
+                        {selected ? '已選取' : '選取這題'}
+                      </Text>
+                    </Pressable>
+                  ) : null}
                   <Pressable
                     onPress={toggleReveal}
                     accessibilityRole="button"
@@ -859,26 +999,28 @@ export default function MyBankScreen() {
                       </View>
                     )}
                   </Pressable>
-                  <View style={styles.qActs}>
-                    <AppButton
-                      variant="soft"
-                      size="sm"
-                      icon="create-outline"
-                      onPress={() => openEdit(q)}
-                      testID={`bank-edit-${q.id}`}
-                    >
-                      編輯
-                    </AppButton>
-                    <AppButton
-                      variant="dangerSoft"
-                      size="sm"
-                      icon="trash-outline"
-                      onPress={() => setDeleteId(q.id)}
-                      testID={`bank-delete-${q.id}`}
-                    >
-                      刪除
-                    </AppButton>
-                  </View>
+                  {selectMode ? null : (
+                    <View style={styles.qActs}>
+                      <AppButton
+                        variant="soft"
+                        size="sm"
+                        icon="create-outline"
+                        onPress={() => openEdit(q)}
+                        testID={`bank-edit-${q.id}`}
+                      >
+                        編輯
+                      </AppButton>
+                      <AppButton
+                        variant="dangerSoft"
+                        size="sm"
+                        icon="trash-outline"
+                        onPress={() => setDeleteId(q.id)}
+                        testID={`bank-delete-${q.id}`}
+                      >
+                        刪除
+                      </AppButton>
+                    </View>
+                  )}
                 </Card>
               );
             })}
@@ -1641,6 +1783,112 @@ export default function MyBankScreen() {
         </KeyboardAvoidingView>
       </Modal>
 
+      {/* Bulk move selected questions into a bank */}
+      <Modal
+        visible={bulkOpen}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setBulkOpen(false)}
+        statusBarTranslucent
+      >
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          style={styles.backdrop}
+        >
+          <Pressable style={styles.backdropFill} onPress={() => setBulkOpen(false)}>
+            <Pressable
+              style={[styles.sheet, { paddingBottom: 16 + insets.bottom }]}
+              onPress={(e) => e.stopPropagation()}
+            >
+              <View style={styles.sheetHandle} />
+              <View style={styles.sheetHead}>
+                <View style={{ flex: 1, minWidth: 0 }}>
+                  <Text style={styles.sheetTitle}>把題目放進題庫</Text>
+                  <Text style={styles.sheetSub}>
+                    已選 {selectedQuestionIds.length} 題；可選現有題庫或輸入新名稱，留空為未分類
+                  </Text>
+                </View>
+                <IconButton
+                  name="close"
+                  accessibilityLabel="關閉"
+                  onPress={() => setBulkOpen(false)}
+                  testID="bulk-close"
+                  buttonSize={36}
+                />
+              </View>
+              <ScrollView
+                showsVerticalScrollIndicator={false}
+                keyboardShouldPersistTaps="handled"
+                contentContainerStyle={{ paddingBottom: 6 }}
+              >
+                <FieldLabel label="題庫" hint="選取現有分類或輸入新題庫名稱" />
+                <TextInput
+                  value={bulkBank}
+                  onChangeText={(bank) => {
+                    setBulkBank(bank.slice(0, CUSTOM_BANK_NAME_MAX));
+                    if (bulkError) setBulkError('');
+                  }}
+                  placeholder="輸入題庫名稱，例如：會考衝刺"
+                  placeholderTextColor={colors.placeholder}
+                  selectionColor={colors.brand}
+                  style={styles.input}
+                  testID="bulk-bank-input"
+                  maxLength={CUSTOM_BANK_NAME_MAX}
+                />
+                <View style={[styles.chipWrap, { marginTop: 10 }]}>
+                  {bankOptions
+                    .filter((b) => b.name)
+                    .map((b, idx) => (
+                      <Chip
+                        key={b.key}
+                        label={b.label}
+                        active={cleanBankName(bulkBank) === b.name}
+                        onPress={() => {
+                          setBulkBank(b.name);
+                          setBulkError('');
+                        }}
+                        testID={`bulk-bank-pick-${idx}`}
+                      />
+                    ))}
+                  <Chip
+                    label="未分類"
+                    active={!cleanBankName(bulkBank)}
+                    onPress={() => {
+                      setBulkBank('');
+                      setBulkError('');
+                    }}
+                    testID="bulk-bank-pick-none"
+                  />
+                </View>
+                <View style={styles.bulkPreview} testID="bulk-preview">
+                  <Icon name="folder-open-outline" size={18} color={colors.brand} />
+                  <Text style={styles.bulkPreviewText}>
+                    目標題庫：{cleanBankName(bulkBank) || '未分類'}・{selectedQuestionIds.length} 題
+                  </Text>
+                </View>
+                {bulkError ? (
+                  <View style={styles.errorBox} testID="bulk-error">
+                    <Icon name="warning-outline" size={16} color={colors.bad} />
+                    <Text style={styles.errorText}>{bulkError}</Text>
+                  </View>
+                ) : null}
+                <AppButton
+                  variant="brand"
+                  size="lg"
+                  block
+                  icon="folder-open-outline"
+                  onPress={saveBulkAssign}
+                  testID="bulk-save"
+                  style={{ marginTop: 16 }}
+                >
+                  放入題庫（{selectedQuestionIds.length} 題）
+                </AppButton>
+              </ScrollView>
+            </Pressable>
+          </Pressable>
+        </KeyboardAvoidingView>
+      </Modal>
+
       {/* Delete confirmation */}
       <Modal
         visible={!!deleteId}
@@ -1776,7 +2024,48 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   },
   emptyTitle: { fontSize: 16, fontWeight: '800', color: colors.ink, textAlign: 'center' },
   emptyText: { fontSize: 13, color: colors.muted, lineHeight: 21, textAlign: 'center', marginTop: 6 },
+  selectHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 10 },
+  selectTitle: { fontSize: 13, fontWeight: '800', color: colors.ink2 },
+  selectToggle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingVertical: 7,
+    paddingHorizontal: 10,
+    borderRadius: 999,
+    backgroundColor: colors.brandSoft,
+  },
+  selectToggleOn: { backgroundColor: colors.card, borderWidth: 1, borderColor: colors.brandSoft },
+  selectToggleText: { fontSize: 12, fontWeight: '800', color: colors.brand2 },
+  selectBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 10,
+    paddingVertical: 12,
+    paddingHorizontal: 13,
+    marginBottom: 12,
+    borderRadius: 18,
+    backgroundColor: colors.brandSoft,
+  },
+  selectCount: { fontSize: 14, fontWeight: '900', color: colors.brand },
+  selectHint: { fontSize: 11, color: colors.muted, marginTop: 2, lineHeight: 16 },
+  selectActs: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, flex: 1, justifyContent: 'flex-end' },
   qCard: { padding: 16, borderRadius: 20 },
+  qCardSelected: { borderWidth: 1.5, borderColor: colors.brand, backgroundColor: colors.brandSoft },
+  qSelectRow: { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 8 },
+  qSelectText: { fontSize: 12.5, fontWeight: '800', color: colors.muted },
+  bulkPreview: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginTop: 13,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderRadius: 13,
+    backgroundColor: colors.brandSoft,
+  },
+  bulkPreviewText: { flex: 1, fontSize: 12.5, fontWeight: '700', color: colors.brand },
   qMeta: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 },
   qStem: { fontSize: 14.5, fontWeight: '700', color: colors.ink, lineHeight: 23, marginTop: 10 },
   optLine: {
