@@ -6,6 +6,7 @@ import {
   advanceSession,
   applyPick,
   bankQuestion,
+  chapterMap,
   createSession,
   customQuizId,
   defaultState,
@@ -21,8 +22,9 @@ import {
   withDaily,
   type AppState,
   type CustomQuestionInput,
+  type HistoryRecord,
 } from './core';
-import { retryParamsForRecord } from './examQuiz';
+import { buildChapterQuizParams, retryParamsForRecord } from './examQuiz';
 
 const NOW = new Date(2026, 11, 25, 10, 0, 0);
 
@@ -279,5 +281,79 @@ describe('custom question bank', () => {
     const allDeleted = deleteCustomQuestionIn(oneDeleted, 'q2', new Date(NOW.getTime() + 3000));
     setCustomQuestionRuntime(allDeleted.customQuestions);
     expect(retryParamsForRecord(rec)).toBeNull();
+  });
+
+  test('chapter quiz includes active same-subject custom questions and retry keeps them', () => {
+    let s = base();
+    s = saveCustomQuestionIn(s, { ...validInput, id: 'mq1', subjectId: 'math' }, NOW);
+    s = saveCustomQuestionIn(
+      s,
+      { ...validInput, id: 'mq2', subjectId: 'math', question: '若 3x = 12，則 x = ?', options: ['2', '3', '4', '6'], answer: 2 },
+      new Date(NOW.getTime() + 10),
+    );
+    s = saveCustomQuestionIn(s, { ...validInput, id: 'eng1', subjectId: 'english' }, new Date(NOW.getTime() + 20));
+    s = deleteCustomQuestionIn(s, 'mq2', new Date(NOW.getTime() + 30));
+    s = saveCustomQuestionIn(s, { ...validInput, id: 'ch1', subjectId: 'chinese' }, new Date(NOW.getTime() + 40));
+    setCustomQuestionRuntime(s.customQuestions);
+
+    const ch = chapterMap['math-7-1-1'];
+    const mathCustomIds = activeCustomQuestions(s.customQuestions)
+      .filter((q) => q.subjectId === ch.subjectId)
+      .map((q) => customQuizId(q.id));
+    expect(mathCustomIds).toEqual([customQuizId('mq1')]);
+
+    const params = buildChapterQuizParams(ch, 0, 'practice', [...mathCustomIds, customQuizId('mq2')]);
+    expect(params.count).toBe(5);
+    expect(params.explicitIds).toEqual([...ch.quiz.map((q) => q.id), customQuizId('mq1')]);
+    expect(params.label).toBe('數學・七上・數與數線（含自訂）');
+    expect(params.retrySpec).toEqual({
+      kind: 'chapter',
+      chapterId: ch.id,
+      examCount: 0,
+      customIds: [customQuizId('mq1')],
+    });
+
+    const session = createSession(s, { ...params, now: NOW, rng: seeded(4) })!;
+    expect(session.items.length).toBe(5);
+    const customItem = session.items.find((it) => it.quizId === customQuizId('mq1'))!;
+    expect(customItem.order.slice().sort((a, b) => a - b)).toEqual([0, 1, 2, 3]);
+
+    const rec: HistoryRecord = {
+      id: 'r1',
+      ts: NOW.getTime(),
+      mode: 'practice',
+      scopeLabel: params.label!,
+      total: 5,
+      correct: 5,
+      durationSec: 10,
+      vols: [ch.vol],
+      subjectIds: [ch.subjectId],
+      count: 5,
+      wrong: [],
+      retrySpec: params.retrySpec,
+    };
+    const retry = retryParamsForRecord(rec)!;
+    expect(retry.count).toBe(5);
+    expect(retry.explicitIds).toContain(customQuizId('mq1'));
+    expect(retry.retrySpec).toEqual(params.retrySpec);
+
+    const chZh = chapterMap['chinese-7-1-1'];
+    const both = buildChapterQuizParams(chZh, 2, 'mock', [customQuizId('ch1'), customQuizId('missing')]);
+    expect(both.count).toBe(7);
+    expect(both.label).toBe('國語文・七上・記敘文閱讀：人、事、景的細節（含自訂、歷屆）');
+    expect(both.retrySpec).toEqual({
+      kind: 'chapter',
+      chapterId: chZh.id,
+      examCount: 2,
+      customIds: [customQuizId('ch1')],
+    });
+
+    // Deleting a custom question later removes it from a retried chapter quiz.
+    const afterDelete = deleteCustomQuestionIn(s, 'mq1', new Date(NOW.getTime() + 50));
+    setCustomQuestionRuntime(afterDelete.customQuestions);
+    const retryAfterDelete = retryParamsForRecord(rec)!;
+    expect(retryAfterDelete.count).toBe(4);
+    expect(retryAfterDelete.explicitIds).not.toContain(customQuizId('mq1'));
+    expect(retryAfterDelete.retrySpec).toEqual({ kind: 'chapter', chapterId: ch.id, examCount: 0 });
   });
 });

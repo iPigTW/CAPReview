@@ -108,7 +108,7 @@ export type HistoryRecord = {
 };
 export type RetrySpec =
   | { kind: 'exam'; years: number[]; subjects: string[]; count: number }
-  | { kind: 'chapter'; chapterId: string; examCount: number }
+  | { kind: 'chapter'; chapterId: string; examCount: number; customIds?: string[] }
   | { kind: 'custom'; questionIds: string[] };
 export type SessionItem = {
   quizId: string;
@@ -252,6 +252,110 @@ export const STORAGE_KEY = 'capreview.state.v1';
 export const APP_VERSION = '1.5.1';
 export const QUIZ_KEYS = ['A', 'B', 'C', 'D'];
 export const SEARCH_SUGGESTIONS = ['絕對值', '文言文', '現在完成式', '板塊', '酸鹼', '公民參與', '程式設計', '體適能', '會考'];
+
+const OPTION_LETTERS = 'ABCD';
+const MATH_SEQUENCE_CONTEXT =
+  /[∠△]|共線|共圓|共點|重合|頂點|坐標|座標|射線|直線|線段|三角|四邊|圓心|半徑|切線|交於|垂直|平行|距離|等距|對稱|摺疊|旋轉|弧|方向|沿|數線|圖形|過\s*[ABCD]|[兩三四]點|[兩三四]角|角平分線/;
+const MATH_PREV = /[∠△°′″]|(?:sin|cos|tan|cot|sec|csc|log|ln)\s*$/i;
+const MATH_PREV_WORD =
+  /(?:由|從|過|於|以|連接|連結|射線|直線|線段|弧|角|三角形|四邊形|圓|點|沿|到|至|維生素|胡蘿蔔素|維他命|激素)\s*$/;
+const PREV_OPTION_KEYWORD =
+  /(?:選項|答案|故選|應選|誤選|錯選|選出|選了|選到|選擇|選|故|所以|因此|正確選項|正確答案|答案為|答案應|應為|應是)\s*$/;
+const FOLLOW_SKIP =
+  /^\s*(?:型肝炎|大調|小調|語言|程式|為|在|落|走|稱|點|到|至|沿|往|向|位|距|離|射|處|邊|角|線|弧|面|體|型|群|族|班|組|調)/;
+const FOLLOW_MATH_AFTER_SHI =
+  /^\s*是\s*(?:原點|圓心|頂點|中點|交點|切點|對點|斜邊|直角|半徑|直徑|三角形|四邊形|切線|割線|弦|弧|線段|直線|射線|平面|銳角|鈍角|正三角形|等腰三角形)/;
+const FOLLOW_DE_MATH = /^\s*的\s*(?:對點|對稱(?:點|軸)?|中點|坐標|座標)/;
+
+function isCjkChar(ch: string): boolean {
+  return /[\u4e00-\u9fff]/.test(ch);
+}
+
+/**
+ * When quiz options are shuffled, option letters referenced in the explanation
+ * ("故選 A"、"B 錯"、"（C）" ...) must follow the displayed order while leaving
+ * geometry/math variable labels such as `∠B`, `D = b² − 4ac`, `由 A 指向 C`
+ * and units (`2 A`, `60°C`) untouched.
+ *
+ * `order` maps display index -> original option index (the SessionItem.order
+ * convention).
+ */
+export function remapExplanationLetters(explanation: string, order?: number[] | null): string {
+  const text = String(explanation ?? '');
+  if (!text || !order || order.length !== 4) return text;
+  if (!order.every((n, i) => Number.isInteger(n) && n >= 0 && n < 4 && order.indexOf(n) === i)) return text;
+  if (order.every((value, index) => value === index)) return text;
+
+  const mapped: Record<string, string> = {};
+  for (let original = 0; original < 4; original += 1) {
+    const display = order.indexOf(original);
+    mapped[OPTION_LETTERS[original]] = QUIZ_KEYS[display >= 0 ? display : original];
+  }
+
+  const marks: boolean[] = new Array(text.length).fill(false);
+  const sequenceRe = /[ABCD](?:\s*[、,，和與或及]\s*[ABCD])+/g;
+  let sequence: RegExpExecArray | null;
+  while ((sequence = sequenceRe.exec(text))) {
+    const start = sequence.index;
+    const end = start + sequence[0].length;
+    const prev = start > 0 ? text[start - 1] : '';
+    const next = end < text.length ? text[end] : '';
+    if (/[A-Za-z0-9_'’₀-₉⁰-⁹]/.test(prev) || /[A-Za-z0-9_'’₀-₉⁰-⁹]/.test(next)) continue;
+    const context = text.slice(Math.max(0, start - 20), Math.min(text.length, end + 20));
+    if (MATH_SEQUENCE_CONTEXT.test(context)) continue;
+    for (let j = start; j < end; j += 1) {
+      if (OPTION_LETTERS.includes(text[j])) marks[j] = true;
+    }
+  }
+
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (!OPTION_LETTERS.includes(ch) || marks[i]) continue;
+    const prev = i > 0 ? text[i - 1] : '';
+    const next = i + 1 < text.length ? text[i + 1] : '';
+    if (/[A-Za-z0-9_'’₀-₉⁰-⁹]/.test(prev) || /[A-Za-z0-9_'’₀-₉⁰-⁹]/.test(next)) continue;
+    const before = text.slice(Math.max(0, i - 40), i);
+    const after = text.slice(i + 1, i + 45);
+    if (MATH_PREV.test(before)) continue;
+    if (/\d\s*$/.test(before)) continue;
+    if (/^\s*(?:=|≈|≤|≥|<|>|\+|\*|\/|²|³|°|[′″])/.test(after)) continue;
+    if (/^[（(]\s*[0-9\-−]/.test(after)) continue;
+    if (/[由從過於以\/]$/.test(before.slice(-1))) continue;
+    if (MATH_PREV_WORD.test(before)) continue;
+    if (/[A-Z]\s*[、,，和與或及]\s*$/.test(before)) continue;
+    if (/[（(]\s*$/.test(before) && /^\s*[)）]/.test(after)) {
+      marks[i] = true;
+      continue;
+    }
+    if (PREV_OPTION_KEYWORD.test(before)) {
+      marks[i] = true;
+      continue;
+    }
+    if (/^\s*[「『：:]/.test(after) || /^\.(?:\s|$)/.test(after)) {
+      marks[i] = true;
+      continue;
+    }
+    if (FOLLOW_SKIP.test(after)) continue;
+    if (FOLLOW_MATH_AFTER_SHI.test(after)) continue;
+    if (FOLLOW_DE_MATH.test(after)) continue;
+    if (next === '（') {
+      marks[i] = true;
+      continue;
+    }
+    const stripped = after.replace(/^\s+/, '');
+    if (stripped && (isCjkChar(stripped[0]) || stripped[0] === '「' || stripped[0] === '『')) {
+      marks[i] = true;
+    }
+  }
+
+  if (!marks.some(Boolean)) return text;
+  let out = '';
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    out += marks[i] && mapped[ch] ? mapped[ch] : ch;
+  }
+  return out;
+}
 export const COUNT_OPTIONS = [5, 10, 15, 20];
 export const PLAN_MAX_CHAPTERS = 10;
 export const PLAN_MAX_QUESTIONS = 100;

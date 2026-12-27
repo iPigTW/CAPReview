@@ -105,28 +105,36 @@ export function buildExamQuizParams(opts: {
 }
 
 /**
- * Chapter quiz: the chapter's own 4 questions plus (optionally) a random
- * sample of the past-exam questions mapped to that chapter.
+ * Chapter quiz: the chapter's own 4 questions, plus any active custom questions
+ * from the same subject, plus (optionally) a random sample of the past-exam
+ * questions mapped to that chapter.
  */
 export function buildChapterQuizParams(
   ch: Chapter,
   examCount: number,
   mode: Mode = 'practice',
+  customIds: string[] = [],
 ): LaunchParams {
   const examQs = examByChapter[ch.id] ?? [];
   const picked =
     examCount > 0
       ? shuffle(examQs.map((q) => q.id)).slice(0, Math.min(examCount, examQs.length))
       : [];
-  const ids = [...ch.quiz.map((q) => q.id), ...picked];
+  const activeCustomIds = customIds.filter((id) => !!bankQuestion(id));
+  const ids = [...ch.quiz.map((q) => q.id), ...activeCustomIds, ...picked];
   const subject = subjectMap[ch.subjectId];
+  const extras = [
+    ...(activeCustomIds.length ? ['含自訂'] : []),
+    ...(picked.length ? [picked.length && !activeCustomIds.length ? '含歷屆' : '歷屆'] : []),
+  ];
   const label = `${subject?.name ?? ch.subjectId}・${VOL_LABEL[ch.vol] ?? ch.vol}・${ch.title}${
-    picked.length ? '（含歷屆）' : ''
+    extras.length ? `（${extras.join('、')}）` : ''
   }`;
   const retrySpec: RetrySpec = {
     kind: 'chapter',
     chapterId: ch.id,
     examCount: picked.length,
+    ...(activeCustomIds.length ? { customIds: activeCustomIds.slice() } : {}),
   };
   return {
     mode,
@@ -176,5 +184,5 @@ export function retryParamsForRecord(rec: HistoryRecord): LaunchParams | null {
   }
   const ch = chapterMap[spec.chapterId];
   if (!ch) return null;
-  return buildChapterQuizParams(ch, spec.examCount, rec.mode);
+  return buildChapterQuizParams(ch, spec.examCount, rec.mode, spec.customIds ?? []);
 }

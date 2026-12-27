@@ -22,6 +22,7 @@ import {
   bankQuestion,
   chapterMap,
   fmtClock,
+  remapExplanationLetters,
   subjectMap,
 } from '@/lib/core';
 import { examQuestionMap } from '@/lib/exams';
@@ -76,7 +77,9 @@ export default function QuizRunScreen() {
     else router.replace('/quiz');
   }, [from, router]);
   const quitRef = useRef(quit);
-  quitRef.current = quit;
+  useEffect(() => {
+    quitRef.current = quit;
+  }, [quit]);
 
   // Android hardware back has the same behaviour as the top bar back button.
   useEffect(() => {
@@ -92,9 +95,12 @@ export default function QuizRunScreen() {
   const activeId = s && !s.finished ? s.id : null;
   useEffect(() => {
     if (!activeId) return;
-    setNow(Date.now());
+    const kickoff = setTimeout(() => setNow(Date.now()), 0);
     const timer = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(timer);
+    return () => {
+      clearTimeout(kickoff);
+      clearInterval(timer);
+    };
   }, [activeId]);
 
   if (!s || !s.items || !s.items.length) {
@@ -404,7 +410,7 @@ export default function QuizRunScreen() {
             </View>
             <Text style={styles.explainText}>
               <Text style={{ fontWeight: '700' }}>解析：</Text>
-              {q.explain || '這題的解析正在整理中。'}
+              {remapExplanationLetters(q.explain || '這題的解析正在整理中。', order)}
             </Text>
           </CorrectReveal>
         ) : sMode === 'mock' ? (

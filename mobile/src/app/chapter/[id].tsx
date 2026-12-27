@@ -19,8 +19,10 @@ import {
 } from '@/components/ui';
 import {
   VOL_LABEL,
+  activeCustomQuestions,
   chapters,
   chapterMap,
+  customQuizId,
   subjectMap,
 } from '@/lib/core';
 import { buildChapterQuizParams, chapterExamCountChoices } from '@/lib/examQuiz';
@@ -53,10 +55,16 @@ export default function ChapterScreen() {
   const examQs = examByChapter[ch.id] ?? [];
   const examChoices = chapterExamCountChoices(examQs.length);
   const examPicked = examInclude > 0 ? Math.min(examInclude, examQs.length) : 0;
-  const totalQuizCount = ch.quiz.length + examPicked;
+  const customQs = activeCustomQuestions(state.customQuestions).filter((q) => q.subjectId === ch.subjectId);
+  const customIds = customQs.map((q) => customQuizId(q.id));
+  const totalQuizCount = ch.quiz.length + customQs.length + examPicked;
+  const quizExtras = [
+    ...(customQs.length ? ['自訂'] : []),
+    ...(examPicked > 0 ? ['歷屆'] : []),
+  ];
 
   const startChapterQuiz = () => {
-    const ok = launchQuiz(buildChapterQuizParams(ch, examPicked, 'practice'));
+    const ok = launchQuiz(buildChapterQuizParams(ch, examPicked, 'practice', customIds));
     if (ok) router.push('/quiz/run');
   };
 
@@ -202,6 +210,21 @@ export default function ChapterScreen() {
         />
       </View>
 
+      {/* Custom questions from the same subject are included automatically */}
+      {customQs.length ? (
+        <View style={styles.section}>
+          <SectionHead title="自訂題目" right={`${customQs.length} 題`} />
+          <Card style={styles.customInfoCard} testID="chapter-custom-info">
+            <View style={styles.customInfoIcon}>
+              <Icon name="create-outline" size={18} color={colors.brand} />
+            </View>
+            <Text style={styles.customInfoText}>
+              「我的題庫」本科有 {customQs.length} 題自訂題目，會自動加入這次章節測驗（隨機抽題）。
+            </Text>
+          </Card>
+        </View>
+      ) : null}
+
       {/* Past exam records */}
       <View style={styles.section}>
         <SectionHead title="歷屆會考出現紀錄" right={examQs.length ? `${examQs.length} 題` : undefined} />
@@ -233,9 +256,9 @@ export default function ChapterScreen() {
                 ))}
               </View>
               <Text style={styles.examPickSummary}>
-                {examPicked > 0
-                  ? `本次測驗：章節題庫 ${ch.quiz.length} 題＋歷屆試題 ${examPicked} 題，共 ${totalQuizCount} 題`
-                  : `本次測驗：章節題庫 ${ch.quiz.length} 題`}
+                本次測驗：章節題庫 {ch.quiz.length} 題
+                {customQs.length ? `＋自訂題目 ${customQs.length} 題` : ''}
+                {examPicked > 0 ? `＋歷屆試題 ${examPicked} 題` : ''}，共 {totalQuizCount} 題
               </Text>
             </Card>
             <Card style={{ overflow: 'hidden' }}>
@@ -310,7 +333,9 @@ export default function ChapterScreen() {
             onPress={startChapterQuiz}
             testID="start-chapter-quiz"
           >
-            {examPicked > 0 ? `本章＋歷屆（${totalQuizCount} 題）` : `測驗本章（${ch.quiz.length} 題）`}
+            {quizExtras.length
+              ? `本章＋${quizExtras.join('＋')}（${totalQuizCount} 題）`
+              : `測驗本章（${ch.quiz.length} 題）`}
           </AppButton>
           {next ? (
             <AppButton
@@ -495,6 +520,24 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   noteH: { fontSize: 13, fontWeight: '800', letterSpacing: 0.5, marginBottom: 3 },
   noteP: { fontSize: 13.5, lineHeight: 24.3, color: colors.ink2 },
   tinyNote: { marginTop: 12, textAlign: 'center', fontSize: 12.5, color: colors.muted },
+  customInfoCard: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 10,
+    paddingVertical: 14,
+    paddingHorizontal: 15,
+    backgroundColor: colors.brandSoft,
+    borderColor: 'rgba(22, 78, 74, 0.08)',
+  },
+  customInfoIcon: {
+    width: 34,
+    height: 34,
+    borderRadius: 11,
+    backgroundColor: colors.card,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  customInfoText: { flex: 1, fontSize: 12.5, lineHeight: 20, color: colors.ink2, fontWeight: '600' },
   examPickCard: {
     paddingVertical: 14,
     paddingHorizontal: 15,

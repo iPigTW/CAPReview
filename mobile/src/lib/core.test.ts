@@ -38,6 +38,7 @@ import {
   quizMap,
   quizzesIn,
   recordAnswerIn,
+  remapExplanationLetters,
   scopeLabelOf,
   searchSnippet,
   shuffle,
@@ -475,6 +476,70 @@ describe('quiz selection', () => {
     expect(scopeLabelOf([], ['chinese'])).toBe('全冊別・國語文');
     expect(scopeLabelOf(['7-1', '7-2'], ['math', 'english'])).toBe('2 個冊別・2 科');
     expect(scopeLabelOf(['7-1'], ['math', 'english'])).toBe('七上・2 科');
+  });
+});
+
+describe('shuffled explanation option labels', () => {
+  const reverse = [3, 2, 1, 0];
+  const rotate = [1, 2, 3, 0];
+
+  test('remaps option references in explanations to the displayed option order', () => {
+    expect(remapExplanationLetters('故選 A。B 錯，C、D 都不對。', reverse)).toBe(
+      '故選 D。C 錯，B、A 都不對。',
+    );
+    expect(remapExplanationLetters('答案為 B。A 錯，C 錯，D 也錯。', reverse)).toBe(
+      '答案為 C。D 錯，B 錯，A 也錯。',
+    );
+    expect(remapExplanationLetters('A「立即」、C「即可」、D「招之即來」', reverse)).toBe(
+      'D「立即」、B「即可」、A「招之即來」',
+    );
+    expect(remapExplanationLetters('（A）可行（B）不可行（C）部分（D）以上皆非', rotate)).toBe(
+      '（D）可行（A）不可行（B）部分（C）以上皆非',
+    );
+    expect(remapExplanationLetters('A節能可減少需求，C開拓來源，D發展綠能。B則維持減產。', reverse)).toBe(
+      'D節能可減少需求，B開拓來源，A發展綠能。C則維持減產。',
+    );
+    expect(remapExplanationLetters('A 多了 papayas，B 多了 bananas，D 則是 bananas。', reverse)).toBe(
+      'D 多了 papayas，C 多了 bananas，A 則是 bananas。',
+    );
+    expect(remapExplanationLetters('A（能看到別人的優點）、B（從不準時）都不合。', reverse)).toBe(
+      'D（能看到別人的優點）、C（從不準時）都不合。',
+    );
+    expect(remapExplanationLetters('選項 A、B 都正確，選項 C、D 都錯。', rotate)).toBe(
+      '選項 D、A 都正確，選項 B、C 都錯。',
+    );
+  });
+
+  test('leaves math/geometry labels and units untouched', () => {
+    const unchanged = [
+      'D = 4² − 4 × 1 × 4 = 0，表示重根，所以 x = −2。',
+      '平行四邊形鄰角互補，∠B = 180° − 70° = 110°。',
+      '∠A + ∠B + ∠C + ∠D = 360°。',
+      '依 P = F/A，壓力較大。',
+      '位移 = 60 公尺（由 A 指向 C）。',
+      'C 落在 AB 上，D 為斜邊 AC 中點。',
+      'D 稱 Z 為電子，D 在射線 BC 上。',
+      'C 在 M 與 B 之間。',
+      'B 走 180°：BC + CD = 91°。',
+      '液化石由丙烷 C₃H₈ 與丁烷 C₄H₁₀ 組成。',
+      '過 A、B、C 三點；A 沿 B、C 方向走 180°。',
+      'E 是 A 的對點、F 是 B 的對點。',
+      '依題目給的 2 A 與 3 A 電流關係。',
+      '溫度為 60°C。（50°C 是直接平均。）',
+      '維生素 A 的功能。',
+    ];
+    for (const text of unchanged) {
+      expect(remapExplanationLetters(text, reverse)).toBe(text);
+      expect(remapExplanationLetters(text, rotate)).toBe(text);
+    }
+  });
+
+  test('identity or malformed order returns the explanation unchanged', () => {
+    const explanation = '故選 A。B 錯，C 也錯。';
+    expect(remapExplanationLetters(explanation, [0, 1, 2, 3])).toBe(explanation);
+    expect(remapExplanationLetters(explanation, null)).toBe(explanation);
+    expect(remapExplanationLetters(explanation, [0, 1, 1, 2])).toBe(explanation);
+    expect(remapExplanationLetters('', reverse)).toBe('');
   });
 });
 

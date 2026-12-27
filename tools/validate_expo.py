@@ -1466,8 +1466,8 @@ def run():
         ai_mode = {'value': 'network-error'}
         ai_requests = []
         ai_content = json.dumps({'questions': [
-            {'question': '下列哪一個數是質數？', 'options': ['4', '7', '9', '15'], 'answer': 'B', 'explanation': '7 只有 1 和 7 兩個正因數。'},
-            {'question': '若 3x = 12，則 x = ?', 'options': ['2', '3', '4', '6'], 'answer': 2, 'explanation': '兩邊同除以 3，得 x = 4。'},
+            {'question': '下列哪一個數是質數？', 'options': ['4', '7', '9', '15'], 'answer': 'B', 'explanation': '7 只有 1 和 7 兩個正因數，故選 B。'},
+            {'question': '若 3x = 12，則 x = ?', 'options': ['2', '3', '4', '6'], 'answer': 2, 'explanation': '兩邊同除以 3，得 x = 4，故選 C。'},
         ]}, ensure_ascii=False)
         long_ai_error = 'invalid api key：' + '請確認 API 金鑰是否正確，並檢查模型名稱、帳號額度與端點權限。' * 5
         cors_headers = {
@@ -1603,7 +1603,12 @@ def run():
         tid(page, f'opt-{wrong_disp}').click()
         wait(page, 600)
         st_ans = state(page)
-        check('wrong custom answer records wrongbook and shows explanation', st_ans['wrong'].get(first_qid, {}).get('wrongCount') == 1 and '答錯了' in body(page) and first_q['explanation'] in body(page), body(page)[:400])
+        first_order = next(it['order'] for it in st_ans['session']['items'] if it['quizId'] == first_qid)
+        display_answer = 'ABCD'[first_order.index(first_q['answer'])]
+        expected_exp = first_q['explanation']
+        if '故選 ' in expected_exp:
+            expected_exp = expected_exp.replace(f"故選 {'ABCD'[first_q['answer']]}", f'故選 {display_answer}')
+        check('wrong custom answer records wrongbook and shows remapped explanation', st_ans['wrong'].get(first_qid, {}).get('wrongCount') == 1 and '答錯了' in body(page) and f'正確答案是 {display_answer}' in body(page) and expected_exp in body(page), f'answer={display_answer} exp={expected_exp} {body(page)[:400]}')
         tid(page, 'next-question').click()
         wait(page, 600)
         for _ in range(2):
@@ -1653,6 +1658,21 @@ def run():
         check('filter empty state for english after delete', tid(page, 'bank-filter-empty').count() == 1 and '英語文還沒有自訂題目' in body(page))
         tid(page, 'bank-filter-all').click()
         wait(page, 250)
+        # Chapter quiz automatically includes same-subject active custom questions.
+        page.goto(BASE + 'chapter/math-7-1-1', wait_until='networkidle')
+        page.wait_for_timeout(1100)
+        t_ch = body(page)
+        check('chapter page shows same-subject custom question notice', tid(page, 'chapter-custom-info').count() == 1 and '2 題自訂題目' in tid(page, 'chapter-custom-info').inner_text(), t_ch[:600])
+        check('chapter quiz button includes custom questions', '本章＋自訂（6 題）' in t_ch, t_ch[:800])
+        tid(page, 'start-chapter-quiz').click()
+        wait(page, 800)
+        st_custom_ch = state(page)
+        sc = st_custom_ch['session']
+        active_math_custom = ['custom-' + q['id'] for q in st_custom_ch['customQuestions'] if not q.get('deleted') and q.get('subjectId') == 'math']
+        chapter_ids = [f'math-7-1-1-q{i}' for i in range(1, 5)]
+        session_ids = [it['quizId'] for it in (sc['items'] if sc else [])]
+        check('chapter quiz starts with chapter + same-subject custom questions', url(page) == '/quiz/run' and sc is not None and len(session_ids) == 6 and sc['count'] == 6 and all(cid in session_ids for cid in chapter_ids) and all(cid in session_ids for cid in active_math_custom) and sc['scopeLabel'].endswith('（含自訂）') and sc['scopeLabel'].startswith('數學・七上・'), str(sc)[:700])
+        check('chapter quiz retrySpec records custom question ids', sc is not None and sc['retrySpec'].get('kind') == 'chapter' and sc['retrySpec'].get('chapterId') == 'math-7-1-1' and sc['retrySpec'].get('examCount') == 0 and sorted(sc['retrySpec'].get('customIds') or []) == sorted(active_math_custom), str(sc['retrySpec'] if sc else None))
         # My page shows the question-bank shortcut with count
         page.goto(BASE + 'me', wait_until='networkidle')
         page.wait_for_timeout(1000)
