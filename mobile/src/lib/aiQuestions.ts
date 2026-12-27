@@ -176,6 +176,42 @@ export function isExpandableAIError(message: string): boolean {
   return message.length > AI_ERROR_PREVIEW_LENGTH || message.includes('\n');
 }
 
+/**
+ * Extract a readable description from fetch/network errors without losing the
+ * underlying cause (e.g. React Native's `TypeError: Network request failed`
+ * or a browser's `TypeError: Failed to fetch` / nested `cause`).
+ */
+export function describeAIError(error: unknown): string {
+  if (error == null) return '';
+  if (typeof error !== 'object') return String(error).trim();
+  const parts: string[] = [];
+  const seen = new Set<unknown>();
+  let current: unknown = error;
+  for (let depth = 0; depth < 5 && current != null && !seen.has(current); depth += 1) {
+    seen.add(current);
+    if (typeof current !== 'object') {
+      const text = String(current).trim();
+      if (text && !parts.includes(text)) parts.push(text);
+      break;
+    }
+    const obj = current as Record<string, unknown>;
+    const name = typeof obj.name === 'string' ? obj.name.trim() : '';
+    const message = typeof obj.message === 'string' ? obj.message.trim() : '';
+    const code =
+      typeof obj.code === 'string' || typeof obj.code === 'number' ? String(obj.code).trim() : '';
+    let line = '';
+    if (message) {
+      line = name && name !== 'Error' && !message.startsWith(`${name}:`) ? `${name}: ${message}` : message;
+    } else if (name) {
+      line = name;
+    }
+    if (code && !line.includes(code)) line += `（${code}）`;
+    if (line && !parts.includes(line)) parts.push(line);
+    current = (obj as { cause?: unknown }).cause;
+  }
+  return parts.join('\n');
+}
+
 export type AIQuestionOptions = {
   subjectId: string;
   topic: string;

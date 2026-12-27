@@ -8,6 +8,7 @@ import {
   AI_PROVIDERS,
   DEFAULT_AI_CONFIG,
   buildAIQuestionPrompt,
+  describeAIError,
   extractAIContent,
   formatAIChapterScope,
   formatAIHttpError,
@@ -87,6 +88,18 @@ describe('AI question helpers', () => {
     expect(isExpandableAIError('請填寫 API 金鑰')).toBe(false);
     expect(isExpandableAIError('x'.repeat(AI_ERROR_PREVIEW_LENGTH + 1))).toBe(true);
     expect(isExpandableAIError('line 1\nline 2')).toBe(true);
+  });
+
+  test('describeAIError keeps underlying fetch error and nested cause details', () => {
+    expect(describeAIError(new TypeError('Network request failed'))).toBe('TypeError: Network request failed');
+    const inner = new Error('connect ECONNREFUSED');
+    const outer = Object.assign(new TypeError('fetch failed'), { cause: inner });
+    expect(describeAIError(outer)).toBe('TypeError: fetch failed\nconnect ECONNREFUSED');
+    expect(describeAIError({ name: 'Error', message: 'boom', code: 'ECONNRESET' })).toBe('boom（ECONNRESET）');
+    expect(describeAIError(new TypeError('TypeError: Failed to fetch'))).toBe('TypeError: Failed to fetch');
+    expect(describeAIError('自訂錯誤')).toBe('自訂錯誤');
+    expect(describeAIError(null)).toBe('');
+    expect(describeAIError({})).toBe('');
   });
 
   test('buildAIQuestionPrompt contains subject, range, difficulty, count and JSON contract', () => {

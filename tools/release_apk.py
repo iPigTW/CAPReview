@@ -287,6 +287,7 @@ def main() -> None:
     parser.add_argument("--draft", action="store_true", help="建立為草稿 Release")
     parser.add_argument("--prerelease", action="store_true", help="標記為 Pre-release")
     parser.add_argument("--no-replace", action="store_true", help="同名 APK 已存在時不要覆蓋，直接失敗")
+    parser.add_argument("--move-tag", action="store_true", help="Release 已存在時把 tag 強制移到目前 HEAD（需先推送）")
     parser.add_argument("--dry-run", action="store_true", help="只顯示將發佈的資訊，不呼叫 GitHub API")
     args = parser.parse_args()
 
@@ -347,6 +348,18 @@ def main() -> None:
             fail("更新 GitHub Release 失敗")
         for asset in same_assets:
             api_request("DELETE", f"/repos/{repo}/releases/assets/{asset['id']}", token, ok=(204,))
+        if args.move_tag:
+            head_result = run_git("rev-parse", "HEAD")
+            head_sha = head_result.stdout.strip()
+            if head_result.returncode != 0 or not head_sha:
+                fail("無法取得目前 HEAD，不能移動 tag")
+            api_request(
+                "PATCH",
+                f"/repos/{repo}/git/refs/tags/{urllib.parse.quote(tag, safe='')}",
+                token,
+                {"sha": head_sha, "force": True},
+            )
+            print(f"已將 tag {tag} 移到 {head_sha[:7]}")
         print(f"更新既有 Release：{updated.get('html_url') or tag}")
     else:
         payload = {

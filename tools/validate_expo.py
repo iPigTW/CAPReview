@@ -1446,7 +1446,7 @@ def run():
         check('manual edit updates content/answer and keeps createdAt', edited_manual['question'].endswith('（編輯後）') and edited_manual['answer'] == 1 and edited_manual['createdAt'] == first_created and edited_manual['updatedAt'] > first_created, str(edited_manual)[:300])
 
         # AI generation (mocked OpenAI-compatible endpoint)
-        ai_mode = {'value': 'error'}
+        ai_mode = {'value': 'network-error'}
         ai_requests = []
         ai_content = json.dumps({'questions': [
             {'question': '下列哪一個數是質數？', 'options': ['4', '7', '9', '15'], 'answer': 'B', 'explanation': '7 只有 1 和 7 兩個正因數。'},
@@ -1464,7 +1464,9 @@ def run():
                 route.fulfill(status=204, headers=cors_headers)
                 return
             ai_requests.append({'url': req.url, 'headers': req.headers, 'body': req.post_data or ''})
-            if ai_mode['value'] == 'error':
+            if ai_mode['value'] == 'network-error':
+                route.abort('failed')
+            elif ai_mode['value'] == 'error':
                 route.fulfill(status=401, headers=cors_headers, content_type='application/json', body=json.dumps({'error': {'message': long_ai_error, 'type': 'authentication_error', 'code': 'invalid_api_key'}}, ensure_ascii=False))
             else:
                 route.fulfill(status=200, headers=cors_headers, content_type='application/json', body=json.dumps({'choices': [{'message': {'content': ai_content}}]}))
@@ -1509,6 +1511,18 @@ def run():
         wait(page, 200)
         check('AI custom count updates generate button label', tid(page, 'ai-count-input').input_value() == '6' and '請 AI 出 6 題' in body(page) and tid(page, 'ai-error').count() == 0, body(page)[:500])
         shot(page, 'bank-ai-sheet.png')
+        ai_mode['value'] = 'network-error'
+        tid(page, 'ai-generate').click()
+        wait(page, 900)
+        net_ai_error = tid(page, 'ai-error').inner_text() if tid(page, 'ai-error').count() else ''
+        check('AI network failure shows underlying fetch error, hint and endpoint', '無法連線到 AI 服務：' in net_ai_error and 'Failed to fetch' in net_ai_error and '請確認網路、API 端點網址' in net_ai_error and '請求端點：https://api.deepseek.com/chat/completions' in net_ai_error and len(state(page)['customQuestions']) == 1, net_ai_error)
+        check('AI network failure offers expand toggle', tid(page, 'ai-error-toggle').count() == 1 and '展開完整錯誤訊息' in tid(page, 'ai-error-toggle').inner_text(), net_ai_error)
+        net_collapsed_h = tid(page, 'ai-error-text').bounding_box()['height']
+        tid(page, 'ai-error-toggle').click()
+        wait(page, 200)
+        net_expanded_h = tid(page, 'ai-error-text').bounding_box()['height']
+        check('AI network failure expands to full message', '收合錯誤訊息' in tid(page, 'ai-error-toggle').inner_text() and net_expanded_h > net_collapsed_h and '請求端點：https://api.deepseek.com/chat/completions' in tid(page, 'ai-error-text').inner_text(), f'{net_collapsed_h}->{net_expanded_h}')
+        ai_mode['value'] = 'error'
         tid(page, 'ai-generate').click()
         wait(page, 900)
         check('AI HTTP error is shown without adding questions', tid(page, 'ai-error').count() == 1 and 'HTTP 401' in tid(page, 'ai-error').inner_text() and 'invalid api key' in tid(page, 'ai-error').inner_text() and len(state(page)['customQuestions']) == 1, tid(page, 'ai-error').inner_text() if tid(page, 'ai-error').count() else 'no error box')
@@ -1522,9 +1536,9 @@ def run():
         tid(page, 'ai-error-toggle').click()
         wait(page, 200)
         check('AI error can collapse again', '展開完整錯誤訊息' in tid(page, 'ai-error-toggle').inner_text() and tid(page, 'ai-error-text').bounding_box()['height'] == collapsed_ai_error_h, tid(page, 'ai-error-toggle').inner_text())
-        check('AI request uses custom count, selected chapter scope, model, bearer key and prompt scope', len(ai_requests) == 1 and json.loads(ai_requests[0]['body'])['model'] == 'deepseek-chat' and ai_requests[0]['headers'].get('authorization') == 'Bearer sk-e2e-test-key' and '範圍／主題：數與數線' in ai_requests[0]['body'] and '科目：數學' in ai_requests[0]['body'] and '難度：基礎' in ai_requests[0]['body'] and '題數：6' in ai_requests[0]['body'] and '七年級 因數與倍數' not in ai_requests[0]['body'], str(ai_requests[0])[:400])
-        # The mocked 401 is intentionally triggered to test error handling; the browser logs it as a failed resource.
-        logs = [l for l in logs if not ('Failed to load resource' in l and '401' in l)]
+        check('AI request uses custom count, selected chapter scope, model, bearer key and prompt scope', len(ai_requests) == 2 and json.loads(ai_requests[1]['body'])['model'] == 'deepseek-chat' and ai_requests[1]['headers'].get('authorization') == 'Bearer sk-e2e-test-key' and '範圍／主題：數與數線' in ai_requests[1]['body'] and '科目：數學' in ai_requests[1]['body'] and '難度：基礎' in ai_requests[1]['body'] and '題數：6' in ai_requests[1]['body'] and '七年級 因數與倍數' not in ai_requests[1]['body'], str(ai_requests[1])[:400])
+        # The mocked 401 and aborted network request intentionally test error handling.
+        logs = [l for l in logs if not ('Failed to load resource' in l and ('401' in l or 'ERR_FAILED' in l))]
 
         ai_mode['value'] = 'ok'
         tid(page, 'ai-generate').click()
