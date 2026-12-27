@@ -2393,8 +2393,19 @@ def run_admin_signed_in(browser):
                 'card': card, 'friends': [], 'incoming': [], 'outgoing': [], 'nudges': [], 'unread': 0,
             }))
 
+        def shared_handler(route):
+            req = route.request
+            if req.headers.get('authorization', '') != 'Bearer fake-access':
+                route.fulfill(status=401, content_type='application/json', body=json.dumps({'error': '請先登入 Google 帳號'}))
+                return
+            if req.method == 'GET':
+                route.fulfill(status=200, content_type='application/json', body=json.dumps({'banks': []}))
+                return
+            route.fulfill(status=200, content_type='application/json', body=json.dumps({'ok': True}))
+
         ctx.route(re.compile(r'.*/api/admin/me.*'), me_handler)
         ctx.route(re.compile(r'.*/api/admin/shared-banks.*'), admin_handler)
+        ctx.route(re.compile(r'.*/api/shared-banks.*'), shared_handler)
         ctx.route(re.compile(r'.*/api/friends.*'), friends_handler)
         page = ctx.new_page()
         logs = []
@@ -2452,6 +2463,44 @@ def run_admin_signed_in(browser):
     admin_calls = [c for c in acalls if c['kind'] == 'admin' and c['method'] == 'GET' and '/shared-banks' in c['url']]
     check('admin page auto-authenticates with Bearer token (no key input needed)', url(apage) == '/admin' and '管理後台' in t and tid(apage, 'admin-stats').count() == 1 and tid(apage, 'admin-logout').count() == 0 and '以金鑰登入管理後台' not in t, t[:400])
     check('admin account API used Authorization Bearer, not X-Admin-Key', bool(admin_calls) and all(c['auth'] == 'Bearer fake-access' and not c['key'] for c in admin_calls), str(admin_calls[:3]))
+
+    # Signed-in upload modal: subject filter for choosing which custom questions to share.
+    st_share = state(apage)
+    share_now = int(time.time() * 1000)
+    st_share['customQuestions'] = [
+        {'id': 'sf-m1', 'subjectId': 'math', 'topic': '數與數線', 'question': '分享篩選數學題一', 'options': ['1', '2', '3', '4'], 'answer': 0, 'explanation': '', 'source': 'manual', 'model': '', 'createdAt': share_now, 'updatedAt': share_now},
+        {'id': 'sf-m2', 'subjectId': 'math', 'topic': '一元一次方程式', 'question': '分享篩選數學題二', 'options': ['1', '2', '3', '4'], 'answer': 1, 'explanation': '', 'source': 'manual', 'model': '', 'createdAt': share_now + 1, 'updatedAt': share_now + 1},
+        {'id': 'sf-e1', 'subjectId': 'english', 'topic': '現在完成式', 'question': 'Share filter English question', 'options': ['A', 'B', 'C', 'D'], 'answer': 2, 'explanation': '', 'source': 'manual', 'model': '', 'createdAt': share_now + 2, 'updatedAt': share_now + 2},
+    ]
+    apage.evaluate("(st) => localStorage.setItem('capreview.state.v1', JSON.stringify(st))", st_share)
+    apage.goto(BASE + 'mybank', wait_until='domcontentloaded')
+    apage.wait_for_selector('[data-testid="bank-open-share"]', timeout=15000)
+    wait(apage, 800)
+    tid(apage, 'bank-open-share').click()
+    apage.wait_for_selector('[data-testid="share-title"]', timeout=15000)
+    wait(apage, 600)
+    t_share = body(apage)
+    check('share modal shows subject filter chips and all selected by default', tid(apage, 'share-filter-all').count() == 1 and tid(apage, 'share-filter-math').count() == 1 and tid(apage, 'share-filter-english').count() == 1 and tid(apage, 'share-question-sf-m1').count() == 1 and tid(apage, 'share-question-sf-e1').count() == 1 and '已選 3 / 3 題' in t_share, t_share[:700])
+    tid(apage, 'share-filter-math').click()
+    wait(apage, 300)
+    t_share = body(apage)
+    check('share subject filter lists only the selected subject', tid(apage, 'share-question-sf-m1').count() == 1 and tid(apage, 'share-question-sf-m2').count() == 1 and tid(apage, 'share-question-sf-e1').count() == 0 and '只顯示數學題目（共 2 題）' in t_share and '全選數學' in t_share and '取消數學' in t_share, t_share[:700])
+    tid(apage, 'share-select-none').click()
+    wait(apage, 250)
+    t_share = body(apage)
+    check('share filter cancel clears only the visible subject', '已選 1 / 3 題' in t_share and '科目：英文' in tid(apage, 'share-summary').inner_text(), tid(apage, 'share-summary').inner_text())
+    tid(apage, 'share-select-all').click()
+    wait(apage, 250)
+    t_share = body(apage)
+    share_summary = tid(apage, 'share-summary').inner_text()
+    check('share filter select-all selects the visible subject', '已選 3 / 3 題' in t_share and '科目：' in share_summary and '數學' in share_summary and '英文' in share_summary, share_summary)
+    tid(apage, 'share-filter-all').click()
+    wait(apage, 250)
+    t_share = body(apage)
+    check('share filter all restores every question and global actions', tid(apage, 'share-question-sf-e1').count() == 1 and tid(apage, 'share-question-sf-m1').count() == 1 and '全部取消' in t_share and '已選 3 / 3 題' in t_share, t_share[:700])
+    tid(apage, 'share-close').click()
+    wait(apage, 300)
+
     unexpected_a = [l for l in alogs if not ('@firebase/firestore' in l or ('Failed to load resource' in l and ('400' in l or '404' in l)))]
     check('admin account flow has no unexpected console/page errors', not unexpected_a, str(unexpected_a[:4]))
     actx.close()

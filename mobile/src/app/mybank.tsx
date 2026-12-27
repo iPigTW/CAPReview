@@ -167,6 +167,7 @@ export default function MyBankScreen() {
   const [shareAuthor, setShareAuthor] = useState('');
   const [shareDescription, setShareDescription] = useState('');
   const [shareSelectedIds, setShareSelectedIds] = useState<string[]>([]);
+  const [shareFilter, setShareFilter] = useState<'all' | string>('all');
   const [shareError, setShareError] = useState('');
   const [sharing, setSharing] = useState(false);
 
@@ -188,6 +189,7 @@ export default function MyBankScreen() {
   const counts: Record<string, number> = {};
   for (const q of active) counts[q.subjectId] = (counts[q.subjectId] ?? 0) + 1;
   const deleting = deleteId ? active.find((q) => q.id === deleteId) : undefined;
+  const shareFilteredQuestions = shareFilter === 'all' ? active : active.filter((q) => q.subjectId === shareFilter);
   const selectedShareQuestions = active.filter((q) => shareSelectedIds.includes(q.id));
   const selectedShareCount = selectedShareQuestions.length;
   const shareSubjectSummary = Array.from(
@@ -385,6 +387,7 @@ export default function MyBankScreen() {
     setShareAuthor(sync.user?.displayName?.trim().slice(0, 30) || '匿名同學');
     setShareDescription('');
     setShareSelectedIds(active.map((q) => q.id));
+    setShareFilter('all');
     setShareError('');
     setShareOpen(true);
     if (sync.user) void loadOwnedShares();
@@ -393,6 +396,22 @@ export default function MyBankScreen() {
   const toggleShareQuestion = (id: string) => {
     setShareError('');
     setShareSelectedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
+
+  const selectFilteredShareQuestions = () => {
+    setShareError('');
+    const visibleIds = shareFilteredQuestions.map((q) => q.id);
+    setShareSelectedIds((prev) => Array.from(new Set([...prev, ...visibleIds])));
+  };
+
+  const clearFilteredShareQuestions = () => {
+    setShareError('');
+    if (shareFilter === 'all') {
+      setShareSelectedIds([]);
+      return;
+    }
+    const visibleIds = new Set(shareFilteredQuestions.map((q) => q.id));
+    setShareSelectedIds((prev) => prev.filter((id) => !visibleIds.has(id)));
   };
 
   const handleShareLogin = async () => {
@@ -1299,35 +1318,64 @@ export default function MyBankScreen() {
                   label="選擇要分享的題目"
                   hint={`已選 ${selectedShareCount} / ${active.length} 題`}
                 />
+                <View style={[styles.chipWrap, { marginBottom: 8 }]}>
+                  <Chip
+                    label="全部"
+                    count={`${active.length}`}
+                    active={shareFilter === 'all'}
+                    onPress={() => {
+                      setShareFilter('all');
+                      setShareError('');
+                    }}
+                    testID="share-filter-all"
+                  />
+                  {subjects
+                    .filter((s) => (counts[s.id] ?? 0) > 0)
+                    .map((s) => (
+                      <Chip
+                        key={s.id}
+                        label={shortSubject(s.id)}
+                        count={`${counts[s.id]}`}
+                        active={shareFilter === s.id}
+                        onPress={() => {
+                          setShareFilter(s.id);
+                          setShareError('');
+                        }}
+                        testID={`share-filter-${s.id}`}
+                      />
+                    ))}
+                </View>
                 <View style={styles.sharePickTools}>
                   <Pressable
-                    onPress={() => {
-                      setShareError('');
-                      setShareSelectedIds(active.map((q) => q.id));
-                    }}
+                    onPress={selectFilteredShareQuestions}
                     accessibilityRole="button"
                     testID="share-select-all"
                     style={({ pressed }) => [styles.sharePickTool, pressed && { opacity: 0.7 }]}
                   >
                     <Icon name="checkbox-outline" size={15} color={colors.brand} />
-                    <Text style={styles.sharePickToolText}>全選</Text>
+                    <Text style={styles.sharePickToolText}>
+                      {shareFilter === 'all' ? '全選' : `全選${shortSubject(shareFilter)}`}
+                    </Text>
                   </Pressable>
                   <Pressable
-                    onPress={() => {
-                      setShareError('');
-                      setShareSelectedIds([]);
-                    }}
+                    onPress={clearFilteredShareQuestions}
                     accessibilityRole="button"
                     testID="share-select-none"
                     style={({ pressed }) => [styles.sharePickTool, pressed && { opacity: 0.7 }]}
                   >
                     <Icon name="square-outline" size={15} color={colors.muted} />
-                    <Text style={[styles.sharePickToolText, { color: colors.muted }]}>全部取消</Text>
+                    <Text style={[styles.sharePickToolText, { color: colors.muted }]}>
+                      {shareFilter === 'all' ? '全部取消' : `取消${shortSubject(shareFilter)}`}
+                    </Text>
                   </Pressable>
-                  <Text style={styles.sharePickHint}>預設全選，點一下題目可取消</Text>
+                  <Text style={styles.sharePickHint}>
+                    {shareFilter === 'all'
+                      ? '預設全選，點一下題目可取消'
+                      : `只顯示${subjectLabel(shareFilter)}題目（共 ${shareFilteredQuestions.length} 題）`}
+                  </Text>
                 </View>
                 <View style={styles.sharePickList} testID="share-question-list">
-                  {active.map((q, idx) => {
+                  {shareFilteredQuestions.map((q, idx) => {
                     const on = shareSelectedIds.includes(q.id);
                     const sourceLabel =
                       q.source === 'ai' ? 'AI 出題' : q.source === 'shared' ? '共享匯入' : '自己出題';
