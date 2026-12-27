@@ -10,6 +10,7 @@
 /quiz/*     /    200
 /result/*   /    200
 /wrongbook  /    200
+/notes      /    200
 /bookmarks  /    200
 /search     /    200
 /me         /    200

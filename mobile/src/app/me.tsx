@@ -33,6 +33,7 @@ import { checkAndFetchUpdate, reloadToApplyUpdate, useUpdatesState } from '@/ser
 import { notifyNewFriendNudges } from '@/services/friendsNotifications';
 import { getFriendsOverview } from '@/services/friends';
 import { getIdToken } from '@/services/googleAuth';
+import { loadQuizNotes } from '@/services/quizNotes';
 import { getAdminStatus } from '@/services/sharedBanks';
 import { useStore } from '@/store/store';
 
@@ -117,6 +118,7 @@ export default function MeScreen() {
   const styles = useThemedStyles(createStyles);
   const [friendsBadge, setFriendsBadge] = useState(0);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [notesCount, setNotesCount] = useState(0);
 
   // Best-effort badge for unread nudges + incoming friend requests and admin
   // entry visibility (checked by the server from Cloudflare KV); refreshed
@@ -124,6 +126,10 @@ export default function MeScreen() {
   useFocusEffect(
     useCallback(() => {
       let cancelled = false;
+      // Local quiz notes are available even when signed out.
+      void loadQuizNotes().then((notes) => {
+        if (!cancelled) setNotesCount(notes.length);
+      });
       if (!sync.configured || !sync.user) {
         setFriendsBadge(0);
         setIsAdmin(false);
@@ -443,6 +449,15 @@ export default function MeScreen() {
               badge={wc || undefined}
               onPress={() => router.push('/wrongbook')}
               testID="menu-wrongbook"
+            />
+            <MenuItem
+              icon="document-text-outline"
+              iconBg={colors.brandSoft}
+              iconColor={colors.brand}
+              label="測驗筆記"
+              badge={notesCount || undefined}
+              onPress={() => router.push('/notes')}
+              testID="menu-notes"
             />
             <MenuItem
               icon="bookmark-outline"

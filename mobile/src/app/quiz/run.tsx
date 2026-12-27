@@ -2,19 +2,23 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BackHandler,
+  KeyboardAvoidingView,
+  Modal,
   Platform,
   Pressable,
   StyleSheet,
   Text,
+  TextInput,
   View,
   type ScrollViewInstance,
   type ViewStyle,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CorrectBurst, CorrectReveal, BounceView } from '@/components/CorrectEffect';
 import { ExamImageCard } from '@/components/ExamImage';
 import { Screen } from '@/components/Screen';
-import { AppButton, EmptyState, Icon, Tag } from '@/components/ui';
+import { AppButton, EmptyState, Icon, IconButton, Tag } from '@/components/ui';
 import {
   MODE_LABEL,
   QUIZ_KEYS,
@@ -26,9 +30,11 @@ import {
   subjectMap,
 } from '@/lib/core';
 import { examQuestionMap } from '@/lib/exams';
+import { NOTE_TEXT_MAX } from '@/lib/notes';
 import { playAnswerSound } from '@/lib/sounds';
 import { useTheme, useThemedStyles } from '@/store/ui';
 import { fonts, type ThemeColors } from '@/lib/theme';
+import { loadQuizNotes, saveStoredQuizNote } from '@/services/quizNotes';
 import { useStore } from '@/store/store';
 
 type OptState = 'normal' | 'selected' | 'correct' | 'wrong' | 'dim';
@@ -47,13 +53,19 @@ export default function QuizRunScreen() {
   const { colors, sound: soundEnabled } = useTheme();
   const styles = useThemedStyles(createStyles);
   const optStyles = useMemo(() => createOptStyles(colors), [colors]);
+  const insets = useSafeAreaInsets();
   const router = useRouter();
-  const { state, pickOption, nextQuestion } = useStore();
+  const { state, pickOption, nextQuestion, showToast } = useStore();
   const params = useLocalSearchParams<{ from?: string | string[] }>();
   const from = (Array.isArray(params.from) ? params.from[0] : params.from) || '';
   const s = state.session;
   const scrollRef = useRef<ScrollViewInstance>(null);
   const [now, setNow] = useState(() => Date.now());
+  const [noteOpen, setNoteOpen] = useState(false);
+  const [noteId, setNoteId] = useState<string | null>(null);
+  const [noteText, setNoteText] = useState('');
+  const [noteError, setNoteError] = useState('');
+  const [noteSaving, setNoteSaving] = useState(false);
 
   // Leaving the run screen always lands on the quiz setup tab. When we came
   // from /quiz we simply pop; otherwise replace the run entry with /quiz.
@@ -185,10 +197,67 @@ export default function QuizRunScreen() {
     pickOption(displayIndex);
   };
 
+  const openQuizNote = async () => {
+    setNoteError('');
+    try {
+      const notes = await loadQuizNotes();
+      const existing = notes.find((n) => n.sessionId === s.id);
+      setNoteId(existing?.id ?? null);
+      setNoteText(existing?.text ?? '');
+    } catch {
+      setNoteId(null);
+      setNoteText('');
+    }
+    setNoteOpen(true);
+  };
+
+  const closeQuizNote = () => {
+    if (noteSaving) return;
+    setNoteOpen(false);
+    setNoteError('');
+  };
+
+  const saveQuizNote = async () => {
+    if (noteSaving) return;
+    const text = noteText.trim();
+    if (!text) {
+      setNoteError('請先輸入筆記內容');
+      return;
+    }
+    setNoteSaving(true);
+    try {
+      const result = await saveStoredQuizNote({
+        ...(noteId ? { id: noteId } : {}),
+        sessionId: s.id,
+        title: s.scopeLabel || '測驗筆記',
+        text,
+      });
+      if (!result.note) {
+        setNoteError('請先輸入筆記內容');
+        return;
+      }
+      setNoteId(result.note.id);
+      setNoteText(result.note.text);
+      setNoteOpen(false);
+      showToast('已儲存測驗筆記');
+    } finally {
+      setNoteSaving(false);
+    }
+  };
+
   const timer = (
-    <View style={styles.timer} testID="run-timer">
-      <Icon name="time-outline" size={14} color={colors.muted} />
-      <Text style={styles.timerText}>{fmtClock((now - s.startedAt) / 1000)}</Text>
+    <View style={styles.topRight}>
+      <View style={styles.timer} testID="run-timer">
+        <Icon name="time-outline" size={14} color={colors.muted} />
+        <Text style={styles.timerText}>{fmtClock((now - s.startedAt) / 1000)}</Text>
+      </View>
+      <IconButton
+        name="create-outline"
+        accessibilityLabel="測驗筆記"
+        onPress={() => void openQuizNote()}
+        testID="quiz-open-note"
+        buttonSize={34}
+      />
     </View>
   );
 
@@ -460,6 +529,89 @@ export default function QuizRunScreen() {
             : '尚未交卷前不顯示答案；可從測驗首頁回到尚未完成的測驗'}
         </Text>
       </View>
+
+      {/* Quiz notes sheet */}
+      <Modal
+        visible={noteOpen}
+        transparent
+        animationType="slide"
+        onRequestClose={closeQuizNote}
+        statusBarTranslucent
+      >
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          style={styles.noteBackdrop}
+        >
+          <Pressable style={styles.noteBackdropFill} onPress={closeQuizNote}>
+            <Pressable
+              style={[styles.noteSheet, { paddingBottom: 16 + insets.bottom }]}
+              onPress={(e) => e.stopPropagation()}
+            >
+              <View style={styles.noteHandle} />
+              <View style={styles.noteHead}>
+                <View style={{ flex: 1, minWidth: 0 }}>
+                  <Text style={styles.noteTitle}>測驗筆記</Text>
+                  <Text style={styles.noteSub}>{s.scopeLabel}・只儲存在這台裝置</Text>
+                </View>
+                <IconButton
+                  name="close"
+                  accessibilityLabel="關閉"
+                  onPress={closeQuizNote}
+                  testID="quiz-note-close"
+                  buttonSize={36}
+                />
+              </View>
+              <Text style={styles.noteHint}>
+                作答時記下的重點會存在「我的 → 測驗筆記」，下次打開同一回測驗仍可編輯。
+              </Text>
+              <TextInput
+                value={noteText}
+                onChangeText={(text) => {
+                  setNoteText(text);
+                  if (noteError) setNoteError('');
+                }}
+                placeholder="寫下重點、易錯觀念或下次要複習的地方…"
+                placeholderTextColor={colors.placeholder}
+                selectionColor={colors.brand}
+                multiline
+                textAlignVertical="top"
+                maxLength={NOTE_TEXT_MAX}
+                style={styles.noteInput}
+                testID="quiz-note-input"
+              />
+              <Text style={styles.noteCount}>
+                {noteText.length} / {NOTE_TEXT_MAX}
+              </Text>
+              {noteError ? (
+                <View style={styles.noteError} testID="quiz-note-error">
+                  <Icon name="warning-outline" size={16} color={colors.bad} />
+                  <Text style={styles.noteErrorText}>{noteError}</Text>
+                </View>
+              ) : null}
+              <View style={styles.noteActs}>
+                <AppButton
+                  variant="ghost"
+                  style={{ flex: 1 }}
+                  disabled={noteSaving}
+                  onPress={closeQuizNote}
+                  testID="quiz-note-cancel"
+                >
+                  取消
+                </AppButton>
+                <AppButton
+                  variant="accent"
+                  style={{ flex: 1 }}
+                  loading={noteSaving}
+                  onPress={() => void saveQuizNote()}
+                  testID="quiz-note-save"
+                >
+                  儲存筆記
+                </AppButton>
+              </View>
+            </Pressable>
+          </Pressable>
+        </KeyboardAvoidingView>
+      </Modal>
     </Screen>
   );
 }
@@ -593,6 +745,57 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     justifyContent: 'center',
   },
   picOptKeyText: { fontFamily: fonts.serif, fontSize: 19, fontWeight: '900' },
+  topRight: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   timer: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   timerText: { fontSize: 12, color: colors.muted, fontWeight: '600', fontVariant: ['tabular-nums'] },
+  noteBackdrop: { flex: 1, backgroundColor: 'rgba(18, 32, 30, 0.5)' },
+  noteBackdropFill: { flex: 1, justifyContent: 'flex-end', alignItems: 'center' },
+  noteSheet: {
+    width: '100%',
+    maxWidth: 480,
+    backgroundColor: colors.card,
+    borderTopLeftRadius: 26,
+    borderTopRightRadius: 26,
+    paddingHorizontal: 18,
+    paddingTop: 10,
+  },
+  noteHandle: {
+    width: 42,
+    height: 5,
+    borderRadius: 99,
+    backgroundColor: colors.line,
+    alignSelf: 'center',
+    marginBottom: 10,
+  },
+  noteHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  noteTitle: { fontFamily: fonts.serif, fontSize: 19, fontWeight: '900', color: colors.ink },
+  noteSub: { fontSize: 12, color: colors.muted, marginTop: 3, lineHeight: 18 },
+  noteHint: { fontSize: 12, color: colors.muted, lineHeight: 19, marginTop: 10 },
+  noteInput: {
+    minHeight: 150,
+    marginTop: 10,
+    borderRadius: 13,
+    borderWidth: 1,
+    borderColor: colors.line,
+    backgroundColor: colors.cardAlt,
+    paddingHorizontal: 12,
+    paddingTop: 11,
+    paddingBottom: 10,
+    fontSize: 14,
+    lineHeight: 22,
+    color: colors.ink,
+  },
+  noteCount: { fontSize: 11, color: colors.muted, textAlign: 'right', marginTop: 5 },
+  noteError: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 7,
+    marginTop: 10,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderRadius: 12,
+    backgroundColor: colors.badSoft,
+  },
+  noteErrorText: { flex: 1, fontSize: 12.5, lineHeight: 19, color: colors.bad, fontWeight: '600' },
+  noteActs: { flexDirection: 'row', gap: 10, marginTop: 14 },
 });

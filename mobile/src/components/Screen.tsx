@@ -62,7 +62,7 @@ export function tabFor(path: string): string {
   if (root === 'home' || root === 'plan') return '/home';
   if (root === 'quiz' || root === 'result' || root === 'mybank' || root === 'shared') return '/quiz';
   if (root === 'exams') return '/exams';
-  if (root === 'me' || root === 'friends' || root === 'wrongbook' || root === 'bookmarks' || root === 'about' || root === 'sync' || root === 'admin') {
+  if (root === 'me' || root === 'friends' || root === 'wrongbook' || root === 'bookmarks' || root === 'notes' || root === 'about' || root === 'sync' || root === 'admin') {
     return '/me';
   }
   return '/subjects';
