@@ -16,6 +16,7 @@ export type AIConfig = {
   baseUrl: string;
   model: string;
   apiKey: string;
+  timeoutSec: number;
 };
 
 export type AIProviderPreset = {
@@ -71,11 +72,16 @@ export const AI_PROVIDERS: AIProviderPreset[] = [
   },
 ];
 
+export const AI_TIMEOUT_MIN = 10;
+export const AI_TIMEOUT_MAX = 600;
+export const DEFAULT_AI_TIMEOUT_SEC = 90;
+
 export const DEFAULT_AI_CONFIG: AIConfig = {
   provider: 'openai',
   baseUrl: AI_PROVIDERS[0].baseUrl,
   model: AI_PROVIDERS[0].defaultModel,
   apiKey: '',
+  timeoutSec: DEFAULT_AI_TIMEOUT_SEC,
 };
 
 export const AI_COUNT_MIN = 1;
@@ -106,6 +112,7 @@ export function normalizeAIConfig(raw: unknown): AIConfig {
     baseUrl: typeof obj.baseUrl === 'string' ? obj.baseUrl.trim() : preset.baseUrl,
     model: typeof obj.model === 'string' ? obj.model.trim() : preset.defaultModel,
     apiKey: typeof obj.apiKey === 'string' ? obj.apiKey.trim() : '',
+    timeoutSec: normalizeAITimeout(obj.timeoutSec, DEFAULT_AI_TIMEOUT_SEC),
   };
 }
 
@@ -123,6 +130,13 @@ export function validateAIConfig(config: AIConfig): string | null {
   }
   if (!config.model.trim()) return '請填寫模型名稱';
   if (config.provider !== 'custom' && !config.apiKey.trim()) return '請填寫 API 金鑰';
+  if (
+    !Number.isInteger(config.timeoutSec) ||
+    config.timeoutSec < AI_TIMEOUT_MIN ||
+    config.timeoutSec > AI_TIMEOUT_MAX
+  ) {
+    return `逾時時間需為 ${AI_TIMEOUT_MIN}–${AI_TIMEOUT_MAX} 的整數秒數`;
+  }
   return null;
 }
 
@@ -231,11 +245,17 @@ export function isAIAbortError(error: unknown): boolean {
 }
 
 /** Build a user-facing connection/timeout message while keeping raw details. */
-export function formatAIRequestError(error: unknown, endpoint: string, timedOut = false): string {
+export function formatAIRequestError(
+  error: unknown,
+  endpoint: string,
+  timedOut = false,
+  timeoutSec: number = DEFAULT_AI_TIMEOUT_SEC,
+): string {
   const detail = describeAIError(error);
+  const timeout = normalizeAITimeout(timeoutSec, DEFAULT_AI_TIMEOUT_SEC);
   if (timedOut || isAIAbortError(error)) {
     return [
-      'AI 服務回應逾時（90 秒），尚未收到端點回應。',
+      `AI 服務回應逾時（${timeout} 秒），尚未收到端點回應。`,
       '請確認網路、API 端點網址與模型是否可用，或稍後再試。',
       detail ? `原始錯誤：${detail}` : '',
       `請求端點：${endpoint}`,
@@ -266,6 +286,24 @@ export function parseAICount(value: string | number): number | null {
   if (!/^\d{1,3}$/.test(text)) return null;
   const count = Number(text);
   return count >= AI_COUNT_MIN && count <= AI_COUNT_MAX ? count : null;
+}
+
+/**
+ * Parse a user-entered timeout in seconds (digits only). Returns null unless it
+ * is an integer between AI_TIMEOUT_MIN and AI_TIMEOUT_MAX.
+ */
+export function parseAITimeout(value: string | number): number | null {
+  const text = String(value ?? '').trim();
+  if (!/^\d{1,3}$/.test(text)) return null;
+  const seconds = Number(text);
+  return seconds >= AI_TIMEOUT_MIN && seconds <= AI_TIMEOUT_MAX ? seconds : null;
+}
+
+/** Normalize a timeout value for config storage; clamps into the allowed range. */
+export function normalizeAITimeout(value: unknown, fallback = DEFAULT_AI_TIMEOUT_SEC): number {
+  const n = typeof value === 'number' ? Math.floor(value) : Number(String(value ?? '').trim());
+  if (!Number.isFinite(n) || n <= 0) return fallback;
+  return Math.min(AI_TIMEOUT_MAX, Math.max(AI_TIMEOUT_MIN, n));
 }
 
 /** Normalize a numeric count for prompts/parsing; clamps into the allowed range. */

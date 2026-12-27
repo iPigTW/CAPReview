@@ -6,7 +6,10 @@ import {
   AI_ERROR_DETAIL_MAX,
   AI_ERROR_PREVIEW_LENGTH,
   AI_PROVIDERS,
+  AI_TIMEOUT_MAX,
+  AI_TIMEOUT_MIN,
   DEFAULT_AI_CONFIG,
+  DEFAULT_AI_TIMEOUT_SEC,
   buildAIQuestionPrompt,
   describeAIError,
   extractAIContent,
@@ -18,8 +21,10 @@ import {
   normalizeAIConfig,
   normalizeAICount,
   normalizeAIQuestionOptions,
+  normalizeAITimeout,
   parseAICount,
   parseAIQuestions,
+  parseAITimeout,
   presetFor,
   validateAIConfig,
   type AIConfig,
@@ -45,13 +50,18 @@ describe('AI question helpers', () => {
       baseUrl: 'https://x.test/v1',
       model: 'm1',
       apiKey: 'k',
+      timeoutSec: 90,
     });
-    expect(normalizeAIConfig({ provider: 'deepseek' })).toEqual({
+    expect(normalizeAIConfig({ provider: 'deepseek', timeoutSec: 180 })).toEqual({
       provider: 'deepseek',
       baseUrl: 'https://api.deepseek.com/chat/completions',
       model: 'deepseek-chat',
       apiKey: '',
+      timeoutSec: 180,
     });
+    expect(normalizeAIConfig({ timeoutSec: 'abc' }).timeoutSec).toBe(DEFAULT_AI_TIMEOUT_SEC);
+    expect(normalizeAIConfig({ timeoutSec: 5 }).timeoutSec).toBe(AI_TIMEOUT_MIN);
+    expect(normalizeAIConfig({ timeoutSec: 999 }).timeoutSec).toBe(AI_TIMEOUT_MAX);
   });
 
   test('validateAIConfig checks URL scheme, localhost exception, model and key', () => {
@@ -66,6 +76,28 @@ describe('AI question helpers', () => {
     expect(validateAIConfig({ ...base, model: '   ' })).toBe('請填寫模型名稱');
     expect(validateAIConfig({ ...base, apiKey: '' })).toBe('請填寫 API 金鑰');
     expect(validateAIConfig({ ...base, provider: 'custom', baseUrl: 'http://localhost:11434/v1/chat/completions', apiKey: '' })).toBeNull();
+    expect(validateAIConfig({ ...base, timeoutSec: 120 })).toBeNull();
+    expect(validateAIConfig({ ...base, timeoutSec: AI_TIMEOUT_MAX })).toBeNull();
+    expect(validateAIConfig({ ...base, timeoutSec: 5 })).toBe(`逾時時間需為 ${AI_TIMEOUT_MIN}–${AI_TIMEOUT_MAX} 的整數秒數`);
+    expect(validateAIConfig({ ...base, timeoutSec: 601 })).toBe(`逾時時間需為 ${AI_TIMEOUT_MIN}–${AI_TIMEOUT_MAX} 的整數秒數`);
+    expect(validateAIConfig({ ...base, timeoutSec: 90.5 })).toBe(`逾時時間需為 ${AI_TIMEOUT_MIN}–${AI_TIMEOUT_MAX} 的整數秒數`);
+  });
+
+  test('custom AI timeout input parses 10–600 seconds and normalizes values', () => {
+    expect(parseAITimeout('10')).toBe(10);
+    expect(parseAITimeout('120')).toBe(120);
+    expect(parseAITimeout('600')).toBe(600);
+    expect(parseAITimeout(' 180 ')).toBe(180);
+    expect(parseAITimeout('9')).toBeNull();
+    expect(parseAITimeout('601')).toBeNull();
+    expect(parseAITimeout('')).toBeNull();
+    expect(parseAITimeout('1.5')).toBeNull();
+    expect(parseAITimeout('abc')).toBeNull();
+    expect(normalizeAITimeout(120)).toBe(120);
+    expect(normalizeAITimeout(999)).toBe(AI_TIMEOUT_MAX);
+    expect(normalizeAITimeout(3)).toBe(AI_TIMEOUT_MIN);
+    expect(normalizeAITimeout('180')).toBe(180);
+    expect(normalizeAITimeout('abc', 90)).toBe(90);
   });
 
   test('formatAIHttpError keeps full provider details and marks long errors expandable', () => {
@@ -104,7 +136,7 @@ describe('AI question helpers', () => {
     expect(describeAIError({})).toBe('');
   });
 
-  test('Expo fetch cancellation is classified as a 90-second timeout with raw detail', () => {
+  test('Expo fetch cancellation is classified as a timeout with raw detail', () => {
     const expoCanceled = new Error('fetch failed: Fetch request has been canceled');
     expect(isAIAbortError(expoCanceled)).toBe(true);
     expect(isAIAbortError(Object.assign(new Error('x'), { name: 'AbortError' }))).toBe(true);
@@ -116,6 +148,12 @@ describe('AI question helpers', () => {
     expect(timeoutMessage).toContain('原始錯誤：fetch failed: Fetch request has been canceled');
     expect(timeoutMessage).toContain(`請求端點：${endpoint}`);
     expect(isExpandableAIError(timeoutMessage)).toBe(true);
+    expect(formatAIRequestError(expoCanceled, endpoint, true, 180)).toContain(
+      'AI 服務回應逾時（180 秒），尚未收到端點回應。',
+    );
+    expect(formatAIRequestError(expoCanceled, endpoint, false, 240)).toContain(
+      'AI 服務回應逾時（240 秒），尚未收到端點回應。',
+    );
     const networkMessage = formatAIRequestError(new TypeError('Network request failed'), endpoint);
     expect(networkMessage).toContain('無法連線到 AI 服務：TypeError: Network request failed');
     expect(networkMessage).toContain(`請求端點：${endpoint}`);

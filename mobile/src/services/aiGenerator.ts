@@ -8,12 +8,14 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   AI_TOPIC_MAX,
   DEFAULT_AI_CONFIG,
+  DEFAULT_AI_TIMEOUT_SEC,
   buildAIQuestionPrompt,
-  formatAIRequestError,
   extractAIContent,
   formatAIHttpError,
+  formatAIRequestError,
   normalizeAIConfig,
   normalizeAICount,
+  normalizeAITimeout,
   parseAIQuestions,
   validateAIConfig,
   type AIConfig,
@@ -65,12 +67,13 @@ export async function generateAIQuestions(
   const count = normalizeAICount(opts.count, 1);
 
   const endpoint = formatAIEndpoint(cfg.baseUrl);
+  const timeoutSec = normalizeAITimeout(cfg.timeoutSec, DEFAULT_AI_TIMEOUT_SEC);
   const controller = new AbortController();
   let timedOut = false;
   const timer = setTimeout(() => {
     timedOut = true;
     controller.abort();
-  }, 90000);
+  }, timeoutSec * 1000);
   let res: Response;
   try {
     res = await fetch(cfg.baseUrl, {
@@ -93,7 +96,7 @@ export async function generateAIQuestions(
     });
   } catch (err) {
     clearTimeout(timer);
-    throw new Error(formatAIRequestError(err, endpoint, timedOut));
+    throw new Error(formatAIRequestError(err, endpoint, timedOut, timeoutSec));
   }
   clearTimeout(timer);
 

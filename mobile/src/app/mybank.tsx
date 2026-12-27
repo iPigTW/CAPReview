@@ -34,10 +34,14 @@ import {
   AI_COUNT_OPTIONS,
   AI_DIFFICULTIES,
   AI_PROVIDERS,
+  AI_TIMEOUT_MAX,
+  AI_TIMEOUT_MIN,
   DEFAULT_AI_CONFIG,
+  DEFAULT_AI_TIMEOUT_SEC,
   formatAIChapterScope,
   isExpandableAIError,
   parseAICount,
+  parseAITimeout,
   presetFor,
   validateAIConfig,
   type AIConfig,
@@ -147,6 +151,7 @@ export default function MyBankScreen() {
   const [aiChaptersOpen, setAiChaptersOpen] = useState(false);
   const [aiCountInput, setAiCountInput] = useState('3');
   const aiCount = parseAICount(aiCountInput);
+  const [aiTimeoutInput, setAiTimeoutInput] = useState(String(DEFAULT_AI_TIMEOUT_SEC));
   const [aiDifficulty, setAiDifficulty] = useState<AIDifficulty>('medium');
   const [aiError, setAiError] = useState('');
   const [aiErrorExpanded, setAiErrorExpanded] = useState(false);
@@ -167,7 +172,10 @@ export default function MyBankScreen() {
   useEffect(() => {
     let cancelled = false;
     loadAIConfig().then((cfg) => {
-      if (!cancelled) setAiConfig(cfg);
+      if (!cancelled) {
+        setAiConfig(cfg);
+        setAiTimeoutInput(String(cfg.timeoutSec));
+      }
     });
     return () => {
       cancelled = true;
@@ -322,10 +330,16 @@ export default function MyBankScreen() {
       setAiError(`請輸入 ${AI_COUNT_MIN}–${AI_COUNT_MAX} 的整數題數`);
       return;
     }
+    const timeoutSec = parseAITimeout(aiTimeoutInput);
+    if (timeoutSec === null) {
+      setAiError(`請輸入 ${AI_TIMEOUT_MIN}–${AI_TIMEOUT_MAX} 的整數秒數`);
+      return;
+    }
+    const cfg: AIConfig = { ...aiConfig, timeoutSec };
     setGenerating(true);
     try {
-      await saveAIConfig(aiConfig);
-      const inputs = await generateAIQuestions(aiConfig, {
+      await saveAIConfig(cfg);
+      const inputs = await generateAIQuestions(cfg, {
         subjectId: aiSubjectId,
         topic: aiTopic,
         count,
@@ -906,6 +920,31 @@ export default function MyBankScreen() {
                   style={styles.input}
                   testID="ai-key"
                 />
+
+                <FieldLabel
+                  label="逾時時間"
+                  hint={`等待 AI 回應的最長時間（${AI_TIMEOUT_MIN}–${AI_TIMEOUT_MAX} 秒）`}
+                />
+                <View style={styles.aiCountRow}>
+                  <TextInput
+                    value={aiTimeoutInput}
+                    onChangeText={(text) => {
+                      setAiTimeoutInput(text.replace(/[^\d]/g, '').slice(0, 3));
+                      if (aiError) setAiError('');
+                    }}
+                    placeholder="90"
+                    placeholderTextColor={colors.placeholder}
+                    selectionColor={colors.brand}
+                    keyboardType="number-pad"
+                    maxLength={3}
+                    style={[styles.input, styles.aiCountInput]}
+                    testID="ai-timeout-input"
+                    accessibilityLabel="AI 出題逾時秒數"
+                  />
+                  <Text style={styles.aiCountUnit}>
+                    秒（{AI_TIMEOUT_MIN}–{AI_TIMEOUT_MAX}）
+                  </Text>
+                </View>
 
                 <FieldLabel label="出題科目" />
                 <View style={styles.chipWrap}>
