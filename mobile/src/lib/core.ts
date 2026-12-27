@@ -249,7 +249,7 @@ export const SHORT_NAME: Record<string, string> = {
 
 export const MODE_LABEL: Record<Mode, string> = { practice: '練習模式', mock: '模擬模式' };
 export const STORAGE_KEY = 'capreview.state.v1';
-export const APP_VERSION = '1.4.0';
+export const APP_VERSION = '1.5.1';
 export const QUIZ_KEYS = ['A', 'B', 'C', 'D'];
 export const SEARCH_SUGGESTIONS = ['絕對值', '文言文', '現在完成式', '板塊', '酸鹼', '公民參與', '程式設計', '體適能', '會考'];
 export const COUNT_OPTIONS = [5, 10, 15, 20];

@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
+import appConfig from '../../app.json';
 import {
   APP_VERSION,
   COUNT_OPTIONS,
@@ -190,7 +191,8 @@ describe('curriculum index', () => {
 
   test('constants', () => {
     expect(STORAGE_KEY).toBe('capreview.state.v1');
-    expect(APP_VERSION).toBe('1.4.0');
+    expect(APP_VERSION).toBe('1.5.1');
+    expect(APP_VERSION).toBe(appConfig.expo.version);
     expect(VOL_LABEL['7-1']).toBe('七上');
     expect(VOL_LABEL['9-2']).toBe('九下');
     expect(MODE_LABEL).toEqual({ practice: '練習模式', mock: '模擬模式' });

@@ -529,7 +529,7 @@ def run():
         wait(page, 500)
         check('tab -> /me', url(page) == '/me', url(page))
         t = body(page)
-        for s in ['我的學習', '國中會考生', '累計答對率', '測驗回數', '精熟章節', '今日任務', '最近測驗', '學習工具', '錯題本', '收藏章節', '搜尋重點', '課綱說明與資料範圍', '重設學習資料', 'CAPReview v1.4.0・題庫首次下載後可離線使用']:
+        for s in ['我的學習', '國中會考生', '累計答對率', '測驗回數', '精熟章節', '今日任務', '最近測驗', '學習工具', '錯題本', '收藏章節', '搜尋重點', '課綱說明與資料範圍', '重設學習資料', 'CAPReview v1.5.1・題庫首次下載後可離線使用']:
             check(f'me text: {s}', s in t)
         st = state(page)
         check('me stats numbers', '累計答對率' in t and '精熟章節 4' not in t and f"{len(st['history'])}" in t)
@@ -702,7 +702,7 @@ def run():
         wait(page, 500)
         check('about route', url(page) == '/about', url(page))
         t = body(page)
-        for s in ['課綱說明', '收錄範圍', '9 科', '222 章', '888 題', '科目與章節數', '章節順序怎麼來', '未納入的內容', '怎麼用最有效', '隱私與離線使用', '重要提醒', 'CAPReview v1.4.0・臺灣 108 課綱國中複習']:
+        for s in ['課綱說明', '收錄範圍', '9 科', '222 章', '888 題', '科目與章節數', '章節順序怎麼來', '未納入的內容', '怎麼用最有效', '隱私與離線使用', '重要提醒', 'CAPReview v1.5.1・臺灣 108 課綱國中複習']:
             check(f'about text: {s}', s in t)
         check('about has no localStorage wording', 'localStorage' not in t)
         shot(page, '13-about.png')
