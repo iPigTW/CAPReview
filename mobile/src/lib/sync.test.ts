@@ -421,6 +421,7 @@ describe('mergeCloudData', () => {
       id: 'q1',
       subjectId: 'math',
       topic: '代數',
+      bank: '數學複習',
       question: '1 + 1 = ?',
       options: ['1', '2', '3', '4'],
       answer: 1,
@@ -435,6 +436,8 @@ describe('mergeCloudData', () => {
     expect(toSyncedState(deleted).customQuestions[0].deleted).toBe(true);
     const doc = buildCloudDoc(added, makeMeta({ updatedAt: 10 }));
     expect(doc.state.customQuestions).toEqual(added.customQuestions);
+    expect(doc.state.customQuestions[0].bank).toBe('數學複習');
+    expect(normalizeCloudDoc(JSON.parse(JSON.stringify(doc)))?.state.customQuestions[0].bank).toBe('數學複習');
 
     // A legacy progress document with no customQuestions loads as [].
     const raw = JSON.parse(JSON.stringify(doc));

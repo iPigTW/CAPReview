@@ -10,11 +10,15 @@ import {
   customQuestionBank,
   listCustomBanks,
   matchesBankFilter,
+  normalizeOnlineBankCatalog,
+  onlineBankCatalog,
 } from './customBanks';
 import {
   CUSTOM_BANK_NAME_MAX,
   customQuizId,
   defaultState,
+  deleteCustomQuestionIn,
+  moveCustomQuestionsToBankIn,
   normalizeCustomQuestions,
   saveCustomQuestionIn,
   type CustomQuestionInput,
@@ -35,6 +39,7 @@ const input: CustomQuestionInput = {
 describe('custom question banks', () => {
   test('bank names are normalized, encoded into filter keys and matched', () => {
     expect(cleanBankName('  讀書\n筆記  ')).toBe('讀書 筆記');
+    expect(cleanBankName('未分類')).toBe('');
     expect(cleanBankName('x'.repeat(CUSTOM_BANK_NAME_MAX + 10))).toHaveLength(CUSTOM_BANK_NAME_MAX);
     expect(cleanBankName(null)).toBe('');
     expect(bankFilterValue('數學複習')).toBe('bank:數學複習');
@@ -64,6 +69,38 @@ describe('custom question banks', () => {
       { key: BANK_FILTER_UNCLASSIFIED, name: '', label: '未分類', count: 2 },
     ]);
     expect(listCustomBanks([])).toEqual([]);
+
+    const merged = listCustomBanks(questions, ['會考衝刺', '數學複習', '未分類', '   ', '讀書\n筆記']);
+    expect(merged.map((b) => [b.name, b.count])).toEqual([
+      ['數學複習', 2],
+      ['會考衝刺', 0],
+      ['英文衝刺', 1],
+      ['讀書 筆記', 0],
+      ['', 2],
+    ]);
+    expect(merged[4].label).toBe('未分類');
+    expect(merged.some((b) => b.key === BANK_FILTER_UNCLASSIFIED)).toBe(true);
+  });
+
+  test('online shared-bank titles form the shared classification catalog', () => {
+    expect(
+      onlineBankCatalog([
+        { title: ' 數學複習 ', mine: true },
+        { title: '線上分類' },
+        { title: '未分類' },
+        { title: '數學複習', mine: false },
+      ]),
+    ).toEqual({ names: ['數學複習', '線上分類'], ownedNames: ['數學複習'] });
+    expect(onlineBankCatalog([])).toEqual({ names: [], ownedNames: [] });
+
+    expect(
+      normalizeOnlineBankCatalog({
+        names: [' 數學複習 ', '數學複習', '', '未分類', 42],
+        ownedNames: ['數學複習', '不在清單', '未分類'],
+      }),
+    ).toEqual({ names: ['數學複習'], ownedNames: ['數學複習'] });
+    expect(normalizeOnlineBankCatalog(null)).toEqual({ names: [], ownedNames: [] });
+    expect(normalizeOnlineBankCatalog({ names: 'bad', ownedNames: {} })).toEqual({ names: [], ownedNames: [] });
   });
 
   test('progress bar combines completion and latest-answer accuracy', () => {
@@ -141,5 +178,38 @@ describe('custom question banks', () => {
       { ...input, id: 'old', createdAt: 1, updatedAt: 1 },
     ]);
     expect(oldData[0].bank).toBe('');
+
+    // 未分類 is the unclassified bucket, not a bank name.
+    const unclassified = saveCustomQuestionIn(base, { ...input, bank: '未分類' }, NOW);
+    expect(unclassified.customQuestions[0].bank).toBe('');
+  });
+
+  test('uploads from the unclassified bucket move those questions into the online classification name', () => {
+    let state = defaultState();
+    state = saveCustomQuestionIn(state, { ...input, id: 'u1' }, NOW);
+    state = saveCustomQuestionIn(
+      state,
+      { ...input, id: 'u2', question: '2 + 2 = ?' },
+      new Date(NOW.getTime() + 1),
+    );
+    state = saveCustomQuestionIn(
+      state,
+      { ...input, id: 'm1', bank: '數學複習', question: '3 + 3 = ?' },
+      new Date(NOW.getTime() + 2),
+    );
+    state = deleteCustomQuestionIn(state, 'u2', new Date(NOW.getTime() + 3));
+
+    const moved = moveCustomQuestionsToBankIn(state, ['u1', 'u2', 'missing'], ' AI 衝刺 ', new Date(NOW.getTime() + 10));
+    const byId = Object.fromEntries(moved.customQuestions.map((q) => [q.id, q]));
+    expect(byId.u1.bank).toBe('AI 衝刺');
+    expect(byId.u1.updatedAt).toBeGreaterThan(state.customQuestions.find((q) => q.id === 'u1')!.updatedAt);
+    expect(byId.u2.deleted).toBe(true);
+    expect(byId.u2.bank).toBe('');
+    expect(byId.m1.bank).toBe('數學複習');
+
+    // Moving into 未分類 clears the bank; empty ids is a no-op.
+    const cleared = moveCustomQuestionsToBankIn(moved, ['m1'], '未分類', new Date(NOW.getTime() + 20));
+    expect(cleared.customQuestions.find((q) => q.id === 'm1')!.bank).toBe('');
+    expect(moveCustomQuestionsToBankIn(cleared, [], 'X')).toBe(cleared);
   });
 });

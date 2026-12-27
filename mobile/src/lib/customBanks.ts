@@ -4,23 +4,17 @@
  * derived from active questions — no upload/cloud step is needed to group them.
  */
 import {
-  CUSTOM_BANK_NAME_MAX,
+  cleanBankName,
   customQuizId,
   type CustomQuestion,
   type QStat,
 } from './core';
 
+export { cleanBankName };
+
 export const BANK_FILTER_ALL = '__all__';
 export const BANK_FILTER_UNCLASSIFIED = '__unclassified__';
 export const BANK_FILTER_PREFIX = 'bank:';
-
-export function cleanBankName(raw: unknown): string {
-  return String(raw ?? '')
-    .replace(/[\r\n\t]+/g, ' ')
-    .replace(/\s{2,}/g, ' ')
-    .trim()
-    .slice(0, CUSTOM_BANK_NAME_MAX);
-}
 
 export function customQuestionBank(q: Pick<CustomQuestion, 'bank'> | null | undefined): string {
   return cleanBankName(q?.bank);
@@ -48,12 +42,23 @@ export type CustomBankOption = {
   count: number;
 };
 
-/** Unique banks present in `questions` (unclassified sorted last). */
-export function listCustomBanks(questions: readonly Pick<CustomQuestion, 'bank'>[]): CustomBankOption[] {
+/**
+ * Unique banks present in `questions`, optionally merged with online shared
+ * bank classification names (zero local count when not used yet); unclassified
+ * sorted last.
+ */
+export function listCustomBanks(
+  questions: readonly Pick<CustomQuestion, 'bank'>[],
+  extraNames: readonly unknown[] = [],
+): CustomBankOption[] {
   const counts = new Map<string, number>();
   for (const q of questions) {
     const name = customQuestionBank(q);
     counts.set(name, (counts.get(name) ?? 0) + 1);
+  }
+  for (const raw of extraNames) {
+    const name = cleanBankName(raw);
+    if (name && !counts.has(name)) counts.set(name, 0);
   }
   return Array.from(counts.entries())
     .map(([name, count]) => ({
@@ -67,6 +72,47 @@ export function listCustomBanks(questions: readonly Pick<CustomQuestion, 'bank'>
       if (!b.name) return -1;
       return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
     });
+}
+
+export type OnlineBankCatalog = {
+  /** Unique online shared-bank titles, used as the shared classification. */
+  names: string[];
+  /** Titles uploaded by the signed-in account (`mine`). */
+  ownedNames: string[];
+};
+
+/** Derive the online shared-bank classification names from plaza summaries. */
+export function onlineBankCatalog(
+  banks: readonly { title: string; mine?: boolean }[],
+): OnlineBankCatalog {
+  const names = new Set<string>();
+  const owned = new Set<string>();
+  for (const b of banks) {
+    const name = cleanBankName(b.title);
+    if (!name) continue;
+    names.add(name);
+    if (b.mine === true) owned.add(name);
+  }
+  return { names: Array.from(names), ownedNames: Array.from(owned) };
+}
+
+/** Validate the cached online catalog read from local storage. */
+export function normalizeOnlineBankCatalog(raw: unknown): OnlineBankCatalog {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { names: [], ownedNames: [] };
+  const o = raw as Record<string, unknown>;
+  const names = new Set<string>();
+  for (const v of Array.isArray(o.names) ? o.names : []) {
+    if (typeof v !== 'string') continue;
+    const name = cleanBankName(v);
+    if (name) names.add(name);
+  }
+  const owned = new Set<string>();
+  for (const v of Array.isArray(o.ownedNames) ? o.ownedNames : []) {
+    if (typeof v !== 'string') continue;
+    const name = cleanBankName(v);
+    if (name && names.has(name)) owned.add(name);
+  }
+  return { names: Array.from(names), ownedNames: Array.from(owned) };
 }
 
 export type CustomBankProgress = {

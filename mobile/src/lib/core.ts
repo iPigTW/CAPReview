@@ -254,7 +254,7 @@ export const MODE_LABEL: Record<Mode, string> = { practice: '練習模式', mock
 export const STORAGE_KEY = 'capreview.state.v1';
 export const APP_VERSION = '1.5.1';
 export const QUIZ_KEYS = ['A', 'B', 'C', 'D'];
-export const CUSTOM_BANK_NAME_MAX = 40;
+export const CUSTOM_BANK_NAME_MAX = 60;
 export const SEARCH_SUGGESTIONS = ['絕對值', '文言文', '現在完成式', '板塊', '酸鹼', '公民參與', '程式設計', '體適能', '會考'];
 
 const OPTION_LETTERS = 'ABCD';
@@ -962,6 +962,20 @@ function cleanText(value: unknown): string {
   return typeof value === 'string' ? value.trim() : '';
 }
 
+/**
+ * Normalize a local/online question-bank classification name (shared by the
+ * offline deck field and the shared-bank title). Empty / "未分類" means the
+ * unclassified bucket; max length matches the online shared-bank title limit.
+ */
+export function cleanBankName(raw: unknown): string {
+  const clean = String(raw ?? '')
+    .replace(/[\r\n\t]+/g, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
+    .slice(0, CUSTOM_BANK_NAME_MAX);
+  return clean === '未分類' ? '' : clean;
+}
+
 function cleanOptions(raw: unknown): string[] | null {
   if (!Array.isArray(raw) || raw.length !== 4) return null;
   const options = raw.map((o) => (typeof o === 'string' ? o.trim() : ''));
@@ -988,7 +1002,7 @@ export function normalizeCustomQuestion(raw: unknown): CustomQuestion | null {
     id,
     subjectId,
     topic: cleanText(raw.topic),
-    bank: cleanText(raw.bank).slice(0, CUSTOM_BANK_NAME_MAX),
+    bank: cleanBankName(raw.bank),
     question,
     options,
     answer,
@@ -1061,7 +1075,7 @@ export function saveCustomQuestionIn(
     id,
     subjectId: cleanText(input.subjectId),
     topic: cleanText(input.topic),
-    bank: cleanText(input.bank ?? existing?.bank ?? '').slice(0, CUSTOM_BANK_NAME_MAX),
+    bank: cleanBankName(input.bank ?? existing?.bank ?? ''),
     question: cleanText(input.question),
     options: (cleanOptions(input.options) as string[]).slice(),
     answer: input.answer,
@@ -1076,6 +1090,44 @@ export function saveCustomQuestionIn(
     ? list.map((q) => (q.id === id ? question : q))
     : [...list, question];
   return { ...state, customQuestions: normalizeCustomQuestions(next) };
+}
+
+/**
+ * Move active custom questions into another bank/deck (used after uploading an
+ * unclassified local bank under an online classification name). Soft-deleted
+ * questions and invalid ids are left untouched; updatedAt bumps for sync.
+ */
+export function moveCustomQuestionsToBankIn(
+  state: AppState,
+  ids: readonly string[],
+  bank: string,
+  now: Date = new Date(),
+): AppState {
+  const wanted = new Set(ids);
+  const target = cleanBankName(bank);
+  if (!wanted.size) return state;
+  let next = state;
+  for (const q of state.customQuestions ?? []) {
+    if (q.deleted || !wanted.has(q.id) || cleanBankName(q.bank) === target) continue;
+    next = saveCustomQuestionIn(
+      next,
+      {
+        id: q.id,
+        subjectId: q.subjectId,
+        topic: q.topic,
+        bank: target,
+        question: q.question,
+        options: q.options,
+        answer: q.answer,
+        explanation: q.explanation,
+        source: q.source,
+        model: q.model,
+        ...(q.sourceTitle ? { sourceTitle: q.sourceTitle } : {}),
+      },
+      now,
+    );
+  }
+  return next;
 }
 
 /** Add a batch (e.g. AI-generated questions) with generated ids. */

@@ -27,6 +27,7 @@ import {
   VOL_KEYS,
   advanceSession,
   addCustomQuestionsIn,
+  moveCustomQuestionsToBankIn,
   applyPick,
   chapterMap,
   clearStudyPlanIn,
@@ -123,6 +124,7 @@ type StoreValue = {
   clearStudyPlan: () => void;
   saveCustomQuestion: (input: CustomQuestionInput) => void;
   addCustomQuestions: (inputs: CustomQuestionInput[]) => void;
+  moveCustomQuestionsToBank: (ids: string[], bank: string) => void;
   deleteCustomQuestion: (id: string) => void;
   sync: SyncContextValue;
 };
@@ -559,6 +561,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [commit],
   );
 
+  const moveCustomQuestionsToBank = useCallback(
+    (ids: string[], bank: string) => {
+      const next = moveCustomQuestionsToBankIn(stateRef.current, ids, bank);
+      if (next !== stateRef.current) commit(next);
+    },
+    [commit],
+  );
+
   const deleteCustomQuestion = useCallback(
     (id: string) => {
       const next = deleteCustomQuestionIn(stateRef.current, id);
@@ -648,6 +658,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       clearStudyPlan,
       saveCustomQuestion,
       addCustomQuestions,
+      moveCustomQuestionsToBank,
       deleteCustomQuestion,
       sync,
     }),
@@ -678,6 +689,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       clearStudyPlan,
       saveCustomQuestion,
       addCustomQuestions,
+      moveCustomQuestionsToBank,
       deleteCustomQuestion,
       sync,
     ],

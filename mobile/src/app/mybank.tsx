@@ -65,13 +65,18 @@ import {
 import {
   BANK_FILTER_ALL,
   BANK_FILTER_UNCLASSIFIED,
+  bankFilterValue,
   bankNameFromFilter,
   cleanBankName,
   customBankProgress,
   listCustomBanks,
   matchesBankFilter,
+  onlineBankCatalog,
+  type CustomBankOption,
+  type OnlineBankCatalog,
 } from '@/lib/customBanks';
 import {
+  SHARED_MAX_QUESTIONS,
   normalizeSharedDraft,
   sharedQuestionsFromCustom,
   validateSharedDraft,
@@ -79,10 +84,10 @@ import {
 } from '@/lib/sharedBanks';
 import { fonts, type ThemeColors } from '@/lib/theme';
 import { generateAIQuestions, loadAIConfig, saveAIConfig } from '@/services/aiGenerator';
+import { loadCachedBankCatalog, saveCachedBankCatalog } from '@/services/bankCatalog';
 import { getIdToken } from '@/services/googleAuth';
 import {
   createSharedBank,
-  getSharedBank,
   listSharedBanks,
   updateSharedBank,
 } from '@/services/sharedBanks';
@@ -149,11 +154,13 @@ export default function MyBankScreen() {
     showToast,
     saveCustomQuestion,
     addCustomQuestions,
+    moveCustomQuestionsToBank,
     deleteCustomQuestion,
   } = useStore();
 
   const [filter, setFilter] = useState<string>('all');
   const [bankFilter, setBankFilter] = useState<string>(BANK_FILTER_ALL);
+  const [onlineCatalog, setOnlineCatalog] = useState<OnlineBankCatalog>({ names: [], ownedNames: [] });
   const [editor, setEditor] = useState<EditorState | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [revealedBankIds, setRevealedBankIds] = useState<string[]>([]);
@@ -180,8 +187,7 @@ export default function MyBankScreen() {
   const [shareTitle, setShareTitle] = useState('');
   const [shareAuthor, setShareAuthor] = useState('');
   const [shareDescription, setShareDescription] = useState('');
-  const [shareSelectedIds, setShareSelectedIds] = useState<string[]>([]);
-  const [shareFilter, setShareFilter] = useState<'all' | string>('all');
+  const [shareBankKey, setShareBankKey] = useState<string>(BANK_FILTER_UNCLASSIFIED);
   const [shareError, setShareError] = useState('');
   const [sharing, setSharing] = useState(false);
 
@@ -198,8 +204,33 @@ export default function MyBankScreen() {
     };
   }, []);
 
+  // Online shared-bank titles are the shared classification used by local decks.
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const cached = await loadCachedBankCatalog();
+      if (!cancelled && (cached.names.length || cached.ownedNames.length)) {
+        setOnlineCatalog(cached);
+      }
+      try {
+        const token = await getIdToken();
+        const list = await listSharedBanks(token);
+        if (cancelled) return;
+        const next = onlineBankCatalog(list);
+        setOnlineCatalog(next);
+        await saveCachedBankCatalog(next);
+      } catch {
+        // Offline / API unavailable: keep the last cached online classification.
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [sync.user?.uid]);
+
   const active = activeCustomQuestions(state.customQuestions);
-  const bankOptions = listCustomBanks(active);
+  const localBankOptions = listCustomBanks(active);
+  const bankOptions = listCustomBanks(active, onlineCatalog.names);
   const filtered = active.filter(
     (q) =>
       (filter === 'all' || q.subjectId === filter) &&
@@ -226,12 +257,25 @@ export default function MyBankScreen() {
   const practiceScope = [filter === 'all' ? '' : shortSubject(filter), progressBankDisplay]
     .filter(Boolean)
     .join('・');
-  const shareFilteredQuestions = shareFilter === 'all' ? active : active.filter((q) => q.subjectId === shareFilter);
-  const selectedShareQuestions = active.filter((q) => shareSelectedIds.includes(q.id));
-  const selectedShareCount = selectedShareQuestions.length;
+  const shareBankOption = localBankOptions.find((o) => o.key === shareBankKey);
+  const shareBankQuestions = shareBankOption
+    ? active.filter((q) => matchesBankFilter(q, shareBankKey))
+    : [];
+  const shareBankIsUnclassified = shareBankKey === BANK_FILTER_UNCLASSIFIED;
+  const shareEffectiveTitle = shareBankIsUnclassified
+    ? cleanBankName(shareTitle)
+    : shareBankOption?.name ?? '';
   const shareSubjectSummary = Array.from(
-    new Set(selectedShareQuestions.map((q) => shortSubject(q.subjectId))),
+    new Set(shareBankQuestions.map((q) => shortSubject(q.subjectId))),
   ).join('、');
+  const onlineBankNames = onlineCatalog.names;
+  const bankFilterIsOnlineOnly =
+    bankFilter !== BANK_FILTER_ALL && !localBankOptions.some((o) => o.key === bankFilter);
+  const pickShareBankKey = (options: CustomBankOption[]): string => {
+    const current = options.find((o) => o.key === bankFilter);
+    if (current) return current.key;
+    return options.find((o) => o.name)?.key ?? options[0]?.key ?? BANK_FILTER_UNCLASSIFIED;
+  };
 
   const openCreate = () => {
     setEditor({
@@ -401,8 +445,6 @@ export default function MyBankScreen() {
     }
   };
 
-  const defaultShareTitle = () => `我的複習題庫（${active.length} 題）`;
-
   const loadOwnedShares = async (): Promise<void> => {
     try {
       const token = await getIdToken();
@@ -411,6 +453,9 @@ export default function MyBankScreen() {
         return;
       }
       const list = await listSharedBanks(token);
+      const nextCatalog = onlineBankCatalog(list);
+      setOnlineCatalog(nextCatalog);
+      void saveCachedBankCatalog(nextCatalog);
       setOwnedShares(list.filter((b) => b.mine === true));
     } catch {
       setOwnedShares([]);
@@ -424,35 +469,19 @@ export default function MyBankScreen() {
     }
     setOwnedShares([]);
     setShareMode('new');
-    setShareTitle(defaultShareTitle());
+    setShareBankKey(pickShareBankKey(localBankOptions));
+    setShareTitle('');
     setShareAuthor(sync.user?.displayName?.trim().slice(0, 30) || '匿名同學');
     setShareDescription('');
-    setShareSelectedIds(active.map((q) => q.id));
-    setShareFilter('all');
     setShareError('');
     setShareOpen(true);
     if (sync.user) void loadOwnedShares();
   };
 
-  const toggleShareQuestion = (id: string) => {
+  const selectShareBank = (key: string) => {
+    setShareBankKey(key);
     setShareError('');
-    setShareSelectedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
-  };
-
-  const selectFilteredShareQuestions = () => {
-    setShareError('');
-    const visibleIds = shareFilteredQuestions.map((q) => q.id);
-    setShareSelectedIds((prev) => Array.from(new Set([...prev, ...visibleIds])));
-  };
-
-  const clearFilteredShareQuestions = () => {
-    setShareError('');
-    if (shareFilter === 'all') {
-      setShareSelectedIds([]);
-      return;
-    }
-    const visibleIds = new Set(shareFilteredQuestions.map((q) => q.id));
-    setShareSelectedIds((prev) => prev.filter((id) => !visibleIds.has(id)));
+    if (key === BANK_FILTER_UNCLASSIFIED) setShareTitle('');
   };
 
   const handleShareLogin = async () => {
@@ -461,28 +490,29 @@ export default function MyBankScreen() {
     await loadOwnedShares();
   };
 
-  const selectShareMode = async (mode: 'new' | string) => {
+  const selectShareMode = (mode: 'new' | string) => {
     setShareMode(mode);
     setShareError('');
     if (mode === 'new') {
-      setShareTitle(defaultShareTitle());
+      setShareBankKey(pickShareBankKey(localBankOptions));
+      setShareTitle('');
       setShareDescription('');
       setShareAuthor(sync.user?.displayName?.trim().slice(0, 30) || '匿名同學');
       return;
     }
     const summary = ownedShares.find((o) => o.id === mode);
     if (summary) {
-      setShareTitle(summary.title);
       setShareAuthor(summary.author || '匿名同學');
       setShareDescription(summary.description || '');
-    }
-    try {
-      const pack = await getSharedBank(mode);
-      setShareTitle(pack.title);
-      setShareAuthor(pack.author || '匿名同學');
-      setShareDescription(pack.description || '');
-    } catch {
-      // Keep the summary fields if the detail fetch fails.
+      const title = cleanBankName(summary.title);
+      const match = localBankOptions.find((o) => o.name && o.name === title);
+      if (match) {
+        setShareBankKey(match.key);
+        setShareTitle('');
+      } else {
+        // No local deck with the online title yet: ask the user to pick one.
+        setShareBankKey('');
+      }
     }
   };
 
@@ -493,11 +523,26 @@ export default function MyBankScreen() {
       setShareError('請先登入 Google 帳號才能上傳題目');
       return;
     }
+    if (!shareBankOption || !shareBankQuestions.length) {
+      setShareError('請先選擇有題目的離線題庫；上傳會直接分享整本題庫');
+      return;
+    }
+    const title = shareEffectiveTitle;
+    if (!title) {
+      setShareError('請填寫線上題庫名稱（也會成為上傳後的離線題庫分類）');
+      return;
+    }
+    if (shareBankQuestions.length > SHARED_MAX_QUESTIONS) {
+      setShareError(
+        `離線題庫「${shareBankOption.label}」共 ${shareBankQuestions.length} 題，線上單本上限 ${SHARED_MAX_QUESTIONS} 題，請先分成多個題庫`,
+      );
+      return;
+    }
     const raw = {
-      title: shareTitle,
+      title,
       description: shareDescription,
       author: shareAuthor,
-      questions: sharedQuestionsFromCustom(selectedShareQuestions),
+      questions: sharedQuestionsFromCustom(shareBankQuestions),
     };
     const validation = validateSharedDraft(raw);
     if (validation) {
@@ -515,15 +560,32 @@ export default function MyBankScreen() {
       if (!token) throw new Error('登入狀態已失效，請重新登入 Google 帳號');
       if (shareMode === 'new') {
         await createSharedBank(draft, token);
-        setShareOpen(false);
-        showToast(`已分享「${draft.title}」到共享廣場`);
+        showToast(`已分享整本題庫「${draft.title}」到共享廣場`);
       } else {
         const owned = ownedShares.find((o) => o.id === shareMode);
         if (!owned) throw new Error('找不到這份分享，請改用「建立新分享」');
         await updateSharedBank(owned.id, draft, token);
-        setShareOpen(false);
-        showToast('已更新共享題庫');
+        showToast(`已更新共享題庫「${draft.title}」`);
       }
+      if (shareBankIsUnclassified) {
+        moveCustomQuestionsToBank(
+          shareBankQuestions.map((q) => q.id),
+          draft.title,
+        );
+        setBankFilter(bankFilterValue(draft.title));
+      }
+      const onlineName = cleanBankName(draft.title);
+      if (onlineName) {
+        setOnlineCatalog((prev) => {
+          const next: OnlineBankCatalog = {
+            names: Array.from(new Set([...prev.names, onlineName])),
+            ownedNames: Array.from(new Set([...prev.ownedNames, onlineName])),
+          };
+          void saveCachedBankCatalog(next);
+          return next;
+        });
+      }
+      setShareOpen(false);
     } catch (err) {
       setShareError(err instanceof Error && err.message ? err.message : '上傳失敗，請稍後再試');
     } finally {
@@ -666,7 +728,17 @@ export default function MyBankScreen() {
               />
             ))}
           </View>
-          <Text style={[styles.filterLabel, { marginTop: 14 }]}>題庫</Text>
+          <View style={styles.filterHead}>
+            <Text style={[styles.filterLabel, { marginTop: 14 }]}>題庫</Text>
+            {onlineBankNames.length > 0 ? (
+              <Text style={styles.onlineHint} testID="bank-online-catalog">
+                已同步線上分類 {onlineBankNames.length} 本
+                {onlineCatalog.ownedNames.length
+                  ? `・我的 ${onlineCatalog.ownedNames.length} 本`
+                  : ''}
+              </Text>
+            ) : null}
+          </View>
           <View style={styles.chipWrap}>
             <Chip
               label="全部題庫"
@@ -711,7 +783,9 @@ export default function MyBankScreen() {
             <Text style={styles.emptyText}>
               {bankFilter === BANK_FILTER_ALL
                 ? '可以切回「全部」，或按上方按鈕新增這個科目的題目。'
-                : '可以切換其他題庫或科目，或編輯題目的「題庫」欄位把它移到這個題庫。'}
+                : bankFilterIsOnlineOnly
+                  ? '這是線上題庫分類，本機還沒有題目；可按上方按鈕新增題目（題庫欄位已帶入此分類），或到共享廣場匯入同名題庫。'
+                  : '可以切換其他題庫或科目，或編輯題目的「題庫」欄位把它移到這個題庫。'}
             </Text>
           </Card>
         ) : (
@@ -884,7 +958,7 @@ export default function MyBankScreen() {
                     maxLength={120}
                   />
 
-                  <FieldLabel label="題庫" hint="選填；可分成不同題庫，不用上傳" />
+                  <FieldLabel label="題庫" hint="選填；與線上共享題庫分類共用，不用上傳也能分組" />
                   <TextInput
                     value={editor.draft.bank}
                     onChangeText={(bank) => patchDraft({ bank: bank.slice(0, CUSTOM_BANK_NAME_MAX) })}
@@ -1124,7 +1198,7 @@ export default function MyBankScreen() {
                   </Text>
                 </View>
 
-                <FieldLabel label="儲存到題庫" hint="選填；可分成不同題庫，不用上傳" />
+                <FieldLabel label="儲存到題庫" hint="選填；與線上共享題庫分類共用，不用上傳也能分組" />
                 <TextInput
                   value={aiBank}
                   onChangeText={(bank) => {
@@ -1406,7 +1480,7 @@ export default function MyBankScreen() {
                       使用 Google 帳號登入
                     </AppButton>
                     <Text style={styles.shareGateHint}>
-                      登入後即可填寫名稱、說明並上傳目前題庫的 {active.length} 題。
+                      登入後即可整本上傳你的離線題庫（目前共 {localBankOptions.length} 個題庫、{active.length} 題）。
                     </Text>
                   </View>
                 ) : null}
@@ -1414,7 +1488,7 @@ export default function MyBankScreen() {
                   <>
                 {ownedShares.length > 0 ? (
                   <>
-                    <FieldLabel label="分享方式" hint="可建立新分享，或更新你帳號上傳過的題庫" />
+                    <FieldLabel label="分享方式" hint="可建立新分享，或更新你帳號上傳過的線上題庫" />
                     <View style={styles.chipWrap}>
                       <Chip
                         label="建立新分享"
@@ -1435,19 +1509,45 @@ export default function MyBankScreen() {
                   </>
                 ) : null}
 
-                <FieldLabel label="題庫名稱" hint="必填，最多 60 字" />
+                <FieldLabel
+                  label="選擇要上傳的離線題庫"
+                  hint={`整本上傳（共 ${active.length} 題），不逐一勾選`}
+                />
+                <View style={[styles.chipWrap, { marginBottom: 8 }]}>
+                  {localBankOptions.map((option, index) => (
+                    <Chip
+                      key={option.key}
+                      label={option.label}
+                      count={`${option.count}`}
+                      active={shareBankKey === option.key}
+                      onPress={() => selectShareBank(option.key)}
+                      testID={`share-bank-${index}`}
+                    />
+                  ))}
+                </View>
+
+                <FieldLabel
+                  label="線上題庫名稱"
+                  hint={
+                    shareBankIsUnclassified
+                      ? `必填；上傳後「未分類」題目會移入這個分類（最多 ${CUSTOM_BANK_NAME_MAX} 字）`
+                      : '與所選離線題庫分類同名，上傳後線上／離線分類一致'
+                  }
+                />
                 <TextInput
-                  value={shareTitle}
+                  value={shareBankIsUnclassified ? shareTitle : shareEffectiveTitle}
+                  editable={shareBankIsUnclassified}
                   onChangeText={(title) => {
+                    if (!shareBankIsUnclassified) return;
                     setShareTitle(title);
                     setShareError('');
                   }}
                   placeholder="例如：會考數學高頻題 30 回"
                   placeholderTextColor={colors.placeholder}
                   selectionColor={colors.brand}
-                  style={styles.input}
+                  style={[styles.input, !shareBankIsUnclassified && styles.inputReadonly]}
                   testID="share-title"
-                  maxLength={60}
+                  maxLength={CUSTOM_BANK_NAME_MAX}
                 />
 
                 <FieldLabel label="作者／暱稱" hint="選填，最多 30 字" />
@@ -1482,115 +1582,27 @@ export default function MyBankScreen() {
                   maxLength={300}
                 />
 
-                <FieldLabel
-                  label="選擇要分享的題目"
-                  hint={`已選 ${selectedShareCount} / ${active.length} 題`}
-                />
-                <View style={[styles.chipWrap, { marginBottom: 8 }]}>
-                  <Chip
-                    label="全部"
-                    count={`${active.length}`}
-                    active={shareFilter === 'all'}
-                    onPress={() => {
-                      setShareFilter('all');
-                      setShareError('');
-                    }}
-                    testID="share-filter-all"
-                  />
-                  {subjects
-                    .filter((s) => (counts[s.id] ?? 0) > 0)
-                    .map((s) => (
-                      <Chip
-                        key={s.id}
-                        label={shortSubject(s.id)}
-                        count={`${counts[s.id]}`}
-                        active={shareFilter === s.id}
-                        onPress={() => {
-                          setShareFilter(s.id);
-                          setShareError('');
-                        }}
-                        testID={`share-filter-${s.id}`}
-                      />
-                    ))}
-                </View>
-                <View style={styles.sharePickTools}>
-                  <Pressable
-                    onPress={selectFilteredShareQuestions}
-                    accessibilityRole="button"
-                    testID="share-select-all"
-                    style={({ pressed }) => [styles.sharePickTool, pressed && { opacity: 0.7 }]}
-                  >
-                    <Icon name="checkbox-outline" size={15} color={colors.brand} />
-                    <Text style={styles.sharePickToolText}>
-                      {shareFilter === 'all' ? '全選' : `全選${shortSubject(shareFilter)}`}
-                    </Text>
-                  </Pressable>
-                  <Pressable
-                    onPress={clearFilteredShareQuestions}
-                    accessibilityRole="button"
-                    testID="share-select-none"
-                    style={({ pressed }) => [styles.sharePickTool, pressed && { opacity: 0.7 }]}
-                  >
-                    <Icon name="square-outline" size={15} color={colors.muted} />
-                    <Text style={[styles.sharePickToolText, { color: colors.muted }]}>
-                      {shareFilter === 'all' ? '全部取消' : `取消${shortSubject(shareFilter)}`}
-                    </Text>
-                  </Pressable>
-                  <Text style={styles.sharePickHint}>
-                    {shareFilter === 'all'
-                      ? '預設全選，點一下題目可取消'
-                      : `只顯示${subjectLabel(shareFilter)}題目（共 ${shareFilteredQuestions.length} 題）`}
-                  </Text>
-                </View>
-                <View style={styles.sharePickList} testID="share-question-list">
-                  {shareFilteredQuestions.map((q, idx) => {
-                    const on = shareSelectedIds.includes(q.id);
-                    const sourceLabel =
-                      q.source === 'ai' ? 'AI 出題' : q.source === 'shared' ? '共享匯入' : '自己出題';
-                    return (
-                      <Pressable
-                        key={q.id}
-                        onPress={() => toggleShareQuestion(q.id)}
-                        accessibilityRole="checkbox"
-                        accessibilityState={{ checked: on }}
-                        accessibilityLabel={`${on ? '已選取' : '未選取'}第 ${idx + 1} 題：${q.question}`}
-                        testID={`share-question-${q.id}`}
-                        style={({ pressed }) => [
-                          styles.sharePickRow,
-                          on && { backgroundColor: colors.brandSoft, borderColor: colors.brandSoft },
-                          pressed && { opacity: 0.8 },
-                        ]}
-                      >
-                        <Icon
-                          name={on ? 'checkbox' : 'square-outline'}
-                          size={20}
-                          color={on ? colors.brand : colors.muted}
-                        />
-                        <View style={{ flex: 1, minWidth: 0 }}>
-                          <Text style={styles.sharePickStem} numberOfLines={2}>
-                            {idx + 1}. {q.question}
-                          </Text>
-                          <Text style={styles.sharePickMeta} numberOfLines={1}>
-                            {subjectLabel(q.subjectId)}
-                            {q.topic ? `・${q.topic}` : ''}・{sourceLabel}
-                          </Text>
-                        </View>
-                      </Pressable>
-                    );
-                  })}
-                </View>
-
                 <View style={styles.shareBox} testID="share-summary">
                   <Icon name="cloud-upload-outline" size={20} color={colors.brand} />
                   <View style={{ flex: 1, minWidth: 0 }}>
                     <Text style={styles.shareBoxTitle}>
-                      {selectedShareCount > 0
-                        ? `將分享已選的 ${selectedShareCount} 題（題庫共 ${active.length} 題）`
-                        : `尚未選擇題目（題庫共 ${active.length} 題）`}
+                      {shareBankOption && shareBankQuestions.length > 0
+                        ? `將整本上傳離線題庫「${shareBankOption.label}」共 ${shareBankQuestions.length} 題`
+                        : '請選擇有題目的離線題庫'}
+                    </Text>
+                    <Text style={styles.shareBoxText}>
+                      線上分類：{shareEffectiveTitle || '（請填寫名稱）'}
                     </Text>
                     <Text style={styles.shareBoxText}>科目：{shareSubjectSummary || '—'}</Text>
                     {shareMode !== 'new' ? (
-                      <Text style={styles.shareBoxText}>更新模式：以本機目前選取的題目覆蓋這份雲端分享</Text>
+                      <Text style={styles.shareBoxText}>
+                        更新模式：以整本離線題庫與線上分類名稱覆蓋這份帳號的分享
+                      </Text>
+                    ) : null}
+                    {shareBankQuestions.length > SHARED_MAX_QUESTIONS ? (
+                      <Text style={styles.shareBoxTooLarge} testID="share-bank-too-large">
+                        此題庫共 {shareBankQuestions.length} 題，線上單本上限 {SHARED_MAX_QUESTIONS} 題，請先分成多個題庫。
+                      </Text>
                     ) : null}
                   </View>
                 </View>
@@ -1696,7 +1708,10 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   },
   heroActs: { flexDirection: 'row', gap: 10, marginTop: 14 },
   heroSecondary: { flexDirection: 'row', gap: 8, marginTop: 9 },
+  inputReadonly: { backgroundColor: colors.surfaceMuted, color: colors.ink2 },
+  filterHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   filterLabel: { fontSize: 12, fontWeight: '800', color: colors.muted, marginBottom: 7, letterSpacing: 0.4 },
+  onlineHint: { fontSize: 11, color: colors.muted, marginTop: 14 },
   progressCard: { paddingVertical: 14, paddingHorizontal: 15 },
   progressHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   progressTitle: { fontSize: 13.5, fontWeight: '800', color: colors.ink },
@@ -1724,34 +1739,6 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   shareGateTitle: { fontFamily: fonts.serif, fontSize: 18, fontWeight: '900', color: colors.ink, textAlign: 'center' },
   shareGateText: { fontSize: 13, color: colors.ink2, lineHeight: 22, textAlign: 'center', marginTop: 8, marginBottom: 18 },
   shareGateHint: { fontSize: 11.5, color: colors.muted, lineHeight: 18, textAlign: 'center', marginTop: 12 },
-  sharePickTools: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2, marginBottom: 7, flexWrap: 'wrap' },
-  sharePickTool: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 3,
-    paddingVertical: 5,
-    paddingHorizontal: 8,
-    borderRadius: 999,
-    backgroundColor: colors.cardAlt,
-    borderWidth: 1,
-    borderColor: colors.lineSoft,
-  },
-  sharePickToolText: { fontSize: 11.5, fontWeight: '700', color: colors.brand },
-  sharePickHint: { fontSize: 10.5, color: colors.muted, marginLeft: 2 },
-  sharePickList: { gap: 6 },
-  sharePickRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 8,
-    paddingVertical: 9,
-    paddingHorizontal: 10,
-    borderRadius: 13,
-    borderWidth: 1,
-    borderColor: colors.lineSoft,
-    backgroundColor: colors.cardAlt,
-  },
-  sharePickStem: { fontSize: 12.5, fontWeight: '600', color: colors.ink, lineHeight: 18 },
-  sharePickMeta: { fontSize: 10.5, color: colors.muted, marginTop: 3 },
   shareBox: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -1764,6 +1751,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   },
   shareBoxTitle: { fontSize: 13.5, fontWeight: '800', color: colors.brand },
   shareBoxText: { fontSize: 12, color: colors.ink2, lineHeight: 18, marginTop: 2 },
+  shareBoxTooLarge: { fontSize: 12, color: colors.bad, fontWeight: '700', lineHeight: 18, marginTop: 4 },
   shareWarn: {
     flexDirection: 'row',
     alignItems: 'flex-start',

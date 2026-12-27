@@ -93,6 +93,9 @@ describe('shared bank pure helpers', () => {
     const list = s.customQuestions.map((q) => (q.id === 'b' ? { ...q, deleted: true } : q));
     expect(sharedQuestionsFromCustom(list)).toEqual([q1]);
     expect(sharedQuestionsFromCustom(undefined)).toEqual([]);
+    // Local deck classification is not part of the online shared-question schema.
+    expect('bank' in sharedQuestionsFromCustom(s.customQuestions)[0]).toBe(false);
+    expect(sharedQuestionsFromCustom([{ ...s.customQuestions[0], bank: '數學複習' }])[0]).toEqual(q1);
   });
 
   test('sharedBankImportInputs creates tagged inputs, validates, and skips duplicates', () => {
@@ -114,8 +117,14 @@ describe('shared bank pure helpers', () => {
       ...q2,
       source: 'shared',
       sourceTitle: '同學的題庫',
+      bank: '同學的題庫',
     });
-    expect(first.inputs[1]).toMatchObject({ question: '新題目', source: 'shared', sourceTitle: '同學的題庫' });
+    expect(first.inputs[1]).toMatchObject({
+      question: '新題目',
+      source: 'shared',
+      sourceTitle: '同學的題庫',
+      bank: '同學的題庫',
+    });
     expect(first.inputs.some((q) => q.question === q1.question)).toBe(false);
 
     // Importing the same pack again into a state that already has q1 + the imported inputs yields nothing new.

@@ -1951,8 +1951,8 @@ def run():
         st_imp = state(page)
         active_qs = [q for q in st_imp['customQuestions'] if not q.get('deleted')]
         imported_qs = [q for q in active_qs if q.get('source') == 'shared']
-        check('import downloads pack and adds shared-source questions then opens my bank', url(page) == '/mybank' and active_before_import == 2 and len(active_qs) == 4 and len(imported_qs) == 2 and all(q['sourceTitle'] == '同學的英文題庫' and q['subjectId'] == 'english' and q['model'] == '' for q in imported_qs), str(imported_qs)[:400])
-        check('my bank shows imported tag, updated count and success toast', '共享・同學的英文題庫' in body(page) and '已匯入 2 題到我的題庫' in body(page) and '4' in tid(page, 'bank-hero').inner_text() and '開始練習（4 題）' in body(page), body(page)[:400])
+        check('import downloads pack and adds shared-source questions then opens my bank', url(page) == '/mybank' and active_before_import == 2 and len(active_qs) == 4 and len(imported_qs) == 2 and all(q['sourceTitle'] == '同學的英文題庫' and q.get('bank') == '同學的英文題庫' and q['subjectId'] == 'english' and q['model'] == '' for q in imported_qs), str(imported_qs)[:500])
+        check('my bank shows imported tag, bank classification, updated count and success toast', '共享・同學的英文題庫' in body(page) and '題庫・同學的英文題庫' in body(page) and '已匯入 2 題到我的題庫' in body(page) and '4' in tid(page, 'bank-hero').inner_text() and '開始練習（4 題）' in body(page), body(page)[:500])
         shot(page, 'shared-imported.png')
         page.goto(BASE + 'shared', wait_until='networkidle')
         page.wait_for_timeout(1000)
@@ -2444,6 +2444,30 @@ def run_admin_signed_in(browser):
         print('  (skipped: mobile/.env missing EXPO_PUBLIC_FIREBASE_API_KEY)')
         return
 
+    online_store = [
+        {
+            'id': '1111111111111111', 'title': '數學複習', 'description': '舊的線上說明', 'author': 'Admin',
+            'questionCount': 1, 'subjectIds': ['math'], 'createdAt': 1790000000000, 'updatedAt': 1790000000000,
+            'ownerUid': 'uid-e2e-admin', 'ownerEmail': 'admin@example.com', 'ownerName': 'Admin',
+            'questions': [{'subjectId': 'math', 'topic': '代數', 'question': '線上舊題', 'options': ['1', '2', '3', '4'], 'answer': 0, 'explanation': ''}],
+        },
+        {
+            'id': '3333333333333333', 'title': '線上共用分類', 'description': '其他同學的題庫', 'author': '小美',
+            'questionCount': 1, 'subjectIds': ['english'], 'createdAt': 1789999999000, 'updatedAt': 1789999999000,
+            'ownerUid': 'uid-other', 'ownerEmail': 'other@example.com', 'ownerName': '小美',
+            'questions': [{'subjectId': 'english', 'topic': '文法', 'question': 'Online shared classification question', 'options': ['A', 'B', 'C', 'D'], 'answer': 1, 'explanation': ''}],
+        },
+    ]
+    online_calls = []
+    online_seq = {'n': 0, 't': 1790000001000}
+
+    def online_summary(p):
+        return {
+            'id': p['id'], 'title': p['title'], 'description': p['description'], 'author': p['author'],
+            'questionCount': len(p['questions']), 'subjectIds': list(dict.fromkeys(q['subjectId'] for q in p['questions'])),
+            'createdAt': p['createdAt'], 'updatedAt': p['updatedAt'], 'mine': p['ownerUid'] == 'uid-e2e-admin',
+        }
+
     def make_context(uid, email, display_name, is_admin):
         ctx = browser.new_context(viewport={'width': 480, 'height': 940}, device_scale_factor=2, is_mobile=True, has_touch=True)
         calls = []
@@ -2487,11 +2511,52 @@ def run_admin_signed_in(browser):
 
         def shared_handler(route):
             req = route.request
-            if req.headers.get('authorization', '') != 'Bearer fake-access':
+            method = req.method
+            tail = req.url.split('/api/shared-banks', 1)[1].split('?')[0].strip('/')
+            auth = req.headers.get('authorization', '')
+            if method != 'GET' and auth != 'Bearer fake-access':
                 route.fulfill(status=401, content_type='application/json', body=json.dumps({'error': '請先登入 Google 帳號'}))
                 return
-            if req.method == 'GET':
-                route.fulfill(status=200, content_type='application/json', body=json.dumps({'banks': []}))
+            try:
+                payload = json.loads(req.post_data or '{}')
+            except Exception:
+                payload = {}
+            online_calls.append({'method': method, 'tail': tail, 'body': payload, 'auth': auth})
+            if method == 'GET' and not tail:
+                banks = [online_summary(p) for p in sorted(online_store, key=lambda p: -p['updatedAt'])]
+                route.fulfill(status=200, content_type='application/json', body=json.dumps({'banks': banks, 'total': len(banks)}, ensure_ascii=False))
+                return
+            if method == 'GET' and tail:
+                pack = next((p for p in online_store if p['id'] == tail), None)
+                if not pack:
+                    route.fulfill(status=404, content_type='application/json', body=json.dumps({'error': '找不到這份共享題庫'}))
+                    return
+                route.fulfill(status=200, content_type='application/json', body=json.dumps({'bank': {**online_summary(pack), 'questions': pack['questions']}}, ensure_ascii=False))
+                return
+            if method == 'POST' and not tail:
+                online_seq['n'] += 1
+                online_seq['t'] += 1000
+                pack = {
+                    'id': f'{online_seq["n"]:016x}', 'title': payload.get('title', ''), 'description': payload.get('description', ''),
+                    'author': payload.get('author', 'Admin'), 'questions': payload.get('questions', []),
+                    'createdAt': online_seq['t'], 'updatedAt': online_seq['t'], 'ownerUid': 'uid-e2e-admin',
+                    'ownerEmail': 'admin@example.com', 'ownerName': 'Admin',
+                }
+                online_store.append(pack)
+                route.fulfill(status=201, content_type='application/json', body=json.dumps({'bank': online_summary(pack)}, ensure_ascii=False))
+                return
+            if method == 'PUT' and tail:
+                pack = next((p for p in online_store if p['id'] == tail), None)
+                if not pack:
+                    route.fulfill(status=404, content_type='application/json', body=json.dumps({'error': '找不到這份共享題庫'}))
+                    return
+                online_seq['t'] += 1000
+                pack.update({
+                    'title': payload.get('title', ''), 'description': payload.get('description', ''),
+                    'author': payload.get('author', 'Admin'), 'questions': payload.get('questions', []),
+                    'updatedAt': online_seq['t'],
+                })
+                route.fulfill(status=200, content_type='application/json', body=json.dumps({'bank': online_summary(pack)}, ensure_ascii=False))
                 return
             route.fulfill(status=200, content_type='application/json', body=json.dumps({'ok': True}))
 
@@ -2556,42 +2621,85 @@ def run_admin_signed_in(browser):
     check('admin page auto-authenticates with Bearer token (no key input needed)', url(apage) == '/admin' and '管理後台' in t and tid(apage, 'admin-stats').count() == 1 and tid(apage, 'admin-logout').count() == 0 and '以金鑰登入管理後台' not in t, t[:400])
     check('admin account API used Authorization Bearer, not X-Admin-Key', bool(admin_calls) and all(c['auth'] == 'Bearer fake-access' and not c['key'] for c in admin_calls), str(admin_calls[:3]))
 
-    # Signed-in upload modal: subject filter for choosing which custom questions to share.
+    # Online shared-bank classification shared by offline decks + whole-bank upload.
     st_share = state(apage)
     share_now = int(time.time() * 1000)
     st_share['customQuestions'] = [
-        {'id': 'sf-m1', 'subjectId': 'math', 'topic': '數與數線', 'question': '分享篩選數學題一', 'options': ['1', '2', '3', '4'], 'answer': 0, 'explanation': '', 'source': 'manual', 'model': '', 'createdAt': share_now, 'updatedAt': share_now},
-        {'id': 'sf-m2', 'subjectId': 'math', 'topic': '一元一次方程式', 'question': '分享篩選數學題二', 'options': ['1', '2', '3', '4'], 'answer': 1, 'explanation': '', 'source': 'manual', 'model': '', 'createdAt': share_now + 1, 'updatedAt': share_now + 1},
-        {'id': 'sf-e1', 'subjectId': 'english', 'topic': '現在完成式', 'question': 'Share filter English question', 'options': ['A', 'B', 'C', 'D'], 'answer': 2, 'explanation': '', 'source': 'manual', 'model': '', 'createdAt': share_now + 2, 'updatedAt': share_now + 2},
+        {'id': 'sf-m1', 'subjectId': 'math', 'topic': '數與數線', 'bank': '數學複習', 'question': '分享篩選數學題一', 'options': ['1', '2', '3', '4'], 'answer': 0, 'explanation': '', 'source': 'manual', 'model': '', 'createdAt': share_now, 'updatedAt': share_now},
+        {'id': 'sf-m2', 'subjectId': 'math', 'topic': '一元一次方程式', 'bank': '數學複習', 'question': '分享篩選數學題二', 'options': ['1', '2', '3', '4'], 'answer': 1, 'explanation': '', 'source': 'manual', 'model': '', 'createdAt': share_now + 1, 'updatedAt': share_now + 1},
+        {'id': 'sf-e1', 'subjectId': 'english', 'topic': '現在完成式', 'bank': '英文衝刺', 'question': 'Share filter English question', 'options': ['A', 'B', 'C', 'D'], 'answer': 2, 'explanation': '', 'source': 'manual', 'model': '', 'createdAt': share_now + 2, 'updatedAt': share_now + 2},
+        {'id': 'sf-u1', 'subjectId': 'math', 'topic': '', 'bank': '', 'question': '未分類上傳測試題', 'options': ['1', '2', '3', '4'], 'answer': 0, 'explanation': '', 'source': 'manual', 'model': '', 'createdAt': share_now + 3, 'updatedAt': share_now + 3},
     ]
     apage.evaluate("(st) => localStorage.setItem('capreview.state.v1', JSON.stringify(st))", st_share)
     apage.goto(BASE + 'mybank', wait_until='domcontentloaded')
-    apage.wait_for_selector('[data-testid="bank-open-share"]', timeout=15000)
-    wait(apage, 800)
+    apage.wait_for_selector('[data-testid="bank-online-catalog"]', timeout=15000)
+    wait(apage, 700)
+    t_share = body(apage)
+    check('my bank syncs online shared-bank categories and owned account banks', '已同步線上分類 2 本・我的 1 本' in tid(apage, 'bank-online-catalog').inner_text(), tid(apage, 'bank-online-catalog').inner_text())
+    online_only_chip = apage.locator('[data-testid^="bank-deck-"]:visible').filter(has_text='線上共用分類').first
+    check('online-only classification appears as an offline bank filter with zero count', online_only_chip.count() == 1 and '0' in online_only_chip.inner_text() and '數學複習' in tid(apage, 'bank-deck-0').inner_text() and '2' in tid(apage, 'bank-deck-0').inner_text(), t_share[:900])
+    online_only_chip.click()
+    wait(apage, 300)
+    check('selecting an online-only bank classification shows guidance empty state', tid(apage, 'bank-filter-empty').count() == 1 and '線上共用分類' in tid(apage, 'bank-filter-empty').inner_text() and '這是線上題庫分類' in tid(apage, 'bank-filter-empty').inner_text(), body(apage)[:700])
+    tid(apage, 'bank-add-manual').click()
+    wait(apage, 400)
+    check('new offline question defaults to the selected online classification', tid(apage, 'manual-bank').input_value() == '線上共用分類', tid(apage, 'manual-bank').input_value())
+    tid(apage, 'manual-subject-math').click()
+    tid(apage, 'manual-topic').fill('線上分類共用測試')
+    tid(apage, 'manual-question').fill('線上分類共用測試題')
+    for i, opt in enumerate(['1', '2', '3', '4']):
+        tid(apage, f'manual-option-{i}').fill(opt)
+    tid(apage, 'manual-answer-1').click()
+    tid(apage, 'manual-save').click()
+    wait(apage, 600)
+    new_online_q = next(q for q in state(apage)['customQuestions'] if q['question'] == '線上分類共用測試題')
+    check('manual question stores the online classification as its offline bank', new_online_q.get('bank') == '線上共用分類' and '題庫・線上共用分類' in body(apage) and '開始練習・「線上共用分類」（1 題）' in body(apage), str(new_online_q)[:400])
+    tid(apage, 'bank-deck-all').click()
+    wait(apage, 250)
+
     tid(apage, 'bank-open-share').click()
     apage.wait_for_selector('[data-testid="share-title"]', timeout=15000)
-    wait(apage, 600)
+    apage.wait_for_selector('[data-testid="share-mode-1111111111111111"]', timeout=15000)
+    wait(apage, 500)
     t_share = body(apage)
-    check('share modal shows subject filter chips and all selected by default', tid(apage, 'share-filter-all').count() == 1 and tid(apage, 'share-filter-math').count() == 1 and tid(apage, 'share-filter-english').count() == 1 and tid(apage, 'share-question-sf-m1').count() == 1 and tid(apage, 'share-question-sf-e1').count() == 1 and '已選 3 / 3 題' in t_share, t_share[:700])
-    tid(apage, 'share-filter-math').click()
+    check('share modal uploads a whole offline bank instead of picking questions', tid(apage, 'share-filter-all').count() == 0 and tid(apage, 'share-select-all').count() == 0 and tid(apage, 'share-question-sf-m1').count() == 0 and apage.locator('[data-testid^="share-bank-"]:visible').count() == 4, t_share[:800])
+    check('share title follows the selected offline bank classification', tid(apage, 'share-title').input_value() == '數學複習' and not tid(apage, 'share-title').is_editable() and '將整本上傳離線題庫「數學複習」共 2 題' in tid(apage, 'share-summary').inner_text() and '科目：數學' in tid(apage, 'share-summary').inner_text(), tid(apage, 'share-summary').inner_text())
+    tid(apage, 'share-mode-1111111111111111').click()
+    wait(apage, 350)
+    check('selecting an owned online bank matches the same-named offline bank', tid(apage, 'share-title').input_value() == '數學複習' and tid(apage, 'share-description').input_value() == '舊的線上說明' and '更新模式' in tid(apage, 'share-summary').inner_text(), tid(apage, 'share-summary').inner_text())
+    tid(apage, 'share-description').fill('更新後的線上說明（整本上傳）')
+    tid(apage, 'share-publish').click()
+    wait(apage, 900)
+    put_calls = [c for c in online_calls if c['method'] == 'PUT' and c['tail'] == '1111111111111111']
+    put_qs = put_calls[-1]['body'].get('questions', []) if put_calls else []
+    check('updating owned online bank uploads the whole same-named offline bank', len(put_calls) == 1 and put_calls[0]['body'].get('title') == '數學複習' and '整本上傳' in put_calls[0]['body'].get('description', '') and len(put_qs) == 2 and sorted(q['question'] for q in put_qs) == ['分享篩選數學題一', '分享篩選數學題二'] and all('bank' not in q for q in put_qs), str(put_calls[-1:])[:700])
+    check('update closes share modal and confirms whole-bank update', tid(apage, 'share-title').count() == 0 and '已更新共享題庫「數學複習」' in body(apage), body(apage)[:400])
+
+    tid(apage, 'bank-open-share').click()
+    apage.wait_for_selector('[data-testid="share-title"]', timeout=15000)
+    wait(apage, 450)
+    apage.locator('[data-testid^="share-bank-"]:visible').filter(has_text='英文衝刺').first.click()
     wait(apage, 300)
-    t_share = body(apage)
-    check('share subject filter lists only the selected subject', tid(apage, 'share-question-sf-m1').count() == 1 and tid(apage, 'share-question-sf-m2').count() == 1 and tid(apage, 'share-question-sf-e1').count() == 0 and '只顯示數學題目（共 2 題）' in t_share and '全選數學' in t_share and '取消數學' in t_share, t_share[:700])
-    tid(apage, 'share-select-none').click()
-    wait(apage, 250)
-    t_share = body(apage)
-    check('share filter cancel clears only the visible subject', '已選 1 / 3 題' in t_share and '科目：英文' in tid(apage, 'share-summary').inner_text(), tid(apage, 'share-summary').inner_text())
-    tid(apage, 'share-select-all').click()
-    wait(apage, 250)
-    t_share = body(apage)
-    share_summary = tid(apage, 'share-summary').inner_text()
-    check('share filter select-all selects the visible subject', '已選 3 / 3 題' in t_share and '科目：' in share_summary and '數學' in share_summary and '英文' in share_summary, share_summary)
-    tid(apage, 'share-filter-all').click()
-    wait(apage, 250)
-    t_share = body(apage)
-    check('share filter all restores every question and global actions', tid(apage, 'share-question-sf-e1').count() == 1 and tid(apage, 'share-question-sf-m1').count() == 1 and '全部取消' in t_share and '已選 3 / 3 題' in t_share, t_share[:700])
-    tid(apage, 'share-close').click()
+    check('switching offline bank updates whole-bank upload title and subjects', tid(apage, 'share-title').input_value() == '英文衝刺' and not tid(apage, 'share-title').is_editable() and '將整本上傳離線題庫「英文衝刺」共 1 題' in tid(apage, 'share-summary').inner_text() and '科目：英文' in tid(apage, 'share-summary').inner_text(), tid(apage, 'share-summary').inner_text())
+    apage.locator('[data-testid^="share-bank-"]:visible').filter(has_text='未分類').first.click()
     wait(apage, 300)
+    check('unclassified bank lets user name the new online classification', tid(apage, 'share-title').input_value() == '' and tid(apage, 'share-title').is_editable() and '將整本上傳離線題庫「未分類」共 1 題' in tid(apage, 'share-summary').inner_text(), tid(apage, 'share-summary').inner_text())
+    tid(apage, 'share-publish').click()
+    wait(apage, 350)
+    check('whole-bank upload requires a name for the unclassified bucket', '請填寫線上題庫名稱' in tid(apage, 'share-error').inner_text() and not any(c['method'] == 'POST' for c in online_calls), tid(apage, 'share-error').inner_text())
+    tid(apage, 'share-title').fill('會考衝刺')
+    wait(apage, 250)
+    check('unclassified upload summary previews the new online classification name', '線上分類：會考衝刺' in tid(apage, 'share-summary').inner_text(), tid(apage, 'share-summary').inner_text())
+    tid(apage, 'share-publish').click()
+    wait(apage, 1000)
+    post_calls = [c for c in online_calls if c['method'] == 'POST']
+    post_qs = post_calls[-1]['body'].get('questions', []) if post_calls else []
+    moved_q = next(q for q in state(apage)['customQuestions'] if q['id'] == 'sf-u1')
+    check('uploading an unclassified offline bank sends the whole bank as one online pack', len(post_calls) == 1 and post_calls[0]['body'].get('title') == '會考衝刺' and len(post_qs) == 1 and post_qs[0]['question'] == '未分類上傳測試題' and 'bank' not in post_qs[0], str(post_calls[-1:])[:700])
+    check('uploading unclassified bank reclassifies local questions to the online classification name', moved_q.get('bank') == '會考衝刺' and moved_q.get('updatedAt', 0) > share_now + 3 and '已分享整本題庫「會考衝刺」' in body(apage), str(moved_q)[:400])
+    check('new online classification appears in offline bank filters and synced catalog', '已同步線上分類 3 本・我的 2 本' in tid(apage, 'bank-online-catalog').inner_text() and '1' in apage.locator('[data-testid^="bank-deck-"]:visible').filter(has_text='會考衝刺').first.inner_text(), tid(apage, 'bank-online-catalog').inner_text())
+    cached_catalog = apage.evaluate("() => localStorage.getItem('capreview.bankCatalog.v1') || ''")
+    check('online classification catalog is cached for offline use', '會考衝刺' in cached_catalog and '線上共用分類' in cached_catalog, cached_catalog[:300])
 
     unexpected_a = [l for l in alogs if not ('@firebase/firestore' in l or ('Failed to load resource' in l and ('400' in l or '404' in l)))]
     check('admin account flow has no unexpected console/page errors', not unexpected_a, str(unexpected_a[:4]))

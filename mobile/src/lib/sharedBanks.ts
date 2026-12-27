@@ -8,6 +8,7 @@ import {
   type CustomQuestion,
   type CustomQuestionInput,
 } from './core';
+import { cleanBankName } from './customBanks';
 
 export const SHARED_TITLE_MAX = 60;
 export const SHARED_DESCRIPTION_MAX = 300;
@@ -162,6 +163,7 @@ export function sharedBankImportInputs(
     inputs.push({
       subjectId: q.subjectId,
       topic: q.topic,
+      bank: cleanBankName(pack.title),
       question: q.question,
       options: q.options,
       answer: q.answer,
