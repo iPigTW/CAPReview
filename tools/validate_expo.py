@@ -1452,6 +1452,7 @@ def run():
             {'question': '下列哪一個數是質數？', 'options': ['4', '7', '9', '15'], 'answer': 'B', 'explanation': '7 只有 1 和 7 兩個正因數。'},
             {'question': '若 3x = 12，則 x = ?', 'options': ['2', '3', '4', '6'], 'answer': 2, 'explanation': '兩邊同除以 3，得 x = 4。'},
         ]}, ensure_ascii=False)
+        long_ai_error = 'invalid api key：' + '請確認 API 金鑰是否正確，並檢查模型名稱、帳號額度與端點權限。' * 5
         cors_headers = {
             'Access-Control-Allow-Origin': '*',
             'Access-Control-Allow-Headers': 'authorization, content-type',
@@ -1464,7 +1465,7 @@ def run():
                 return
             ai_requests.append({'url': req.url, 'headers': req.headers, 'body': req.post_data or ''})
             if ai_mode['value'] == 'error':
-                route.fulfill(status=401, headers=cors_headers, content_type='application/json', body=json.dumps({'error': {'message': 'invalid api key'}}))
+                route.fulfill(status=401, headers=cors_headers, content_type='application/json', body=json.dumps({'error': {'message': long_ai_error, 'type': 'authentication_error', 'code': 'invalid_api_key'}}, ensure_ascii=False))
             else:
                 route.fulfill(status=200, headers=cors_headers, content_type='application/json', body=json.dumps({'choices': [{'message': {'content': ai_content}}]}))
         page.route('**/chat/completions', ai_handler)
@@ -1511,6 +1512,16 @@ def run():
         tid(page, 'ai-generate').click()
         wait(page, 900)
         check('AI HTTP error is shown without adding questions', tid(page, 'ai-error').count() == 1 and 'HTTP 401' in tid(page, 'ai-error').inner_text() and 'invalid api key' in tid(page, 'ai-error').inner_text() and len(state(page)['customQuestions']) == 1, tid(page, 'ai-error').inner_text() if tid(page, 'ai-error').count() else 'no error box')
+        check('AI HTTP error includes provider code/type', 'authentication_error' in tid(page, 'ai-error').inner_text() and 'invalid_api_key' in tid(page, 'ai-error').inner_text(), tid(page, 'ai-error').inner_text()[:300])
+        check('AI long error offers expand toggle', tid(page, 'ai-error-toggle').count() == 1 and '展開完整錯誤訊息' in tid(page, 'ai-error-toggle').inner_text(), tid(page, 'ai-error-toggle').inner_text() if tid(page, 'ai-error-toggle').count() else 'no toggle')
+        collapsed_ai_error_h = tid(page, 'ai-error-text').bounding_box()['height']
+        tid(page, 'ai-error-toggle').click()
+        wait(page, 250)
+        expanded_ai_error_h = tid(page, 'ai-error-text').bounding_box()['height']
+        check('AI error expands to show the complete message', '收合錯誤訊息' in tid(page, 'ai-error-toggle').inner_text() and expanded_ai_error_h > collapsed_ai_error_h and '端點權限' in tid(page, 'ai-error-text').inner_text(), f'height {collapsed_ai_error_h} -> {expanded_ai_error_h}')
+        tid(page, 'ai-error-toggle').click()
+        wait(page, 200)
+        check('AI error can collapse again', '展開完整錯誤訊息' in tid(page, 'ai-error-toggle').inner_text() and tid(page, 'ai-error-text').bounding_box()['height'] == collapsed_ai_error_h, tid(page, 'ai-error-toggle').inner_text())
         check('AI request uses custom count, selected chapter scope, model, bearer key and prompt scope', len(ai_requests) == 1 and json.loads(ai_requests[0]['body'])['model'] == 'deepseek-chat' and ai_requests[0]['headers'].get('authorization') == 'Bearer sk-e2e-test-key' and '範圍／主題：數與數線' in ai_requests[0]['body'] and '科目：數學' in ai_requests[0]['body'] and '難度：基礎' in ai_requests[0]['body'] and '題數：6' in ai_requests[0]['body'] and '七年級 因數與倍數' not in ai_requests[0]['body'], str(ai_requests[0])[:400])
         # The mocked 401 is intentionally triggered to test error handling; the browser logs it as a failed resource.
         logs = [l for l in logs if not ('Failed to load resource' in l and '401' in l)]

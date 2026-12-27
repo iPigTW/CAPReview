@@ -36,6 +36,7 @@ import {
   AI_PROVIDERS,
   DEFAULT_AI_CONFIG,
   formatAIChapterScope,
+  isExpandableAIError,
   parseAICount,
   presetFor,
   validateAIConfig,
@@ -148,6 +149,8 @@ export default function MyBankScreen() {
   const aiCount = parseAICount(aiCountInput);
   const [aiDifficulty, setAiDifficulty] = useState<AIDifficulty>('medium');
   const [aiError, setAiError] = useState('');
+  const [aiErrorExpanded, setAiErrorExpanded] = useState(false);
+  const aiErrorExpandable = !!aiError && isExpandableAIError(aiError);
   const [generating, setGenerating] = useState(false);
 
   // Publish / update to the public shared-bank plaza.
@@ -308,6 +311,7 @@ export default function MyBankScreen() {
   const runAI = async () => {
     if (generating) return;
     setAiError('');
+    setAiErrorExpanded(false);
     const validation = validateAIConfig(aiConfig);
     if (validation) {
       setAiError(validation);
@@ -332,6 +336,7 @@ export default function MyBankScreen() {
       showToast(`AI 已新增 ${inputs.length} 題`);
       if (filter !== 'all' && filter !== aiSubjectId) setFilter('all');
     } catch (err) {
+      setAiErrorExpanded(false);
       setAiError(err instanceof Error && err.message ? err.message : 'AI 出題失敗，請稍後再試');
     } finally {
       setGenerating(false);
@@ -1029,8 +1034,35 @@ export default function MyBankScreen() {
 
                 {aiError ? (
                   <View style={styles.errorBox} testID="ai-error">
-                    <Icon name="warning-outline" size={16} color={colors.bad} />
-                    <Text style={styles.errorText}>{aiError}</Text>
+                    <Icon name="warning-outline" size={16} color={colors.bad} style={styles.errorIcon} />
+                    <View style={styles.aiErrorBody}>
+                      <Text
+                        style={styles.aiErrorText}
+                        numberOfLines={aiErrorExpandable && !aiErrorExpanded ? 3 : undefined}
+                        selectable
+                        testID="ai-error-text"
+                      >
+                        {aiError}
+                      </Text>
+                      {aiErrorExpandable ? (
+                        <Pressable
+                          onPress={() => setAiErrorExpanded((expanded) => !expanded)}
+                          style={styles.aiErrorToggle}
+                          accessibilityRole="button"
+                          accessibilityLabel={aiErrorExpanded ? '收合錯誤訊息' : '展開完整錯誤訊息'}
+                          testID="ai-error-toggle"
+                        >
+                          <Text style={styles.aiErrorToggleText}>
+                            {aiErrorExpanded ? '收合錯誤訊息' : '展開完整錯誤訊息'}
+                          </Text>
+                          <Icon
+                            name={aiErrorExpanded ? 'chevron-up' : 'chevron-down'}
+                            size={14}
+                            color={colors.bad}
+                          />
+                        </Pressable>
+                      ) : null}
+                    </View>
                   </View>
                 ) : null}
 
@@ -1617,6 +1649,24 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     backgroundColor: colors.badSoft,
   },
   errorText: { flex: 1, fontSize: 12.5, lineHeight: 19, color: colors.bad, fontWeight: '600' },
+  errorIcon: { marginTop: 2 },
+  aiErrorBody: { flex: 1, minWidth: 0 },
+  aiErrorText: { fontSize: 12.5, lineHeight: 19, color: colors.bad, fontWeight: '600' },
+  aiErrorToggle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: 3,
+    marginTop: 5,
+    paddingVertical: 2,
+  },
+  aiErrorToggleText: {
+    fontSize: 12,
+    lineHeight: 17,
+    fontWeight: '800',
+    color: colors.bad,
+    textDecorationLine: 'underline',
+  },
   providerHint: { fontSize: 11, color: colors.muted, lineHeight: 17, marginTop: 6 },
   securityNote: { fontSize: 11, color: colors.muted, lineHeight: 17, marginTop: 10 },
 

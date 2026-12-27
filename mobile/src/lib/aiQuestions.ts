@@ -81,6 +81,8 @@ export const DEFAULT_AI_CONFIG: AIConfig = {
 export const AI_COUNT_MIN = 1;
 export const AI_COUNT_MAX = 20;
 export const AI_TOPIC_MAX = 120;
+export const AI_ERROR_DETAIL_MAX = 2000;
+export const AI_ERROR_PREVIEW_LENGTH = 80;
 /** Quick-pick presets; users may also type any count from 1 to AI_COUNT_MAX. */
 export const AI_COUNT_OPTIONS = [1, 2, 3, 5] as const;
 export const AI_DIFFICULTIES: { id: AIDifficulty; label: string; hint: string }[] = [
@@ -122,6 +124,56 @@ export function validateAIConfig(config: AIConfig): string | null {
   if (!config.model.trim()) return '請填寫模型名稱';
   if (config.provider !== 'custom' && !config.apiKey.trim()) return '請填寫 API 金鑰';
   return null;
+}
+
+/**
+ * Format an HTTP error from an OpenAI-compatible provider. Keep the actual
+ * provider error message (including code/type and non-JSON response bodies)
+ * instead of reducing it to a short generic message; very large bodies are
+ * capped so the expandable error panel stays responsive.
+ */
+export function formatAIHttpError(bodyText: string, status: number): string {
+  const raw = String(bodyText ?? '').replace(/\r\n?/g, '\n').trim();
+  let detail = '';
+  if (raw) {
+    try {
+      const data: unknown = JSON.parse(raw);
+      if (data && typeof data === 'object') {
+        const obj = data as Record<string, unknown>;
+        const error = obj.error;
+        if (typeof error === 'string' && error.trim()) {
+          detail = error;
+        } else if (error && typeof error === 'object') {
+          const err = error as Record<string, unknown>;
+          const message = typeof err.message === 'string' ? err.message.trim() : '';
+          const extras = [err.type, err.code]
+            .map((v) => (typeof v === 'string' ? v.trim() : ''))
+            .filter((v) => v && !message.toLowerCase().includes(v.toLowerCase()));
+          if (message) detail = extras.length ? `${message}（${extras.join(' / ')}）` : message;
+          else if (extras.length) detail = extras.join(' / ');
+        } else if (typeof obj.message === 'string' && obj.message.trim()) {
+          detail = obj.message;
+        }
+      }
+      if (!detail) detail = raw;
+    } catch {
+      detail = raw;
+    }
+  }
+  detail = detail
+    .replace(/[ \t]+/g, ' ')
+    .replace(/ *\n */g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  if (detail.length > AI_ERROR_DETAIL_MAX) {
+    detail = `${detail.slice(0, AI_ERROR_DETAIL_MAX)}…（錯誤訊息過長，已截斷）`;
+  }
+  return `AI 服務回應錯誤（HTTP ${status}）${detail ? `：${detail}` : ''}`;
+}
+
+/** Long/multi-line AI errors start collapsed with an expand toggle. */
+export function isExpandableAIError(message: string): boolean {
+  return message.length > AI_ERROR_PREVIEW_LENGTH || message.includes('\n');
 }
 
 export type AIQuestionOptions = {

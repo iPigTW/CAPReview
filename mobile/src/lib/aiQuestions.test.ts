@@ -3,11 +3,15 @@ import { describe, expect, test } from 'bun:test';
 import {
   AI_COUNT_MAX,
   AI_COUNT_MIN,
+  AI_ERROR_DETAIL_MAX,
+  AI_ERROR_PREVIEW_LENGTH,
   AI_PROVIDERS,
   DEFAULT_AI_CONFIG,
   buildAIQuestionPrompt,
   extractAIContent,
   formatAIChapterScope,
+  formatAIHttpError,
+  isExpandableAIError,
   normalizeAIConfig,
   normalizeAICount,
   normalizeAIQuestionOptions,
@@ -59,6 +63,30 @@ describe('AI question helpers', () => {
     expect(validateAIConfig({ ...base, model: '   ' })).toBe('請填寫模型名稱');
     expect(validateAIConfig({ ...base, apiKey: '' })).toBe('請填寫 API 金鑰');
     expect(validateAIConfig({ ...base, provider: 'custom', baseUrl: 'http://localhost:11434/v1/chat/completions', apiKey: '' })).toBeNull();
+  });
+
+  test('formatAIHttpError keeps full provider details and marks long errors expandable', () => {
+    expect(formatAIHttpError('{"error":{"message":"invalid api key"}}', 401)).toBe(
+      'AI 服務回應錯誤（HTTP 401）：invalid api key',
+    );
+    expect(
+      formatAIHttpError(
+        '{"error":{"message":"model not found","type":"invalid_request_error","code":"model_not_found"}}',
+        404,
+      ),
+    ).toBe('AI 服務回應錯誤（HTTP 404）：model not found（invalid_request_error / model_not_found）');
+    expect(formatAIHttpError('{"message":"bad request"}', 400)).toBe('AI 服務回應錯誤（HTTP 400）：bad request');
+    expect(formatAIHttpError('<html>\n  502 Bad Gateway\n</html>', 502)).toBe(
+      'AI 服務回應錯誤（HTTP 502）：<html>\n502 Bad Gateway\n</html>',
+    );
+    expect(formatAIHttpError('', 500)).toBe('AI 服務回應錯誤（HTTP 500）');
+    const longDetail = 'detail-' + 'x'.repeat(AI_ERROR_DETAIL_MAX + 50);
+    const longError = formatAIHttpError(JSON.stringify({ error: { message: longDetail } }), 500);
+    expect(longError).toContain('錯誤訊息過長，已截斷');
+    expect(longError.length).toBeLessThan(AI_ERROR_DETAIL_MAX + 60);
+    expect(isExpandableAIError('請填寫 API 金鑰')).toBe(false);
+    expect(isExpandableAIError('x'.repeat(AI_ERROR_PREVIEW_LENGTH + 1))).toBe(true);
+    expect(isExpandableAIError('line 1\nline 2')).toBe(true);
   });
 
   test('buildAIQuestionPrompt contains subject, range, difficulty, count and JSON contract', () => {

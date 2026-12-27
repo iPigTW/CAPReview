@@ -10,6 +10,7 @@ import {
   DEFAULT_AI_CONFIG,
   buildAIQuestionPrompt,
   extractAIContent,
+  formatAIHttpError,
   normalizeAIConfig,
   normalizeAICount,
   parseAIQuestions,
@@ -37,29 +38,6 @@ export async function saveAIConfig(config: AIConfig): Promise<void> {
   } catch {
     // preference persistence is best-effort
   }
-}
-
-function providerError(bodyText: string, status: number): string {
-  let detail = '';
-  try {
-    const data = JSON.parse(bodyText) as unknown;
-    if (data && typeof data === 'object') {
-      const obj = data as Record<string, unknown>;
-      const error = obj.error;
-      if (error && typeof error === 'object') {
-        const msg = (error as Record<string, unknown>).message;
-        if (typeof msg === 'string') detail = msg;
-      } else if (typeof error === 'string') {
-        detail = error;
-      } else if (typeof obj.message === 'string') {
-        detail = obj.message;
-      }
-    }
-  } catch {
-    detail = bodyText.trim();
-  }
-  detail = detail.replace(/\s+/g, ' ').slice(0, 160);
-  return `AI 服務回應錯誤（HTTP ${status}）${detail ? `：${detail}` : ''}`;
 }
 
 /**
@@ -108,7 +86,7 @@ export async function generateAIQuestions(
   clearTimeout(timer);
 
   const rawText = await res.text();
-  if (!res.ok) throw new Error(providerError(rawText, res.status));
+  if (!res.ok) throw new Error(formatAIHttpError(rawText, res.status));
   let data: unknown;
   try {
     data = JSON.parse(rawText);
