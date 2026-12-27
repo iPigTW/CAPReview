@@ -50,7 +50,8 @@
     "deploy": "npx expo export -p web && wrangler deploy",
     "preview": "npx expo export -p web && wrangler dev",
     "lint": "expo lint",
-    "bank:build": "python ../tools/build_cloud_bank.py"
+    "bank:build": "python ../tools/build_cloud_bank.py",
+    "release:apk": "python ../tools/release_apk.py"
   },
   "private": true
 }

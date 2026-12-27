@@ -225,6 +225,8 @@ cd android
 adb install -r app\build\outputs\apk\release\app-release.apk  # 安裝到已連線的裝置或模擬器
 ```
 
+- **GitHub Releases（直接發佈建置好的 APK）**：完成本機 release APK 後，在 `mobile/` 執行 `npm run release:apk`（或 `python ../tools/release_apk.py`）即可把 `dist/CAPReview-production.apk`（找不到時改用 Gradle 的 `app-release.apk`）上傳到 GitHub Releases：`tools/release_apk.py` 讀取 `mobile/app.json` 的版本／versionCode，預設建立 `v<version>` 標籤（例如 `v1.5.1`）與 `CAPReview v<version>` 標題，Release notes 自動附版本、檔名、大小、SHA-256 與安裝說明，可用 `--notes "更新內容"`、`--notes-file`、`--tag`、`--title`、`--apk`、`--draft`、`--prerelease`、`--no-replace`、`--dry-run` 調整；同一 tag 的 Release 已存在時會更新內容並替換同名 APK。GitHub 權杖依序讀取環境變數 `GH_TOKEN`／`GITHUB_TOKEN`、Git Credential Manager（`git credential fill`）或 `gh auth token`，不寫入 repo、也不會輸出到終端；若憑證沒有權限可設定 `$env:GH_TOKEN` 或執行 `gh auth login`。目前版本 `v1.5.1` 已發佈至 GitHub Releases：<https://github.com/iPigTW/CAPReview/releases/tag/v1.5.1>。
+
 ### 資料與圖示
 
 - 章節題庫與會考題庫的 canonical 資料為 `mobile/src/data/curriculum.json`（9 科／222 章／888 題；每章含 4-6 則深入解析與 0-2 張觀念對照表，合計 1,185 則、327 張，內容由 DeepSeek V4.1 Flash 1214 subagents 生成後再經結構與內容規則驗證）與 `mobile/src/data/exams.json`（2923 題）；舊版 WebView 的 `app/`、根目錄 Gradle 專案與相關輸出工具已移除。
