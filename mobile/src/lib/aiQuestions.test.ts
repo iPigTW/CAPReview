@@ -12,6 +12,8 @@ import {
   extractAIContent,
   formatAIChapterScope,
   formatAIHttpError,
+  formatAIRequestError,
+  isAIAbortError,
   isExpandableAIError,
   normalizeAIConfig,
   normalizeAICount,
@@ -100,6 +102,23 @@ describe('AI question helpers', () => {
     expect(describeAIError('自訂錯誤')).toBe('自訂錯誤');
     expect(describeAIError(null)).toBe('');
     expect(describeAIError({})).toBe('');
+  });
+
+  test('Expo fetch cancellation is classified as a 90-second timeout with raw detail', () => {
+    const expoCanceled = new Error('fetch failed: Fetch request has been canceled');
+    expect(isAIAbortError(expoCanceled)).toBe(true);
+    expect(isAIAbortError(Object.assign(new Error('x'), { name: 'AbortError' }))).toBe(true);
+    expect(isAIAbortError({ message: 'The operation was aborted.' })).toBe(true);
+    expect(isAIAbortError(new TypeError('Network request failed'))).toBe(false);
+    const endpoint = 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions';
+    const timeoutMessage = formatAIRequestError(expoCanceled, endpoint, true);
+    expect(timeoutMessage).toContain('AI 服務回應逾時（90 秒），尚未收到端點回應。');
+    expect(timeoutMessage).toContain('原始錯誤：fetch failed: Fetch request has been canceled');
+    expect(timeoutMessage).toContain(`請求端點：${endpoint}`);
+    expect(isExpandableAIError(timeoutMessage)).toBe(true);
+    const networkMessage = formatAIRequestError(new TypeError('Network request failed'), endpoint);
+    expect(networkMessage).toContain('無法連線到 AI 服務：TypeError: Network request failed');
+    expect(networkMessage).toContain(`請求端點：${endpoint}`);
   });
 
   test('buildAIQuestionPrompt contains subject, range, difficulty, count and JSON contract', () => {

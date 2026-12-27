@@ -212,6 +212,44 @@ export function describeAIError(error: unknown): string {
   return parts.join('\n');
 }
 
+/**
+ * True for AbortError / Expo fetch cancellations. Expo SDK's `fetch` wraps
+ * native cancellations as `FetchError: fetch failed: Fetch request has been
+ * canceled` (not an `AbortError`), so check both the error and its cause text.
+ */
+export function isAIAbortError(error: unknown): boolean {
+  const normalizedName =
+    error && typeof error === 'object' && 'name' in error ? String((error as { name?: unknown }).name ?? '') : '';
+  if (normalizedName.toLowerCase() === 'aborterror') return true;
+  const detail = describeAIError(error).toLowerCase();
+  return (
+    detail.includes('aborterror') ||
+    detail.includes('fetch request has been canceled') ||
+    detail.includes('the operation was aborted') ||
+    detail.includes('request has been aborted')
+  );
+}
+
+/** Build a user-facing connection/timeout message while keeping raw details. */
+export function formatAIRequestError(error: unknown, endpoint: string, timedOut = false): string {
+  const detail = describeAIError(error);
+  if (timedOut || isAIAbortError(error)) {
+    return [
+      'AI 服務回應逾時（90 秒），尚未收到端點回應。',
+      '請確認網路、API 端點網址與模型是否可用，或稍後再試。',
+      detail ? `原始錯誤：${detail}` : '',
+      `請求端點：${endpoint}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+  }
+  return [
+    `無法連線到 AI 服務${detail ? `：${detail}` : ''}`,
+    '請確認網路、API 端點網址，以及該端點是否允許 App／瀏覽器直接呼叫（CORS）。',
+    `請求端點：${endpoint}`,
+  ].join('\n');
+}
+
 export type AIQuestionOptions = {
   subjectId: string;
   topic: string;

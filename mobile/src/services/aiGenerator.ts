@@ -9,7 +9,7 @@ import {
   AI_TOPIC_MAX,
   DEFAULT_AI_CONFIG,
   buildAIQuestionPrompt,
-  describeAIError,
+  formatAIRequestError,
   extractAIContent,
   formatAIHttpError,
   normalizeAIConfig,
@@ -22,6 +22,15 @@ import {
 import type { CustomQuestionInput } from '@/lib/core';
 
 export const AI_STORAGE_KEY = 'capreview.ai.v1';
+
+function formatAIEndpoint(baseUrl: string): string {
+  try {
+    const url = new URL(baseUrl);
+    return `${url.protocol}//${url.host}${url.pathname}`;
+  } catch {
+    return baseUrl;
+  }
+}
 
 export async function loadAIConfig(): Promise<AIConfig> {
   try {
@@ -55,8 +64,13 @@ export async function generateAIQuestions(
   const prompt = buildAIQuestionPrompt(opts);
   const count = normalizeAICount(opts.count, 1);
 
+  const endpoint = formatAIEndpoint(cfg.baseUrl);
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 90000);
+  let timedOut = false;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, 90000);
   let res: Response;
   try {
     res = await fetch(cfg.baseUrl, {
@@ -79,24 +93,7 @@ export async function generateAIQuestions(
     });
   } catch (err) {
     clearTimeout(timer);
-    if (err instanceof Error && err.name === 'AbortError') {
-      throw new Error('AI 服務回應逾時（90 秒），請檢查網路或稍後再試');
-    }
-    let endpoint = cfg.baseUrl;
-    try {
-      const url = new URL(cfg.baseUrl);
-      endpoint = `${url.protocol}//${url.host}${url.pathname}`;
-    } catch {
-      // keep the configured string as-is for already-invalid URLs
-    }
-    const detail = describeAIError(err);
-    throw new Error(
-      [
-        `無法連線到 AI 服務${detail ? `：${detail}` : ''}`,
-        '請確認網路、API 端點網址，以及該端點是否允許 App／瀏覽器直接呼叫（CORS）。',
-        `請求端點：${endpoint}`,
-      ].join('\n'),
-    );
+    throw new Error(formatAIRequestError(err, endpoint, timedOut));
   }
   clearTimeout(timer);
 
