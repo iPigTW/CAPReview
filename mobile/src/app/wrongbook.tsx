@@ -1,10 +1,10 @@
 import { useRouter } from 'expo-router';
-import React from 'react';
+import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ExamImageCard } from '@/components/ExamImage';
 import { Screen } from '@/components/Screen';
-import { AppButton, Card, EmptyState, PageHead, Tag } from '@/components/ui';
+import { AppButton, Card, EmptyState, Icon, PageHead, Tag } from '@/components/ui';
 import {
   QUIZ_KEYS,
   VOL_LABEL,
@@ -23,6 +23,7 @@ export default function WrongbookScreen() {
   const styles = useThemedStyles(createStyles);
   const router = useRouter();
   const { state, launchQuiz, removeWrong } = useStore();
+  const [revealedIds, setRevealedIds] = useState<string[]>([]);
   const ids = sortedWrongIds(state);
 
   if (!ids.length) {
@@ -83,6 +84,9 @@ export default function WrongbookScreen() {
             const subject = subjectMap[q.subjectId];
             const w = state.wrong[id];
             const pictureOptions = !!examQ?.optionsFromImage;
+            const revealed = revealedIds.includes(id);
+            const toggleReveal = () =>
+              setRevealedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
             return (
               <Card key={id} style={styles.card} testID={`wrong-card-${id}`}>
                 <View style={styles.meta}>
@@ -112,9 +116,23 @@ export default function WrongbookScreen() {
                 ) : (
                   <Text style={styles.chLink}>自訂題目</Text>
                 )}
-                <Text style={styles.q}>
-                  {q.q || (examQ ? `第 ${examQ.no} 題（請對照原卷圖片）` : '')}
-                </Text>
+                <Pressable
+                  onPress={toggleReveal}
+                  accessibilityRole="button"
+                  accessibilityLabel={revealed ? '收合選項、答案與解析' : '查看選項、答案與解析'}
+                  testID={`wrong-reveal-${id}`}
+                >
+                  <Text style={styles.q}>
+                    {q.q || (examQ ? `第 ${examQ.no} 題（請對照原卷圖片）` : '')}
+                  </Text>
+                  {!revealed ? (
+                    <View style={styles.revealRow}>
+                      <Icon name="eye-outline" size={16} color={colors.brand3} />
+                      <Text style={styles.revealText}>點一下查看選項、答案與解析</Text>
+                      <Icon name="chevron-down" size={15} color={colors.muted} />
+                    </View>
+                  ) : null}
+                </Pressable>
                 {examQ &&
                 (examQ.passageImages.length > 0 || examQ.images.length > 0) ? (
                   <View style={{ gap: 8, marginBottom: 10 }}>
@@ -126,45 +144,58 @@ export default function WrongbookScreen() {
                     ))}
                   </View>
                 ) : null}
-                {pictureOptions ? (
-                  <View style={styles.pictureBox}>
-                    <Text style={styles.pictureHint}>本題選項為圖片，請對照上方原卷題目。</Text>
-                    <Text style={styles.pictureAns}>
-                      正確答案：{QUIZ_KEYS[q.answer]}
-                      {w.chosen != null ? `・你的答案：${QUIZ_KEYS[w.chosen]}` : ''}
-                    </Text>
-                  </View>
-                ) : (
-                  q.options.map((opt, i) => {
-                    const isOk = i === q.answer;
-                    const isBad = !isOk && w.chosen === i;
-                    return (
-                      <View
-                        key={i}
-                        style={[
-                          styles.optLine,
-                          isOk && { backgroundColor: colors.okSoft },
-                          isBad && { backgroundColor: colors.badSoft },
-                        ]}
-                      >
-                        <Text
-                          style={[
-                            styles.optText,
-                            isOk && { color: colors.ok, fontWeight: '700' },
-                            isBad && { color: colors.bad, fontWeight: '700' },
-                          ]}
-                        >
-                          {QUIZ_KEYS[i]}. {opt}
-                          {isOk ? '　✓ 正確答案' : isBad ? '　✗ 你的答案' : ''}
+                {revealed ? (
+                  <Pressable
+                    onPress={toggleReveal}
+                    accessibilityRole="button"
+                    accessibilityLabel="收合選項、答案與解析"
+                    testID={`wrong-answer-${id}`}
+                  >
+                    {pictureOptions ? (
+                      <View style={styles.pictureBox}>
+                        <Text style={styles.pictureHint}>本題選項為圖片，請對照上方原卷題目。</Text>
+                        <Text style={styles.pictureAns}>
+                          正確答案：{QUIZ_KEYS[q.answer]}
+                          {w.chosen != null ? `・你的答案：${QUIZ_KEYS[w.chosen]}` : ''}
                         </Text>
                       </View>
-                    );
-                  })
-                )}
-                <Text style={styles.exp}>
-                  <Text style={{ fontWeight: '700' }}>解析：</Text>
-                  {q.explain || '這題的解析正在整理中。'}
-                </Text>
+                    ) : (
+                      q.options.map((opt, i) => {
+                        const isOk = i === q.answer;
+                        const isBad = !isOk && w.chosen === i;
+                        return (
+                          <View
+                            key={i}
+                            style={[
+                              styles.optLine,
+                              isOk && { backgroundColor: colors.okSoft },
+                              isBad && { backgroundColor: colors.badSoft },
+                            ]}
+                          >
+                            <Text
+                              style={[
+                                styles.optText,
+                                isOk && { color: colors.ok, fontWeight: '700' },
+                                isBad && { color: colors.bad, fontWeight: '700' },
+                              ]}
+                            >
+                              {QUIZ_KEYS[i]}. {opt}
+                              {isOk ? '　✓ 正確答案' : isBad ? '　✗ 你的答案' : ''}
+                            </Text>
+                          </View>
+                        );
+                      })
+                    )}
+                    <Text style={styles.exp}>
+                      <Text style={{ fontWeight: '700' }}>解析：</Text>
+                      {q.explain || '這題的解析正在整理中。'}
+                    </Text>
+                    <View style={styles.revealFooter}>
+                      <Text style={styles.revealFooterText}>收合答案與解析</Text>
+                      <Icon name="chevron-up" size={15} color={colors.muted} />
+                    </View>
+                  </Pressable>
+                ) : null}
                 <View style={styles.acts}>
                   {examQ ? (
                     <AppButton
@@ -219,5 +250,24 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   },
   pictureHint: { fontSize: 12.5, lineHeight: 20, color: colors.muted },
   pictureAns: { fontSize: 13, lineHeight: 21, color: colors.brand, fontWeight: '700' },
+  revealRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingVertical: 9,
+    paddingHorizontal: 10,
+    borderRadius: 10,
+    backgroundColor: colors.bg,
+  },
+  revealText: { flex: 1, fontSize: 12.5, lineHeight: 18, color: colors.ink2, fontWeight: '600' },
+  revealFooter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 4,
+    marginTop: 8,
+    paddingVertical: 4,
+  },
+  revealFooterText: { fontSize: 12, color: colors.muted, fontWeight: '700' },
   acts: { flexDirection: 'row', justifyContent: 'flex-end', flexWrap: 'wrap', gap: 8, marginTop: 12 },
 });

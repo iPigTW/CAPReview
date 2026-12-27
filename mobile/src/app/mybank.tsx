@@ -143,6 +143,7 @@ export default function MyBankScreen() {
   const [filter, setFilter] = useState<string>('all');
   const [editor, setEditor] = useState<EditorState | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [revealedBankIds, setRevealedBankIds] = useState<string[]>([]);
 
   const [aiOpen, setAiOpen] = useState(false);
   const [aiConfig, setAiConfig] = useState<AIConfig>({ ...DEFAULT_AI_CONFIG });
@@ -600,46 +601,72 @@ export default function MyBankScreen() {
           <View style={{ gap: 12 }}>
             {filtered.map((q) => {
               const subject = subjectMap[q.subjectId];
+              const revealed = revealedBankIds.includes(q.id);
+              const toggleReveal = () =>
+                setRevealedBankIds((prev) =>
+                  prev.includes(q.id) ? prev.filter((id) => id !== q.id) : [...prev, q.id],
+                );
               return (
                 <Card key={q.id} style={styles.qCard} testID={`bank-card-${q.id}`}>
-                  <View style={styles.qMeta}>
-                    <Tag
-                      label={subjectLabel(q.subjectId)}
-                      bg={subject?.tint}
-                      color={subject?.color}
-                    />
-                    {q.source === 'ai' ? (
-                      <Tag label={`AI・${q.model || '模型'}`} variant="soft" />
-                    ) : q.source === 'shared' ? (
-                      <Tag label={`共享・${q.sourceTitle || '共享題庫'}`} variant="soft" />
-                    ) : (
-                      <Tag label="自己出題" variant="gold" />
-                    )}
-                    {q.topic ? <Tag label={q.topic} variant="gray" /> : null}
-                  </View>
-                  <Text style={styles.qStem}>{q.question}</Text>
-                  <View style={{ gap: 6, marginTop: 10 }}>
-                    {q.options.map((opt, i) => {
-                      const ok = i === q.answer;
-                      return (
-                        <View
-                          key={i}
-                          style={[styles.optLine, ok && { backgroundColor: colors.okSoft, borderColor: colors.okSoft }]}
-                        >
-                          <Text style={[styles.optLineText, ok && { color: colors.ok, fontWeight: '700' }]}>
-                            {QUIZ_KEYS[i]}. {opt}
-                            {ok ? '　✓ 正確答案' : ''}
-                          </Text>
+                  <Pressable
+                    onPress={toggleReveal}
+                    accessibilityRole="button"
+                    accessibilityLabel={revealed ? '收合選項、答案與解析' : '查看選項、答案與解析'}
+                    testID={`bank-reveal-${q.id}`}
+                  >
+                    <View style={styles.qMeta}>
+                      <Tag
+                        label={subjectLabel(q.subjectId)}
+                        bg={subject?.tint}
+                        color={subject?.color}
+                      />
+                      {q.source === 'ai' ? (
+                        <Tag label={`AI・${q.model || '模型'}`} variant="soft" />
+                      ) : q.source === 'shared' ? (
+                        <Tag label={`共享・${q.sourceTitle || '共享題庫'}`} variant="soft" />
+                      ) : (
+                        <Tag label="自己出題" variant="gold" />
+                      )}
+                      {q.topic ? <Tag label={q.topic} variant="gray" /> : null}
+                    </View>
+                    <Text style={styles.qStem}>{q.question}</Text>
+                    {revealed ? (
+                      <>
+                        <View style={{ gap: 6, marginTop: 10 }}>
+                          {q.options.map((opt, i) => {
+                            const ok = i === q.answer;
+                            return (
+                              <View
+                                key={i}
+                                style={[styles.optLine, ok && { backgroundColor: colors.okSoft, borderColor: colors.okSoft }]}
+                              >
+                                <Text style={[styles.optLineText, ok && { color: colors.ok, fontWeight: '700' }]}>
+                                  {QUIZ_KEYS[i]}. {opt}
+                                  {ok ? '　✓ 正確答案' : ''}
+                                </Text>
+                              </View>
+                            );
+                          })}
                         </View>
-                      );
-                    })}
-                  </View>
-                  {q.explanation ? (
-                    <Text style={styles.qExp}>
-                      <Text style={{ fontWeight: '800', color: colors.ink2 }}>解析：</Text>
-                      {q.explanation}
-                    </Text>
-                  ) : null}
+                        {q.explanation ? (
+                          <Text style={styles.qExp}>
+                            <Text style={{ fontWeight: '800', color: colors.ink2 }}>解析：</Text>
+                            {q.explanation}
+                          </Text>
+                        ) : null}
+                        <View style={styles.revealFooter}>
+                          <Text style={styles.revealFooterText}>收合答案與解析</Text>
+                          <Icon name="chevron-up" size={15} color={colors.muted} />
+                        </View>
+                      </>
+                    ) : (
+                      <View style={styles.revealRow}>
+                        <Icon name="eye-outline" size={16} color={colors.brand3} />
+                        <Text style={styles.revealText}>點一下查看選項、答案與解析</Text>
+                        <Icon name="chevron-down" size={15} color={colors.muted} />
+                      </View>
+                    )}
+                  </Pressable>
                   <View style={styles.qActs}>
                     <AppButton
                       variant="soft"
@@ -1543,6 +1570,26 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   },
   optLineText: { fontSize: 12.5, color: colors.ink2, lineHeight: 18 },
   qExp: { fontSize: 12.5, color: colors.muted, lineHeight: 20, marginTop: 10 },
+  revealRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: 10,
+    paddingVertical: 9,
+    paddingHorizontal: 10,
+    borderRadius: 10,
+    backgroundColor: colors.cardAlt,
+  },
+  revealText: { flex: 1, fontSize: 12.5, lineHeight: 18, color: colors.ink2, fontWeight: '600' },
+  revealFooter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 4,
+    marginTop: 10,
+    paddingVertical: 4,
+  },
+  revealFooterText: { fontSize: 12, color: colors.muted, fontWeight: '700' },
   qActs: { flexDirection: 'row', gap: 8, marginTop: 14 },
   footNote: { fontSize: 11.5, color: colors.muted, lineHeight: 18, marginTop: 18, textAlign: 'center' },
 

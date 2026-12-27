@@ -264,9 +264,6 @@ export default function ChapterScreen() {
                       <Text numberOfLines={3} style={styles.examStem}>
                         {q.stem || q.groupText.split('\n')[0] || `第 ${q.no} 題`}
                       </Text>
-                      <Text numberOfLines={4} style={styles.examExplain}>
-                        {q.explain}
-                      </Text>
                     </View>
                     {thumb ? (
                       <View testID={`chapter-exam-thumb-${q.id}`} style={styles.examThumb}>
@@ -522,7 +519,6 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   },
   examMeta: { fontSize: 11.5, color: colors.muted, fontWeight: '700' },
   examStem: { fontSize: 13.5, lineHeight: 21, color: colors.ink, fontWeight: '600' },
-  examExplain: { fontSize: 12.5, lineHeight: 20, color: colors.ink2 },
   examMore: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, marginTop: 10 },
   examMoreText: { fontSize: 12.5, fontWeight: '700', color: colors.brand3 },
   examEmpty: {

@@ -573,9 +573,13 @@ def run():
             wcount = len(st['wrong'])
         # 1 or 2 pending: the retry quiz re-draws from 七上國文 and may already have re-answered the first wrong question correctly
         check('wrongbook has all pending items', 1 <= wcount <= 2 and f'共 {wcount} 題待訂正' in t and f'開始複習錯題（{wcount} 題）' in t, f"wcount={wcount} {t[:200]}")
-        check('wrongbook card content', '答錯 1 次' in t and '✓ 正確答案' in t and '✗ 你的答案' in t and '解析：' in t and '看章節重點' in t and '已訂正，移除' in t)
+        check('wrongbook cards hide answers by default', '答錯 1 次' in t and '點一下查看選項、答案與解析' in t and '✓ 正確答案' not in t and '✗ 你的答案' not in t and '正確答案：' not in t and '解析：' not in t and '看章節重點' in t and '已訂正，移除' in t, t[:600])
         shot(page, '10-wrongbook.png')
         wrong_ids = list(st['wrong'].keys())
+        tid(page, f'wrong-reveal-{wrong_ids[0]}').click()
+        wait(page, 300)
+        t_revealed = body(page)
+        check('wrongbook card reveals answer and explanation after tap', '正確答案' in t_revealed and '你的答案' in t_revealed and '解析：' in t_revealed and '收合答案與解析' in t_revealed, t_revealed[:600])
         fixed_before = st['daily']['fixed']
         # start wrong review: all pending questions, answer each correctly -> result, wrongbook auto-clears
         tid(page, 'start-wrong-quiz').click()
@@ -870,6 +874,7 @@ def run():
         check('chapter shows exam record', '歷屆會考出現紀錄' in t, t[:400])
         check('chapter exam row for this question', tid(page, 'chapter-exam-115-chinese-1').count() == 1)
         check('chapter exam rows with images show thumbnails', tid(page, 'chapter-exam-thumb-109-chinese-44').count() == 1 and tid(page, 'chapter-exam-thumb-115-chinese-1').count() == 0)
+        check('chapter exam rows hide explanation until opened', eqmap['109-chinese-44']['explain'] not in t and eqmap['115-chinese-1']['explain'] not in t and '解析：' not in tid(page, 'chapter-exam-109-chinese-44').inner_text(), t[:500])
         check('chapter exam thumbnail loaded', img_loaded(page, 'chapter-exam-thumb-109-chinese-44'))
         shot(page, 'exams-chapter-thumbs.png')
         # tab bar goes back to /exams root from a deep exam route
@@ -1077,10 +1082,15 @@ def run():
         page.goto(BASE + 'wrongbook', wait_until='networkidle')
         wait(page, 800)
         t = body(page)
-        check('wrongbook lists exam question with exam tags', tid(page, f'wrong-card-{first_id}').count() == 1 and '年會考' in t and '看原卷題目' in t, t[:500])
+        exam_wrong_card = tid(page, f'wrong-card-{first_id}').inner_text() if tid(page, f'wrong-card-{first_id}').count() else ''
+        check('wrongbook lists exam question with exam tags', tid(page, f'wrong-card-{first_id}').count() == 1 and '年會考' in exam_wrong_card and '看原卷題目' in exam_wrong_card and '點一下查看選項、答案與解析' in exam_wrong_card and '解析：' not in exam_wrong_card and '正確答案' not in exam_wrong_card, exam_wrong_card[:500])
         check('wrongbook exam card links to original question', tid(page, f'wrong-exam-link-{first_id}').count() == 1)
+        tid(page, f'wrong-reveal-{first_id}').click()
+        wait(page, 300)
+        exam_wrong_card = tid(page, f'wrong-card-{first_id}').inner_text()
+        check('wrongbook exam card reveals explanation after tap', '解析：' in exam_wrong_card and '收合答案與解析' in exam_wrong_card, exam_wrong_card[:600])
         if first_eq['optionsFromImage']:
-            check('wrongbook picture-option exam card shows hint', '本題選項為圖片' in t, t[:600])
+            check('wrongbook picture-option exam card shows hint after reveal', '本題選項為圖片' in exam_wrong_card and f"正確答案：{'ABCD'[first_eq['answer']]}" in exam_wrong_card, exam_wrong_card[:700])
         shot(page, 'wrongbook-exam.png')
 
         # Chapter page: add all past-exam questions of english-9-1-1 to the chapter quiz
@@ -1431,7 +1441,14 @@ def run():
         manual_id = manual_q['id']
         check('manual question saves to state (subject/options/answer/explanation)', len(st_bank['customQuestions']) == 1 and manual_q['id'].startswith('cq') and manual_q['subjectId'] == 'math' and manual_q['topic'] == '七上 一元一次方程式' and manual_q['options'] == ['2', '3', '4', '5'] and manual_q['answer'] == 2 and manual_q['source'] == 'manual' and manual_q['model'] == '' and '2x = 8' in manual_q['explanation'], str(manual_q))
         t = body(page)
-        check('question card renders with correct-answer highlight', f'bank-card-{manual_id}' in page.content() and '解方程式 2x + 3 = 11，x 是多少？' in t and 'C. 4　✓ 正確答案' in t and '七上 一元一次方程式' in t and '開始練習（1 題）' in t, t[:600])
+        check('question card hides answer by default', f'bank-card-{manual_id}' in page.content() and '解方程式 2x + 3 = 11，x 是多少？' in t and '點一下查看選項、答案與解析' in t and '七上 一元一次方程式' in t and '開始練習（1 題）' in t and '✓ 正確答案' not in t and '解析：' not in t, t[:600])
+        tid(page, f'bank-reveal-{manual_id}').click()
+        wait(page, 300)
+        t = body(page)
+        check('question card reveals answer and explanation after tap', 'C. 4　✓ 正確答案' in t and '解析：' in t and '2x = 8，兩邊同除以 2 得 x = 4。' in t and '收合答案與解析' in t, t[:600])
+        tid(page, f'bank-reveal-{manual_id}').click()
+        wait(page, 250)
+        check('question card collapses answers again', '點一下查看選項、答案與解析' in body(page) and '✓ 正確答案' not in body(page) and '解析：' not in body(page), body(page)[:500])
 
         # Edit manual question
         first_created = manual_q['createdAt']
