@@ -19,6 +19,7 @@ import { Screen } from '@/components/Screen';
 import {
   AppButton,
   Card,
+  Chip,
   Icon,
   IconButton,
   PageHead,
@@ -30,9 +31,13 @@ import {
   MASCOT_IMAGE_MAX_BYTES,
   MASCOT_MAX_REACTIONS,
   MASCOT_MAX_SOUNDS,
+  MASCOT_OVERLAY_SCALE_MAX,
+  MASCOT_OVERLAY_SCALE_MIN,
+  MASCOT_OVERLAY_SCALE_STEP,
   emptyMascotState,
   formatMascotBytes,
   nextMascotIndex,
+  normalizeMascotScale,
   type MascotAsset,
   type MascotOverlayPrefs,
   type MascotState,
@@ -211,6 +216,13 @@ export default function MascotScreen() {
     showToast('已重設懸浮吉祥物位置');
   };
 
+  const changeOverlayScale = async (value: number) => {
+    const nextScale = normalizeMascotScale(value);
+    const next: MascotOverlayPrefs = { ...overlayPrefs, scale: nextScale };
+    setOverlayPrefs(next);
+    await saveMascotOverlayPrefs(next);
+  };
+
   const handleTapMascot = () => {
     setTapCount((n) => n + 1);
     const nextSound = nextMascotIndex(mascot.sounds.length, soundIndexRef.current);
@@ -361,6 +373,50 @@ export default function MascotScreen() {
             >
               重設懸浮位置
             </AppButton>
+          </View>
+          <View style={styles.overlayRow}>
+            <Text style={styles.overlayStatus} testID="mascot-overlay-size-value">
+              大小：{Math.round(overlayPrefs.scale * 100)}%（
+              {Math.round(MASCOT_OVERLAY_SCALE_MIN * 100)}–{Math.round(MASCOT_OVERLAY_SCALE_MAX * 100)}%）
+            </Text>
+            <View style={styles.overlaySizeActs}>
+              <AppButton
+                variant="soft"
+                size="sm"
+                icon="remove-outline"
+                disabled={overlayPrefs.scale <= MASCOT_OVERLAY_SCALE_MIN}
+                onPress={() => void changeOverlayScale(overlayPrefs.scale - MASCOT_OVERLAY_SCALE_STEP)}
+                testID="mascot-overlay-shrink"
+              >
+                縮小
+              </AppButton>
+              <AppButton
+                variant="soft"
+                size="sm"
+                icon="add-outline"
+                disabled={overlayPrefs.scale >= MASCOT_OVERLAY_SCALE_MAX}
+                onPress={() => void changeOverlayScale(overlayPrefs.scale + MASCOT_OVERLAY_SCALE_STEP)}
+                testID="mascot-overlay-enlarge"
+              >
+                放大
+              </AppButton>
+            </View>
+          </View>
+          <View style={styles.chipWrap}>
+            {[
+              { key: 'small', label: '小', value: 0.75 },
+              { key: 'medium', label: '中', value: 1 },
+              { key: 'large', label: '大', value: 1.35 },
+              { key: 'xlarge', label: '特大', value: 1.7 },
+            ].map((preset) => (
+              <Chip
+                key={preset.key}
+                label={`${preset.label} ${Math.round(preset.value * 100)}%`}
+                active={Math.abs(overlayPrefs.scale - preset.value) < 0.011}
+                onPress={() => void changeOverlayScale(preset.value)}
+                testID={`mascot-overlay-size-${preset.key}`}
+              />
+            ))}
           </View>
         </Card>
 
@@ -651,6 +707,8 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     marginTop: 12,
   },
   overlayStatus: { flex: 1, minWidth: 140, fontSize: 12.5, fontWeight: '700', color: colors.ink2 },
+  overlaySizeActs: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  chipWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 },
   sectionHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   sectionTitle: { fontFamily: fonts.serif, fontSize: 16, fontWeight: '900', color: colors.ink },
   sectionHint: { fontSize: 11.5, lineHeight: 18, color: colors.muted, marginTop: 4 },

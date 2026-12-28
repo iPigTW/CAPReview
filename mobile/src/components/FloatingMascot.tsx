@@ -163,8 +163,9 @@ export function FloatingMascot() {
     const dy = event.nativeEvent.pageY - drag.pageY;
     if (Math.abs(dx) > 4 || Math.abs(dy) > 4) drag.moved = true;
     const { width, height } = layoutRef.current;
-    const rangeX = Math.max(1, width - MASCOT_SIZE - MARGIN * 2);
-    const rangeY = Math.max(1, height - MASCOT_SIZE - MARGIN * 2);
+    const scaledSize = Math.round(MASCOT_SIZE * prefsRef.current.scale);
+    const rangeX = Math.max(1, width - scaledSize - MARGIN * 2);
+    const rangeY = Math.max(1, height - scaledSize - MARGIN * 2);
     const x = clamp01(drag.px + dx / rangeX);
     const y = clamp01(drag.py + dy / rangeY);
     posRef.current = { x, y };
@@ -197,16 +198,17 @@ export function FloatingMascot() {
     layout.height > 0;
   const transparentImage = mascot.image?.transparent === true;
 
-  const rangeX = Math.max(0, layout.width - MASCOT_SIZE - MARGIN * 2);
-  const rangeY = Math.max(0, layout.height - MASCOT_SIZE - MARGIN * 2);
+  const mascotSize = Math.round(MASCOT_SIZE * prefs.scale);
+  const rangeX = Math.max(0, layout.width - mascotSize - MARGIN * 2);
+  const rangeY = Math.max(0, layout.height - mascotSize - MARGIN * 2);
   const left = MARGIN + pos.x * rangeX;
   const top = MARGIN + pos.y * rangeY;
   const bubbleWidth = REACTION_SIZE + 8;
   const bubbleLeft = Math.min(
-    Math.max(4, left + MASCOT_SIZE / 2 - bubbleWidth / 2),
+    Math.max(4, left + mascotSize / 2 - bubbleWidth / 2),
     Math.max(4, layout.width - bubbleWidth - 4),
   );
-  let bubbleTop = top > REACTION_SIZE + 20 ? top - REACTION_SIZE - 8 : top + MASCOT_SIZE + 6;
+  let bubbleTop = top > REACTION_SIZE + 20 ? top - REACTION_SIZE - 8 : top + mascotSize + 6;
   bubbleTop = Math.min(Math.max(4, bubbleTop), Math.max(4, layout.height - REACTION_SIZE - 12));
 
   const reactionVisible =
@@ -243,7 +245,10 @@ export function FloatingMascot() {
               </View>
             </View>
           ) : null}
-          <View style={[styles.mascotWrap, { left, top }]} pointerEvents="box-none">
+          <View
+            style={[styles.mascotWrap, { left, top, width: mascotSize, height: mascotSize }]}
+            pointerEvents="box-none"
+          >
             <View
               onStartShouldSetResponder={() => true}
               onMoveShouldSetResponder={() => true}
@@ -254,7 +259,10 @@ export function FloatingMascot() {
               onResponderTerminate={onResponderTerminate}
               style={[
                 styles.mascotTouch,
-                transparentImage ? styles.mascotTouchTransparent : styles.mascotCard,
+                { width: mascotSize, height: mascotSize },
+                transparentImage
+                  ? styles.mascotTouchTransparent
+                  : [styles.mascotCard, { borderRadius: mascotSize / 2 }],
                 transparentImage && WEB_CONTOUR_SHADOW,
               ]}
               testID="floating-mascot"
@@ -262,7 +270,11 @@ export function FloatingMascot() {
               accessibilityLabel="懸浮吉祥物，可拖曳移動或點一下"
             >
               <View
-                style={transparentImage ? styles.mascotImageWrapTransparent : styles.mascotImageWrap}
+                style={
+                  transparentImage
+                    ? { width: mascotSize, height: mascotSize }
+                    : { width: Math.max(18, mascotSize - 8), height: Math.max(18, mascotSize - 8) }
+                }
                 testID="floating-mascot-image"
               >
                 <Image
@@ -290,17 +302,12 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   },
   mascotWrap: {
     position: 'absolute',
-    width: MASCOT_SIZE,
-    height: MASCOT_SIZE,
   },
   mascotTouch: {
-    width: MASCOT_SIZE,
-    height: MASCOT_SIZE,
     alignItems: 'center',
     justifyContent: 'center',
   },
   mascotCard: {
-    borderRadius: MASCOT_SIZE / 2,
     backgroundColor: colors.card,
     borderWidth: 2,
     borderColor: colors.brandSoft,
@@ -311,8 +318,6 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     backgroundColor: 'transparent',
     overflow: 'visible',
   },
-  mascotImageWrap: { width: MASCOT_SIZE - 8, height: MASCOT_SIZE - 8 },
-  mascotImageWrapTransparent: { width: MASCOT_SIZE, height: MASCOT_SIZE },
   mascotImage: { width: '100%', height: '100%' },
   reactionBubble: {
     position: 'absolute',

@@ -11,6 +11,9 @@ export const MASCOT_MAX_REACTIONS = 8;
 export const MASCOT_IMAGE_MAX_BYTES = 8 * 1024 * 1024;
 export const MASCOT_AUDIO_MAX_BYTES = 15 * 1024 * 1024;
 export const MASCOT_NAME_MAX = 120;
+export const MASCOT_OVERLAY_SCALE_MIN = 0.6;
+export const MASCOT_OVERLAY_SCALE_MAX = 1.8;
+export const MASCOT_OVERLAY_SCALE_STEP = 0.1;
 
 export type MascotAssetMeta = {
   id: string;
@@ -53,13 +56,23 @@ export type MascotOverlayPrefs = {
   enabled: boolean;
   x: number;
   y: number;
+  /** Scale multiplier for the floating mascot (0.6–1.8, default 1). */
+  scale: number;
 };
 
 export const DEFAULT_MASCOT_OVERLAY_PREFS: MascotOverlayPrefs = {
   enabled: true,
   x: 0.82,
   y: 0.64,
+  scale: 1,
 };
+
+export function normalizeMascotScale(value: unknown): number {
+  if (value === null || value === undefined || value === '') return DEFAULT_MASCOT_OVERLAY_PREFS.scale;
+  const n = Number(value);
+  if (!Number.isFinite(n)) return DEFAULT_MASCOT_OVERLAY_PREFS.scale;
+  return Math.round(Math.min(MASCOT_OVERLAY_SCALE_MAX, Math.max(MASCOT_OVERLAY_SCALE_MIN, n)) * 100) / 100;
+}
 
 function clampRatio(value: unknown, fallback: number): number {
   if (value === null || value === undefined || value === '') return fallback;
@@ -77,6 +90,7 @@ export function normalizeMascotOverlayPrefs(raw: unknown): MascotOverlayPrefs {
     enabled: o.enabled !== false,
     x: clampRatio(o.x, DEFAULT_MASCOT_OVERLAY_PREFS.x),
     y: clampRatio(o.y, DEFAULT_MASCOT_OVERLAY_PREFS.y),
+    scale: normalizeMascotScale(o.scale),
   };
 }
 

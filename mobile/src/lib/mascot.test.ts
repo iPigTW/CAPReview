@@ -10,6 +10,7 @@ import {
   detectImageMimeFromBytes,
   detectImageTransparency,
   normalizeMascotOverlayPrefs,
+  normalizeMascotScale,
   formatMascotBytes,
   inferMascotMime,
   isMascotAudioFile,
@@ -165,13 +166,19 @@ describe('custom mascot helpers', () => {
 
   test('normalizes floating mascot visibility and drag position', () => {
     expect(normalizeMascotOverlayPrefs(null)).toEqual(DEFAULT_MASCOT_OVERLAY_PREFS);
-    expect(normalizeMascotOverlayPrefs({ enabled: false, x: 0.25, y: 0.75 })).toEqual({
+    expect(normalizeMascotOverlayPrefs({ enabled: false, x: 0.25, y: 0.75, scale: 1.4 })).toEqual({
       enabled: false,
       x: 0.25,
       y: 0.75,
+      scale: 1.4,
     });
-    expect(normalizeMascotOverlayPrefs({ x: -2, y: 5 })).toEqual({ enabled: true, x: 0, y: 1 });
+    expect(normalizeMascotOverlayPrefs({ x: -2, y: 5 })).toEqual({ enabled: true, x: 0, y: 1, scale: 1 });
     expect(normalizeMascotOverlayPrefs({ enabled: true, x: 'bad', y: null })).toEqual(DEFAULT_MASCOT_OVERLAY_PREFS);
+    expect(normalizeMascotScale(0.1)).toBe(0.6);
+    expect(normalizeMascotScale(9)).toBe(1.8);
+    expect(normalizeMascotScale(1.236)).toBe(1.24);
+    expect(normalizeMascotScale('bad')).toBe(1);
+    expect(normalizeMascotOverlayPrefs({ scale: 2.5 }).scale).toBe(1.8);
   });
 
   test('detects cutout/transparent images from headers and preserves the flag', () => {
