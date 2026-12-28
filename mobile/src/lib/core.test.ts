@@ -165,6 +165,8 @@ describe('curriculum index', () => {
 
   test('geography figures are normalized with terrain and climate diagrams', () => {
     let figureTotal = 0;
+    let terrainMaps = 0;
+    let climateMaps = 0;
     const kinds = new Set<string>();
     for (const ch of chapters) {
       expect(Array.isArray(ch.figures)).toBe(true);
@@ -177,9 +179,26 @@ describe('curriculum index', () => {
         if (fig.kind === 'terrain-profile') {
           expect(fig.parts.length).toBeGreaterThanOrEqual(2);
           for (const p of fig.parts) expect(p.height).toBeGreaterThanOrEqual(0);
+          expect(fig.elevationMax).toBeGreaterThan(0);
+          expect(fig.map?.land.length).toBeGreaterThan(0);
+          expect(fig.map?.outlines.length).toBeGreaterThan(0);
+          expect(fig.map?.labels.length).toBeGreaterThan(0);
+          for (const d of fig.map?.land ?? []) expect(d.startsWith('M')).toBe(true);
+          for (const d of fig.map?.outlines ?? []) expect(d.startsWith('M')).toBe(true);
+          terrainMaps += 1;
         } else if (fig.kind === 'climate-map') {
-          expect(fig.regions.length).toBeGreaterThan(0);
-          for (const r of fig.regions) expect(r.color).toMatch(/^#[0-9A-F]{6}$/);
+          expect(fig.map.zones.length).toBeGreaterThan(0);
+          for (const z of fig.map.zones) {
+            expect(z.color).toMatch(/^#[0-9A-F]{6}$/);
+            expect(z.paths.length).toBeGreaterThan(0);
+            for (const d of z.paths) expect(d.startsWith('M')).toBe(true);
+          }
+          expect(fig.map.outlines.length).toBeGreaterThan(0);
+          expect(fig.map.labels.length).toBeGreaterThan(0);
+          climateMaps += 1;
+        } else if (fig.kind === 'monsoon') {
+          expect(fig.map?.land.length).toBeGreaterThan(0);
+          expect(fig.map?.labels.length).toBeGreaterThan(0);
         } else if (fig.kind === 'climate-chart') {
           expect(fig.charts.length).toBeGreaterThan(0);
           for (const c of fig.charts) {
@@ -193,6 +212,8 @@ describe('curriculum index', () => {
       figureTotal += ch.figures.length;
     }
     expect(figureTotal).toBe(27);
+    expect(terrainMaps).toBe(10);
+    expect(climateMaps).toBe(9);
     expect(Array.from(kinds).sort()).toEqual([
       'climate-chart',
       'climate-key',
@@ -205,6 +226,12 @@ describe('curriculum index', () => {
     const geographyChapters = chapters.filter((ch) => ch.subjectId === 'geography' && ch.figures.length > 0);
     expect(geographyChapters.length).toBe(13);
     expect(chapterMap['geography-7-1-3'].figures[0].title).toContain('臺灣地形');
+    const taiwanTerrain = chapterMap['geography-7-1-3'].figures[0];
+    if (taiwanTerrain.kind === 'terrain-profile') {
+      expect(taiwanTerrain.map?.leaders?.length).toBeGreaterThanOrEqual(10);
+      expect(taiwanTerrain.map?.labels.some((l) => l.text === '中央山脈')).toBe(true);
+      expect(taiwanTerrain.map?.mountains.length).toBeGreaterThanOrEqual(3);
+    }
     const weather = chapterMap['geography-7-1-5'];
     expect(weather.figures.map((f) => f.kind)).toEqual([
       'wind-belts',
@@ -213,7 +240,15 @@ describe('curriculum index', () => {
       'climate-chart',
       'climate-chart',
     ]);
-    expect(chapterMap['geography-8-1-2'].figures.map((f) => f.kind)).toEqual(['climate-map', 'climate-chart']);
+    const chinaClimate = chapterMap['geography-8-1-2'].figures[0];
+    expect(chinaClimate.kind).toBe('climate-map');
+    if (chinaClimate.kind === 'climate-map') {
+      const labels = chinaClimate.map.zones.map((z) => z.label);
+      expect(labels).toContain('副熱帶季風');
+      expect(labels).toContain('溫帶季風');
+      expect(labels).toContain('高地氣候');
+      expect(chinaClimate.map.labels.some((l) => l.text === '秦嶺—淮河')).toBe(true);
+    }
 
     const normalized = normalizeFigures([
       null,
@@ -244,6 +279,51 @@ describe('curriculum index', () => {
       expect(normalized[1].rules[0].color).toMatch(/^#[0-9A-F]{6}$/);
     }
     expect(normalizeFigures(null)).toEqual([]);
+
+    const mapped = normalizeFigures([
+      {
+        kind: 'terrain-profile',
+        id: 'mapped',
+        title: '地形圖',
+        caption: '詳細地形圖',
+        parts: [{ label: '山', height: 1 }, { label: '海', height: 0 }],
+        elevationMax: 3952,
+        map: {
+          land: ['M0 0 L10 10 Z', 'bad'],
+          outlines: ['M1 1 L5 5'],
+          leaders: ['M2 2 L6 4'],
+          labels: [{ text: ' 中央山脈 ', x: 10.04, y: 20.06, size: 99, anchor: 'start', tone: 'accent' }],
+        },
+      },
+      {
+        kind: 'climate-map',
+        id: 'cmap',
+        title: '氣候圖',
+        caption: '詳細氣候圖',
+        map: {
+          zones: [{ label: '高地氣候', color: '#A89F91', paths: ['M0 0 L5 5 Z'] }],
+          labels: [{ text: '青藏高原', x: 4, y: 6 }],
+        },
+      },
+    ]);
+    expect(mapped).toHaveLength(2);
+    if (mapped[0].kind === 'terrain-profile') {
+      expect(mapped[0].elevationMax).toBe(3952);
+      expect(mapped[0].map?.land).toEqual(['M0 0 L10 10 Z']);
+      expect(mapped[0].map?.leaders).toEqual(['M2 2 L6 4']);
+      expect(mapped[0].map?.labels[0]).toMatchObject({
+        text: '中央山脈',
+        x: 10,
+        y: 20.1,
+        size: 14,
+        anchor: 'start',
+        tone: 'accent',
+      });
+    }
+    if (mapped[1].kind === 'climate-map') {
+      expect(mapped[1].map.zones[0].color).toBe('#A89F91');
+      expect(mapped[1].map.labels[0].text).toBe('青藏高原');
+    }
   });
 
   test('volumes cover every chapter and match known counts', () => {

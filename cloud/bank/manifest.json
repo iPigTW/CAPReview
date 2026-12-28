@@ -1,11 +1,11 @@
 {
   "v": 1,
-  "version": "c79023a8f4491329",
-  "generatedAt": "2026-12-28T08:47:47Z",
+  "version": "ae1fa0f07756a781",
+  "generatedAt": "2026-12-28T16:51:13Z",
   "curriculum": {
-    "path": "curriculum.b3d062bf30.json",
-    "bytes": 1398393,
-    "sha256": "b3d062bf30ca2d5c450c852ce4d6d7f7378c99a624cd50dfd69e18eb7af0c869"
+    "path": "curriculum.f8d7719e2f.json",
+    "bytes": 1953455,
+    "sha256": "f8d7719e2f218f5f973e8be210e871c1adc93a15e111d9926729f5839cd58b5f"
   },
   "exams": {
     "path": "exams.b7d1cdabc6.json",

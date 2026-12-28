@@ -23,24 +23,55 @@ export type ComparisonTable = {
   rows: string[][];
 };
 export type TerrainProfilePart = { label: string; sub?: string; height: number };
-export type ClimateMapRegion = {
-  label: string;
-  color: string;
+export type MapLabel = {
+  text: string;
   x: number;
   y: number;
-  w: number;
-  h: number;
-  shape?: 'rect' | 'ellipse';
+  size?: number;
+  anchor?: 'start' | 'middle' | 'end';
+  tone?: 'ink' | 'muted' | 'water' | 'accent';
 };
+export type MapLine = { d: string; dashed?: boolean; tone?: 'boundary' | 'river' | 'accent' };
+export type TerrainMapData = {
+  /** Neighboring land drawn as pale context. */
+  context: string[];
+  /** Focus-region coastline/base land. */
+  land: string[];
+  mountains: string[];
+  plateaus: string[];
+  plains: string[];
+  basins: string[];
+  deserts: string[];
+  rivers: string[];
+  lakes: string[];
+  outlines: string[];
+  /** Thin leader lines connecting map labels to small features. */
+  leaders?: string[];
+  labels: MapLabel[];
+};
+export type ClimateZonePaths = { label: string; color: string; paths: string[] };
+export type ClimateMapData = {
+  context: string[];
+  outlines: string[];
+  zones: ClimateZonePaths[];
+  lines: MapLine[];
+  labels: MapLabel[];
+};
+export type MonsoonMapData = { land: string[]; labels: MapLabel[] };
 export type ClimateChartData = { name: string; temp: number[]; rain: number[] };
 export type ClimateKeyRule = { name: string; color: string; criteria: string; pattern: string };
 type GeoFigureBase = { id: string; title: string; caption: string; notes?: string[] };
 export type GeoFigure =
-  | (GeoFigureBase & { kind: 'terrain-profile'; parts: TerrainProfilePart[] })
+  | (GeoFigureBase & {
+      kind: 'terrain-profile';
+      parts: TerrainProfilePart[];
+      elevationMax?: number;
+      map?: TerrainMapData;
+    })
   | (GeoFigureBase & { kind: 'contour'; variant?: 'landforms' })
   | (GeoFigureBase & { kind: 'wind-belts' })
-  | (GeoFigureBase & { kind: 'monsoon'; variant: 'taiwan' | 'south-asia' })
-  | (GeoFigureBase & { kind: 'climate-map'; regions: ClimateMapRegion[] })
+  | (GeoFigureBase & { kind: 'monsoon'; variant: 'taiwan' | 'south-asia'; map?: MonsoonMapData })
+  | (GeoFigureBase & { kind: 'climate-map'; map: ClimateMapData })
   | (GeoFigureBase & { kind: 'climate-chart'; charts: ClimateChartData[] })
   | (GeoFigureBase & { kind: 'climate-key'; rules: ClimateKeyRule[] });
 export type RawChapter = {
@@ -426,6 +457,111 @@ function cleanFigureNotes(value: unknown): string[] | undefined {
   return notes.length ? notes : undefined;
 }
 
+function cleanMapPaths(value: unknown, max = 400): string[] {
+  if (!Array.isArray(value)) return [];
+  const out: string[] = [];
+  for (const item of value) {
+    if (typeof item !== 'string') continue;
+    const d = item.trim();
+    if (!d || !d.startsWith('M')) continue;
+    out.push(d.slice(0, 60000));
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+function cleanMapLabels(value: unknown, max = 40): MapLabel[] {
+  if (!Array.isArray(value)) return [];
+  const out: MapLabel[] = [];
+  for (const item of value) {
+    if (!isRecord(item)) continue;
+    const text = cleanFigureText(item.text, 30);
+    const x = Number(item.x);
+    const y = Number(item.y);
+    if (!text || !Number.isFinite(x) || !Number.isFinite(y)) continue;
+    const size = Number(item.size);
+    const anchor = item.anchor === 'start' || item.anchor === 'end' ? item.anchor : 'middle';
+    const tone = item.tone === 'muted' || item.tone === 'water' || item.tone === 'accent' ? item.tone : 'ink';
+    out.push({
+      text,
+      x: Math.round(x * 10) / 10,
+      y: Math.round(y * 10) / 10,
+      size: Number.isFinite(size) && size > 0 ? Math.min(14, Math.max(5, size)) : 7.5,
+      anchor,
+      tone,
+    });
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+function cleanMapLines(value: unknown, max = 20): MapLine[] {
+  if (!Array.isArray(value)) return [];
+  const out: MapLine[] = [];
+  for (const item of value) {
+    if (!isRecord(item)) continue;
+    const d = typeof item.d === 'string' ? item.d.trim() : '';
+    if (!d || !d.startsWith('M')) continue;
+    const tone = item.tone === 'river' || item.tone === 'accent' ? item.tone : 'boundary';
+    out.push({ d: d.slice(0, 30000), ...(item.dashed === true ? { dashed: true } : {}), tone });
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+function normalizeTerrainMap(raw: unknown): TerrainMapData | undefined {
+  if (!isRecord(raw)) return undefined;
+  const map: TerrainMapData = {
+    context: cleanMapPaths(raw.context),
+    land: cleanMapPaths(raw.land),
+    mountains: cleanMapPaths(raw.mountains, 300),
+    plateaus: cleanMapPaths(raw.plateaus, 200),
+    plains: cleanMapPaths(raw.plains, 200),
+    basins: cleanMapPaths(raw.basins, 200),
+    deserts: cleanMapPaths(raw.deserts, 200),
+    rivers: cleanMapPaths(raw.rivers, 300),
+    lakes: cleanMapPaths(raw.lakes, 200),
+    outlines: cleanMapPaths(raw.outlines, 300),
+    leaders: cleanMapPaths(raw.leaders, 80),
+    labels: cleanMapLabels(raw.labels, 30),
+  };
+  return map.land.length || map.context.length || map.labels.length ? map : undefined;
+}
+
+function normalizeClimateMap(raw: unknown): ClimateMapData | null {
+  if (!isRecord(raw)) return null;
+  const zones: ClimateZonePaths[] = [];
+  if (Array.isArray(raw.zones)) {
+    for (const z of raw.zones) {
+      if (!isRecord(z)) continue;
+      const label = cleanFigureText(z.label, 30);
+      const paths = cleanMapPaths(z.paths, 250);
+      if (!label || !paths.length) continue;
+      zones.push({ label, color: cleanFigureColor(z.color, PASTEL_FIGURE_COLORS[zones.length % PASTEL_FIGURE_COLORS.length]), paths });
+      if (zones.length >= 12) break;
+    }
+  }
+  const map: ClimateMapData = {
+    context: cleanMapPaths(raw.context),
+    outlines: cleanMapPaths(raw.outlines),
+    zones,
+    lines: cleanMapLines(raw.lines),
+    labels: cleanMapLabels(raw.labels, 30),
+  };
+  return map.zones.length || map.context.length ? map : null;
+}
+
+function normalizeMonsoonMap(raw: unknown): MonsoonMapData | undefined {
+  if (!isRecord(raw)) return undefined;
+  const map: MonsoonMapData = {
+    land: cleanMapPaths(raw.land, 120),
+    labels: cleanMapLabels(raw.labels, 12),
+  };
+  return map.land.length ? map : undefined;
+}
+
+const PASTEL_FIGURE_COLORS = ['#2F9E8F', '#5FB39C', '#F2A65A', '#E8C170', '#86C06A', '#6FA8DC', '#B8A7D9'];
+
 /** Tolerant parser for optional geography figure data stored in curriculum.json. */
 export function normalizeFigures(raw: unknown): GeoFigure[] {
   if (!Array.isArray(raw)) return [];
@@ -459,42 +595,29 @@ export function normalizeFigures(raw: unknown): GeoFigure[] {
             .filter((p): p is TerrainProfilePart => !!p)
             .slice(0, 8)
         : [];
-      if (parts.length >= 2) fig = { ...base, kind, parts };
+      if (parts.length >= 2) {
+        const rawMax = Number(item.elevationMax);
+        const elevationMax = Number.isFinite(rawMax) && rawMax > 0 ? Math.min(9000, rawMax) : undefined;
+        const map = normalizeTerrainMap(item.map);
+        fig = {
+          ...base,
+          kind,
+          parts,
+          ...(elevationMax ? { elevationMax } : {}),
+          ...(map ? { map } : {}),
+        };
+      }
     } else if (kind === 'contour') {
       fig = { ...base, kind, variant: 'landforms' };
     } else if (kind === 'wind-belts') {
       fig = { ...base, kind };
     } else if (kind === 'monsoon') {
       const variant = item.variant === 'south-asia' ? 'south-asia' : 'taiwan';
-      fig = { ...base, kind, variant };
+      const map = normalizeMonsoonMap(item.map);
+      fig = { ...base, kind, variant, ...(map ? { map } : {}) };
     } else if (kind === 'climate-map') {
-      const regions: ClimateMapRegion[] = Array.isArray(item.regions)
-        ? item.regions
-            .map((r, ri): ClimateMapRegion | null => {
-              if (!isRecord(r)) return null;
-              const label = cleanFigureText(r.label, 30);
-              if (!label) return null;
-              const x = Number(r.x);
-              const y = Number(r.y);
-              const w = Number(r.w);
-              const h = Number(r.h);
-              if (![x, y, w, h].every(Number.isFinite)) return null;
-              const cx = Math.min(100, Math.max(0, x));
-              const cy = Math.min(100, Math.max(0, y));
-              return {
-                label,
-                color: cleanFigureColor(r.color, ['#8FC9B8', '#F4D58D', '#F2B5A7', '#A9CCE3'][ri % 4]),
-                x: cx,
-                y: cy,
-                w: Math.min(100 - cx, Math.max(2, w)),
-                h: Math.min(100 - cy, Math.max(2, h)),
-                ...(r.shape === 'ellipse' ? { shape: 'ellipse' as const } : {}),
-              };
-            })
-            .filter((r): r is ClimateMapRegion => !!r)
-            .slice(0, 20)
-        : [];
-      if (regions.length) fig = { ...base, kind, regions };
+      const map = normalizeClimateMap(item.map);
+      if (map) fig = { ...base, kind, map };
     } else if (kind === 'climate-chart') {
       const charts: ClimateChartData[] = Array.isArray(item.charts)
         ? item.charts
@@ -546,8 +669,12 @@ export function geoFigureSearchText(fig: GeoFigure): string {
   const extra: string[] = [fig.title, fig.caption, ...(fig.notes ?? [])];
   if (fig.kind === 'terrain-profile') {
     for (const p of fig.parts) extra.push(p.label, p.sub ?? '');
+    if (fig.map) for (const l of fig.map.labels) extra.push(l.text);
   } else if (fig.kind === 'climate-map') {
-    for (const r of fig.regions) extra.push(r.label);
+    for (const z of fig.map.zones) extra.push(z.label);
+    for (const l of fig.map.labels) extra.push(l.text);
+  } else if (fig.kind === 'monsoon') {
+    if (fig.map) for (const l of fig.map.labels) extra.push(l.text);
   } else if (fig.kind === 'climate-chart') {
     for (const c of fig.charts) extra.push(c.name);
   } else if (fig.kind === 'climate-key') {
