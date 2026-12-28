@@ -14,6 +14,8 @@ import {
   MASCOT_NAME_MAX,
   MASCOT_STORAGE_KEY,
   addMascotMetaItems,
+  detectImageMimeFromBytes,
+  detectImageTransparency,
   emptyMascotState,
   inferMascotMime,
   normalizeMascotMeta,
@@ -213,7 +215,20 @@ async function preparePick(
   const name = cleanName(file.name, kind === 'image' ? 'mascot-image' : 'mascot-audio');
   try {
     const blob = await readBlobForPick(file);
-    const mimeType = inferMascotMime(name, file.mimeType || blob.type);
+    let mimeType = inferMascotMime(name, file.mimeType || blob.type);
+    let transparent = false;
+    if (kind === 'image') {
+      try {
+        const bytes = new Uint8Array(await blob.arrayBuffer());
+        if (!mimeType || mimeType.endsWith('/*')) {
+          mimeType = detectImageMimeFromBytes(bytes) || mimeType;
+        }
+        transparent = detectImageTransparency(bytes, mimeType, name);
+      } catch {
+        transparent = false;
+      }
+    }
+    if (!mimeType) mimeType = kind === 'image' ? 'image/*' : 'audio/*';
     const size = blob.size || file.size;
     const error = validateMascotFile(kind, { name, mimeType, size });
     if (error) return { error };
@@ -227,6 +242,7 @@ async function preparePick(
         mimeType,
         size: stat,
         createdAt: Date.now(),
+        ...(transparent ? { transparent: true } : {}),
       },
     };
   } catch {

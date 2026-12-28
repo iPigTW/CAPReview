@@ -12,6 +12,7 @@ import {
   StyleSheet,
   Text,
   View,
+  type ViewStyle,
 } from 'react-native';
 
 import { Screen } from '@/components/Screen';
@@ -51,6 +52,11 @@ import { useStore } from '@/store/store';
 import { useTheme, useThemedStyles } from '@/store/ui';
 
 type BusyKind = 'image' | 'sounds' | 'reactions' | null;
+
+const WEB_CONTOUR_SHADOW: ViewStyle | null =
+  Platform.OS === 'web'
+    ? ({ filter: 'drop-shadow(0 4px 8px rgba(22, 78, 74, 0.28))' } as unknown as ViewStyle)
+    : null;
 
 export default function MascotScreen() {
   const { colors } = useTheme();
@@ -258,7 +264,12 @@ export default function MascotScreen() {
             testID="mascot-tap"
             style={({ pressed }) => [styles.stageTap, pressed && styles.stagePressed]}
           >
-            <View style={styles.mascotFrame}>
+            <View
+              style={[
+                styles.mascotFrame,
+                mascot.image?.transparent && styles.mascotFrameTransparent,
+              ]}
+            >
               {mascot.image ? (
                 <View style={styles.mascotImageWrap} testID="mascot-main-image">
                   <Image
@@ -276,7 +287,14 @@ export default function MascotScreen() {
               )}
             </View>
             {visibleReaction ? (
-              <View style={styles.reactionBubble} testID="mascot-reaction-wrap">
+              <View
+                style={[
+                  styles.reactionBubble,
+                  visibleReaction.transparent && styles.reactionBubbleTransparent,
+                  visibleReaction.transparent && WEB_CONTOUR_SHADOW,
+                ]}
+                testID="mascot-reaction-wrap"
+              >
                 <View style={styles.reactionImageWrap} testID="mascot-reaction-image">
                   <Image
                     source={{ uri: visibleReaction.uri }}
@@ -307,7 +325,7 @@ export default function MascotScreen() {
             <View style={{ flex: 1, minWidth: 0 }}>
               <Text style={styles.sectionTitle}>在各頁面顯示懸浮吉祥物</Text>
               <Text style={styles.sectionHint}>
-                開啟後會浮在所有頁面上，可拖曳到任何位置；點一下會播放音效並顯示點擊圖片。
+                開啟後會浮在所有頁面上，可拖曳到任何位置；點一下會播放音效並顯示點擊圖片。可在這裡關閉懸浮吉祥物；去背圖片會直接顯示輪廓。
                 {mascot.image ? '' : '（上傳吉祥物圖片後才會出現）'}
               </Text>
             </View>
@@ -567,6 +585,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     justifyContent: 'center',
     overflow: 'hidden',
   },
+  mascotFrameTransparent: { backgroundColor: 'transparent', overflow: 'visible' },
   mascotImageWrap: { width: '100%', height: '100%' },
   mascotImage: { width: '100%', height: '100%' },
   mascotPlaceholder: { alignItems: 'center', justifyContent: 'center', gap: 8, padding: 10 },
@@ -577,6 +596,12 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     padding: 8,
     borderRadius: 20,
     backgroundColor: colors.goldSoft,
+  },
+  reactionBubbleTransparent: {
+    backgroundColor: 'transparent',
+    ...(Platform.OS === 'web'
+      ? ({ boxShadow: 'none' } as object)
+      : { elevation: 0, shadowOpacity: 0 }),
   },
   reactionImageWrap: { width: 108, height: 108, borderRadius: 14, overflow: 'hidden' },
   reactionImage: { width: '100%', height: '100%' },

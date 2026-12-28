@@ -7,6 +7,8 @@ import {
   MASCOT_MAX_REACTIONS,
   MASCOT_MAX_SOUNDS,
   addMascotMetaItems,
+  detectImageMimeFromBytes,
+  detectImageTransparency,
   normalizeMascotOverlayPrefs,
   formatMascotBytes,
   inferMascotMime,
@@ -170,5 +172,55 @@ describe('custom mascot helpers', () => {
     });
     expect(normalizeMascotOverlayPrefs({ x: -2, y: 5 })).toEqual({ enabled: true, x: 0, y: 1 });
     expect(normalizeMascotOverlayPrefs({ enabled: true, x: 'bad', y: null })).toEqual(DEFAULT_MASCOT_OVERLAY_PREFS);
+  });
+
+  test('detects cutout/transparent images from headers and preserves the flag', () => {
+    const png = (colorType: number, extra: number[] = []): Uint8Array => {
+      const bytes = new Uint8Array(40 + extra.length);
+      bytes.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], 0);
+      bytes[25] = colorType;
+      bytes.set(extra, 33);
+      return bytes;
+    };
+    expect(detectImageMimeFromBytes(png(6))).toBe('image/png');
+    expect(detectImageTransparency(png(6), 'image/png')).toBe(true);
+    expect(detectImageTransparency(png(4), 'image/png')).toBe(true);
+    expect(detectImageTransparency(png(2), 'image/png')).toBe(false);
+    expect(detectImageTransparency(png(2, [0x74, 0x52, 0x4e, 0x53]), 'image/png')).toBe(true);
+    expect(detectImageTransparency(png(3, [0x74, 0x52, 0x4e, 0x53]), 'image/png')).toBe(true);
+
+    const webp = (flags: number, fourcc = 'VP8X'): Uint8Array => {
+      const bytes = new Uint8Array(40);
+      bytes.set([0x52, 0x49, 0x46, 0x46], 0);
+      bytes.set([0x57, 0x45, 0x42, 0x50], 8);
+      bytes.set([...fourcc].map((c) => c.charCodeAt(0)), 12);
+      bytes[20] = flags;
+      bytes[24] = flags;
+      return bytes;
+    };
+    expect(detectImageMimeFromBytes(webp(0))).toBe('image/webp');
+    expect(detectImageTransparency(webp(0x10), 'image/webp')).toBe(true);
+    expect(detectImageTransparency(webp(0x00), 'image/webp')).toBe(false);
+    expect(detectImageTransparency(webp(0x10, 'VP8L'), 'image/webp')).toBe(true);
+
+    const gif = new Uint8Array([0x47, 0x49, 0x46, 0x38, 0x39, 0x61, 0x00, 0x00, 0x21, 0xf9, 0x04, 0x01]);
+    expect(detectImageMimeFromBytes(gif)).toBe('image/gif');
+    expect(detectImageTransparency(gif, 'image/gif')).toBe(true);
+    expect(detectImageTransparency(gif.map((b, i) => (i === 11 ? 0 : b)) as Uint8Array, 'image/gif')).toBe(false);
+
+    const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 0, 0, 0, 0, 0]);
+    expect(detectImageMimeFromBytes(jpeg)).toBe('image/jpeg');
+    expect(detectImageTransparency(jpeg, 'image/jpeg')).toBe(false);
+    expect(detectImageMimeFromBytes(new Uint8Array([1, 2, 3, 4]))).toBe('');
+    expect(detectImageTransparency(null, 'image/png')).toBe(false);
+
+    const withAlpha = normalizeMascotMeta({
+      image: { ...asset('img', { name: 'cut.png', mimeType: 'image/png' }), transparent: true },
+    });
+    expect(withAlpha.image?.transparent).toBe(true);
+    const opaque = normalizeMascotMeta({
+      image: { ...asset('img', { name: 'photo.jpg', mimeType: 'image/jpeg' }), transparent: false },
+    });
+    expect('transparent' in (opaque.image ?? {})).toBe(false);
   });
 });

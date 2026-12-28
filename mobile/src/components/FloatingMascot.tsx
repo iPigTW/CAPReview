@@ -7,11 +7,12 @@ import { usePathname } from 'expo-router';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Image,
-  Pressable,
+  Platform,
   StyleSheet,
   View,
   type GestureResponderEvent,
   type LayoutChangeEvent,
+  type ViewStyle,
 } from 'react-native';
 
 
@@ -26,15 +27,18 @@ import {
 import { playMascotSound, pruneMascotPlayers } from '@/services/mascotAudio';
 import { loadMascotOverlayPrefs, saveMascotOverlayPrefs } from '@/services/mascotOverlayPrefs';
 import { loadMascotState } from '@/services/mascotStore';
-import { useStore } from '@/store/store';
-import { useTheme, useThemedStyles } from '@/store/ui';
-import { Icon, shadowStyle } from '@/components/ui';
+import { useThemedStyles } from '@/store/ui';
+import { shadowStyle } from '@/components/ui';
 import type { ThemeColors } from '@/lib/theme';
 
 const MASCOT_SIZE = 64;
 const MARGIN = 10;
 const REACTION_SIZE = 76;
 const REACTION_TIMEOUT_MS = 2200;
+const WEB_CONTOUR_SHADOW: ViewStyle | null =
+  Platform.OS === 'web'
+    ? ({ filter: 'drop-shadow(0 4px 8px rgba(22, 78, 74, 0.32))' } as unknown as ViewStyle)
+    : null;
 
 function clamp01(value: number): number {
   return Math.min(1, Math.max(0, value));
@@ -42,8 +46,6 @@ function clamp01(value: number): number {
 
 export function FloatingMascot() {
   const pathname = usePathname();
-  const { showToast } = useStore();
-  const { colors } = useTheme();
   const styles = useThemedStyles(createStyles);
 
   const [mascot, setMascot] = useState<MascotState>(emptyMascotState);
@@ -178,19 +180,6 @@ export function FloatingMascot() {
     if (dragRef.current.moved) persistPosition();
   }, [persistPosition]);
 
-  const handleClose = async () => {
-    const next: MascotOverlayPrefs = { ...prefsRef.current, enabled: false };
-    prefsRef.current = next;
-    setPrefs(next);
-    setActiveReaction(null);
-    if (reactionTimerRef.current) {
-      clearTimeout(reactionTimerRef.current);
-      reactionTimerRef.current = null;
-    }
-    await saveMascotOverlayPrefs(next);
-    showToast('已關閉懸浮吉祥物，可在「我的吉祥物」重新開啟');
-  };
-
   const handleLayout = (event: LayoutChangeEvent) => {
     const { width, height } = event.nativeEvent.layout;
     if (width !== layoutRef.current.width || height !== layoutRef.current.height) {
@@ -206,6 +195,7 @@ export function FloatingMascot() {
     !!mascot.image &&
     layout.width > 0 &&
     layout.height > 0;
+  const transparentImage = mascot.image?.transparent === true;
 
   const rangeX = Math.max(0, layout.width - MASCOT_SIZE - MARGIN * 2);
   const rangeY = Math.max(0, layout.height - MASCOT_SIZE - MARGIN * 2);
@@ -236,7 +226,12 @@ export function FloatingMascot() {
           {reactionVisible ? (
             <View
               pointerEvents="none"
-              style={[styles.reactionBubble, { left: bubbleLeft, top: bubbleTop }]}
+              style={[
+                styles.reactionBubble,
+                reactionVisible.transparent && styles.reactionBubbleTransparent,
+                reactionVisible.transparent && WEB_CONTOUR_SHADOW,
+                { left: bubbleLeft, top: bubbleTop },
+              ]}
               testID="floating-mascot-reaction"
             >
               <View style={styles.reactionImageWrap} testID="floating-mascot-reaction-image">
@@ -257,12 +252,19 @@ export function FloatingMascot() {
               onResponderMove={onResponderMove}
               onResponderRelease={onResponderRelease}
               onResponderTerminate={onResponderTerminate}
-              style={styles.mascotTouch}
+              style={[
+                styles.mascotTouch,
+                transparentImage ? styles.mascotTouchTransparent : styles.mascotCard,
+                transparentImage && WEB_CONTOUR_SHADOW,
+              ]}
               testID="floating-mascot"
               accessibilityRole="button"
               accessibilityLabel="懸浮吉祥物，可拖曳移動或點一下"
             >
-              <View style={styles.mascotImageWrap} testID="floating-mascot-image">
+              <View
+                style={transparentImage ? styles.mascotImageWrapTransparent : styles.mascotImageWrap}
+                testID="floating-mascot-image"
+              >
                 <Image
                   source={{ uri: mascot.image!.uri }}
                   style={styles.mascotImage}
@@ -270,16 +272,6 @@ export function FloatingMascot() {
                 />
               </View>
             </View>
-            <Pressable
-              onPress={() => void handleClose()}
-              hitSlop={8}
-              style={styles.closeBtn}
-              accessibilityRole="button"
-              accessibilityLabel="關閉懸浮吉祥物"
-              testID="floating-mascot-close"
-            >
-              <Icon name="close" size={12} color={colors.white} />
-            </Pressable>
           </View>
         </>
       ) : null}
@@ -304,30 +296,24 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   mascotTouch: {
     width: MASCOT_SIZE,
     height: MASCOT_SIZE,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  mascotCard: {
     borderRadius: MASCOT_SIZE / 2,
     backgroundColor: colors.card,
     borderWidth: 2,
     borderColor: colors.brandSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
     overflow: 'hidden',
     ...shadowStyle('0 8px 20px rgba(22, 78, 74, 0.22)', '#164E4A', 0.22, 10, 6, 6),
   },
-  mascotImageWrap: { width: MASCOT_SIZE - 8, height: MASCOT_SIZE - 8 },
-  mascotImage: { width: '100%', height: '100%' },
-  closeBtn: {
-    position: 'absolute',
-    right: -6,
-    top: -6,
-    width: 22,
-    height: 22,
-    borderRadius: 11,
-    backgroundColor: colors.brand,
-    borderWidth: 1.5,
-    borderColor: colors.card,
-    alignItems: 'center',
-    justifyContent: 'center',
+  mascotTouchTransparent: {
+    backgroundColor: 'transparent',
+    overflow: 'visible',
   },
+  mascotImageWrap: { width: MASCOT_SIZE - 8, height: MASCOT_SIZE - 8 },
+  mascotImageWrapTransparent: { width: MASCOT_SIZE, height: MASCOT_SIZE },
+  mascotImage: { width: '100%', height: '100%' },
   reactionBubble: {
     position: 'absolute',
     width: REACTION_SIZE + 8,
@@ -339,6 +325,14 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     ...shadowStyle('0 8px 20px rgba(22, 78, 74, 0.18)', '#164E4A', 0.18, 10, 6, 5),
+  },
+  reactionBubbleTransparent: {
+    backgroundColor: 'transparent',
+    borderWidth: 0,
+    borderColor: 'transparent',
+    ...(Platform.OS === 'web'
+      ? ({ boxShadow: 'none' } as object)
+      : { elevation: 0, shadowOpacity: 0 }),
   },
   reactionImageWrap: { width: REACTION_SIZE, height: REACTION_SIZE },
   reactionImage: { width: '100%', height: '100%' },

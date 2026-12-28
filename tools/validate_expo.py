@@ -1895,7 +1895,7 @@ def run():
         reactions_meta = mascot_meta.get('reactions', [])
         first_sound = sounds_meta[0] if sounds_meta else None
         meta_assets = ([mascot_meta.get('image')] if mascot_meta.get('image') else []) + sounds_meta + reactions_meta
-        check('mascot metadata stores image, three sounds and two reactions locally', bool(mascot_meta.get('image')) and len(sounds_meta) == 3 and len(reactions_meta) == 2 and all('uri' not in a for a in meta_assets), str(mascot_meta)[:500])
+        check('mascot metadata stores image, three sounds and two reactions locally', bool(mascot_meta.get('image')) and len(sounds_meta) == 3 and len(reactions_meta) == 2 and all('uri' not in a for a in meta_assets) and mascot_meta.get('image', {}).get('transparent') is True, str(mascot_meta)[:500])
         tid(page, f"mascot-sound-remove-{first_sound['id']}").click()
         wait(page, 700)
         mascot_after_remove = json.loads(page.evaluate("() => localStorage.getItem('capreview.mascot.v1') || '{}'"))
@@ -1910,12 +1910,13 @@ def run():
         status_reload = tid(page, 'mascot-tap-status').inner_text()
         check('tap still plays a remaining sound and reaction image after reload', 'wrong.wav' in status_reload and 'icon.png' in status_reload and img_loaded(page, 'mascot-reaction-image'), status_reload)
 
-        # Floating mascot across pages: draggable, tap-triggered, toggle/close.
+        # Floating mascot across pages: draggable, tap-triggered, off switch in settings.
         check('mascot settings show floating overlay controls and hide it on settings page', tid(page, 'mascot-overlay-card').count() == 1 and '已開啟' in tid(page, 'mascot-overlay-status').inner_text() and page.locator('[data-testid="floating-mascot"]:visible').count() == 0, body(page)[:700])
         tid(page, 'tab-home').click()
         page.wait_for_selector('[data-testid="floating-mascot"]', timeout=10000)
         wait(page, 900)
-        check('floating mascot appears on home with uploaded image and close button', url(page) == '/home' and page.locator('[data-testid="floating-mascot"]:visible').count() == 1 and img_loaded(page, 'floating-mascot-image') and tid(page, 'floating-mascot-close').count() == 1, body(page)[:500])
+        floating_bg = page.evaluate("() => { const el = document.querySelector('[data-testid=\"floating-mascot\"]'); return el ? getComputedStyle(el).backgroundColor : ''; }")
+        check('transparent floating mascot shows its contour directly without close button', url(page) == '/home' and page.locator('[data-testid="floating-mascot"]:visible').count() == 1 and img_loaded(page, 'floating-mascot-image') and floating_bg in ('rgba(0, 0, 0, 0)', 'transparent') and page.locator('[data-testid="floating-mascot-close"]:visible').count() == 0, f'bg={floating_bg} ' + body(page)[:400])
         page.evaluate("""() => {
             window.__mascotPlayCount = 0;
             const orig = HTMLMediaElement.prototype.play;
@@ -1960,10 +1961,13 @@ def run():
         wait(page, 900)
         check('floating mascot also appears on My page', url(page) == '/me' and page.locator('[data-testid="floating-mascot"]:visible').count() == 1 and img_loaded(page, 'floating-mascot-image'), body(page)[:500])
 
-        tid(page, 'floating-mascot-close').click()
-        wait(page, 600)
+        page.goto(BASE + 'mascot', wait_until='networkidle')
+        wait(page, 1000)
+        check('mascot settings show overlay enabled and stay hidden on settings page', '已開啟' in tid(page, 'mascot-overlay-status').inner_text() and page.locator('[data-testid="floating-mascot"]:visible').count() == 0, tid(page, 'mascot-overlay-status').inner_text())
+        tid(page, 'mascot-overlay-toggle').click()
+        wait(page, 500)
         prefs_off = json.loads(page.evaluate("() => localStorage.getItem('capreview.mascot.overlay.v1') || '{}'"))
-        check('close button hides floating mascot and persists disabled setting', page.locator('[data-testid="floating-mascot"]:visible').count() == 0 and prefs_off.get('enabled') is False and '已關閉懸浮吉祥物' in body(page), str(prefs_off))
+        check('settings toggle turns off floating mascot and persists disabled setting', '已關閉' in tid(page, 'mascot-overlay-status').inner_text() and prefs_off.get('enabled') is False and page.locator('[data-testid="floating-mascot"]:visible').count() == 0, str(prefs_off))
         tid(page, 'tab-home').click()
         wait(page, 800)
         check('disabled floating mascot stays hidden after navigating', url(page) == '/home' and page.locator('[data-testid="floating-mascot"]:visible').count() == 0)
@@ -1984,9 +1988,15 @@ def run():
         wait(page, 800)
         check('re-enabled floating mascot returns on home after leaving mascot settings', url(page) == '/home' and page.locator('[data-testid="floating-mascot"]:visible').count() == 1 and img_loaded(page, 'floating-mascot-image'), body(page)[:500])
         shot(page, 'mascot-floating.png')
-        tid(page, 'floating-mascot-close').click()
-        wait(page, 600)
-        check('floating mascot can be turned off again without affecting the rest of the app', page.locator('[data-testid="floating-mascot"]:visible').count() == 0 and json.loads(page.evaluate("() => localStorage.getItem('capreview.mascot.overlay.v1') || '{}'")).get('enabled') is False)
+        page.goto(BASE + 'mascot', wait_until='networkidle')
+        wait(page, 1000)
+        tid(page, 'mascot-overlay-toggle').click()
+        wait(page, 500)
+        prefs_final_off = json.loads(page.evaluate("() => localStorage.getItem('capreview.mascot.overlay.v1') || '{}'"))
+        check('floating mascot can be turned off in settings without affecting the rest of the app', '已關閉' in tid(page, 'mascot-overlay-status').inner_text() and prefs_final_off.get('enabled') is False and page.locator('[data-testid="floating-mascot"]:visible').count() == 0, str(prefs_final_off))
+        tid(page, 'tab-home').click()
+        wait(page, 800)
+        check('floating mascot stays hidden after settings turn-off', url(page) == '/home' and page.locator('[data-testid="floating-mascot"]:visible').count() == 0)
 
         section('Login-gated sharing, shared plaza + admin dashboard')
         # Signed-out upload attempt: login gate only (no upload form, no API call).

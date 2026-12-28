@@ -13,6 +13,8 @@ import {
   MASCOT_MAX_SOUNDS,
   MASCOT_NAME_MAX,
   MASCOT_STORAGE_KEY,
+  detectImageMimeFromBytes,
+  detectImageTransparency,
   emptyMascotState,
   inferMascotMime,
   normalizeMascotState,
@@ -134,16 +136,51 @@ function fileSizeOf(uri: string, fallback: number): number {
   }
 }
 
-function toMetaAsset(
+function fallbackFileName(kind: 'image' | 'audio', mimeType: string): string {
+  const ext = kind === 'image'
+    ? (MIME_EXT[mimeType] || 'png')
+    : (MIME_EXT[mimeType] || 'm4a');
+  return `${kind === 'image' ? 'mascot' : 'mascot-sound'}-${Date.now()}.${ext}`;
+}
+
+async function prepareNativePick(
   file: MascotPick,
   kind: 'image' | 'audio',
   prefix: string,
-): { meta: MascotAssetMeta; error?: string } {
-  const name = cleanName(file.name, kind === 'image' ? 'mascot-image' : 'mascot-audio');
-  const mimeType = inferMascotMime(name, file.mimeType);
+): Promise<{ meta: MascotAssetMeta; error?: string }> {
+  let bytes: Uint8Array | null = null;
+  if (kind === 'image') {
+    try {
+      bytes = await new File(file.uri).bytes();
+    } catch {
+      bytes = null;
+    }
+  }
+  let mimeType = file.mimeType && !file.mimeType.endsWith('/*')
+    ? file.mimeType.toLowerCase()
+    : '';
+  if ((!mimeType || !mimeType.includes('/')) && bytes) {
+    mimeType = detectImageMimeFromBytes(bytes);
+  }
+  let name = cleanName(file.name, '');
+  if (!name) name = fallbackFileName(kind, mimeType);
+  if (kind === 'image' && (!name.includes('.') || !mimeType)) {
+    const detected = bytes ? detectImageMimeFromBytes(bytes) : '';
+    if (detected) {
+      mimeType = mimeType || detected;
+      if (!name.includes('.')) name = `${name}.${MIME_EXT[detected] || 'png'}`;
+    }
+  }
+  mimeType = inferMascotMime(name, mimeType);
+  if (!mimeType) mimeType = kind === 'image' ? 'image/png' : 'audio/mpeg';
   const size = fileSizeOf(file.uri, file.size);
   const error = validateMascotFile(kind, { name, mimeType, size });
-  if (error) return { meta: { id: '', name, mimeType, size, createdAt: Date.now() }, error };
+  if (error) {
+    return { meta: { id: '', name, mimeType, size, createdAt: Date.now() }, error };
+  }
+  const transparent = kind === 'image' && bytes
+    ? detectImageTransparency(bytes, mimeType, name)
+    : false;
   return {
     meta: {
       id: makeId(prefix),
@@ -151,6 +188,7 @@ function toMetaAsset(
       mimeType,
       size,
       createdAt: Date.now(),
+      ...(transparent ? { transparent: true } : {}),
     },
   };
 }
@@ -165,7 +203,7 @@ export async function loadMascotState(): Promise<MascotState> {
 
 export async function saveMascotImageFile(file: MascotPick): Promise<MascotImageResult> {
   const state = await readState();
-  const prepared = toMetaAsset(file, 'image', 'mimg');
+  const prepared = await prepareNativePick(file, 'image', 'mimg');
   if (prepared.error) return { state, error: prepared.error };
   const oldUri = state.image?.uri ?? '';
   try {
@@ -192,7 +230,7 @@ async function addNativeAssets(
   let added = 0;
   const limit = kind === 'sounds' ? MASCOT_MAX_SOUNDS : MASCOT_MAX_REACTIONS;
   for (const file of files) {
-    const prepared = toMetaAsset(file, kind === 'sounds' ? 'audio' : 'image', kind === 'sounds' ? 'msnd' : 'mimg');
+    const prepared = await prepareNativePick(file, kind === 'sounds' ? 'audio' : 'image', kind === 'sounds' ? 'msnd' : 'mimg');
     if (prepared.error) {
       rejected.push(`${cleanName(file.name, '檔案')}：${prepared.error}`);
       continue;

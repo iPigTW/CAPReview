@@ -18,6 +18,8 @@ export type MascotAssetMeta = {
   mimeType: string;
   size: number;
   createdAt: number;
+  /** True for cutout images with alpha so the UI can show the contour directly. */
+  transparent?: boolean;
 };
 
 export type MascotAsset = MascotAssetMeta & {
@@ -126,6 +128,78 @@ export function inferMascotMime(name: unknown, mimeType?: unknown): string {
   return MIME_BY_EXT[ext] ?? mime;
 }
 
+function asciiAt(bytes: Uint8Array, start: number, text: string): boolean {
+  if (bytes.length < start + text.length) return false;
+  for (let i = 0; i < text.length; i += 1) {
+    if (bytes[start + i] !== text.charCodeAt(i)) return false;
+  }
+  return true;
+}
+
+function containsBytes(bytes: Uint8Array, needle: readonly number[], from = 0): boolean {
+  if (!needle.length || bytes.length < needle.length) return false;
+  for (let i = from; i <= bytes.length - needle.length; i += 1) {
+    let ok = true;
+    for (let j = 0; j < needle.length; j += 1) {
+      if (bytes[i + j] !== needle[j]) {
+        ok = false;
+        break;
+      }
+    }
+    if (ok) return true;
+  }
+  return false;
+}
+
+/** Detect common image MIME types from file magic bytes (Android content picker fallback). */
+export function detectImageMimeFromBytes(raw: Uint8Array | null | undefined): string {
+  if (!raw || raw.length < 4) return '';
+  if (raw.length >= 8 && containsBytes(raw, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], 0)) {
+    return 'image/png';
+  }
+  if (raw[0] === 0xff && raw[1] === 0xd8 && raw[2] === 0xff) return 'image/jpeg';
+  if (raw.length >= 6 && (asciiAt(raw, 0, 'GIF87a') || asciiAt(raw, 0, 'GIF89a'))) return 'image/gif';
+  if (raw.length >= 12 && asciiAt(raw, 0, 'RIFF') && asciiAt(raw, 8, 'WEBP')) return 'image/webp';
+  if (raw[0] === 0x42 && raw[1] === 0x4d) return 'image/bmp';
+  return '';
+}
+
+/**
+ * Heuristic alpha/cutout detection using image headers:
+ * PNG color type 4/6 or tRNS chunk, WebP VP8X/VP8L alpha flag, GIF transparent
+ * color flag. Good enough to decide whether to render the contour directly
+ * without needing native image-decoding modules.
+ */
+export function detectImageTransparency(
+  raw: Uint8Array | null | undefined,
+  mimeType = '',
+  name = '',
+): boolean {
+  if (!raw || raw.length < 8) return false;
+  const detected = detectImageMimeFromBytes(raw);
+  const mime = detected || inferMascotMime(name, mimeType);
+  if (mime === 'image/png') {
+    if (raw[25] === 4 || raw[25] === 6) return true;
+    if ([0, 2, 3].includes(raw[25] ?? -1)) return containsBytes(raw, [0x74, 0x52, 0x4e, 0x53], 8);
+    return false;
+  }
+  if (mime === 'image/webp') {
+    const chunk = String.fromCharCode(raw[12] ?? 0, raw[13] ?? 0, raw[14] ?? 0, raw[15] ?? 0);
+    if (chunk === 'VP8X') return raw.length > 20 && ((raw[20] ?? 0) & 0x10) !== 0;
+    if (chunk === 'VP8L') return raw.length > 24 && ((raw[24] ?? 0) & 0x10) !== 0;
+    return false;
+  }
+  if (mime === 'image/gif') {
+    for (let i = 0; i + 3 < raw.length; i += 1) {
+      if (raw[i] === 0x21 && raw[i + 1] === 0xf9 && raw[i + 2] === 0x04) {
+        return ((raw[i + 3] ?? 0) & 0x01) !== 0;
+      }
+    }
+    return false;
+  }
+  return false;
+}
+
 export function isMascotImageFile(file: MascotFileInfo): boolean {
   const mime = inferMascotMime(file.name, file.mimeType);
   return mime.startsWith('image/') || IMAGE_EXT_RE.test(fileNameOf(file));
@@ -175,6 +249,7 @@ function cleanAssetBase(raw: unknown): MascotAssetMeta | null {
     mimeType: cleanText(o.mimeType, 80).toLowerCase(),
     size: Number.isFinite(sizeRaw) && sizeRaw > 0 ? Math.floor(sizeRaw) : 0,
     createdAt: Number.isFinite(createdRaw) && createdRaw > 0 ? Math.floor(createdRaw) : 1,
+    ...(o.transparent === true ? { transparent: true } : {}),
   };
 }
 

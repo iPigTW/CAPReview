@@ -9,19 +9,26 @@ import { inferMascotMime } from '@/lib/mascot';
 
 import type { MascotPick } from './mascotStore.types';
 
-function toPicks(files: File[]): MascotPick[] {
+function readProp<T>(read: () => T, fallback: T): T {
+  try {
+    return read();
+  } catch {
+    return fallback;
+  }
+}
+
+function toPicks(files: File[], fallbackMime: string): MascotPick[] {
   return files.map((file) => {
-    const name = file.name || `mascot-${Date.now()}`;
-    let size = 0;
-    try {
+    const type = readProp(() => file.type || '', '');
+    const rawName = readProp(() => file.name || '', '');
+    const name = rawName || `mascot-${Date.now()}`;
+    const size = readProp(() => {
       const value = file.size;
-      size = typeof value === 'number' && value > 0 ? value : 0;
-    } catch {
-      size = 0;
-    }
+      return typeof value === 'number' && value > 0 ? value : 0;
+    }, 0);
     return {
       name,
-      mimeType: inferMascotMime(name, ''),
+      mimeType: inferMascotMime(name, type) || fallbackMime,
       size,
       uri: file.uri,
     };
@@ -32,15 +39,15 @@ export async function pickMascotImages(multiple: boolean): Promise<MascotPick[]>
   if (multiple) {
     const res = await File.pickFileAsync({ mimeTypes: ['image/*'], multipleFiles: true });
     if (res.canceled || !res.result) return [];
-    return toPicks(res.result);
+    return toPicks(res.result, 'image/*');
   }
   const res = await File.pickFileAsync({ mimeTypes: ['image/*'] });
   if (res.canceled || !res.result) return [];
-  return toPicks([res.result]);
+  return toPicks([res.result], 'image/*');
 }
 
 export async function pickMascotAudioFiles(): Promise<MascotPick[]> {
   const res = await File.pickFileAsync({ mimeTypes: ['audio/*'], multipleFiles: true });
   if (res.canceled || !res.result) return [];
-  return toPicks(res.result);
+  return toPicks(res.result, 'audio/*');
 }
