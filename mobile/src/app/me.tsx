@@ -479,6 +479,14 @@ export default function MeScreen() {
               testID="menu-search"
             />
             <MenuItem
+              icon="happy-outline"
+              iconBg={colors.accentSoft}
+              iconColor={colors.accentDeep}
+              label="我的吉祥物"
+              onPress={() => router.push('/mascot')}
+              testID="menu-mascot"
+            />
+            <MenuItem
               icon="information-circle-outline"
               iconBg={colors.brandSoft}
               iconColor={colors.brand3}

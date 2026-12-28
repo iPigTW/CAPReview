@@ -53,6 +53,14 @@
         }
       ],
       [
+        "expo-image-picker",
+        {
+          "photosPermission": "允許 CAPReview 存取相簿以選擇吉祥物圖片。",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      [
         "expo-notifications",
         {
           "color": "#164E4A",

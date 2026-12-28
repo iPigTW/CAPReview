@@ -1823,6 +1823,93 @@ def run():
         notes_final = json.loads(page.evaluate("() => localStorage.getItem('capreview.notes.v1') || '[]'"))
         check('delete confirm removes only the selected note', len(notes_final) == 1 and notes_final[0]['sessionId'] == note_session_id and '先看題目問什麼' not in body(page), str(notes_final)[:500])
 
+        section('Custom mascot: upload image + multiple tap sounds/reactions')
+        page.goto(BASE + 'me', wait_until='networkidle')
+        wait(page, 900)
+        check('me page includes my mascot menu entry', tid(page, 'menu-mascot').count() == 1 and '我的吉祥物' in tid(page, 'menu-mascot').inner_text(), tid(page, 'menu-mascot').inner_text() if tid(page, 'menu-mascot').count() else 'none')
+        tid(page, 'menu-mascot').click()
+        page.wait_for_selector('[data-testid="mascot-pick-image"]', timeout=10000)
+        wait(page, 500)
+        check('mascot page starts empty with upload controls', url(page) == '/mascot' and tid(page, 'mascot-main-empty').count() == 1 and tid(page, 'mascot-pick-image').count() == 1 and tid(page, 'mascot-pick-sounds').count() == 1 and tid(page, 'mascot-pick-reactions').count() == 1 and '0/8' in tid(page, 'mascot-sounds-card').inner_text() and '0/8' in tid(page, 'mascot-reactions-card').inner_text(), body(page)[:700])
+
+        mascot_icon = os.path.join(REPO, 'mobile', 'assets', 'icon.png')
+        mascot_splash = os.path.join(REPO, 'mobile', 'assets', 'splash-icon.png')
+        sound_dir = os.path.join(REPO, 'mobile', 'assets', 'sounds')
+        with page.expect_file_chooser(timeout=10000) as fc_info:
+            tid(page, 'mascot-pick-image').click()
+        fc_info.value.set_files(mascot_icon)
+        page.wait_for_selector('[data-testid="mascot-main-image"] img', timeout=15000)
+        wait(page, 700)
+        check('uploading a mascot image shows it in the tap stage', img_loaded(page, 'mascot-main-image') and '已上傳' in body(page) and 'icon.png' in tid(page, 'mascot-image-meta').inner_text(), body(page)[:600])
+
+        with page.expect_file_chooser(timeout=10000) as fc_info:
+            tid(page, 'mascot-pick-sounds').click()
+        fc_info.value.set_files([
+            os.path.join(sound_dir, 'correct.wav'),
+            os.path.join(sound_dir, 'wrong.wav'),
+            os.path.join(sound_dir, 'tap.wav'),
+        ])
+        page.wait_for_selector('[data-testid="mascot-sound-list"] [data-testid^="mascot-sound-row-"]', timeout=15000)
+        wait(page, 900)
+        t_mascot = body(page)
+        check('multiple audio files upload together in one selection', page.locator('[data-testid^="mascot-sound-row-"]:visible').count() == 3 and '3/8' in tid(page, 'mascot-sounds-card').inner_text() and 'correct.wav' in t_mascot and 'wrong.wav' in t_mascot and 'tap.wav' in t_mascot, t_mascot[:900])
+
+        with page.expect_file_chooser(timeout=10000) as fc_info:
+            tid(page, 'mascot-pick-reactions').click()
+        fc_info.value.set_files([mascot_icon, mascot_splash])
+        page.wait_for_selector('[data-testid="mascot-reaction-list"] [data-testid^="mascot-reaction-row-"]', timeout=15000)
+        wait(page, 900)
+        t_mascot = body(page)
+        check('multiple click images upload together', page.locator('[data-testid^="mascot-reaction-row-"]:visible').count() == 2 and '2/8' in tid(page, 'mascot-reactions-card').inner_text() and 'icon.png' in t_mascot and 'splash-icon.png' in t_mascot, t_mascot[:900])
+
+        page.evaluate("""() => {
+            window.__mascotPlayCount = 0;
+            const orig = HTMLMediaElement.prototype.play;
+            HTMLMediaElement.prototype.play = function () {
+                window.__mascotPlayCount += 1;
+                try {
+                    const p = orig.apply(this, arguments);
+                    if (p && typeof p.catch === 'function') p.catch(() => {});
+                    return p;
+                } catch (e) {
+                    return Promise.resolve();
+                }
+            };
+        }""")
+        tid(page, 'mascot-tap').click()
+        wait(page, 600)
+        status1 = tid(page, 'mascot-tap-status').inner_text()
+        check('tapping mascot plays first sound and shows first reaction image', 'correct.wav' in status1 and 'icon.png' in status1 and img_loaded(page, 'mascot-reaction-image') and page.evaluate("() => window.__mascotPlayCount || 0") >= 1 and '已點 1 次' in body(page), status1)
+        shot(page, 'mascot-filled.png')
+        tid(page, 'mascot-tap').click()
+        wait(page, 600)
+        status2 = tid(page, 'mascot-tap-status').inner_text()
+        check('second tap cycles to the next sound and click image', 'wrong.wav' in status2 and 'splash-icon.png' in status2 and img_loaded(page, 'mascot-reaction-image') and '已點 2 次' in body(page), status2)
+        tid(page, 'mascot-tap').click()
+        wait(page, 500)
+        status3 = tid(page, 'mascot-tap-status').inner_text()
+        check('tap sequence wraps through multiple uploaded sounds', 'tap.wav' in status3 and 'icon.png' in status3 and '已點 3 次' in body(page), status3)
+
+        mascot_meta = json.loads(page.evaluate("() => localStorage.getItem('capreview.mascot.v1') || '{}'"))
+        sounds_meta = mascot_meta.get('sounds', [])
+        reactions_meta = mascot_meta.get('reactions', [])
+        first_sound = sounds_meta[0] if sounds_meta else None
+        meta_assets = ([mascot_meta.get('image')] if mascot_meta.get('image') else []) + sounds_meta + reactions_meta
+        check('mascot metadata stores image, three sounds and two reactions locally', bool(mascot_meta.get('image')) and len(sounds_meta) == 3 and len(reactions_meta) == 2 and all('uri' not in a for a in meta_assets), str(mascot_meta)[:500])
+        tid(page, f"mascot-sound-remove-{first_sound['id']}").click()
+        wait(page, 700)
+        mascot_after_remove = json.loads(page.evaluate("() => localStorage.getItem('capreview.mascot.v1') || '{}'"))
+        check('removing one sound updates list and metadata', page.locator('[data-testid^="mascot-sound-row-"]:visible').count() == 2 and len(mascot_after_remove.get('sounds', [])) == 2 and 'correct.wav' not in tid(page, 'mascot-sounds-card').inner_text(), tid(page, 'mascot-sounds-card').inner_text()[:400])
+
+        page.reload(wait_until='networkidle')
+        page.wait_for_selector('[data-testid="mascot-main-image"] img', timeout=15000)
+        wait(page, 900)
+        check('mascot image, sounds and click images persist after reload', img_loaded(page, 'mascot-main-image') and page.locator('[data-testid^="mascot-sound-row-"]:visible').count() == 2 and page.locator('[data-testid^="mascot-reaction-row-"]:visible').count() == 2 and 'wrong.wav' in tid(page, 'mascot-sounds-card').inner_text(), body(page)[:700])
+        tid(page, 'mascot-tap').click()
+        wait(page, 600)
+        status_reload = tid(page, 'mascot-tap-status').inner_text()
+        check('tap still plays a remaining sound and reaction image after reload', 'wrong.wav' in status_reload and 'icon.png' in status_reload and img_loaded(page, 'mascot-reaction-image'), status_reload)
+
         section('Login-gated sharing, shared plaza + admin dashboard')
         # Signed-out upload attempt: login gate only (no upload form, no API call).
         page.goto(BASE + 'mybank', wait_until='networkidle')
