@@ -1279,6 +1279,49 @@ def run():
             check(f'{subject_name} chapter has at least one table', page.locator('[data-testid^="chapter-table-"]').count() >= 1, t[:240])
         shot(page, 'chapter-details-across-subjects.png')
 
+        section('Geography terrain and climate figures')
+        page.goto(BASE + 'chapter/geography-7-1-1', wait_until='networkidle')
+        wait(page, 1000)
+        t = body(page)
+        check('geography map chapter shows contour interpretation figure', '圖解' in t and '1 圖' in t and tid(page, 'chapter-figure-contour-landforms').count() == 1 and page.locator('[data-testid="chapter-figure-contour-landforms"] svg').count() >= 1 and '等高線密集代表坡度陡' in t, t[:700])
+        shot(page, 'chapter-geography-contour.png')
+
+        page.goto(BASE + 'chapter/geography-7-1-3', wait_until='networkidle')
+        wait(page, 1000)
+        t = body(page)
+        check('geography terrain chapter shows Taiwan terrain profile with legend', tid(page, 'chapter-figure-tw-terrain-profile').count() == 1 and '臺灣地形東西向剖面示意圖' in t and '中央山脈（玉山 3952m）' in t and '花東縱谷（板塊交界谷地）' in t and page.locator('[data-testid="chapter-figure-tw-terrain-profile"] svg').count() >= 1, t[:800])
+
+        page.goto(BASE + 'chapter/geography-7-1-5', wait_until='networkidle')
+        wait(page, 1100)
+        t = body(page)
+        weather_ids = ['global-wind-belts', 'tw-monsoon', 'climate-classify', 'climate-graphs-tropical', 'climate-graphs-temperate']
+        check('weather chapter shows five climate and wind figures', '5 圖' in t and all(tid(page, f'chapter-figure-{fid}').count() == 1 for fid in weather_ids), t[:800])
+        check('global wind belts and Taiwan monsoon figures render SVG', page.locator('[data-testid="chapter-figure-global-wind-belts"] svg').count() >= 1 and page.locator('[data-testid="chapter-figure-tw-monsoon"] svg').count() >= 1 and '東北信風' in t and '西南季風' in t, t[:800])
+        check('climate classification key lists all climate types and criteria', page.locator('[data-testid^="climate-key-"]').count() == 10 and '最冷月 > 18°C' in t and '最暖月 < 10°C' in t and '冬雨夏乾' in t and '高地氣候' in t, t[:900])
+        chart_names = ['熱帶雨林', '熱帶季風', '溫帶季風', '地中海', '溫帶海洋性', '溫帶大陸性']
+        check('climographs show all six tropical/temperate climate charts', all(tid(page, f'climate-chart-{name}').count() == 1 for name in chart_names) and '月降水量（0–650 mm）' in t, t[:900])
+        shot(page, 'chapter-geography-climate.png')
+
+        page.goto(BASE + 'chapter/geography-8-1-2', wait_until='networkidle')
+        wait(page, 1000)
+        t = body(page)
+        check('China climate chapter shows climate map and arid/highland climographs', tid(page, 'chapter-figure-cn-climate-map').count() == 1 and tid(page, 'chapter-figure-climate-graphs-arid-highland').count() == 1 and '溫帶季風' in t and '副熱帶季風' in t and '高地氣候' in t and '熱帶沙漠' in t and '寒帶苔原' in t, t[:900])
+        check('climate maps render SVG regions and legend', page.locator('[data-testid="chapter-figure-cn-climate-map"] svg').count() >= 1 and page.locator('[data-testid="figure-climate-map"]').count() >= 1 and tid(page, 'climate-chart-熱帶沙漠').count() == 1, t[:700])
+
+        page.goto(BASE + 'chapter/geography-8-2-2', wait_until='networkidle')
+        wait(page, 1000)
+        t = body(page)
+        check('South Asia chapter shows terrain, monsoon and climate map figures', '3 圖' in t and all(tid(page, f'chapter-figure-{fid}').count() == 1 for fid in ['south-asia-terrain', 'south-asia-monsoon', 'south-asia-climate-map']) and '南亞三大地形區剖面示意圖' in t and '德干高原' in t and '西南季風' in t, t[:900])
+
+        page.goto(BASE + 'search', wait_until='networkidle')
+        wait(page, 800)
+        tid(page, 'search-input').fill('三級階梯地形剖面')
+        wait(page, 500)
+        check('search finds geography climate/terrain figures', tid(page, 'search-result-geography-8-1-1').count() == 1 and '中國三級階梯地形剖面示意圖' in tid(page, 'search-result-geography-8-1-1').inner_text(), body(page)[:600])
+        tid(page, 'search-input').fill('最暖月 < 10°C')
+        wait(page, 500)
+        check('search finds figure climate identification criteria', tid(page, 'search-result-geography-7-1-5').count() == 1 and '最暖月' in tid(page, 'search-result-geography-7-1-5').inner_text(), body(page)[:600])
+
         section('Custom study plan + home-screen widget preview')
         page.goto(BASE + 'home', wait_until='networkidle')
         page.wait_for_timeout(1000)

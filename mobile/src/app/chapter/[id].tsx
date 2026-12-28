@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { PaperImage } from '@/components/ExamImage';
+import { GeoFigureCard } from '@/components/GeoFigure';
 import { NotFound } from '@/components/NotFound';
 import { Screen } from '@/components/Screen';
 import {
@@ -118,6 +119,16 @@ export default function ChapterScreen() {
           </Card>
         ))}
       </View>
+
+      {/* Geography / concept figures */}
+      {ch.figures.length ? (
+        <View style={styles.section}>
+          <SectionHead title="圖解" right={`${ch.figures.length} 圖`} />
+          {ch.figures.map((figure) => (
+            <GeoFigureCard key={figure.id} figure={figure} />
+          ))}
+        </View>
+      ) : null}
 
       {/* Extended explanations */}
       {ch.details.length ? (

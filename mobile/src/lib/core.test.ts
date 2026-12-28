@@ -34,6 +34,7 @@ import {
   highlightSegments,
   masteredCount,
   mergeLoadedState,
+  normalizeFigures,
   overallAnswered,
   quizMap,
   quizzesIn,
@@ -160,6 +161,89 @@ describe('curriculum index', () => {
       '馬關條約',
       '辛丑條約',
     ]);
+  });
+
+  test('geography figures are normalized with terrain and climate diagrams', () => {
+    let figureTotal = 0;
+    const kinds = new Set<string>();
+    for (const ch of chapters) {
+      expect(Array.isArray(ch.figures)).toBe(true);
+      expect(ch.figures.length).toBeLessThanOrEqual(8);
+      for (const fig of ch.figures) {
+        expect(fig.id.length).toBeGreaterThan(2);
+        expect(fig.title.length).toBeGreaterThan(3);
+        expect(fig.caption.length).toBeGreaterThan(10);
+        kinds.add(fig.kind);
+        if (fig.kind === 'terrain-profile') {
+          expect(fig.parts.length).toBeGreaterThanOrEqual(2);
+          for (const p of fig.parts) expect(p.height).toBeGreaterThanOrEqual(0);
+        } else if (fig.kind === 'climate-map') {
+          expect(fig.regions.length).toBeGreaterThan(0);
+          for (const r of fig.regions) expect(r.color).toMatch(/^#[0-9A-F]{6}$/);
+        } else if (fig.kind === 'climate-chart') {
+          expect(fig.charts.length).toBeGreaterThan(0);
+          for (const c of fig.charts) {
+            expect(c.temp).toHaveLength(12);
+            expect(c.rain).toHaveLength(12);
+          }
+        } else if (fig.kind === 'climate-key') {
+          expect(fig.rules.length).toBeGreaterThanOrEqual(8);
+        }
+      }
+      figureTotal += ch.figures.length;
+    }
+    expect(figureTotal).toBe(27);
+    expect(Array.from(kinds).sort()).toEqual([
+      'climate-chart',
+      'climate-key',
+      'climate-map',
+      'contour',
+      'monsoon',
+      'terrain-profile',
+      'wind-belts',
+    ]);
+    const geographyChapters = chapters.filter((ch) => ch.subjectId === 'geography' && ch.figures.length > 0);
+    expect(geographyChapters.length).toBe(13);
+    expect(chapterMap['geography-7-1-3'].figures[0].title).toContain('臺灣地形');
+    const weather = chapterMap['geography-7-1-5'];
+    expect(weather.figures.map((f) => f.kind)).toEqual([
+      'wind-belts',
+      'monsoon',
+      'climate-key',
+      'climate-chart',
+      'climate-chart',
+    ]);
+    expect(chapterMap['geography-8-1-2'].figures.map((f) => f.kind)).toEqual(['climate-map', 'climate-chart']);
+
+    const normalized = normalizeFigures([
+      null,
+      { kind: 'terrain-profile', title: 'bad' },
+      {
+        kind: 'terrain-profile',
+        id: 'demo',
+        title: ' 示範地形 ',
+        caption: ' 說明 ',
+        parts: [{ label: '山', height: 1.5 }, { label: '海', height: -2 }],
+      },
+      { kind: 'climate-chart', title: 'bad chart', charts: [{ name: 'x', temp: [1], rain: [] }] },
+      {
+        kind: 'climate-key',
+        title: 'key',
+        rules: [{ name: '熱帶雨林', color: 'bad', criteria: '高溫', pattern: '多雨' }],
+      },
+    ]);
+    expect(normalized).toHaveLength(2);
+    expect(normalized[0]).toMatchObject({
+      id: 'demo',
+      title: '示範地形',
+      caption: '說明',
+      parts: [{ label: '山', height: 1 }, { label: '海', height: 0 }],
+    });
+    expect(normalized[1].kind).toBe('climate-key');
+    if (normalized[1].kind === 'climate-key') {
+      expect(normalized[1].rules[0].color).toMatch(/^#[0-9A-F]{6}$/);
+    }
+    expect(normalizeFigures(null)).toEqual([]);
   });
 
   test('volumes cover every chapter and match known counts', () => {
@@ -865,6 +949,14 @@ describe('search', () => {
     expect(reforms.map((r) => r.ch.id)).toContain('history-8-1-6');
     const snippet = searchSnippet(results[0].ch, ['庚子後新政']);
     expect(snippet.length).toBeGreaterThan(0);
+    // Figure titles, captions and climate-key criteria are searchable too.
+    expect(doSearch('三級階梯').map((r) => r.ch.id)).toContain('geography-8-1-1');
+    expect(doSearch('三級階梯地形剖面').map((r) => r.ch.id)).toContain('geography-8-1-1');
+    expect(doSearch('熱帶莽原').map((r) => r.ch.id)).toContain('geography-7-1-5');
+    expect(doSearch('最暖月').map((r) => r.ch.id)).toContain('geography-7-1-5');
+    const figureSearch = doSearch('氣候判別');
+    expect(figureSearch.length).toBeGreaterThan(0);
+    expect(figureSearch[0].ch.figures.length).toBeGreaterThan(0);
   });
 
   test('search caps results at 40 and scores only title/subtitle/keywords', () => {

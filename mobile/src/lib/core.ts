@@ -22,6 +22,27 @@ export type ComparisonTable = {
   headers: string[];
   rows: string[][];
 };
+export type TerrainProfilePart = { label: string; sub?: string; height: number };
+export type ClimateMapRegion = {
+  label: string;
+  color: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  shape?: 'rect' | 'ellipse';
+};
+export type ClimateChartData = { name: string; temp: number[]; rain: number[] };
+export type ClimateKeyRule = { name: string; color: string; criteria: string; pattern: string };
+type GeoFigureBase = { id: string; title: string; caption: string; notes?: string[] };
+export type GeoFigure =
+  | (GeoFigureBase & { kind: 'terrain-profile'; parts: TerrainProfilePart[] })
+  | (GeoFigureBase & { kind: 'contour'; variant?: 'landforms' })
+  | (GeoFigureBase & { kind: 'wind-belts' })
+  | (GeoFigureBase & { kind: 'monsoon'; variant: 'taiwan' | 'south-asia' })
+  | (GeoFigureBase & { kind: 'climate-map'; regions: ClimateMapRegion[] })
+  | (GeoFigureBase & { kind: 'climate-chart'; charts: ClimateChartData[] })
+  | (GeoFigureBase & { kind: 'climate-key'; rules: ClimateKeyRule[] });
 export type RawChapter = {
   title: string;
   subtitle: string;
@@ -29,6 +50,7 @@ export type RawChapter = {
   points: Point[];
   details?: Detail[];
   tables?: ComparisonTable[];
+  figures?: GeoFigure[];
   tip: string;
   pitfall: string;
   keywords: string[];
@@ -69,6 +91,7 @@ export type Chapter = {
   points: Point[];
   details: Detail[];
   tables: ComparisonTable[];
+  figures: GeoFigure[];
   tip: string;
   pitfall: string;
   keywords: string[];
@@ -379,6 +402,160 @@ export type CurriculumIndex = {
   totalQuizzes: number;
 };
 
+const FIGURE_FALLBACK_COLOR = '#8FC9B8';
+
+function cleanFigureText(value: unknown, max = 160): string {
+  return String(value ?? '')
+    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, max);
+}
+
+function cleanFigureColor(value: unknown, fallback = FIGURE_FALLBACK_COLOR): string {
+  const text = cleanFigureText(value, 20);
+  return /^#[0-9a-fA-F]{6}$/.test(text) ? text.toUpperCase() : fallback;
+}
+
+function cleanFigureNotes(value: unknown): string[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  const notes = value
+    .map((item) => cleanFigureText(item, 220))
+    .filter(Boolean)
+    .slice(0, 6);
+  return notes.length ? notes : undefined;
+}
+
+/** Tolerant parser for optional geography figure data stored in curriculum.json. */
+export function normalizeFigures(raw: unknown): GeoFigure[] {
+  if (!Array.isArray(raw)) return [];
+  const out: GeoFigure[] = [];
+  for (let index = 0; index < raw.length && out.length < 8; index += 1) {
+    const item = raw[index];
+    if (!isRecord(item)) continue;
+    const kind = cleanFigureText(item.kind, 30);
+    const title = cleanFigureText(item.title, 80);
+    const caption = cleanFigureText(item.caption, 260);
+    if (!title) continue;
+    const base = {
+      id: cleanFigureText(item.id, 60) || `figure-${index + 1}`,
+      title,
+      caption,
+      notes: cleanFigureNotes(item.notes),
+    };
+    let fig: GeoFigure | null = null;
+    if (kind === 'terrain-profile') {
+      const parts: TerrainProfilePart[] = Array.isArray(item.parts)
+        ? item.parts
+            .map((p): TerrainProfilePart | null => {
+              if (!isRecord(p)) return null;
+              const label = cleanFigureText(p.label, 30);
+              if (!label) return null;
+              const rawHeight = Number(p.height);
+              const height = Number.isFinite(rawHeight) ? Math.min(1, Math.max(0, rawHeight)) : 0;
+              const sub = cleanFigureText(p.sub, 50);
+              return { label, ...(sub ? { sub } : {}), height };
+            })
+            .filter((p): p is TerrainProfilePart => !!p)
+            .slice(0, 8)
+        : [];
+      if (parts.length >= 2) fig = { ...base, kind, parts };
+    } else if (kind === 'contour') {
+      fig = { ...base, kind, variant: 'landforms' };
+    } else if (kind === 'wind-belts') {
+      fig = { ...base, kind };
+    } else if (kind === 'monsoon') {
+      const variant = item.variant === 'south-asia' ? 'south-asia' : 'taiwan';
+      fig = { ...base, kind, variant };
+    } else if (kind === 'climate-map') {
+      const regions: ClimateMapRegion[] = Array.isArray(item.regions)
+        ? item.regions
+            .map((r, ri): ClimateMapRegion | null => {
+              if (!isRecord(r)) return null;
+              const label = cleanFigureText(r.label, 30);
+              if (!label) return null;
+              const x = Number(r.x);
+              const y = Number(r.y);
+              const w = Number(r.w);
+              const h = Number(r.h);
+              if (![x, y, w, h].every(Number.isFinite)) return null;
+              const cx = Math.min(100, Math.max(0, x));
+              const cy = Math.min(100, Math.max(0, y));
+              return {
+                label,
+                color: cleanFigureColor(r.color, ['#8FC9B8', '#F4D58D', '#F2B5A7', '#A9CCE3'][ri % 4]),
+                x: cx,
+                y: cy,
+                w: Math.min(100 - cx, Math.max(2, w)),
+                h: Math.min(100 - cy, Math.max(2, h)),
+                ...(r.shape === 'ellipse' ? { shape: 'ellipse' as const } : {}),
+              };
+            })
+            .filter((r): r is ClimateMapRegion => !!r)
+            .slice(0, 20)
+        : [];
+      if (regions.length) fig = { ...base, kind, regions };
+    } else if (kind === 'climate-chart') {
+      const charts: ClimateChartData[] = Array.isArray(item.charts)
+        ? item.charts
+            .map((c): ClimateChartData | null => {
+              if (!isRecord(c)) return null;
+              const name = cleanFigureText(c.name, 40);
+              const temp = Array.isArray(c.temp) ? c.temp.map(Number) : [];
+              const rain = Array.isArray(c.rain) ? c.rain.map(Number) : [];
+              if (!name || temp.length !== 12 || rain.length !== 12) return null;
+              if (!temp.every(Number.isFinite) || !rain.every((n) => Number.isFinite(n) && n >= 0)) return null;
+              return { name, temp, rain };
+            })
+            .filter((c): c is ClimateChartData => !!c)
+            .slice(0, 4)
+        : [];
+      if (charts.length) fig = { ...base, kind, charts };
+    } else if (kind === 'climate-key') {
+      const rules: ClimateKeyRule[] = Array.isArray(item.rules)
+        ? item.rules
+            .map((r, ri): ClimateKeyRule | null => {
+              if (!isRecord(r)) return null;
+              const name = cleanFigureText(r.name, 40);
+              const criteria = cleanFigureText(r.criteria, 120);
+              const pattern = cleanFigureText(r.pattern, 140);
+              if (!name || !criteria || !pattern) return null;
+              return {
+                name,
+                color: cleanFigureColor(r.color, ['#2F9E8F', '#F4D35E', '#F2A65A', '#6FA8DC'][ri % 4]),
+                criteria,
+                pattern,
+              };
+            })
+            .filter((r): r is ClimateKeyRule => !!r)
+            .slice(0, 12)
+        : [];
+      if (rules.length) fig = { ...base, kind, rules };
+    }
+    if (fig) {
+      if (out.some((existing) => existing.id === fig!.id)) {
+        fig = { ...fig, id: `${fig.id}-${index + 1}` };
+      }
+      out.push(fig);
+    }
+  }
+  return out;
+}
+
+export function geoFigureSearchText(fig: GeoFigure): string {
+  const extra: string[] = [fig.title, fig.caption, ...(fig.notes ?? [])];
+  if (fig.kind === 'terrain-profile') {
+    for (const p of fig.parts) extra.push(p.label, p.sub ?? '');
+  } else if (fig.kind === 'climate-map') {
+    for (const r of fig.regions) extra.push(r.label);
+  } else if (fig.kind === 'climate-chart') {
+    for (const c of fig.charts) extra.push(c.name);
+  } else if (fig.kind === 'climate-key') {
+    for (const r of fig.rules) extra.push(r.name, r.criteria, r.pattern);
+  }
+  return extra.join(' ');
+}
+
 export function buildIndex(raw: RawSubject[]): CurriculumIndex {
   const subjects: Subject[] = [];
   const subjectMap: Record<string, Subject> = {};
@@ -427,6 +604,7 @@ export function buildIndex(raw: RawSubject[]): CurriculumIndex {
             headers: tb.headers.slice(),
             rows: tb.rows.map((r) => r.slice()),
           })),
+          figures: normalizeFigures(rc.figures),
           tip: rc.tip,
           pitfall: rc.pitfall,
           keywords: rc.keywords.slice(),
@@ -1524,6 +1702,7 @@ export function searchSnippet(ch: Chapter, tokens: string[]): string {
     ...ch.points.map((p) => p.t),
     ...ch.details.map((d) => d.t),
     ...ch.tables.map((tb) => `${tb.title}：${tb.rows.map((r) => r.join('、')).join('；')}`),
+    ...ch.figures.map((fig) => geoFigureSearchText(fig)),
     ch.tip,
     ch.pitfall,
   ];
@@ -1561,6 +1740,8 @@ export function doSearch(query: string): { ch: Chapter; score: number }[] {
       ch.tables
         .map((tb) => `${tb.title} ${tb.headers.join(' ')} ${tb.rows.map((r) => r.join(' ')).join(' ')}`)
         .join(' ') +
+      ' ' +
+      ch.figures.map((fig) => geoFigureSearchText(fig)).join(' ') +
       ' ' +
       ch.keywords.join(' ') +
       ' ' +
