@@ -1910,6 +1910,84 @@ def run():
         status_reload = tid(page, 'mascot-tap-status').inner_text()
         check('tap still plays a remaining sound and reaction image after reload', 'wrong.wav' in status_reload and 'icon.png' in status_reload and img_loaded(page, 'mascot-reaction-image'), status_reload)
 
+        # Floating mascot across pages: draggable, tap-triggered, toggle/close.
+        check('mascot settings show floating overlay controls and hide it on settings page', tid(page, 'mascot-overlay-card').count() == 1 and '已開啟' in tid(page, 'mascot-overlay-status').inner_text() and page.locator('[data-testid="floating-mascot"]:visible').count() == 0, body(page)[:700])
+        tid(page, 'tab-home').click()
+        page.wait_for_selector('[data-testid="floating-mascot"]', timeout=10000)
+        wait(page, 900)
+        check('floating mascot appears on home with uploaded image and close button', url(page) == '/home' and page.locator('[data-testid="floating-mascot"]:visible').count() == 1 and img_loaded(page, 'floating-mascot-image') and tid(page, 'floating-mascot-close').count() == 1, body(page)[:500])
+        page.evaluate("""() => {
+            window.__mascotPlayCount = 0;
+            const orig = HTMLMediaElement.prototype.play;
+            HTMLMediaElement.prototype.play = function () {
+                window.__mascotPlayCount += 1;
+                try {
+                    const p = orig.apply(this, arguments);
+                    if (p && typeof p.catch === 'function') p.catch(() => {});
+                    return p;
+                } catch (e) {
+                    return Promise.resolve();
+                }
+            };
+        }""")
+        tid(page, 'floating-mascot').click()
+        wait(page, 600)
+        check('tapping floating mascot plays a sound and shows reaction bubble', page.evaluate("() => window.__mascotPlayCount || 0") >= 1 and page.locator('[data-testid="floating-mascot-reaction"]:visible').count() == 1 and img_loaded(page, 'floating-mascot-reaction-image'), body(page)[:500])
+        reaction_src_1 = page.evaluate("() => { const el = document.querySelector('[data-testid=\"floating-mascot-reaction-image\"] img'); return el ? el.src : ''; }")
+        tid(page, 'floating-mascot').click()
+        wait(page, 450)
+        reaction_src_2 = page.evaluate("() => { const el = document.querySelector('[data-testid=\"floating-mascot-reaction-image\"] img'); return el ? el.src : ''; }")
+        check('second floating tap cycles to the next reaction image', bool(reaction_src_1) and bool(reaction_src_2) and reaction_src_1 != reaction_src_2, f'{reaction_src_1} / {reaction_src_2}')
+
+        drag_box = tid(page, 'floating-mascot').bounding_box()
+        drag_dx, drag_dy = -150, 120
+        target_x = max(30, drag_box['x'] + drag_box['width'] / 2 + drag_dx)
+        target_y = min(760, drag_box['y'] + drag_box['height'] / 2 + drag_dy)
+        page.mouse.move(drag_box['x'] + drag_box['width'] / 2, drag_box['y'] + drag_box['height'] / 2)
+        page.mouse.down()
+        page.mouse.move(target_x, target_y, steps=12)
+        page.mouse.up()
+        wait(page, 600)
+        moved_box = tid(page, 'floating-mascot').bounding_box()
+        moved_prefs = json.loads(page.evaluate("() => localStorage.getItem('capreview.mascot.overlay.v1') || '{}'"))
+        check('floating mascot can be dragged to a new position and position is saved', abs(moved_box['x'] - drag_box['x']) > 30 and abs(moved_box['y'] - drag_box['y']) > 30 and moved_prefs.get('enabled') is True and moved_prefs.get('x', 1) < 0.8, f"from={drag_box} to={moved_box} prefs={moved_prefs}")
+
+        tid(page, 'tab-subjects').click()
+        wait(page, 900)
+        subjects_box = tid(page, 'floating-mascot').bounding_box()
+        check('floating mascot appears on other pages with the saved position', url(page) == '/subjects' and page.locator('[data-testid="floating-mascot"]:visible').count() == 1 and abs(subjects_box['x'] - moved_box['x']) < 8 and abs(subjects_box['y'] - moved_box['y']) < 8, f"home={moved_box} subjects={subjects_box}")
+        tid(page, 'tab-me').click()
+        wait(page, 900)
+        check('floating mascot also appears on My page', url(page) == '/me' and page.locator('[data-testid="floating-mascot"]:visible').count() == 1 and img_loaded(page, 'floating-mascot-image'), body(page)[:500])
+
+        tid(page, 'floating-mascot-close').click()
+        wait(page, 600)
+        prefs_off = json.loads(page.evaluate("() => localStorage.getItem('capreview.mascot.overlay.v1') || '{}'"))
+        check('close button hides floating mascot and persists disabled setting', page.locator('[data-testid="floating-mascot"]:visible').count() == 0 and prefs_off.get('enabled') is False and '已關閉懸浮吉祥物' in body(page), str(prefs_off))
+        tid(page, 'tab-home').click()
+        wait(page, 800)
+        check('disabled floating mascot stays hidden after navigating', url(page) == '/home' and page.locator('[data-testid="floating-mascot"]:visible').count() == 0)
+
+        page.goto(BASE + 'mascot', wait_until='networkidle')
+        wait(page, 1000)
+        check('mascot page reflects disabled floating setting', '已關閉' in tid(page, 'mascot-overlay-status').inner_text() and page.locator('[data-testid="floating-mascot"]:visible').count() == 0, tid(page, 'mascot-overlay-status').inner_text())
+        tid(page, 'mascot-overlay-toggle').click()
+        wait(page, 500)
+        prefs_on = json.loads(page.evaluate("() => localStorage.getItem('capreview.mascot.overlay.v1') || '{}'"))
+        check('overlay toggle re-enables floating mascot setting', '已開啟' in tid(page, 'mascot-overlay-status').inner_text() and prefs_on.get('enabled') is True, str(prefs_on))
+        tid(page, 'mascot-overlay-reset').click()
+        wait(page, 500)
+        prefs_reset = json.loads(page.evaluate("() => localStorage.getItem('capreview.mascot.overlay.v1') || '{}'"))
+        check('reset floating position restores default coordinates', abs(prefs_reset.get('x', 0) - 0.82) < 0.01 and abs(prefs_reset.get('y', 0) - 0.64) < 0.01 and prefs_reset.get('enabled') is True, str(prefs_reset))
+        tid(page, 'tab-home').click()
+        page.wait_for_selector('[data-testid="floating-mascot"]', timeout=10000)
+        wait(page, 800)
+        check('re-enabled floating mascot returns on home after leaving mascot settings', url(page) == '/home' and page.locator('[data-testid="floating-mascot"]:visible').count() == 1 and img_loaded(page, 'floating-mascot-image'), body(page)[:500])
+        shot(page, 'mascot-floating.png')
+        tid(page, 'floating-mascot-close').click()
+        wait(page, 600)
+        check('floating mascot can be turned off again without affecting the rest of the app', page.locator('[data-testid="floating-mascot"]:visible').count() == 0 and json.loads(page.evaluate("() => localStorage.getItem('capreview.mascot.overlay.v1') || '{}'")).get('enabled') is False)
+
         section('Login-gated sharing, shared plaza + admin dashboard')
         # Signed-out upload attempt: login gate only (no upload form, no API call).
         page.goto(BASE + 'mybank', wait_until='networkidle')

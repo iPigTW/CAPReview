@@ -1,11 +1,13 @@
 import { describe, expect, test } from 'bun:test';
 
 import {
+  DEFAULT_MASCOT_OVERLAY_PREFS,
   MASCOT_AUDIO_MAX_BYTES,
   MASCOT_IMAGE_MAX_BYTES,
   MASCOT_MAX_REACTIONS,
   MASCOT_MAX_SOUNDS,
   addMascotMetaItems,
+  normalizeMascotOverlayPrefs,
   formatMascotBytes,
   inferMascotMime,
   isMascotAudioFile,
@@ -157,5 +159,16 @@ describe('custom mascot helpers', () => {
     expect(nextMascotIndex(3, 1)).toBe(2);
     expect(nextMascotIndex(3, 2)).toBe(0);
     expect(nextMascotIndex(1, 0)).toBe(0);
+  });
+
+  test('normalizes floating mascot visibility and drag position', () => {
+    expect(normalizeMascotOverlayPrefs(null)).toEqual(DEFAULT_MASCOT_OVERLAY_PREFS);
+    expect(normalizeMascotOverlayPrefs({ enabled: false, x: 0.25, y: 0.75 })).toEqual({
+      enabled: false,
+      x: 0.25,
+      y: 0.75,
+    });
+    expect(normalizeMascotOverlayPrefs({ x: -2, y: 5 })).toEqual({ enabled: true, x: 0, y: 1 });
+    expect(normalizeMascotOverlayPrefs({ enabled: true, x: 'bad', y: null })).toEqual(DEFAULT_MASCOT_OVERLAY_PREFS);
   });
 });

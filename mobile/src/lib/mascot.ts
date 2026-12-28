@@ -5,6 +5,7 @@
  */
 
 export const MASCOT_STORAGE_KEY = 'capreview.mascot.v1';
+export const MASCOT_OVERLAY_KEY = 'capreview.mascot.overlay.v1';
 export const MASCOT_MAX_SOUNDS = 8;
 export const MASCOT_MAX_REACTIONS = 8;
 export const MASCOT_IMAGE_MAX_BYTES = 8 * 1024 * 1024;
@@ -44,6 +45,38 @@ export type MascotFileInfo = {
   mimeType?: unknown;
   size?: unknown;
 };
+
+/** Floating mascot position is stored as a 0..1 ratio of the available area. */
+export type MascotOverlayPrefs = {
+  enabled: boolean;
+  x: number;
+  y: number;
+};
+
+export const DEFAULT_MASCOT_OVERLAY_PREFS: MascotOverlayPrefs = {
+  enabled: true,
+  x: 0.82,
+  y: 0.64,
+};
+
+function clampRatio(value: unknown, fallback: number): number {
+  if (value === null || value === undefined || value === '') return fallback;
+  const n = Number(value);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(1, Math.max(0, n));
+}
+
+export function normalizeMascotOverlayPrefs(raw: unknown): MascotOverlayPrefs {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return { ...DEFAULT_MASCOT_OVERLAY_PREFS };
+  }
+  const o = raw as Record<string, unknown>;
+  return {
+    enabled: o.enabled !== false,
+    x: clampRatio(o.x, DEFAULT_MASCOT_OVERLAY_PREFS.x),
+    y: clampRatio(o.y, DEFAULT_MASCOT_OVERLAY_PREFS.y),
+  };
+}
 
 const IMAGE_EXT_RE = /\.(png|jpe?g|gif|webp|bmp|heic|heif|avif)$/i;
 const AUDIO_EXT_RE = /\.(mp3|wav|m4a|aac|ogg|oga|opus|flac|weba)$/i;

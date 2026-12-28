@@ -24,6 +24,7 @@ import {
   Tag,
 } from '@/components/ui';
 import {
+  DEFAULT_MASCOT_OVERLAY_PREFS,
   MASCOT_AUDIO_MAX_BYTES,
   MASCOT_IMAGE_MAX_BYTES,
   MASCOT_MAX_REACTIONS,
@@ -32,10 +33,12 @@ import {
   formatMascotBytes,
   nextMascotIndex,
   type MascotAsset,
+  type MascotOverlayPrefs,
   type MascotState,
 } from '@/lib/mascot';
 import { fonts, type ThemeColors } from '@/lib/theme';
 import { playMascotSound, pruneMascotPlayers } from '@/services/mascotAudio';
+import { loadMascotOverlayPrefs, saveMascotOverlayPrefs } from '@/services/mascotOverlayPrefs';
 import { pickMascotAudioFiles, pickMascotImages } from '@/services/mascotPicker';
 import {
   addMascotReactionFiles,
@@ -55,6 +58,9 @@ export default function MascotScreen() {
   const { showToast } = useStore();
 
   const [mascot, setMascot] = useState<MascotState>(emptyMascotState);
+  const [overlayPrefs, setOverlayPrefs] = useState<MascotOverlayPrefs>({
+    ...DEFAULT_MASCOT_OVERLAY_PREFS,
+  });
   const [loaded, setLoaded] = useState(false);
   const [busy, setBusy] = useState<BusyKind>(null);
   const [error, setError] = useState('');
@@ -67,10 +73,11 @@ export default function MascotScreen() {
   useFocusEffect(
     useCallback(() => {
       let cancelled = false;
-      loadMascotState()
-        .then((state) => {
+      Promise.all([loadMascotState(), loadMascotOverlayPrefs()])
+        .then(([state, prefs]) => {
           if (cancelled) return;
           setMascot(state);
+          setOverlayPrefs(prefs);
           setLoaded(true);
         })
         .catch(() => {
@@ -179,6 +186,25 @@ export default function MascotScreen() {
     }
   };
 
+  const toggleOverlay = async () => {
+    const next: MascotOverlayPrefs = { ...overlayPrefs, enabled: !overlayPrefs.enabled };
+    setOverlayPrefs(next);
+    await saveMascotOverlayPrefs(next);
+    showToast(next.enabled ? '已開啟各頁面懸浮吉祥物' : '已關閉各頁面懸浮吉祥物');
+  };
+
+  const resetOverlayPosition = async () => {
+    const next: MascotOverlayPrefs = {
+      ...overlayPrefs,
+      enabled: true,
+      x: DEFAULT_MASCOT_OVERLAY_PREFS.x,
+      y: DEFAULT_MASCOT_OVERLAY_PREFS.y,
+    };
+    setOverlayPrefs(next);
+    await saveMascotOverlayPrefs(next);
+    showToast('已重設懸浮吉祥物位置');
+  };
+
   const handleTapMascot = () => {
     setTapCount((n) => n + 1);
     const nextSound = nextMascotIndex(mascot.sounds.length, soundIndexRef.current);
@@ -274,6 +300,50 @@ export default function MascotScreen() {
           <Text style={styles.tapStatus} testID="mascot-tap-status">
             {statusText}
           </Text>
+        </Card>
+
+        <Card style={styles.sectionCard} testID="mascot-overlay-card">
+          <View style={styles.sectionHead}>
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Text style={styles.sectionTitle}>在各頁面顯示懸浮吉祥物</Text>
+              <Text style={styles.sectionHint}>
+                開啟後會浮在所有頁面上，可拖曳到任何位置；點一下會播放音效並顯示點擊圖片。
+                {mascot.image ? '' : '（上傳吉祥物圖片後才會出現）'}
+              </Text>
+            </View>
+            <Pressable
+              onPress={() => void toggleOverlay()}
+              accessibilityRole="switch"
+              accessibilityLabel="在各頁面顯示懸浮吉祥物"
+              accessibilityState={{ checked: overlayPrefs.enabled }}
+              testID="mascot-overlay-toggle"
+              style={[
+                styles.switchTrack,
+                { backgroundColor: overlayPrefs.enabled ? colors.brand : colors.track },
+              ]}
+            >
+              <View
+                style={[
+                  styles.switchThumb,
+                  overlayPrefs.enabled ? styles.switchThumbOn : null,
+                ]}
+              />
+            </Pressable>
+          </View>
+          <View style={styles.overlayRow}>
+            <Text style={styles.overlayStatus} testID="mascot-overlay-status">
+              狀態：{overlayPrefs.enabled ? '已開啟（可拖曳）' : '已關閉'}
+            </Text>
+            <AppButton
+              variant="soft"
+              size="sm"
+              icon="locate-outline"
+              onPress={() => void resetOverlayPosition()}
+              testID="mascot-overlay-reset"
+            >
+              重設懸浮位置
+            </AppButton>
+          </View>
         </Card>
 
         {error ? (
@@ -544,6 +614,18 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   loadingRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 22, justifyContent: 'center' },
   loadingText: { fontSize: 13, color: colors.muted },
   sectionCard: { marginTop: 14, paddingVertical: 15, paddingHorizontal: 16, borderRadius: 22 },
+  switchTrack: { width: 46, height: 28, borderRadius: 999, padding: 3, justifyContent: 'center' },
+  switchThumb: { width: 22, height: 22, borderRadius: 11, backgroundColor: colors.white },
+  switchThumbOn: { transform: [{ translateX: 18 }] },
+  overlayRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginTop: 12,
+  },
+  overlayStatus: { flex: 1, minWidth: 140, fontSize: 12.5, fontWeight: '700', color: colors.ink2 },
   sectionHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   sectionTitle: { fontFamily: fonts.serif, fontSize: 16, fontWeight: '900', color: colors.ink },
   sectionHint: { fontSize: 11.5, lineHeight: 18, color: colors.muted, marginTop: 4 },

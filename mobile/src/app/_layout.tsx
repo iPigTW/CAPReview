@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, AppState, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { FloatingMascot } from '@/components/FloatingMascot';
 import { LoadingScreen, ResetOverlay, Toast } from '@/components/Overlays';
 import { PersistentTabBar } from '@/components/Screen';
 import {
@@ -73,6 +74,7 @@ function RootNavigator() {
               </Stack>
             </View>
             <PersistentTabBar />
+            <FloatingMascot />
             <Toast />
             <ResetOverlay />
           </>
