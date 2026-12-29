@@ -1587,6 +1587,10 @@ def run():
         check('AI timeout accepts custom seconds and clears error', tid(page, 'ai-timeout-input').input_value() == '120' and tid(page, 'ai-error').count() == 0, tid(page, 'ai-timeout-input').input_value())
         check('AI sheet includes optional bank field', tid(page, 'ai-bank').count() == 1 and tid(page, 'ai-bank').input_value() == '' and '儲存到題庫' in body(page), body(page)[:600])
         tid(page, 'ai-bank').fill('AI 衝刺')
+        check('AI sheet includes optional extra prompt field', tid(page, 'ai-extra-prompt').count() == 1 and '其他提示（選填）' in body(page) and '會附加到出題提示詞' in body(page), body(page)[:600])
+        tid(page, 'ai-extra-prompt').fill('多用生活情境題，並加強計算步驟')
+        wait(page, 150)
+        check('AI extra prompt shows character count', '已填' in body(page) and '/ 300 字' in body(page) and tid(page, 'ai-extra-prompt').input_value() == '多用生活情境題，並加強計算步驟', body(page)[:600])
         tid(page, 'ai-timeout-input').scroll_into_view_if_needed()
         wait(page, 150)
         shot(page, 'bank-ai-sheet.png')
@@ -1615,7 +1619,7 @@ def run():
         tid(page, 'ai-error-toggle').click()
         wait(page, 200)
         check('AI error can collapse again', '展開完整錯誤訊息' in tid(page, 'ai-error-toggle').inner_text() and tid(page, 'ai-error-text').bounding_box()['height'] == collapsed_ai_error_h, tid(page, 'ai-error-toggle').inner_text())
-        check('AI request uses custom count, selected chapter scope, model, bearer key and prompt scope', len(ai_requests) == 2 and json.loads(ai_requests[1]['body'])['model'] == 'deepseek-chat' and ai_requests[1]['headers'].get('authorization') == 'Bearer sk-e2e-test-key' and '範圍／主題：數與數線' in ai_requests[1]['body'] and '科目：數學' in ai_requests[1]['body'] and '難度：基礎' in ai_requests[1]['body'] and '題數：6' in ai_requests[1]['body'] and '七年級 因數與倍數' not in ai_requests[1]['body'], str(ai_requests[1])[:400])
+        check('AI request uses custom count, selected chapter scope, model, bearer key and prompt scope', len(ai_requests) == 2 and json.loads(ai_requests[1]['body'])['model'] == 'deepseek-chat' and ai_requests[1]['headers'].get('authorization') == 'Bearer sk-e2e-test-key' and '範圍／主題：數與數線' in ai_requests[1]['body'] and '科目：數學' in ai_requests[1]['body'] and '難度：基礎' in ai_requests[1]['body'] and '題數：6' in ai_requests[1]['body'] and '其他提示：多用生活情境題，並加強計算步驟' in ai_requests[1]['body'] and '七年級 因數與倍數' not in ai_requests[1]['body'], str(ai_requests[1])[:400])
         # The mocked 401 and aborted network request intentionally test error handling.
         logs = [l for l in logs if not ('Failed to load resource' in l and ('401' in l or 'ERR_FAILED' in l))]
 
@@ -1624,6 +1628,7 @@ def run():
         wait(page, 1300)
         st_ai = state(page)
         ai_qs = [q for q in st_ai['customQuestions'] if q.get('source') == 'ai']
+        check('AI prompt includes custom extra instructions in successful request', len(ai_requests) == 3 and '其他提示：多用生活情境題，並加強計算步驟' in json.loads(ai_requests[2]['body'])['messages'][1]['content'], str(len(ai_requests)))
         check('AI questions parsed, validated and saved from mocked response', len(ai_qs) == 2 and all(q['subjectId'] == 'math' and q['model'] == 'deepseek-chat' and q['topic'] == '數與數線' for q in ai_qs) and sorted(q['answer'] for q in ai_qs) == [1, 2], str(ai_qs)[:500])
         check('AI questions assigned to chosen local bank', all(q.get('bank') == 'AI 衝刺' for q in ai_qs), str([(q.get('id'), q.get('bank')) for q in ai_qs]))
         check('AI answers mapped from letter B and numeric 2', any(q['answer'] == 1 and q['question'].startswith('下列哪一個數') for q in ai_qs) and any(q['answer'] == 2 and q['question'].startswith('若 3x') for q in ai_qs), str([(q['answer'], q['question'][:16]) for q in ai_qs]))

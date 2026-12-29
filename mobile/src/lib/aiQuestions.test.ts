@@ -5,6 +5,7 @@ import {
   AI_COUNT_MIN,
   AI_ERROR_DETAIL_MAX,
   AI_ERROR_PREVIEW_LENGTH,
+  AI_EXTRA_PROMPT_MAX,
   AI_PROVIDERS,
   AI_TIMEOUT_MAX,
   AI_TIMEOUT_MIN,
@@ -178,6 +179,35 @@ describe('AI question helpers', () => {
     expect(fallback.user).toContain('科目：國語文');
     expect(fallback.user).toContain('108 課綱國中階段該科核心觀念');
     expect(fallback.user).toContain('題數：1');
+    expect(fallback.user).not.toContain('其他提示：');
+  });
+
+  test('extra prompt is optional, trimmed, capped and included in the user prompt', () => {
+    const withExtra = buildAIQuestionPrompt({
+      subjectId: 'math',
+      topic: '一元一次方程式',
+      count: 2,
+      difficulty: 'medium',
+      extraPrompt: '  多用生活情境題，\r\n並加強計算步驟  ',
+    });
+    expect(withExtra.system).toContain('其他提示');
+    expect(withExtra.user).toContain('其他提示：多用生活情境題，\n並加強計算步驟');
+    const normalized = normalizeAIQuestionOptions({
+      subjectId: 'math',
+      topic: '',
+      count: 1,
+      difficulty: 'basic',
+      extraPrompt: '字'.repeat(AI_EXTRA_PROMPT_MAX + 80),
+    });
+    expect(normalized.extraPrompt?.length).toBe(AI_EXTRA_PROMPT_MAX);
+    const blank = normalizeAIQuestionOptions({
+      subjectId: 'math',
+      topic: '',
+      count: 1,
+      difficulty: 'basic',
+      extraPrompt: '   ',
+    });
+    expect(blank.extraPrompt).toBe('');
   });
 
   test('custom AI count input parses 1–20 and normalizes/clamps values', () => {

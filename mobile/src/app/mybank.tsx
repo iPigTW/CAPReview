@@ -33,6 +33,7 @@ import {
   AI_COUNT_MIN,
   AI_COUNT_OPTIONS,
   AI_DIFFICULTIES,
+  AI_EXTRA_PROMPT_MAX,
   AI_PROVIDERS,
   AI_TIMEOUT_MAX,
   AI_TIMEOUT_MIN,
@@ -180,6 +181,7 @@ export default function MyBankScreen() {
   const aiCount = parseAICount(aiCountInput);
   const [aiTimeoutInput, setAiTimeoutInput] = useState(String(DEFAULT_AI_TIMEOUT_SEC));
   const [aiDifficulty, setAiDifficulty] = useState<AIDifficulty>('medium');
+  const [aiExtraPrompt, setAiExtraPrompt] = useState('');
   const [aiError, setAiError] = useState('');
   const [aiErrorExpanded, setAiErrorExpanded] = useState(false);
   const aiErrorExpandable = !!aiError && isExpandableAIError(aiError);
@@ -490,9 +492,11 @@ export default function MyBankScreen() {
         topic: aiTopic,
         count,
         difficulty: aiDifficulty,
+        extraPrompt: aiExtraPrompt,
       });
       const bankName = cleanBankName(aiBank);
       addCustomQuestions(inputs.map((q) => ({ ...q, ...(bankName ? { bank: bankName } : {}) })));
+      setAiExtraPrompt('');
       setAiOpen(false);
       showToast(`AI 已新增 ${inputs.length} 題`);
       if (filter !== 'all' && filter !== aiSubjectId) setFilter('all');
@@ -1465,6 +1469,32 @@ export default function MyBankScreen() {
                   {AI_DIFFICULTIES.find((d) => d.id === aiDifficulty)?.hint}
                 </Text>
 
+                <FieldLabel
+                  label="其他提示（選填）"
+                  hint={`最多 ${AI_EXTRA_PROMPT_MAX} 字；會附加到出題提示詞`}
+                />
+                <TextInput
+                  value={aiExtraPrompt}
+                  onChangeText={(text) => {
+                    setAiExtraPrompt(text.replace(/\r\n?/g, '\n').slice(0, AI_EXTRA_PROMPT_MAX));
+                    if (aiError) setAiError('');
+                  }}
+                  placeholder="例如：多用生活情境題、加強計算步驟、避免時事題…"
+                  placeholderTextColor={colors.placeholder}
+                  selectionColor={colors.brand}
+                  multiline
+                  textAlignVertical="top"
+                  maxLength={AI_EXTRA_PROMPT_MAX}
+                  style={[styles.input, styles.aiExtraInput]}
+                  testID="ai-extra-prompt"
+                  accessibilityLabel="AI 出題其他提示"
+                />
+                <Text style={styles.providerHint}>
+                  {aiExtraPrompt.trim()
+                    ? `已填 ${aiExtraPrompt.trim().length} / ${AI_EXTRA_PROMPT_MAX} 字，會一起送給 AI。`
+                    : '不填也可以；填了會影響出題風格、取材方向與選項設計。'}
+                </Text>
+
                 <FieldLabel label="題數" hint={`可自行輸入 ${AI_COUNT_MIN}–${AI_COUNT_MAX} 題`} />
                 <View style={styles.aiCountRow}>
                   <TextInput
@@ -2151,6 +2181,11 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
+  },
+  aiExtraInput: {
+    minHeight: 76,
+    paddingTop: 10,
+    lineHeight: 20,
   },
   aiCountInput: {
     width: 96,

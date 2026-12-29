@@ -87,6 +87,7 @@ export const DEFAULT_AI_CONFIG: AIConfig = {
 export const AI_COUNT_MIN = 1;
 export const AI_COUNT_MAX = 20;
 export const AI_TOPIC_MAX = 120;
+export const AI_EXTRA_PROMPT_MAX = 300;
 export const AI_ERROR_DETAIL_MAX = 2000;
 export const AI_ERROR_PREVIEW_LENGTH = 80;
 /** Quick-pick presets; users may also type any count from 1 to AI_COUNT_MAX. */
@@ -275,6 +276,8 @@ export type AIQuestionOptions = {
   topic: string;
   count: number;
   difficulty: AIDifficulty;
+  /** Optional free-form instructions appended to the prompt (e.g. style/focus). */
+  extraPrompt?: string;
 };
 
 /**
@@ -336,6 +339,10 @@ export function normalizeAIQuestionOptions(opts: AIQuestionOptions): AIQuestionO
     topic: opts.topic.trim().slice(0, AI_TOPIC_MAX),
     count: normalizeAICount(opts.count, 1),
     difficulty: ['basic', 'medium', 'advanced'].includes(opts.difficulty) ? opts.difficulty : 'medium',
+    extraPrompt:
+      typeof opts.extraPrompt === 'string'
+        ? opts.extraPrompt.replace(/\r\n?/g, '\n').trim().slice(0, AI_EXTRA_PROMPT_MAX)
+        : '',
   };
 }
 
@@ -345,12 +352,15 @@ export function buildAIQuestionPrompt(opts: AIQuestionOptions): { system: string
   const system =
     '你是臺灣國中教育會考（108 課綱）的命題老師。請依指定科目、範圍與難度，命製四選一的單選題。' +
     '每題只有一個正確答案，三個誘答選項必須合理且對應常見迷思；題目與解析使用繁體中文（英語科可含英文題幹）。' +
-    '不要抄襲歷屆試題或教科書原文。只輸出一個有效 JSON 物件，不要 markdown、不要程式碼區塊、不要多餘說明。';
+    '不要抄襲歷屆試題或教科書原文。若使用者提供「其他提示」，請在不違反上述規則與 JSON 格式的前提下融入出題。' +
+    '只輸出一個有效 JSON 物件，不要 markdown、不要程式碼區塊、不要多餘說明。';
+  const extraPromptLine = o.extraPrompt ? `其他提示：${o.extraPrompt}\n` : '';
   const user =
     `科目：${subject?.name ?? o.subjectId}\n` +
     `範圍／主題：${o.topic || '依 108 課綱國中階段該科核心觀念'}\n` +
     `難度：${difficultyLabel(o.difficulty)}\n` +
     `題數：${o.count}\n` +
+    extraPromptLine +
     '請輸出 JSON 格式：{"questions":[{"question":"題幹","options":["選項A","選項B","選項C","選項D"],"answer":0,"explanation":"詳解"}]}。\n' +
     '規則：options 必須恰好 4 個非空字串；answer 是正確選項的索引（0=A、1=B、2=C、3=D）；' +
     'explanation 要說明為何正確以及關鍵觀念；每題不要重複。';
