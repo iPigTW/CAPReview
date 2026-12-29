@@ -118,7 +118,7 @@ export default function AboutScreen() {
 
         <AboutCard icon="shield-checkmark-outline" title="隱私與離線使用">
           <P last>
-            題庫與原卷圖片存放於雲端 CDN，首次開啟需連網下載約 5 MB 題庫並快取在裝置內；下載完成後，不登入也能離線複習（原卷圖片第一次查看時需連網，之後由系統圖片快取）。自己出題與 AI 出題的題目存在學習資料中；AI 的端點、模型與 API 金鑰只存在這台裝置，不會同步。學習進度預設只儲存在本機；若你主動選擇登入 Google 帳號啟用雲端同步，進度會以加密連線備份到你專屬的 Firebase Cloud Firestore 路徑（users/{'{uid}'}/data/progress），方便跨裝置繼續學習。
+            題庫與原卷圖片存放於雲端 CDN，首次開啟需連網下載約 5 MB 題庫並快取在裝置內；下載完成後，不登入也能離線複習（原卷圖片第一次查看時需連網，之後由系統圖片快取）。自己出題與 AI 出題的題目存在學習資料中；複習或測驗時「問 AI」會把你設定的題目／章節內容送到你選的 AI 端點；AI 的端點、模型與 API 金鑰只存在這台裝置，不會同步。學習進度預設只儲存在本機；若你主動選擇登入 Google 帳號啟用雲端同步，進度會以加密連線備份到你專屬的 Firebase Cloud Firestore 路徑（users/{'{uid}'}/data/progress），方便跨裝置繼續學習。
           </P>
         </AboutCard>
 

@@ -25,7 +25,7 @@ import type { CustomQuestionInput } from '@/lib/core';
 
 export const AI_STORAGE_KEY = 'capreview.ai.v1';
 
-function formatAIEndpoint(baseUrl: string): string {
+export function formatAIEndpoint(baseUrl: string): string {
   try {
     const url = new URL(baseUrl);
     return `${url.protocol}//${url.host}${url.pathname}`;

@@ -15,6 +15,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AskAISheet } from '@/components/AskAISheet';
 import { CorrectBurst, CorrectReveal, BounceView } from '@/components/CorrectEffect';
 import { ExamImageCard } from '@/components/ExamImage';
 import { Screen } from '@/components/Screen';
@@ -30,6 +31,7 @@ import {
   subjectMap,
 } from '@/lib/core';
 import { examQuestionMap } from '@/lib/exams';
+import type { AIAskContext } from '@/lib/aiAsk';
 import { NOTE_TEXT_MAX } from '@/lib/notes';
 import { playAnswerSound } from '@/lib/sounds';
 import { useTheme, useThemedStyles } from '@/store/ui';
@@ -66,6 +68,7 @@ export default function QuizRunScreen() {
   const [noteText, setNoteText] = useState('');
   const [noteError, setNoteError] = useState('');
   const [noteSaving, setNoteSaving] = useState(false);
+  const [askOpen, setAskOpen] = useState(false);
 
   // Leaving the run screen always lands on the quiz setup tab. When we came
   // from /quiz we simply pop; otherwise replace the run entry with /quiz.
@@ -171,6 +174,34 @@ export default function QuizRunScreen() {
   const order = item.order && item.order.length === q.options.length ? item.order : [0, 1, 2, 3];
   const shownPractice = sMode === 'practice' && answered;
   const pictureOptions = !!examQ?.optionsFromImage;
+  const askOptions = order.map((oi) => q.options[oi] || '（請見原卷）');
+  const askSelected =
+    item.chosen != null
+      ? `${QUIZ_KEYS[order.indexOf(item.chosen)]}. ${q.options[item.chosen] || '（請見原卷）'}`
+      : undefined;
+  const askCorrect = shownPractice
+    ? `${QUIZ_KEYS[order.indexOf(q.answer)]}. ${q.options[q.answer] || '（請見原卷）'}`
+    : undefined;
+  const askContext: AIAskContext = {
+    mode: 'quiz',
+    subject: subject?.name,
+    chapter: ch ? `${VOL_LABEL[ch.vol]}・${ch.title}` : undefined,
+    title: ch?.title ?? (examQ ? `${examQ.year} 年會考 ${examQ.subjectLabel} 第 ${examQ.no} 題` : '我的題庫'),
+    scopeLabel: s.scopeLabel,
+    passage: examQ?.groupText || undefined,
+    question: examQ
+      ? examQ.stem || (examQ.groupText ? '' : `第 ${examQ.no} 題：請依上列選文作答。`)
+      : q.q,
+    options: askOptions,
+    selectedOption: askSelected,
+    answered: shownPractice,
+    correctOption: askCorrect,
+    explanation: shownPractice ? remapExplanationLetters(q.explain || '這題的解析正在整理中。', order) : undefined,
+    imageNote:
+      pictureOptions || examQ?.images.length || examQ?.passageImages.length
+        ? '本題含原卷圖片，以上文字可能不完整；請依可讀文字與選項協助，不確定時請說明。'
+        : undefined,
+  };
 
   const handleNext = () => {
     const { progressed, recordId } = nextQuestion();
@@ -252,6 +283,13 @@ export default function QuizRunScreen() {
         <Text style={styles.timerText}>{fmtClock((now - s.startedAt) / 1000)}</Text>
       </View>
       <IconButton
+        name="sparkles-outline"
+        accessibilityLabel="問 AI"
+        onPress={() => setAskOpen(true)}
+        testID="quiz-open-ai"
+        buttonSize={34}
+      />
+      <IconButton
         name="create-outline"
         accessibilityLabel="測驗筆記"
         onPress={() => void openQuizNote()}
@@ -262,6 +300,7 @@ export default function QuizRunScreen() {
   );
 
   return (
+    <>
     <Screen
       title={examQ ? `會考題・${MODE_LABEL[sMode]}` : MODE_LABEL[sMode]}
       tabbar={false}
@@ -491,6 +530,21 @@ export default function QuizRunScreen() {
           </View>
         ) : null}
 
+        <View style={styles.aiAskRow}>
+          <AppButton
+            variant="soft"
+            size="sm"
+            icon="sparkles-outline"
+            onPress={() => setAskOpen(true)}
+            testID="quiz-ask-ai"
+          >
+            問 AI 這題
+          </AppButton>
+          <Text style={styles.aiAskHint}>
+            {shownPractice ? '可問觀念、解題步驟或選項比較' : '已附上題目與選項，不會自動附上答案'}
+          </Text>
+        </View>
+
         {/* Footer action */}
         <View style={styles.foot}>
           {sMode === 'practice' ? (
@@ -613,6 +667,8 @@ export default function QuizRunScreen() {
         </KeyboardAvoidingView>
       </Modal>
     </Screen>
+    {askOpen ? <AskAISheet context={askContext} onClose={() => setAskOpen(false)} /> : null}
+    </>
   );
 }
 
@@ -798,4 +854,6 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   },
   noteErrorText: { flex: 1, fontSize: 12.5, lineHeight: 19, color: colors.bad, fontWeight: '600' },
   noteActs: { flexDirection: 'row', gap: 10, marginTop: 14 },
+  aiAskRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginTop: 10 },
+  aiAskHint: { flex: 1, minWidth: 120, fontSize: 11.5, lineHeight: 17, color: colors.muted },
 });

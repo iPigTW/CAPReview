@@ -442,6 +442,14 @@ export default function MeScreen() {
               testID="menu-mybank"
             />
             <MenuItem
+              icon="hardware-chip-outline"
+              iconBg={colors.brandSoft}
+              iconColor={colors.brand}
+              label="AI 設定（模型與金鑰）"
+              onPress={() => router.push('/ai-settings')}
+              testID="menu-ai-settings"
+            />
+            <MenuItem
               icon="refresh-outline"
               iconBg={colors.accentSoft}
               iconColor={colors.accentDeep}

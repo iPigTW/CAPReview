@@ -2,6 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { AskAISheet } from '@/components/AskAISheet';
 import { PaperImage } from '@/components/ExamImage';
 import { GeoFigureCard } from '@/components/GeoFigure';
 import { NotFound } from '@/components/NotFound';
@@ -26,6 +27,7 @@ import {
   customQuizId,
   subjectMap,
 } from '@/lib/core';
+import type { AIAskContext } from '@/lib/aiAsk';
 import { buildChapterQuizParams, chapterExamCountChoices } from '@/lib/examQuiz';
 import { examByChapter, examImage, questionHasImages } from '@/lib/exams';
 import { useTheme, useThemedStyles } from '@/store/ui';
@@ -38,6 +40,7 @@ export default function ChapterScreen() {
   const router = useRouter();
   const { state, visitChapter, toggleBookmark, launchQuiz } = useStore();
   const [examInclude, setExamInclude] = useState(0);
+  const [askOpen, setAskOpen] = useState(false);
   const params = useLocalSearchParams<{ id?: string | string[] }>();
   const id = (Array.isArray(params.id) ? params.id[0] : params.id) || '';
   const ch = chapterMap[id];
@@ -69,17 +72,38 @@ export default function ChapterScreen() {
     if (ok) router.push('/quiz/run');
   };
 
+  const askContext: AIAskContext = {
+    mode: 'review',
+    subject: s.name,
+    chapter: `${VOL_LABEL[ch.vol]}・第 ${ch.subjNum} 章`,
+    title: ch.title,
+    summary: ch.summary,
+    keywords: ch.keywords,
+    keyPoints: ch.points,
+    details: ch.details,
+    tables: ch.tables.map((tb) => ({ title: tb.title, headers: tb.headers, rows: tb.rows })),
+  };
+
   return (
+    <>
     <Screen
       title={s.name}
       right={
-        <IconButton
-          name={marked ? 'bookmark' : 'bookmark-outline'}
-          on={marked}
-          accessibilityLabel="收藏章節"
-          onPress={() => toggleBookmark(ch.id)}
-          testID="bookmark-chapter"
-        />
+        <View style={styles.topActions}>
+          <IconButton
+            name="sparkles-outline"
+            accessibilityLabel="問 AI"
+            onPress={() => setAskOpen(true)}
+            testID="chapter-open-ai"
+          />
+          <IconButton
+            name={marked ? 'bookmark' : 'bookmark-outline'}
+            on={marked}
+            accessibilityLabel="收藏章節"
+            onPress={() => toggleBookmark(ch.id)}
+            testID="bookmark-chapter"
+          />
+        </View>
       }
     >
       {/* Hero */}
@@ -103,6 +127,28 @@ export default function ChapterScreen() {
         <Text style={styles.summaryLbl}>本章摘要</Text>
         <Text style={styles.summaryText}>{ch.summary}</Text>
       </View>
+
+      {/* Ask AI CTA */}
+      <Pressable
+        onPress={() => setAskOpen(true)}
+        accessibilityRole="button"
+        accessibilityLabel="問 AI 助教"
+        testID="chapter-ask-ai-cta"
+        style={({ pressed }) => [
+          styles.aiAskCard,
+          { backgroundColor: colors.card, borderColor: colors.line },
+          pressed && { opacity: 0.82 },
+        ]}
+      >
+        <View style={[styles.aiAskIcon, { backgroundColor: colors.brandSoft }]}>
+          <Icon name="sparkles-outline" size={20} color={colors.brand} />
+        </View>
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <Text style={[styles.aiAskTitle, { color: colors.ink }]}>問 AI 助教</Text>
+          <Text style={styles.aiAskSub}>對這章有疑問？AI 會參考摘要、重點與解析幫你解答</Text>
+        </View>
+        <Icon name="chevron-forward" size={17} color={colors.chevron} />
+      </Pressable>
 
       {/* Key points */}
       <View style={styles.section}>
@@ -371,6 +417,8 @@ export default function ChapterScreen() {
         <Text style={styles.tinyNote}>已標記為複習過・重要概念可加入收藏</Text>
       </View>
     </Screen>
+    {askOpen ? <AskAISheet context={askContext} onClose={() => setAskOpen(false)} /> : null}
+    </>
   );
 }
 
@@ -409,6 +457,7 @@ function NoteCard({
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
+  topActions: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   hero: { paddingHorizontal: 18, paddingTop: 4 },
   crumb: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
   crumbText: { fontSize: 12.5, color: colors.muted, fontWeight: '600' },
@@ -441,6 +490,26 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     marginBottom: 4,
   },
   summaryText: { fontSize: 14.5, lineHeight: 26, color: colors.ink },
+  aiAskCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    marginHorizontal: 18,
+    marginTop: 12,
+    paddingVertical: 11,
+    paddingHorizontal: 13,
+    borderRadius: 16,
+    borderWidth: 1,
+  },
+  aiAskIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  aiAskTitle: { fontSize: 13.5, fontWeight: '800' },
+  aiAskSub: { fontSize: 11.5, lineHeight: 17, color: colors.muted, marginTop: 2 },
   section: { marginTop: 26, paddingHorizontal: 18 },
   pointCard: {
     flexDirection: 'row',
