@@ -92,6 +92,17 @@ export default function SubjectScreen() {
         </View>
       </View>
 
+      <View style={{ paddingHorizontal: 18, marginTop: 12 }}>
+        <AppButton
+          variant="soft"
+          icon="add-outline"
+          onPress={() => router.push(`/custom-curriculum?subjectId=${encodeURIComponent(s.id)}`)}
+          testID="subject-add-chapter"
+        >
+          新增自訂章節
+        </AppButton>
+      </View>
+
       <View style={{ paddingHorizontal: 18 }}>
         {VOLS.map((v) => {
           const chs = s.vols[v.key] || [];

@@ -70,7 +70,7 @@ export function ChapterRow({
       </Pressable>
       <View style={styles.right}>
         {showSubject ? <Tag label={SHORT_NAME[ch.subjectId] || subject.name} variant="soft" /> : null}
-        <MasteryTag ch={ch} state={state} />
+        {ch.custom ? <Tag label="自訂" variant="gray" /> : <MasteryTag ch={ch} state={state} />}
         {bookmark ? (
           <IconButton
             name={marked ? 'bookmark' : 'bookmark-outline'}

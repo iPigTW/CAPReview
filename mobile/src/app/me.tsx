@@ -19,7 +19,9 @@ import {
 import {
   APP_VERSION,
   MODE_LABEL,
+  activeCustomChapters,
   activeCustomQuestions,
+  activeCustomSubjects,
   activeStreak,
   chapters,
   fmtDateTime,
@@ -210,6 +212,8 @@ export default function MeScreen() {
   const wc = Object.keys(state.wrong).length;
   const bc = Object.keys(state.bookmarks).length;
   const qc = activeCustomQuestions(state.customQuestions).length;
+  const customCurriculumCount =
+    activeCustomSubjects(state.customSubjects).length + activeCustomChapters(state.customChapters).length;
 
   return (
     <Screen>
@@ -448,6 +452,17 @@ export default function MeScreen() {
               label="AI 設定（模型與金鑰）"
               onPress={() => router.push('/ai-settings')}
               testID="menu-ai-settings"
+            />
+            <MenuItem
+              icon="library-outline"
+              iconBg={colors.accentSoft}
+              iconColor={colors.accentDeep}
+              label="自訂科目與章節"
+              badge={customCurriculumCount || undefined}
+              badgeBg={colors.accentSoft}
+              badgeColor={colors.accentDeep}
+              onPress={() => router.push('/custom-curriculum')}
+              testID="menu-custom-curriculum"
             />
             <MenuItem
               icon="refresh-outline"

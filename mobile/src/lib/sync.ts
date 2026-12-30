@@ -8,9 +8,13 @@ import {
   defaultState,
   defaultStudyPlan,
   mergeLoadedState,
+  normalizeCustomChapters,
   normalizeCustomQuestions,
+  normalizeCustomSubjects,
   type AppState,
+  type CustomChapter,
   type CustomQuestion,
+  type CustomSubject,
   type DayStat,
   type HistoryRecord,
   type QStat,
@@ -336,6 +340,38 @@ function mergeCustomQuestions(
   return normalizeCustomQuestions(Array.from(map.values()));
 }
 
+function mergeCustomSubjects(
+  a: CustomSubject[],
+  b: CustomSubject[],
+  preferRemoteOnTie: boolean,
+): CustomSubject[] {
+  const map = new Map<string, CustomSubject>();
+  for (const s of a ?? []) map.set(s.id, s);
+  for (const s of b ?? []) {
+    const prev = map.get(s.id);
+    if (!prev || s.updatedAt > prev.updatedAt || (s.updatedAt === prev.updatedAt && preferRemoteOnTie)) {
+      map.set(s.id, s);
+    }
+  }
+  return normalizeCustomSubjects(Array.from(map.values()));
+}
+
+function mergeCustomChapters(
+  a: CustomChapter[],
+  b: CustomChapter[],
+  preferRemoteOnTie: boolean,
+): CustomChapter[] {
+  const map = new Map<string, CustomChapter>();
+  for (const c of a ?? []) map.set(c.id, c);
+  for (const c of b ?? []) {
+    const prev = map.get(c.id);
+    if (!prev || c.updatedAt > prev.updatedAt || (c.updatedAt === prev.updatedAt && preferRemoteOnTie)) {
+      map.set(c.id, c);
+    }
+  }
+  return normalizeCustomChapters(Array.from(map.values()));
+}
+
 function mergeDaily(a: AppState['daily'], b: AppState['daily']): AppState['daily'] {
   const aDate = a.date || '';
   const bDate = b.date || '';
@@ -441,6 +477,16 @@ export function mergeCloudData(
     customQuestions: mergeCustomQuestions(
       localState.customQuestions ?? [],
       remote.state.customQuestions ?? [],
+      preferRemoteOnTie,
+    ),
+    customSubjects: mergeCustomSubjects(
+      localState.customSubjects ?? [],
+      remote.state.customSubjects ?? [],
+      preferRemoteOnTie,
+    ),
+    customChapters: mergeCustomChapters(
+      localState.customChapters ?? [],
+      remote.state.customChapters ?? [],
       preferRemoteOnTie,
     ),
     lastChapter: preferRemoteOnTie

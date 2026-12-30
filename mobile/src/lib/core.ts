@@ -130,11 +130,15 @@ export type Chapter = {
   pitfall: string;
   keywords: string[];
   quiz: Quiz[];
+  /** True when synthesized from a user-created chapter. */
+  custom?: boolean;
 };
 export type Subject = Omit<RawSubject, 'volumes'> & {
   chapters: Chapter[];
   vols: Record<VolKey, Chapter[]>;
   count: number;
+  /** True when synthesized from a user-created subject. */
+  custom?: boolean;
 };
 
 export type WrongEntry = { wrongCount: number; lastWrongAt: number; chosen: number | null };
@@ -201,6 +205,9 @@ export type AppState = {
   plan: StudyPlan;
   /** User-authored or AI-generated questions (soft-deleted entries keep `deleted: true` for sync). */
   customQuestions: CustomQuestion[];
+  /** User-created subjects and chapters (soft-deleted entries keep `deleted: true` for sync). */
+  customSubjects: CustomSubject[];
+  customChapters: CustomChapter[];
   session: Session | null;
   lastChapter: string | null;
   settings: Record<string, unknown>;
@@ -261,6 +268,45 @@ export type CustomQuestion = {
   createdAt: number;
   updatedAt: number;
   deleted?: boolean;
+};
+export type CustomSubject = {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  icon: string;
+  color: string;
+  tint: string;
+  createdAt: number;
+  updatedAt: number;
+  deleted?: boolean;
+};
+export type CustomSubjectInput = {
+  id?: string;
+  name: string;
+  tagline?: string;
+  description?: string;
+  icon?: string;
+  color?: string;
+};
+export type CustomChapter = {
+  id: string;
+  subjectId: string;
+  vol: VolKey;
+  title: string;
+  subtitle: string;
+  content: string;
+  createdAt: number;
+  updatedAt: number;
+  deleted?: boolean;
+};
+export type CustomChapterInput = {
+  id?: string;
+  subjectId: string;
+  vol: VolKey;
+  title: string;
+  subtitle?: string;
+  content?: string;
 };
 export type CustomQuestionInput = {
   id?: string;
@@ -791,9 +837,14 @@ export const curriculum: CurriculumIndex = {
   totalQuizzes: 0,
 };
 
+let baseCurriculumIndex: CurriculumIndex | null = null;
+let customCurriculumOverlay: { subjects: CustomSubject[]; chapters: CustomChapter[] } = {
+  subjects: [],
+  chapters: [],
+};
+
 /** Replace the live curriculum index in place (keeps exported array/object identities). */
-export function hydrateCurriculum(raw: RawSubject[]): CurriculumIndex {
-  const index = buildIndex(raw);
+function writeLiveCurriculumIndex(index: CurriculumIndex): void {
   subjects.splice(0, subjects.length, ...index.subjects);
   for (const key of Object.keys(subjectMap)) delete subjectMap[key];
   Object.assign(subjectMap, index.subjectMap);
@@ -809,7 +860,40 @@ export function hydrateCurriculum(raw: RawSubject[]): CurriculumIndex {
   totalQuizzes = index.totalQuizzes;
   curriculum.totalChapters = index.totalChapters;
   curriculum.totalQuizzes = index.totalQuizzes;
-  return index;
+}
+
+/**
+ * Replace the live curriculum index in place (keeps exported array/object
+ * identities). Any active user-created subjects/chapters are re-applied on top
+ * of the freshly loaded cloud bank.
+ */
+export function hydrateCurriculum(raw: RawSubject[]): CurriculumIndex {
+  const base = buildIndex(raw);
+  baseCurriculumIndex = base;
+  const merged = buildMergedCustomIndex(base, customCurriculumOverlay.subjects, customCurriculumOverlay.chapters);
+  writeLiveCurriculumIndex(merged);
+  return merged;
+}
+
+/**
+ * Apply (or clear) user-created subjects/chapters on top of the last hydrated
+ * cloud curriculum. Called by the store before committing state changes.
+ */
+export function applyCustomCurriculum(
+  customSubjects: CustomSubject[] | undefined | null,
+  customChapters: CustomChapter[] | undefined | null,
+): void {
+  customCurriculumOverlay = {
+    subjects: normalizeCustomSubjects(customSubjects),
+    chapters: normalizeCustomChapters(customChapters),
+  };
+  if (!baseCurriculumIndex) return;
+  const merged = buildMergedCustomIndex(
+    baseCurriculumIndex,
+    customCurriculumOverlay.subjects,
+    customCurriculumOverlay.chapters,
+  );
+  writeLiveCurriculumIndex(merged);
 }
 
 /* ------------------------------------------------------------------ */
@@ -906,6 +990,8 @@ export function defaultState(): AppState {
     daily: { date: null, read: 0, answered: 0, quizzes: 0, fixed: 0, chapters: {} },
     plan: defaultStudyPlan(),
     customQuestions: [],
+    customSubjects: [],
+    customChapters: [],
     session: null,
     lastChapter: null,
     settings: {},
@@ -940,6 +1026,8 @@ export function mergeLoadedState(raw: unknown): AppState {
   if (!isRecord(out.days)) out.days = {};
   out.plan = normalizeStudyPlan(out.plan);
   out.customQuestions = normalizeCustomQuestions(out.customQuestions);
+  out.customSubjects = normalizeCustomSubjects(out.customSubjects);
+  out.customChapters = normalizeCustomChapters(out.customChapters);
   if (!isRecord(out.settings)) out.settings = {};
   if (!Array.isArray(out.history)) out.history = [];
   const session = out.session;
@@ -1490,9 +1578,437 @@ export function activeCustomQuestions(list: CustomQuestion[] | undefined | null)
   return (list ?? []).filter((q) => !q.deleted);
 }
 
+/* ------------------------------------------------------------------ */
+/* User-created subjects & chapters                                   */
+/* ------------------------------------------------------------------ */
+
+export const CUSTOM_SUBJECT_NAME_MAX = 20;
+export const CUSTOM_SUBJECT_TAGLINE_MAX = 50;
+export const CUSTOM_SUBJECT_DESCRIPTION_MAX = 200;
+export const CUSTOM_CHAPTER_TITLE_MAX = 40;
+export const CUSTOM_CHAPTER_SUBTITLE_MAX = 60;
+export const CUSTOM_CHAPTER_CONTENT_MAX = 5000;
+
+export const CUSTOM_SUBJECT_PALETTE: { color: string; tint: string }[] = [
+  { color: '#2C6F9B', tint: '#E4F0F8' },
+  { color: '#2E7D6E', tint: '#E1F1EC' },
+  { color: '#A4582E', tint: '#F8EADF' },
+  { color: '#7A5AA6', tint: '#EEE7F7' },
+  { color: '#3B7A45', tint: '#E3F1E5' },
+  { color: '#A34D63', tint: '#F8E5EB' },
+];
+
+export function isCustomSubjectId(id: string): boolean {
+  return typeof id === 'string' && id.startsWith('custom-subj-');
+}
+
+export function isCustomChapterId(id: string): boolean {
+  return typeof id === 'string' && id.startsWith('custom-ch-');
+}
+
+function cleanMultiline(value: unknown, max: number): string {
+  return String(value ?? '')
+    .replace(/\r\n?/g, '\n')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .trim()
+    .slice(0, max);
+}
+
+function paletteFor(rawColor: unknown, seed: string): { color: string; tint: string } {
+  const wanted = cleanText(rawColor).toLowerCase();
+  const match = CUSTOM_SUBJECT_PALETTE.find((p) => p.color.toLowerCase() === wanted);
+  if (match) return match;
+  let hash = 0;
+  for (let i = 0; i < seed.length; i += 1) hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  return CUSTOM_SUBJECT_PALETTE[hash % CUSTOM_SUBJECT_PALETTE.length];
+}
+
+export function activeCustomSubjects(list: CustomSubject[] | undefined | null): CustomSubject[] {
+  return (list ?? []).filter((s) => !s.deleted);
+}
+
+export function activeCustomChapters(list: CustomChapter[] | undefined | null): CustomChapter[] {
+  return (list ?? []).filter((c) => !c.deleted);
+}
+
+export function normalizeCustomSubject(raw: unknown): CustomSubject | null {
+  if (!isRecord(raw)) return null;
+  const id = cleanText(raw.id);
+  if (!isCustomSubjectId(id)) return null;
+  const name = cleanText(raw.name).slice(0, CUSTOM_SUBJECT_NAME_MAX);
+  if (!name) return null;
+  const createdAtRaw = Number(raw.createdAt);
+  const updatedAtRaw = Number(raw.updatedAt);
+  const createdAt = Number.isFinite(createdAtRaw) && createdAtRaw > 0 ? createdAtRaw : 1;
+  const updatedAt =
+    Number.isFinite(updatedAtRaw) && updatedAtRaw > 0 ? Math.max(createdAt, updatedAtRaw) : createdAt;
+  const theme = paletteFor(raw.color, id);
+  const iconRaw = cleanText(raw.icon);
+  const icon = Array.from(iconRaw)[0] || Array.from(name)[0] || '自';
+  return {
+    id,
+    name,
+    tagline: cleanText(raw.tagline).slice(0, CUSTOM_SUBJECT_TAGLINE_MAX),
+    description: cleanMultiline(raw.description, CUSTOM_SUBJECT_DESCRIPTION_MAX),
+    icon,
+    color: theme.color,
+    tint: theme.tint,
+    createdAt,
+    updatedAt,
+    ...(raw.deleted === true ? { deleted: true } : {}),
+  };
+}
+
+export function normalizeCustomSubjects(raw: unknown): CustomSubject[] {
+  if (!Array.isArray(raw)) return [];
+  const byId = new Map<string, CustomSubject>();
+  for (const item of raw) {
+    const s = normalizeCustomSubject(item);
+    if (!s) continue;
+    const prev = byId.get(s.id);
+    if (!prev || s.updatedAt >= prev.updatedAt) byId.set(s.id, s);
+  }
+  return Array.from(byId.values()).sort(
+    (a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id),
+  );
+}
+
+export function normalizeCustomChapter(raw: unknown): CustomChapter | null {
+  if (!isRecord(raw)) return null;
+  const id = cleanText(raw.id);
+  if (!isCustomChapterId(id)) return null;
+  const subjectId = cleanText(raw.subjectId);
+  if (!subjectId) return null;
+  const vol = cleanText(raw.vol) as VolKey;
+  if (!VOL_KEYS.includes(vol)) return null;
+  const title = cleanText(raw.title).slice(0, CUSTOM_CHAPTER_TITLE_MAX);
+  if (!title) return null;
+  const createdAtRaw = Number(raw.createdAt);
+  const updatedAtRaw = Number(raw.updatedAt);
+  const createdAt = Number.isFinite(createdAtRaw) && createdAtRaw > 0 ? createdAtRaw : 1;
+  const updatedAt =
+    Number.isFinite(updatedAtRaw) && updatedAtRaw > 0 ? Math.max(createdAt, updatedAtRaw) : createdAt;
+  return {
+    id,
+    subjectId,
+    vol,
+    title,
+    subtitle: cleanText(raw.subtitle).slice(0, CUSTOM_CHAPTER_SUBTITLE_MAX),
+    content: cleanMultiline(raw.content, CUSTOM_CHAPTER_CONTENT_MAX),
+    createdAt,
+    updatedAt,
+    ...(raw.deleted === true ? { deleted: true } : {}),
+  };
+}
+
+export function normalizeCustomChapters(raw: unknown): CustomChapter[] {
+  if (!Array.isArray(raw)) return [];
+  const byId = new Map<string, CustomChapter>();
+  for (const item of raw) {
+    const c = normalizeCustomChapter(item);
+    if (!c) continue;
+    const prev = byId.get(c.id);
+    if (!prev || c.updatedAt >= prev.updatedAt) byId.set(c.id, c);
+  }
+  return Array.from(byId.values()).sort(
+    (a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id),
+  );
+}
+
+export function validateCustomSubjectInput(input: CustomSubjectInput): string | null {
+  if (!input || typeof input !== 'object') return '科目資料格式不正確';
+  const name = cleanText((input as CustomSubjectInput).name);
+  if (!name) return '請輸入科目名稱';
+  if (Array.from(name).length > CUSTOM_SUBJECT_NAME_MAX) return `科目名稱最多 ${CUSTOM_SUBJECT_NAME_MAX} 字`;
+  if (cleanText(input.tagline).length > CUSTOM_SUBJECT_TAGLINE_MAX) {
+    return `科目標語最多 ${CUSTOM_SUBJECT_TAGLINE_MAX} 字`;
+  }
+  if (cleanMultiline(input.description, CUSTOM_SUBJECT_DESCRIPTION_MAX + 1).length > CUSTOM_SUBJECT_DESCRIPTION_MAX) {
+    return `科目說明最多 ${CUSTOM_SUBJECT_DESCRIPTION_MAX} 字`;
+  }
+  return null;
+}
+
+function newCustomEntityId(prefix: string, now: Date, taken: Set<string>): string {
+  for (let i = 0; i < 8; i += 1) {
+    const id = `${prefix}${now.getTime().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+    if (!taken.has(id)) return id;
+  }
+  return `${prefix}${now.getTime().toString(36)}${taken.size + 1}`;
+}
+
+export function saveCustomSubjectIn(
+  state: AppState,
+  input: CustomSubjectInput,
+  now: Date = new Date(),
+): AppState {
+  if (validateCustomSubjectInput(input)) return state;
+  const list = state.customSubjects ?? [];
+  const existing = input.id ? list.find((s) => s.id === input.id) : undefined;
+  const taken = new Set(list.map((s) => s.id));
+  const inputId = cleanText(input.id);
+  const id =
+    existing?.id ??
+    (isCustomSubjectId(inputId) && !taken.has(inputId)
+      ? inputId
+      : newCustomEntityId('custom-subj-', now, taken));
+  const createdAt = existing?.createdAt ?? now.getTime();
+  const updatedAt = Math.max(now.getTime(), (existing?.updatedAt ?? 0) + 1);
+  const saved = normalizeCustomSubject({
+    id,
+    name: cleanText(input.name),
+    tagline: cleanText(input.tagline),
+    description: cleanMultiline(input.description, CUSTOM_SUBJECT_DESCRIPTION_MAX),
+    icon: input.icon ?? existing?.icon,
+    color: input.color ?? existing?.color,
+    createdAt,
+    updatedAt,
+  });
+  if (!saved) return state;
+  const next = existing ? list.map((s) => (s.id === id ? saved : s)) : [...list, saved];
+  return { ...state, customSubjects: normalizeCustomSubjects(next) };
+}
+
+export function deleteCustomSubjectIn(
+  state: AppState,
+  id: string,
+  now: Date = new Date(),
+): AppState {
+  if (!isCustomSubjectId(id)) return state;
+  const list = state.customSubjects ?? [];
+  const existing = list.find((s) => s.id === id);
+  if (!existing || existing.deleted) return state;
+  const stamp = Math.max(now.getTime(), existing.updatedAt + 1);
+  const customSubjects = normalizeCustomSubjects(
+    list.map((s) => (s.id === id ? { ...s, deleted: true, updatedAt: stamp } : s)),
+  );
+  const removedChapterIds = new Set(
+    (state.customChapters ?? [])
+      .filter((c) => c.subjectId === id && !c.deleted)
+      .map((c) => c.id),
+  );
+  const customChapters = normalizeCustomChapters(
+    (state.customChapters ?? []).map((c) =>
+      c.subjectId === id && !c.deleted
+        ? { ...c, deleted: true, updatedAt: Math.max(stamp, c.updatedAt + 1) }
+        : c,
+    ),
+  );
+  const studied = { ...state.studied };
+  const bookmarks = { ...state.bookmarks };
+  for (const cid of removedChapterIds) {
+    delete studied[cid];
+    delete bookmarks[cid];
+  }
+  return {
+    ...state,
+    customSubjects,
+    customChapters,
+    studied,
+    bookmarks,
+    lastChapter: state.lastChapter && removedChapterIds.has(state.lastChapter) ? null : state.lastChapter,
+  };
+}
+
+function subjectExistsForCustomChapter(state: AppState, subjectId: string): boolean {
+  if (isCustomSubjectId(subjectId)) {
+    return activeCustomSubjects(state.customSubjects).some((s) => s.id === subjectId);
+  }
+  const baseSubject = subjectMap[subjectId];
+  return !!baseSubject && !baseSubject.custom;
+}
+
+export function validateCustomChapterInput(input: CustomChapterInput, state?: AppState): string | null {
+  if (!input || typeof input !== 'object') return '章節資料格式不正確';
+  const subjectId = cleanText((input as CustomChapterInput).subjectId);
+  if (!subjectId) return '請選擇科目';
+  if (state && !subjectExistsForCustomChapter(state, subjectId)) return '找不到這個科目';
+  if (!state && !subjectMap[subjectId]) return '找不到這個科目';
+  const vol = cleanText(input.vol);
+  if (!VOL_KEYS.includes(vol as VolKey)) return '請選擇冊別';
+  const title = cleanText(input.title);
+  if (!title) return '請輸入章節名稱';
+  if (Array.from(title).length > CUSTOM_CHAPTER_TITLE_MAX) return `章節名稱最多 ${CUSTOM_CHAPTER_TITLE_MAX} 字`;
+  if (cleanText(input.subtitle).length > CUSTOM_CHAPTER_SUBTITLE_MAX) {
+    return `章節副標最多 ${CUSTOM_CHAPTER_SUBTITLE_MAX} 字`;
+  }
+  const content = cleanMultiline(input.content, CUSTOM_CHAPTER_CONTENT_MAX + 1);
+  if (content.length > CUSTOM_CHAPTER_CONTENT_MAX) return `章節內容最多 ${CUSTOM_CHAPTER_CONTENT_MAX} 字`;
+  return null;
+}
+
+export function saveCustomChapterIn(
+  state: AppState,
+  input: CustomChapterInput,
+  now: Date = new Date(),
+): AppState {
+  if (validateCustomChapterInput(input, state)) return state;
+  const list = state.customChapters ?? [];
+  const existing = input.id ? list.find((c) => c.id === input.id) : undefined;
+  const taken = new Set(list.map((c) => c.id));
+  const inputId = cleanText(input.id);
+  const id =
+    existing?.id ??
+    (isCustomChapterId(inputId) && !taken.has(inputId)
+      ? inputId
+      : newCustomEntityId('custom-ch-', now, taken));
+  const createdAt = existing?.createdAt ?? now.getTime();
+  const updatedAt = Math.max(now.getTime(), (existing?.updatedAt ?? 0) + 1);
+  const saved = normalizeCustomChapter({
+    id,
+    subjectId: cleanText(input.subjectId),
+    vol: cleanText(input.vol),
+    title: cleanText(input.title),
+    subtitle: cleanText(input.subtitle),
+    content: cleanMultiline(input.content, CUSTOM_CHAPTER_CONTENT_MAX),
+    createdAt,
+    updatedAt,
+  });
+  if (!saved) return state;
+  const next = existing ? list.map((c) => (c.id === id ? saved : c)) : [...list, saved];
+  return { ...state, customChapters: normalizeCustomChapters(next) };
+}
+
+export function deleteCustomChapterIn(
+  state: AppState,
+  id: string,
+  now: Date = new Date(),
+): AppState {
+  if (!isCustomChapterId(id)) return state;
+  const list = state.customChapters ?? [];
+  const existing = list.find((c) => c.id === id);
+  if (!existing || existing.deleted) return state;
+  const updatedAt = Math.max(now.getTime(), existing.updatedAt + 1);
+  const next = list.map((c) => (c.id === id ? { ...c, deleted: true, updatedAt } : c));
+  const studied = { ...state.studied };
+  const bookmarks = { ...state.bookmarks };
+  delete studied[id];
+  delete bookmarks[id];
+  return {
+    ...state,
+    customChapters: normalizeCustomChapters(next),
+    studied,
+    bookmarks,
+    lastChapter: state.lastChapter === id ? null : state.lastChapter,
+  };
+}
+
+function synthesizeCustomChapter(c: CustomChapter, volIdx: number, subjNum: number): Chapter {
+  return {
+    id: c.id,
+    subjectId: c.subjectId,
+    vol: c.vol,
+    volIdx,
+    subjNum,
+    title: c.title,
+    subtitle: c.subtitle || '自訂章節筆記',
+    summary: c.content || c.subtitle || '自訂章節',
+    points: [],
+    details: [],
+    tables: [],
+    figures: [],
+    tip: '',
+    pitfall: '',
+    keywords: [],
+    quiz: [],
+    custom: true,
+  };
+}
+
+function buildMergedCustomIndex(
+  base: CurriculumIndex,
+  customSubjects: CustomSubject[] | undefined,
+  customChapters: CustomChapter[] | undefined,
+): CurriculumIndex {
+  const activeSubjects = activeCustomSubjects(customSubjects);
+  const customSubjectIds = new Set(activeSubjects.map((s) => s.id));
+  const activeChapters = activeCustomChapters(customChapters).filter(
+    (c) => !!base.subjectMap[c.subjectId] || customSubjectIds.has(c.subjectId),
+  );
+  if (!activeSubjects.length && !activeChapters.length) return base;
+
+  const customBySubject = new Map<string, CustomChapter[]>();
+  for (const c of activeChapters) {
+    const list = customBySubject.get(c.subjectId);
+    if (list) list.push(c);
+    else customBySubject.set(c.subjectId, [c]);
+  }
+
+  const mergedSubjects: Subject[] = [];
+  const extraChapters: Chapter[] = [];
+  for (const baseSubject of base.subjects) {
+    const extras = customBySubject.get(baseSubject.id);
+    if (!extras || !extras.length) {
+      mergedSubjects.push(baseSubject);
+      continue;
+    }
+    const vols = Object.fromEntries(
+      VOL_KEYS.map((k) => [k, (baseSubject.vols[k] ?? []).slice()]),
+    ) as Record<VolKey, Chapter[]>;
+    const chapters = baseSubject.chapters.slice();
+    extras.forEach((c, i) => {
+      const volIdx = vols[c.vol].length + 1;
+      const synthetic = synthesizeCustomChapter(c, volIdx, baseSubject.chapters.length + i + 1);
+      vols[c.vol].push(synthetic);
+      chapters.push(synthetic);
+      extraChapters.push(synthetic);
+    });
+    mergedSubjects.push({ ...baseSubject, chapters, vols, count: chapters.length });
+  }
+
+  for (const cs of activeSubjects) {
+    const extras = customBySubject.get(cs.id) ?? [];
+    const vols = Object.fromEntries(VOL_KEYS.map((k) => [k, [] as Chapter[]])) as Record<VolKey, Chapter[]>;
+    const chapters: Chapter[] = [];
+    extras.forEach((c, i) => {
+      const volIdx = vols[c.vol].length + 1;
+      const synthetic = synthesizeCustomChapter(c, volIdx, i + 1);
+      vols[c.vol].push(synthetic);
+      chapters.push(synthetic);
+      extraChapters.push(synthetic);
+    });
+    mergedSubjects.push({
+      id: cs.id,
+      name: cs.name,
+      domain: 'custom',
+      domainLabel: '自訂',
+      icon: cs.icon,
+      color: cs.color,
+      tint: cs.tint,
+      tagline: cs.tagline || '自訂科目',
+      description: cs.description || cs.tagline || '使用者自訂的科目與章節。',
+      chapters,
+      vols,
+      count: chapters.length,
+      custom: true,
+    });
+  }
+
+  const mergedChapters = [...base.chapters, ...extraChapters];
+  const mergedSubjectMap: Record<string, Subject> = {};
+  for (const s of mergedSubjects) mergedSubjectMap[s.id] = s;
+  const mergedChapterMap: Record<string, Chapter> = { ...base.chapterMap };
+  for (const ch of extraChapters) mergedChapterMap[ch.id] = ch;
+  const mergedVolChapters = Object.fromEntries(
+    VOL_KEYS.map((k) => [k, (base.volChapters[k] ?? []).slice()]),
+  ) as Record<VolKey, Chapter[]>;
+  for (const ch of extraChapters) mergedVolChapters[ch.vol].push(ch);
+  return {
+    subjects: mergedSubjects,
+    subjectMap: mergedSubjectMap,
+    chapters: mergedChapters,
+    chapterMap: mergedChapterMap,
+    quizMap: base.quizMap,
+    volChapters: mergedVolChapters,
+    totalChapters: mergedChapters.length,
+    totalQuizzes: base.totalQuizzes,
+  };
+}
+
 /** Mark a chapter as studied/read (first visit today counts toward 每日任務). */
 export function visitChapterIn(state: AppState, chapterId: string, now: Date = new Date()): AppState {
-  if (!chapterMap[chapterId]) return state;
+  const isCustom = activeCustomChapters(state.customChapters).some((c) => c.id === chapterId);
+  if (!chapterMap[chapterId] && !isCustom) return state;
   const base = withDaily(state, now);
   const today = todayKey(now);
   const d = base.daily;

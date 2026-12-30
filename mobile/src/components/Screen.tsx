@@ -60,6 +60,7 @@ const USE_NATIVE_DRIVER = Platform.OS !== 'web';
 export function tabFor(path: string): string {
   const root = String(path || '').split('/').filter(Boolean)[0] || 'home';
   if (root === 'home' || root === 'plan') return '/home';
+  if (root === 'custom-curriculum') return '/subjects';
   if (root === 'quiz' || root === 'result' || root === 'mybank' || root === 'shared') return '/quiz';
   if (root === 'exams') return '/exams';
   if (root === 'me' || root === 'friends' || root === 'wrongbook' || root === 'bookmarks' || root === 'notes' || root === 'mascot' || root === 'about' || root === 'sync' || root === 'admin' || root === 'ai-settings') {

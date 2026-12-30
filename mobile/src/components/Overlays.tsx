@@ -49,7 +49,7 @@ export function ResetOverlay() {
         >
           <Text style={styles.sheetTitle}>重設學習資料？</Text>
           <Text style={styles.sheetP}>
-            這會清除已複習章節、精熟度、錯題本、收藏、自訂讀書計畫、我的題庫（手動／AI 題目）、每日任務與所有測驗紀錄，且無法復原。課程內容本身不受影響。
+            這會清除已複習章節、精熟度、錯題本、收藏、自訂讀書計畫、我的題庫（手動／AI 題目）、自訂科目與章節、每日任務與所有測驗紀錄，且無法復原。課程內容本身不受影響。
           </Text>
           <View style={styles.sheetActs}>
             <AppButton variant="ghost" style={{ flex: 1 }} onPress={closeOverlay} testID="reset-cancel">

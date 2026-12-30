@@ -4,6 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Screen } from '@/components/Screen';
 import {
+  AppButton,
   Chip,
   PageHead,
   ProgressBar,
@@ -88,7 +89,25 @@ export default function SubjectsScreen() {
                 />
               );
             })}
+            {subjects.some((s) => s.custom) ? (
+              <Chip
+                label="自訂"
+                count={`${subjects.filter((s) => s.custom).length}`}
+                active={subjFilter === 'custom'}
+                onPress={() => setSubjFilter('custom')}
+                testID="filter-custom"
+              />
+            ) : null}
           </View>
+          <AppButton
+            variant="soft"
+            icon="add-outline"
+            onPress={() => router.push('/custom-curriculum')}
+            testID="subjects-custom-curriculum"
+            style={{ marginBottom: 14 }}
+          >
+            新增自訂科目與章節
+          </AppButton>
 
           {list.map((s) => (
             <SubjectCard

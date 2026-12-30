@@ -21,6 +21,7 @@ import {
 } from '@/components/ui';
 import {
   VOL_LABEL,
+  activeCustomChapters,
   activeCustomQuestions,
   chapters,
   chapterMap,
@@ -54,6 +55,73 @@ export default function ChapterScreen() {
 
   const s = subjectMap[ch.subjectId];
   const marked = !!state.bookmarks[ch.id];
+  const customCh = activeCustomChapters(state.customChapters).find((c) => c.id === id);
+  if (customCh) {
+    return (
+      <Screen
+        title={s.name}
+        right={
+          <IconButton
+            name={marked ? 'bookmark' : 'bookmark-outline'}
+            on={marked}
+            accessibilityLabel="收藏章節"
+            onPress={() => toggleBookmark(ch.id)}
+            testID="bookmark-chapter"
+          />
+        }
+      >
+        <View style={styles.hero}>
+          <View style={styles.crumb}>
+            <STile subject={s} size="sm" />
+            <Text style={styles.crumbText}>{s.name}</Text>
+            <Text style={styles.crumbText}>・</Text>
+            <Text style={[styles.crumbText, { color: s.color }]}>{VOL_LABEL[customCh.vol]}</Text>
+            <Text style={styles.crumbText}>・</Text>
+            <Text style={styles.crumbText}>自訂章節</Text>
+          </View>
+          <Text style={styles.h1}>{customCh.title}</Text>
+          <Text style={styles.sub}>{customCh.subtitle || '自訂章節筆記'}</Text>
+        </View>
+
+        <View style={styles.section}>
+          <SectionHead title="章節內容" right={`${VOL_LABEL[customCh.vol]}・自訂筆記`} />
+          <Card style={styles.customContentCard} testID="custom-chapter-content">
+            {customCh.content ? (
+              <Text selectable style={styles.customContentText}>
+                {customCh.content}
+              </Text>
+            ) : (
+              <Text style={styles.customContentEmpty}>
+                尚未填寫內容，可由「自訂科目與章節」編輯。
+              </Text>
+            )}
+          </Card>
+          <View style={styles.customActs}>
+            <AppButton
+              variant="accent"
+              icon="create-outline"
+              onPress={() =>
+                router.push(`/custom-curriculum?chapterId=${encodeURIComponent(customCh.id)}`)
+              }
+              testID="custom-chapter-open-edit"
+              style={{ flex: 1 }}
+            >
+              編輯章節
+            </AppButton>
+            <AppButton
+              variant="ghost"
+              style={{ flex: 1 }}
+              onPress={() => router.push(`/subject/${customCh.subjectId}`)}
+              testID="custom-chapter-back-subject"
+            >
+              回科目
+            </AppButton>
+          </View>
+        </View>
+        <Text style={styles.tinyNote}>自訂章節已計入複習紀錄；可搭配「我的題庫」建立本科題目。</Text>
+      </Screen>
+    );
+  }
   const idx = chapters.indexOf(ch);
   const next = idx >= 0 && idx < chapters.length - 1 ? chapters[idx + 1] : null;
   const examQs = examByChapter[ch.id] ?? [];
@@ -618,6 +686,10 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     justifyContent: 'center',
   },
   customInfoText: { flex: 1, fontSize: 12.5, lineHeight: 20, color: colors.ink2, fontWeight: '600' },
+  customContentCard: { paddingVertical: 16, paddingHorizontal: 16, borderRadius: 18 },
+  customContentText: { fontSize: 14.5, lineHeight: 26, color: colors.ink },
+  customContentEmpty: { fontSize: 13, lineHeight: 21, color: colors.muted },
+  customActs: { flexDirection: 'row', gap: 10, marginTop: 12 },
   examPickCard: {
     paddingVertical: 14,
     paddingHorizontal: 15,

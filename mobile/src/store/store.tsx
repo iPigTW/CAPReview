@@ -26,6 +26,7 @@ import {
   STORAGE_KEY,
   VOL_KEYS,
   advanceSession,
+  applyCustomCurriculum,
   addCustomQuestionsIn,
   moveCustomQuestionsToBankIn,
   applyPick,
@@ -36,7 +37,11 @@ import {
   deleteCustomQuestionIn,
   mergeLoadedState,
   removePlanTaskIn,
+  deleteCustomChapterIn,
+  deleteCustomSubjectIn,
+  saveCustomChapterIn,
   saveCustomQuestionIn,
+  saveCustomSubjectIn,
   savePlanTaskIn,
   setCustomQuestionRuntime,
   subjects,
@@ -45,7 +50,9 @@ import {
   visitChapterIn,
   withDaily,
   type AppState,
+  type CustomChapterInput,
   type CustomQuestionInput,
+  type CustomSubjectInput,
   type LaunchParams,
   type Mode,
   type PlanTaskInput,
@@ -126,6 +133,10 @@ type StoreValue = {
   addCustomQuestions: (inputs: CustomQuestionInput[]) => void;
   moveCustomQuestionsToBank: (ids: string[], bank: string) => void;
   deleteCustomQuestion: (id: string) => void;
+  saveCustomSubject: (input: CustomSubjectInput) => void;
+  deleteCustomSubject: (id: string) => void;
+  saveCustomChapter: (input: CustomChapterInput) => void;
+  deleteCustomChapter: (id: string) => void;
   sync: SyncContextValue;
 };
 
@@ -219,6 +230,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       const now = Date.now();
 
       stateRef.current = next;
+      applyCustomCurriculum(next.customSubjects, next.customChapters);
       setCustomQuestionRuntime(next.customQuestions);
       setState(next);
       if (!readyRef.current) return;
@@ -355,6 +367,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       loaded = withDaily(loaded);
       if (cancelled) return;
       stateRef.current = loaded;
+      applyCustomCurriculum(loaded.customSubjects, loaded.customChapters);
       setCustomQuestionRuntime(loaded.customQuestions);
       syncMetaRef.current = loadedMeta;
       setState(loaded);
@@ -577,6 +590,38 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [commit],
   );
 
+  const saveCustomSubject = useCallback(
+    (input: CustomSubjectInput) => {
+      const next = saveCustomSubjectIn(stateRef.current, input);
+      if (next !== stateRef.current) commit(next);
+    },
+    [commit],
+  );
+
+  const deleteCustomSubject = useCallback(
+    (id: string) => {
+      const next = deleteCustomSubjectIn(stateRef.current, id);
+      if (next !== stateRef.current) commit(next);
+    },
+    [commit],
+  );
+
+  const saveCustomChapter = useCallback(
+    (input: CustomChapterInput) => {
+      const next = saveCustomChapterIn(stateRef.current, input);
+      if (next !== stateRef.current) commit(next);
+    },
+    [commit],
+  );
+
+  const deleteCustomChapter = useCallback(
+    (id: string) => {
+      const next = deleteCustomChapterIn(stateRef.current, id);
+      if (next !== stateRef.current) commit(next);
+    },
+    [commit],
+  );
+
   const confirmReset = useCallback(() => {
     commit(withDaily(defaultState()), { isReset: true, tombstones: emptyTombstones() });
     setSel(freshSel());
@@ -660,6 +705,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       addCustomQuestions,
       moveCustomQuestionsToBank,
       deleteCustomQuestion,
+      saveCustomSubject,
+      deleteCustomSubject,
+      saveCustomChapter,
+      deleteCustomChapter,
       sync,
     }),
     [
@@ -691,6 +740,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       addCustomQuestions,
       moveCustomQuestionsToBank,
       deleteCustomQuestion,
+      saveCustomSubject,
+      deleteCustomSubject,
+      saveCustomChapter,
+      deleteCustomChapter,
       sync,
     ],
   );
