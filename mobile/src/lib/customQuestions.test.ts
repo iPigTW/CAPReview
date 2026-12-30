@@ -74,7 +74,7 @@ describe('custom question bank', () => {
       alt: '三角形 ABC 與高 AD',
       caption: '圖(一)',
       elements: [
-        { type: 'polyline' as const, points: [[60, 160], [240, 160], [150, 40]] as [number, number][], closed: true, stroke: 'ink' as const },
+        { type: 'polyline' as const, points: [{ x: 60, y: 160 }, { x: 240, y: 160 }, { x: 150, y: 40 }], closed: true, stroke: 'ink' as const },
         { type: 'text' as const, x: 150, y: 30, text: 'A' },
       ],
     };

@@ -108,7 +108,7 @@ function Element({ el }: { el: QuestionFigureElement }) {
     case 'arrow':
       return <ArrowElement el={el} />;
     case 'polyline': {
-      const points = el.points.map(([x, y]) => `${x},${y}`).join(' ');
+      const points = el.points.map((p) => `${p.x},${p.y}`).join(' ');
       const common = {
         points,
         fill: paint(el.fill, 'none'),

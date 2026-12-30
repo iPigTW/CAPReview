@@ -303,6 +303,49 @@ describe('mergeCloudData', () => {
     expect(res.state.history[0].id).toBe('r39');
   });
 
+  test('cloud docs use Firestore-safe object points for diagram polylines', () => {
+    const s = saveCustomQuestionIn(
+      defaultState(),
+      {
+        id: 'fig1',
+        subjectId: 'math',
+        question: '如圖，三角形面積是多少？',
+        options: ['1', '2', '3', '4'],
+        answer: 0,
+        figure: {
+          kind: 'diagram',
+          width: 320,
+          height: 200,
+          elements: [
+            { type: 'polyline', points: [[10, 20], [30, 40]], closed: true },
+          ],
+        } as never,
+      },
+      new Date(2026, 11, 25, 10, 0, 0),
+    );
+    const doc = buildCloudDoc(s, makeMeta({ updatedAt: 99 }));
+    const figure = doc.state.customQuestions[0].figure!;
+    expect(figure.elements[0]).toMatchObject({
+      type: 'polyline',
+      points: [{ x: 10, y: 20 }, { x: 30, y: 40 }],
+    });
+    const hasNestedArray = (value: unknown): boolean => {
+      if (Array.isArray(value)) {
+        return value.some((item) => Array.isArray(item) || hasNestedArray(item));
+      }
+      if (value && typeof value === 'object') {
+        return Object.values(value as Record<string, unknown>).some(hasNestedArray);
+      }
+      return false;
+    };
+    expect(hasNestedArray(doc)).toBe(false);
+    const roundTrip = normalizeCloudDoc(JSON.parse(JSON.stringify(doc)))!;
+    expect(roundTrip.state.customQuestions[0].figure?.elements[0]).toMatchObject({
+      type: 'polyline',
+      points: [{ x: 10, y: 20 }, { x: 30, y: 40 }],
+    });
+  });
+
   test('hasProgress and cloud docs include a plan-only state', () => {
     const s = savePlanTaskIn(
       defaultState(),

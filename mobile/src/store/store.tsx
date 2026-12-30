@@ -28,7 +28,9 @@ import {
   advanceSession,
   applyCustomCurriculum,
   addCustomQuestionsIn,
+  deleteCustomBankIn,
   moveCustomQuestionsToBankIn,
+  renameCustomBankIn,
   applyPick,
   chapterMap,
   clearStudyPlanIn,
@@ -132,6 +134,8 @@ type StoreValue = {
   saveCustomQuestion: (input: CustomQuestionInput) => void;
   addCustomQuestions: (inputs: CustomQuestionInput[]) => void;
   moveCustomQuestionsToBank: (ids: string[], bank: string) => void;
+  renameCustomBank: (from: string, to: string) => void;
+  deleteCustomBank: (name: string) => void;
   deleteCustomQuestion: (id: string) => void;
   saveCustomSubject: (input: CustomSubjectInput) => void;
   deleteCustomSubject: (id: string) => void;
@@ -582,6 +586,22 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [commit],
   );
 
+  const renameCustomBank = useCallback(
+    (from: string, to: string) => {
+      const next = renameCustomBankIn(stateRef.current, from, to);
+      if (next !== stateRef.current) commit(next);
+    },
+    [commit],
+  );
+
+  const deleteCustomBank = useCallback(
+    (name: string) => {
+      const next = deleteCustomBankIn(stateRef.current, name);
+      if (next !== stateRef.current) commit(next);
+    },
+    [commit],
+  );
+
   const deleteCustomQuestion = useCallback(
     (id: string) => {
       const next = deleteCustomQuestionIn(stateRef.current, id);
@@ -704,6 +724,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       saveCustomQuestion,
       addCustomQuestions,
       moveCustomQuestionsToBank,
+      renameCustomBank,
+      deleteCustomBank,
       deleteCustomQuestion,
       saveCustomSubject,
       deleteCustomSubject,
@@ -739,6 +761,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       saveCustomQuestion,
       addCustomQuestions,
       moveCustomQuestionsToBank,
+      renameCustomBank,
+      deleteCustomBank,
       deleteCustomQuestion,
       saveCustomSubject,
       deleteCustomSubject,

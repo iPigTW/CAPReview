@@ -15,10 +15,13 @@ import {
 } from './customBanks';
 import {
   CUSTOM_BANK_NAME_MAX,
+  activeCustomQuestions,
   customQuizId,
   defaultState,
+  deleteCustomBankIn,
   deleteCustomQuestionIn,
   moveCustomQuestionsToBankIn,
+  renameCustomBankIn,
   normalizeCustomQuestions,
   saveCustomQuestionIn,
   type CustomQuestionInput,
@@ -211,5 +214,82 @@ describe('custom question banks', () => {
     const cleared = moveCustomQuestionsToBankIn(moved, ['m1'], '未分類', new Date(NOW.getTime() + 20));
     expect(cleared.customQuestions.find((q) => q.id === 'm1')!.bank).toBe('');
     expect(moveCustomQuestionsToBankIn(cleared, [], 'X')).toBe(cleared);
+  });
+
+  test('renaming a bank updates its questions and leaves other buckets untouched', () => {
+    let state = defaultState();
+    state = saveCustomQuestionIn(state, { ...input, id: 'q1', bank: '數學複習' }, NOW);
+    state = saveCustomQuestionIn(
+      state,
+      { ...input, id: 'q2', bank: '數學複習', question: '2 + 2 = ?' },
+      new Date(NOW.getTime() + 1),
+    );
+    state = saveCustomQuestionIn(
+      state,
+      { ...input, id: 'q3', bank: 'AI 衝刺', question: '3 + 3 = ?' },
+      new Date(NOW.getTime() + 2),
+    );
+    state = saveCustomQuestionIn(
+      state,
+      { ...input, id: 'q4', question: '4 + 4 = ?' },
+      new Date(NOW.getTime() + 3),
+    );
+    state = deleteCustomQuestionIn(state, 'q2', new Date(NOW.getTime() + 4));
+
+    expect(renameCustomBankIn(state, '數學複習', '  數學複習 ')).toBe(state);
+    expect(renameCustomBankIn(state, '', '段考複習')).toBe(state);
+    expect(renameCustomBankIn(state, '數學複習', '未分類')).toBe(state);
+
+    const renamed = renameCustomBankIn(state, '數學複習', ' 段考複習 ', new Date(NOW.getTime() + 10));
+    const byId = Object.fromEntries(renamed.customQuestions.map((q) => [q.id, q]));
+    expect(byId.q1.bank).toBe('段考複習');
+    expect(byId.q1.updatedAt).toBeGreaterThan(state.customQuestions.find((q) => q.id === 'q1')!.updatedAt);
+    expect(byId.q2.deleted).toBe(true);
+    expect(byId.q2.bank).toBe('數學複習');
+    expect(byId.q3.bank).toBe('AI 衝刺');
+    expect(byId.q4.bank).toBe('');
+    expect(activeCustomQuestions(renamed.customQuestions)).toHaveLength(3);
+
+    const merged = renameCustomBankIn(
+      renamed,
+      '段考複習',
+      'AI 衝刺',
+      new Date(NOW.getTime() + 20),
+    );
+    expect(activeCustomQuestions(merged.customQuestions).filter((q) => q.bank === 'AI 衝刺')).toHaveLength(2);
+
+    const missing = renameCustomBankIn(state, '不存在的題庫', 'X');
+    expect(missing).toBe(state);
+  });
+
+  test('deleting a bank keeps its questions and moves them to 未分類', () => {
+    let state = defaultState();
+    state = saveCustomQuestionIn(state, { ...input, id: 'q1', bank: '數學複習' }, NOW);
+    state = saveCustomQuestionIn(
+      state,
+      { ...input, id: 'q2', bank: '數學複習', question: '2 + 2 = ?', explanation: '2 + 2 = 4。' },
+      new Date(NOW.getTime() + 1),
+    );
+    state = saveCustomQuestionIn(
+      state,
+      { ...input, id: 'q3', bank: '英文衝刺', question: '3 + 3 = ?' },
+      new Date(NOW.getTime() + 2),
+    );
+    state = deleteCustomQuestionIn(state, 'q2', new Date(NOW.getTime() + 3));
+
+    expect(deleteCustomBankIn(state, '')).toBe(state);
+    expect(deleteCustomBankIn(state, '不存在')).toBe(state);
+
+    const cleared = deleteCustomBankIn(state, '數學複習', new Date(NOW.getTime() + 10));
+    const byId = Object.fromEntries(cleared.customQuestions.map((q) => [q.id, q]));
+    expect(activeCustomQuestions(cleared.customQuestions)).toHaveLength(2);
+    expect(cleared.customQuestions).toHaveLength(3);
+    expect(byId.q1.bank).toBe('');
+    expect(byId.q1.question).toBe('1 + 1 = ?');
+    expect(byId.q1.options).toEqual(input.options);
+    expect(byId.q1.updatedAt).toBeGreaterThan(state.customQuestions.find((q) => q.id === 'q1')!.updatedAt);
+    expect(byId.q2.deleted).toBe(true);
+    expect(byId.q2.bank).toBe('數學複習');
+    expect(byId.q3.bank).toBe('英文衝刺');
   });
 });

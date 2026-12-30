@@ -401,6 +401,10 @@ describe('AI question helpers', () => {
       caption: '圖(一)',
     });
     expect(out[0].figure?.elements).toHaveLength(3);
+    expect(out[0].figure?.elements[0]).toMatchObject({
+      type: 'polyline',
+      points: [{ x: 60, y: 160 }, { x: 240, y: 160 }, { x: 150, y: 40 }],
+    });
     expect(out[0].figure?.elements[1]).toMatchObject({ type: 'line', stroke: 'blue', dash: true });
     expect(out[1].figure).toBeUndefined();
   });

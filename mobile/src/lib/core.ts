@@ -1539,6 +1539,43 @@ export function moveCustomQuestionsToBankIn(
   return next;
 }
 
+/**
+ * Rename every active question currently in bank `from` to bank `to`.
+ * Other banks and soft-deleted questions are untouched; empty / unchanged
+ * names are a no-op. Existing questions in `to` keep their bank and merge.
+ */
+export function renameCustomBankIn(
+  state: AppState,
+  from: string,
+  to: string,
+  now: Date = new Date(),
+): AppState {
+  const source = cleanBankName(from);
+  const target = cleanBankName(to);
+  if (!source || !target || source === target) return state;
+  const ids: string[] = [];
+  for (const q of state.customQuestions ?? []) {
+    if (!q.deleted && cleanBankName(q.bank) === source) ids.push(q.id);
+  }
+  if (!ids.length) return state;
+  return moveCustomQuestionsToBankIn(state, ids, target, now);
+}
+
+/**
+ * Remove a local bank while keeping its questions: every active question in
+ * the bank is moved to the unclassified bucket (`bank: ''`).
+ */
+export function deleteCustomBankIn(state: AppState, name: string, now: Date = new Date()): AppState {
+  const source = cleanBankName(name);
+  if (!source) return state;
+  const ids: string[] = [];
+  for (const q of state.customQuestions ?? []) {
+    if (!q.deleted && cleanBankName(q.bank) === source) ids.push(q.id);
+  }
+  if (!ids.length) return state;
+  return moveCustomQuestionsToBankIn(state, ids, '', now);
+}
+
 /** Add a batch (e.g. AI-generated questions) with generated ids. */
 export function addCustomQuestionsIn(
   state: AppState,

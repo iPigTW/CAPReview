@@ -157,6 +157,8 @@ export default function MyBankScreen() {
     saveCustomQuestion,
     addCustomQuestions,
     moveCustomQuestionsToBank,
+    renameCustomBank,
+    deleteCustomBank,
     deleteCustomQuestion,
   } = useStore();
 
@@ -165,6 +167,11 @@ export default function MyBankScreen() {
   const [onlineCatalog, setOnlineCatalog] = useState<OnlineBankCatalog>({ names: [], ownedNames: [] });
   const [editor, setEditor] = useState<EditorState | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [manageOpen, setManageOpen] = useState(false);
+  const [renameTarget, setRenameTarget] = useState<string | null>(null);
+  const [renameDraft, setRenameDraft] = useState('');
+  const [renameError, setRenameError] = useState('');
+  const [deleteBankTarget, setDeleteBankTarget] = useState<string | null>(null);
   const [revealedBankIds, setRevealedBankIds] = useState<string[]>([]);
   const [selectMode, setSelectMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
@@ -238,6 +245,7 @@ export default function MyBankScreen() {
 
   const active = activeCustomQuestions(state.customQuestions);
   const localBankOptions = listCustomBanks(active);
+  const namedLocalBanks = localBankOptions.filter((o) => Boolean(o.name));
   const bankOptions = listCustomBanks(active, onlineCatalog.names);
   const filtered = active.filter(
     (q) =>
@@ -281,6 +289,12 @@ export default function MyBankScreen() {
     bankFilter !== BANK_FILTER_ALL && !localBankOptions.some((o) => o.key === bankFilter);
   const selectedQuestions = active.filter((q) => selectedIds.includes(q.id));
   const selectedQuestionIds = selectedQuestions.map((q) => q.id);
+  const renameBankCount = renameTarget
+    ? active.filter((q) => cleanBankName(q.bank) === renameTarget).length
+    : 0;
+  const deleteBankCount = deleteBankTarget
+    ? active.filter((q) => cleanBankName(q.bank) === deleteBankTarget).length
+    : 0;
   const pickShareBankKey = (options: CustomBankOption[]): string => {
     const current = options.find((o) => o.key === bankFilter);
     if (current) return current.key;
@@ -354,6 +368,79 @@ export default function MyBankScreen() {
     deleteCustomQuestion(deleteId);
     setDeleteId(null);
     showToast('已刪除題目');
+  };
+
+  const openManageBanks = () => {
+    setManageOpen(true);
+    setRenameTarget(null);
+    setRenameDraft('');
+    setRenameError('');
+    setDeleteBankTarget(null);
+  };
+
+  const closeManageBanks = () => {
+    setManageOpen(false);
+    setRenameTarget(null);
+    setRenameDraft('');
+    setRenameError('');
+    setDeleteBankTarget(null);
+  };
+
+  const backToBankList = () => {
+    setRenameTarget(null);
+    setRenameDraft('');
+    setRenameError('');
+    setDeleteBankTarget(null);
+  };
+
+  const beginBankRename = (name: string) => {
+    setDeleteBankTarget(null);
+    setRenameTarget(name);
+    setRenameDraft(name);
+    setRenameError('');
+  };
+
+  const beginBankDelete = (name: string) => {
+    setRenameTarget(null);
+    setRenameDraft('');
+    setRenameError('');
+    setDeleteBankTarget(name);
+  };
+
+  const saveBankRename = () => {
+    if (!renameTarget) return;
+    const targetName = cleanBankName(renameDraft);
+    if (!targetName) {
+      setRenameError('請輸入題庫名稱');
+      return;
+    }
+    if (targetName === renameTarget) {
+      setRenameError('新名稱與原本相同');
+      return;
+    }
+    if (bankOptions.some((o) => o.name && o.name === targetName && o.name !== renameTarget)) {
+      setRenameError(`已有同名題庫「${targetName}」`);
+      return;
+    }
+    const oldName = renameTarget;
+    renameCustomBank(oldName, targetName);
+    if (bankFilter === bankFilterValue(oldName)) setBankFilter(bankFilterValue(targetName));
+    showToast(`已將題庫「${oldName}」改名為「${targetName}」（${renameBankCount} 題）`);
+    backToBankList();
+  };
+
+  const confirmBankDelete = () => {
+    if (!deleteBankTarget) return;
+    const name = deleteBankTarget;
+    const count = deleteBankCount;
+    deleteCustomBank(name);
+    if (bankFilter === bankFilterValue(name)) setBankFilter(BANK_FILTER_UNCLASSIFIED);
+    showToast(
+      count
+        ? `已刪除題庫「${name}」，${count} 題已保留並移到未分類`
+        : `已刪除題庫「${name}」`,
+    );
+    backToBankList();
   };
 
   const toggleSelectMode = () => {
@@ -801,14 +888,28 @@ export default function MyBankScreen() {
           </View>
           <View style={styles.filterHead}>
             <Text style={[styles.filterLabel, { marginTop: 14 }]}>題庫</Text>
-            {onlineBankNames.length > 0 ? (
-              <Text style={styles.onlineHint} testID="bank-online-catalog">
-                已同步線上分類 {onlineBankNames.length} 本
-                {onlineCatalog.ownedNames.length
-                  ? `・我的 ${onlineCatalog.ownedNames.length} 本`
-                  : ''}
-              </Text>
-            ) : null}
+            <View style={styles.filterTools}>
+              {onlineBankNames.length > 0 ? (
+                <Text style={styles.onlineHint} testID="bank-online-catalog">
+                  已同步線上分類 {onlineBankNames.length} 本
+                  {onlineCatalog.ownedNames.length
+                    ? `・我的 ${onlineCatalog.ownedNames.length} 本`
+                    : ''}
+                </Text>
+              ) : null}
+              {namedLocalBanks.length > 0 ? (
+                <Pressable
+                  onPress={openManageBanks}
+                  accessibilityRole="button"
+                  accessibilityLabel="管理題庫"
+                  testID="bank-manage-open"
+                  style={({ pressed }) => [styles.manageEntry, pressed && { opacity: 0.75 }]}
+                >
+                  <Icon name="pencil-outline" size={13} color={colors.brand2} />
+                  <Text style={styles.manageEntryText}>管理題庫</Text>
+                </Pressable>
+              ) : null}
+            </View>
           </View>
           <View style={styles.chipWrap}>
             <Chip
@@ -1837,6 +1938,174 @@ export default function MyBankScreen() {
         </KeyboardAvoidingView>
       </Modal>
 
+      {/* Manage local question banks: rename or delete (questions kept) */}
+      <Modal
+        visible={manageOpen}
+        transparent
+        animationType="slide"
+        onRequestClose={closeManageBanks}
+        statusBarTranslucent
+      >
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          style={styles.backdrop}
+        >
+          <Pressable style={styles.backdropFill} onPress={closeManageBanks}>
+            <Pressable
+              style={[styles.sheet, { paddingBottom: 16 + insets.bottom }]}
+              onPress={(e) => e.stopPropagation()}
+              testID="bank-manage-sheet"
+            >
+              <View style={styles.sheetHandle} />
+              <View style={styles.sheetHead}>
+                <View style={{ flex: 1, minWidth: 0 }}>
+                  <Text style={styles.sheetTitle}>
+                    {deleteBankTarget ? '刪除題庫？' : renameTarget ? '編輯題庫名稱' : '管理題庫'}
+                  </Text>
+                  <Text style={styles.sheetSub}>
+                    {deleteBankTarget
+                      ? `「${deleteBankTarget}」的題目會保留並移到未分類`
+                      : renameTarget
+                        ? `「${renameTarget}」共 ${renameBankCount} 題，改名後會一起套用新名稱`
+                        : '可編輯題庫名稱，或刪除題庫；刪除只移除分類，題目會保留並移到未分類'}
+                  </Text>
+                </View>
+                <IconButton
+                  name="close"
+                  accessibilityLabel="關閉"
+                  onPress={closeManageBanks}
+                  testID="bank-manage-close"
+                  buttonSize={36}
+                />
+              </View>
+              <ScrollView
+                showsVerticalScrollIndicator={false}
+                keyboardShouldPersistTaps="handled"
+                contentContainerStyle={{ paddingBottom: 6 }}
+              >
+                {deleteBankTarget ? (
+                  <>
+                    <View style={styles.manageConfirm} testID="bank-delete-bank-prompt">
+                      <View style={styles.manageConfirmIcon}>
+                        <Icon name="trash-outline" size={24} color={colors.bad} />
+                      </View>
+                      <Text style={styles.manageConfirmTitle}>刪除題庫「{deleteBankTarget}」？</Text>
+                      <Text style={styles.manageConfirmBody}>
+                        這個題庫的 {deleteBankCount} 題會保留在「我的題目」，並移到「未分類」；若已登入 Google，雲端同步也會更新。
+                      </Text>
+                    </View>
+                    <View style={{ flexDirection: 'row', gap: 8, marginTop: 16 }}>
+                      <AppButton
+                        variant="ghost"
+                        style={{ flex: 1 }}
+                        onPress={backToBankList}
+                        testID="bank-delete-bank-cancel"
+                      >
+                        先不要
+                      </AppButton>
+                      <AppButton
+                        variant="dangerSoft"
+                        style={{ flex: 1 }}
+                        icon="trash-outline"
+                        onPress={confirmBankDelete}
+                        testID="bank-delete-bank-confirm"
+                      >
+                        刪除題庫
+                      </AppButton>
+                    </View>
+                  </>
+                ) : renameTarget ? (
+                  <>
+                    <FieldLabel label="題庫名稱" hint={`最多 ${CUSTOM_BANK_NAME_MAX} 字`} />
+                    <TextInput
+                      value={renameDraft}
+                      onChangeText={(name) => {
+                        setRenameDraft(name.slice(0, CUSTOM_BANK_NAME_MAX));
+                        if (renameError) setRenameError('');
+                      }}
+                      placeholder="輸入新的題庫名稱"
+                      placeholderTextColor={colors.placeholder}
+                      selectionColor={colors.brand}
+                      style={styles.input}
+                      testID="bank-rename-input"
+                      maxLength={CUSTOM_BANK_NAME_MAX}
+                    />
+                    {renameError ? (
+                      <View style={[styles.errorBox, { marginTop: 8 }]} testID="bank-rename-error">
+                        <Icon name="warning-outline" size={16} color={colors.bad} />
+                        <Text style={styles.errorText}>{renameError}</Text>
+                      </View>
+                    ) : null}
+                    <View style={{ flexDirection: 'row', gap: 8, marginTop: 16 }}>
+                      <AppButton
+                        variant="ghost"
+                        style={{ flex: 1 }}
+                        onPress={backToBankList}
+                        testID="bank-rename-cancel"
+                      >
+                        取消
+                      </AppButton>
+                      <AppButton
+                        variant="brand"
+                        style={{ flex: 1 }}
+                        icon="checkmark-outline"
+                        onPress={saveBankRename}
+                        testID="bank-rename-save"
+                      >
+                        儲存名稱
+                      </AppButton>
+                    </View>
+                  </>
+                ) : namedLocalBanks.length === 0 ? (
+                  <Card style={styles.emptyCard} testID="bank-manage-empty">
+                    <View style={styles.emptyIcon}>
+                      <Icon name="folder-open-outline" size={26} color={colors.brand} />
+                    </View>
+                    <Text style={styles.emptyTitle}>目前沒有可管理的題庫</Text>
+                    <Text style={styles.emptyText}>
+                      先在題目的「題庫」欄位填入名稱，或用「選取題目放入題庫」建立分類。
+                    </Text>
+                  </Card>
+                ) : (
+                  <View style={{ gap: 10 }}>
+                    {namedLocalBanks.map((option, index) => (
+                      <View key={option.key} style={styles.manageRow} testID={`bank-manage-row-${index}`}>
+                        <View style={{ flex: 1, minWidth: 0 }}>
+                          <Text style={styles.manageName} numberOfLines={1}>
+                            {option.name}
+                          </Text>
+                          <Text style={styles.manageMeta}>{option.count} 題・刪除後題目會保留</Text>
+                        </View>
+                        <View style={styles.manageActs}>
+                          <AppButton
+                            variant="soft"
+                            size="sm"
+                            icon="create-outline"
+                            onPress={() => beginBankRename(option.name)}
+                            testID={`bank-manage-edit-${index}`}
+                          >
+                            改名
+                          </AppButton>
+                          <AppButton
+                            variant="dangerSoft"
+                            size="sm"
+                            icon="trash-outline"
+                            onPress={() => beginBankDelete(option.name)}
+                            testID={`bank-manage-delete-${index}`}
+                          >
+                            刪除
+                          </AppButton>
+                        </View>
+                      </View>
+                    ))}
+                  </View>
+                )}
+              </ScrollView>
+            </Pressable>
+          </Pressable>
+        </KeyboardAvoidingView>
+      </Modal>
+
       {/* Bulk move selected questions into a bank */}
       <Modal
         visible={bulkOpen}
@@ -2011,9 +2280,66 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   heroActs: { flexDirection: 'row', gap: 10, marginTop: 14 },
   heroSecondary: { flexDirection: 'row', gap: 8, marginTop: 9 },
   inputReadonly: { backgroundColor: colors.surfaceMuted, color: colors.ink2 },
-  filterHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  filterHead: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 8 },
+  filterTools: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    flexWrap: 'wrap',
+    flex: 1,
+    gap: 6,
+    marginTop: 14,
+  },
   filterLabel: { fontSize: 12, fontWeight: '800', color: colors.muted, marginBottom: 7, letterSpacing: 0.4 },
-  onlineHint: { fontSize: 11, color: colors.muted, marginTop: 14 },
+  onlineHint: { fontSize: 11, color: colors.muted },
+  manageEntry: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingVertical: 5,
+    paddingHorizontal: 9,
+    borderRadius: 999,
+    backgroundColor: colors.brandSoft,
+  },
+  manageEntryText: { fontSize: 11.5, fontWeight: '800', color: colors.brand2 },
+  manageRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    paddingVertical: 11,
+    paddingHorizontal: 12,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: colors.lineSoft,
+    backgroundColor: colors.cardAlt,
+  },
+  manageName: { fontSize: 14, fontWeight: '800', color: colors.ink },
+  manageMeta: { fontSize: 11, color: colors.muted, marginTop: 2 },
+  manageActs: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  manageConfirm: { alignItems: 'center', paddingVertical: 14, paddingHorizontal: 8 },
+  manageConfirmIcon: {
+    width: 54,
+    height: 54,
+    borderRadius: 18,
+    backgroundColor: colors.badSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 12,
+  },
+  manageConfirmTitle: {
+    fontFamily: fonts.serif,
+    fontSize: 18,
+    fontWeight: '900',
+    color: colors.ink,
+    textAlign: 'center',
+  },
+  manageConfirmBody: {
+    fontSize: 13,
+    color: colors.muted,
+    lineHeight: 21,
+    textAlign: 'center',
+    marginTop: 8,
+  },
   progressCard: { paddingVertical: 14, paddingHorizontal: 15 },
   progressHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   progressTitle: { fontSize: 13.5, fontWeight: '800', color: colors.ink },

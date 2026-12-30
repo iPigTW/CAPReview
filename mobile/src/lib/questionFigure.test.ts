@@ -40,6 +40,11 @@ describe('question figure schema', () => {
     expect(fig.elements).toHaveLength(6);
     expect(fig.elements[0]).toMatchObject({
       type: 'polyline',
+      points: [
+        { x: 60, y: 160 },
+        { x: 240, y: 160 },
+        { x: 150, y: 40 },
+      ],
       closed: true,
       fill: 'none',
       stroke: 'ink',
@@ -77,12 +82,49 @@ describe('question figure schema', () => {
     expect(fig.elements).toHaveLength(3);
     expect(fig.elements[0]).toMatchObject({ type: 'line', strokeWidth: 6 }); // invalid color falls back to default at render
     expect(fig.elements[0]).not.toHaveProperty('stroke');
-    expect(fig.elements[1]).toMatchObject({ type: 'polyline', points: [[0, 0], [10, 10]], stroke: 'green', strokeWidth: 0.5 });
+    expect(fig.elements[1]).toMatchObject({ type: 'polyline', points: [{ x: 0, y: 0 }, { x: 10, y: 10 }], stroke: 'green', strokeWidth: 0.5 });
     expect(fig.elements[2]).toMatchObject({ type: 'text', size: 6, color: 'red' });
     if (fig.elements[2].type === 'text') expect(fig.elements[2].text.length).toBe(FIGURE_TEXT_MAX);
     expect(normalizeQuestionFigure(null)).toBeNull();
     expect(normalizeQuestionFigure({ elements: [] })).toBeNull();
     expect(normalizeQuestionFigure({ elements: [{ type: 'unknown' }] })).toBeNull();
+  });
+
+  test('polyline points normalize to Firestore-safe objects and accept legacy tuples', () => {
+    const hasNestedArray = (value: unknown): boolean => {
+      if (Array.isArray(value)) {
+        return value.some((item) => Array.isArray(item) || hasNestedArray(item));
+      }
+      if (value && typeof value === 'object') {
+        return Object.values(value as Record<string, unknown>).some(hasNestedArray);
+      }
+      return false;
+    };
+    const mixed = normalizeQuestionFigure({
+      elements: [
+        {
+          type: 'polyline',
+          points: [{ x: 1, y: 2 }, { x: '3', y: 4 }, { x: 5 }, null, [6, 7], [8, 9]],
+        },
+      ],
+    })!;
+    expect(mixed.elements[0]).toMatchObject({
+      type: 'polyline',
+      points: [
+        { x: 1, y: 2 },
+        { x: 3, y: 4 },
+        { x: 6, y: 7 },
+        { x: 8, y: 9 },
+      ],
+    });
+    const legacy = normalizeQuestionFigure({
+      elements: [{ type: 'polyline', points: [[10, 20], [30, 40]] }],
+    })!;
+    expect(legacy.elements[0]).toMatchObject({
+      points: [{ x: 10, y: 20 }, { x: 30, y: 40 }],
+    });
+    expect(hasNestedArray(mixed)).toBe(false);
+    expect(hasNestedArray(legacy)).toBe(false);
   });
 
   test('caps element count, points and metadata lengths', () => {

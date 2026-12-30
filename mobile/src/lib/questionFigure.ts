@@ -23,7 +23,13 @@ export const FIGURE_COLOR_TOKENS = [
 ] as const;
 
 export type FigureColor = (typeof FIGURE_COLOR_TOKENS)[number];
-export type FigurePoint = [number, number];
+/**
+ * Polyline vertices are stored as `{ x, y }` objects (not tuples) because
+ * Firestore rejects nested arrays such as `[[x, y], ...]`. The normalizer
+ * still accepts legacy tuple points so old local data and AI replies using
+ * `[x, y]` keep working and are converted to objects before saving/syncing.
+ */
+export type FigurePoint = { x: number; y: number };
 export type FigureAnchor = 'start' | 'middle' | 'end';
 
 export type QuestionFigureElement =
@@ -173,11 +179,21 @@ function normalizeElement(raw: unknown): QuestionFigureElement | null {
       if (!Array.isArray(raw.points)) return null;
       const points: FigurePoint[] = [];
       for (const point of raw.points.slice(0, FIGURE_MAX_POINTS)) {
-        if (!Array.isArray(point) || point.length < 2) continue;
-        const x = num(point[0]);
-        const y = num(point[1]);
+        let x: number | null = null;
+        let y: number | null = null;
+        if (Array.isArray(point)) {
+          // Legacy / AI tuple format: [x, y]
+          if (point.length < 2) continue;
+          x = num(point[0]);
+          y = num(point[1]);
+        } else if (isRecord(point)) {
+          x = num(point.x);
+          y = num(point.y);
+        } else {
+          continue;
+        }
         if (x === null || y === null) continue;
-        points.push([x, y]);
+        points.push({ x, y });
       }
       if (points.length < 2) return null;
       const fill = color(raw.fill);

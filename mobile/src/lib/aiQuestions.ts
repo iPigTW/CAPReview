@@ -359,7 +359,7 @@ export function buildAIQuestionPrompt(opts: AIQuestionOptions): { system: string
     'figure 格式：{"kind":"diagram","width":320,"height":200,"alt":"圖形簡述","caption":"圖(一)","elements":[...]}。' +
     'elements 支援：' +
     '{"type":"line","x1":0,"y1":0,"x2":100,"y2":0,"stroke":"ink","strokeWidth":1.5,"dash":false}（箭頭用 "type":"arrow"）；' +
-    '{"type":"polyline","points":[[x,y],[x,y]],"closed":false,"fill":"none","stroke":"ink","strokeWidth":2,"dash":false}；' +
+    '{"type":"polyline","points":[{"x":x,"y":y},{"x":x,"y":y}],"closed":false,"fill":"none","stroke":"ink","strokeWidth":2,"dash":false}；' +
     '{"type":"rect","x":10,"y":10,"width":60,"height":40,"rx":0,"fill":"none","stroke":"ink","strokeWidth":1.5,"dash":false}；' +
     '{"type":"circle","cx":80,"cy":60,"r":30,"fill":"none","stroke":"ink","strokeWidth":1.5,"dash":false}；' +
     '{"type":"text","x":20,"y":20,"text":"A","size":12,"anchor":"start","color":"ink","bold":false}。' +

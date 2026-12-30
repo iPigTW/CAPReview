@@ -1534,6 +1534,7 @@ def run():
                         {'type': 'text', 'x': 190, 'y': 84, 'text': '9', 'size': 12, 'anchor': 'middle'},
                         {'type': 'line', 'x1': 260, 'y1': 48, 'x2': 260, 'y2': 64, 'stroke': 'ink', 'strokeWidth': 1.5},
                         {'type': 'text', 'x': 260, 'y': 84, 'text': '15', 'size': 12, 'anchor': 'middle'},
+                        {'type': 'polyline', 'points': [[24, 66], [296, 66]], 'closed': False, 'stroke': 'grid', 'strokeWidth': 1},
                     ],
                 },
             },
@@ -1662,7 +1663,7 @@ def run():
         check('AI questions assigned to chosen local bank', all(q.get('bank') == 'AI 衝刺' for q in ai_qs), str([(q.get('id'), q.get('bank')) for q in ai_qs]))
         check('AI answers mapped from letter B and numeric 2', any(q['answer'] == 1 and q['question'].startswith('下列哪一個數') for q in ai_qs) and any(q['answer'] == 2 and q['question'].startswith('若 3x') for q in ai_qs), str([(q['answer'], q['question'][:16]) for q in ai_qs]))
         figure_q = [q for q in ai_qs if q['question'].startswith('下列哪一個數')][0]
-        check('AI question figure parsed, sanitized and saved in state', figure_q.get('figure', {}).get('kind') == 'diagram' and figure_q['figure'].get('width') == 320 and len(figure_q['figure'].get('elements', [])) == 10 and any(e.get('text') == '7' for e in figure_q['figure']['elements']) and 'figure' not in [q for q in ai_qs if q['question'].startswith('若 3x')][0], str(figure_q.get('figure'))[:400])
+        check('AI question figure parsed, sanitized and saved in state', figure_q.get('figure', {}).get('kind') == 'diagram' and figure_q['figure'].get('width') == 320 and len(figure_q['figure'].get('elements', [])) == 11 and any(e.get('text') == '7' for e in figure_q['figure']['elements']) and any(e.get('type') == 'polyline' and e.get('points') == [{'x': 24, 'y': 66}, {'x': 296, 'y': 66}] for e in figure_q['figure']['elements']) and 'figure' not in [q for q in ai_qs if q['question'].startswith('若 3x')][0], str(figure_q.get('figure'))[:400])
         check('AI question with figure renders in question bank card', page.locator('[data-testid^="bank-card-"] [data-testid="question-figure"]').count() == 1 and page.locator('[data-testid^="bank-card-"] [data-testid="question-figure"] svg').count() >= 1 and '圖(一) 數線' in body(page) and '附圖' in body(page), body(page)[:700])
         ai_pref = json.loads(page.evaluate("() => localStorage.getItem('capreview.ai.v1')"))
         check('AI provider config saved locally (not in synced state)', ai_pref == {'provider': 'deepseek', 'baseUrl': 'https://api.deepseek.com/chat/completions', 'model': 'deepseek-chat', 'apiKey': 'sk-e2e-test-key', 'timeoutSec': 120} and 'aiConfig' not in st_ai, str(ai_pref))
@@ -1744,6 +1745,59 @@ def run():
         tid(page, 'bank-deck-all').click()
         wait(page, 300)
         check('bulk selection exits and restores the full bank after moving', tid(page, 'bank-select-bar').count() == 0 and page.locator('[data-testid^="bank-card-"]').count() == 3 and '開始練習（3 題）' in body(page) and page.locator('[data-testid^="bank-deck-"]:visible').filter(has_text='段考複習').count() == 0 and page.locator('[data-testid^="bank-deck-"]:visible').filter(has_text='AI 衝刺').count() == 1, body(page)[:700])
+
+        # Manage local question banks: rename or delete (questions kept)
+        check('local bank manager entry is available', tid(page, 'bank-manage-open').count() == 1)
+        tid(page, 'bank-manage-open').click()
+        wait(page, 350)
+        t_manage = body(page)
+        check('bank manager lists local banks with question counts', tid(page, 'bank-manage-sheet').count() == 1 and '管理題庫' in t_manage and 'AI 衝刺' in tid(page, 'bank-manage-row-0').inner_text() and '2 題' in tid(page, 'bank-manage-row-0').inner_text() and '數學複習' in tid(page, 'bank-manage-row-1').inner_text() and '1 題' in tid(page, 'bank-manage-row-1').inner_text(), t_manage[:600])
+        tid(page, 'bank-manage-edit-1').click()
+        wait(page, 250)
+        check('bank rename editor is prefilled', tid(page, 'bank-rename-input').input_value() == '數學複習' and '編輯題庫名稱' in body(page) and '「數學複習」共 1 題' in body(page), body(page)[:500])
+        tid(page, 'bank-rename-input').fill('')
+        tid(page, 'bank-rename-save').click()
+        wait(page, 200)
+        check('bank rename validates empty name', tid(page, 'bank-rename-error').count() == 1 and '請輸入題庫名稱' in tid(page, 'bank-rename-error').inner_text())
+        tid(page, 'bank-rename-input').fill('段考複習')
+        tid(page, 'bank-rename-save').click()
+        wait(page, 500)
+        st_rename = state(page)
+        renamed_q = [q for q in st_rename['customQuestions'] if q['id'] == manual_id][0]
+        check('renaming a bank updates all its questions', renamed_q.get('bank') == '段考複習' and '已將題庫「數學複習」改名為「段考複習」（1 題）' in body(page) and tid(page, 'bank-manage-row-1').count() == 1 and '段考複習' in tid(page, 'bank-manage-row-1').inner_text(), str(renamed_q)[:260])
+        tid(page, 'bank-manage-edit-0').click()
+        wait(page, 200)
+        tid(page, 'bank-rename-input').fill('段考複習')
+        tid(page, 'bank-rename-save').click()
+        wait(page, 200)
+        check('bank rename rejects duplicate local bank name', tid(page, 'bank-rename-error').count() == 1 and '已有同名題庫' in tid(page, 'bank-rename-error').inner_text(), body(page)[:500])
+        tid(page, 'bank-rename-cancel').click()
+        wait(page, 200)
+        check('rename cancel returns to manager list', tid(page, 'bank-rename-input').count() == 0 and tid(page, 'bank-manage-row-0').count() == 1 and tid(page, 'bank-manage-row-1').count() == 1)
+        shot(page, 'bank-manage.png')
+        tid(page, 'bank-manage-delete-1').click()
+        wait(page, 250)
+        check('bank delete confirmation explains questions are kept', tid(page, 'bank-delete-bank-prompt').count() == 1 and '段考複習' in tid(page, 'bank-delete-bank-prompt').inner_text() and '1 題會保留' in tid(page, 'bank-delete-bank-prompt').inner_text() and '未分類' in tid(page, 'bank-delete-bank-prompt').inner_text(), tid(page, 'bank-delete-bank-prompt').inner_text())
+        tid(page, 'bank-delete-bank-cancel').click()
+        wait(page, 200)
+        check('bank delete cancel keeps the bank', tid(page, 'bank-manage-row-1').count() == 1 and '段考複習' in tid(page, 'bank-manage-row-1').inner_text())
+        tid(page, 'bank-manage-delete-1').click()
+        wait(page, 200)
+        tid(page, 'bank-delete-bank-confirm').click()
+        wait(page, 500)
+        st_delbank = state(page)
+        kept_q = [q for q in st_delbank['customQuestions'] if q['id'] == manual_id][0]
+        check('deleting a bank keeps its questions in unclassified', kept_q.get('deleted') is not True and kept_q.get('bank') in (None, '') and '已刪除題庫「段考複習」，1 題已保留並移到未分類' in body(page) and tid(page, 'bank-manage-row-1').count() == 0 and page.locator('[data-testid^="bank-manage-row-"]').filter(has_text='段考複習').count() == 0, str(kept_q)[:260])
+        tid(page, 'bank-manage-close').click()
+        wait(page, 300)
+        check('deleted bank chip disappears and question stays in my bank', page.locator('[data-testid^="bank-card-"]').count() == 3 and page.locator('[data-testid^="bank-deck-"]:visible').filter(has_text='段考複習').count() == 0 and page.locator('[data-testid^="bank-deck-"]:visible').filter(has_text='未分類').count() == 1 and '1' in page.locator('[data-testid^="bank-deck-"]:visible').filter(has_text='未分類').first.inner_text(), body(page)[:700])
+        tid(page, f'bank-edit-{manual_id}').click()
+        wait(page, 350)
+        tid(page, 'manual-bank').fill('數學複習')
+        tid(page, 'manual-save').click()
+        wait(page, 500)
+        restored_bank_q = [q for q in state(page)['customQuestions'] if q['id'] == manual_id][0]
+        check('restoring the bank name after delete works', restored_bank_q.get('bank') == '數學複習' and page.locator('[data-testid^="bank-deck-"]:visible').filter(has_text='數學複習').count() == 1 and page.locator('[data-testid^="bank-card-"]').count() == 3, body(page)[:600])
 
         # Filter by subject
         tid(page, 'bank-filter-english').click()
