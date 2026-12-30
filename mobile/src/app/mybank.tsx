@@ -446,11 +446,18 @@ export default function MyBankScreen() {
 
   const aiSubject = subjectMap[aiSubjectId];
   const aiChapters = aiSubject?.chapters ?? [];
-  const aiChapterGroups = VOL_KEYS.map((vol) => ({
-    vol,
+  const aiVolumeGroups = VOL_KEYS.map((vol) => ({
+    vol: String(vol),
     label: VOL_LABEL[vol],
     chapters: aiChapters.filter((ch) => ch.vol === vol),
   })).filter((group) => group.chapters.length > 0);
+  const aiLooseChapters = aiChapters.filter((ch) => !ch.vol);
+  const aiChapterGroups = [
+    ...aiVolumeGroups,
+    ...(aiLooseChapters.length
+      ? [{ vol: 'custom', label: '自訂章節', chapters: aiLooseChapters }]
+      : []),
+  ];
   const aiSelectedChapters = aiChapters.filter((ch) => aiChapterIds.includes(ch.id));
   const aiTopic = formatAIChapterScope(aiSelectedChapters);
 
