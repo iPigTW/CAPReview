@@ -18,6 +18,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { QuestionFigure } from '@/components/QuestionFigure';
 import { Screen } from '@/components/Screen';
 import {
   AppButton,
@@ -964,8 +965,10 @@ export default function MyBankScreen() {
                       )}
                       {q.bank ? <Tag label={`題庫・${q.bank}`} variant="soft" /> : null}
                       {q.topic ? <Tag label={q.topic} variant="gray" /> : null}
+                      {q.figure ? <Tag label="附圖" variant="accent" /> : null}
                     </View>
                     <Text style={styles.qStem}>{q.question}</Text>
+                    {q.figure ? <QuestionFigure figure={q.figure} /> : null}
                     {revealed ? (
                       <>
                         <View style={{ gap: 6, marginTop: 10 }}>
@@ -1471,7 +1474,7 @@ export default function MyBankScreen() {
 
                 <FieldLabel
                   label="其他提示（選填）"
-                  hint={`最多 ${AI_EXTRA_PROMPT_MAX} 字；會附加到出題提示詞`}
+                  hint={`最多 ${AI_EXTRA_PROMPT_MAX} 字；會附加到出題提示詞，可要求 AI 附圖`}
                 />
                 <TextInput
                   value={aiExtraPrompt}
@@ -1479,7 +1482,7 @@ export default function MyBankScreen() {
                     setAiExtraPrompt(text.replace(/\r\n?/g, '\n').slice(0, AI_EXTRA_PROMPT_MAX));
                     if (aiError) setAiError('');
                   }}
-                  placeholder="例如：多用生活情境題、加強計算步驟、避免時事題…"
+                  placeholder="例如：多用生活情境題、畫出幾何圖形、加強計算步驟…"
                   placeholderTextColor={colors.placeholder}
                   selectionColor={colors.brand}
                   multiline
@@ -1489,10 +1492,24 @@ export default function MyBankScreen() {
                   testID="ai-extra-prompt"
                   accessibilityLabel="AI 出題其他提示"
                 />
+                <View style={[styles.chipWrap, { marginTop: 7 }]}>
+                  <Chip
+                    label="請 AI 為題目加上附圖"
+                    onPress={() =>
+                      setAiExtraPrompt((prev) => {
+                        const hint = '請為適合的題目加上清楚示意圖（例如幾何圖、數線、統計圖或流程圖）。';
+                        if (prev.includes('示意圖') || prev.includes('附圖')) return prev.slice(0, AI_EXTRA_PROMPT_MAX);
+                        const next = prev.trim() ? `${prev.trim()}\n${hint}` : hint;
+                        return next.slice(0, AI_EXTRA_PROMPT_MAX);
+                      })
+                    }
+                    testID="ai-extra-figure-chip"
+                  />
+                </View>
                 <Text style={styles.providerHint}>
                   {aiExtraPrompt.trim()
                     ? `已填 ${aiExtraPrompt.trim().length} / ${AI_EXTRA_PROMPT_MAX} 字，會一起送給 AI。`
-                    : '不填也可以；填了會影響出題風格、取材方向與選項設計。'}
+                    : '不填也可以；填了會影響出題風格與取材方向，也可輸入「畫圖／附圖」請 AI 製作示意圖。'}
                 </Text>
 
                 <FieldLabel label="題數" hint={`可自行輸入 ${AI_COUNT_MIN}–${AI_COUNT_MAX} 題`} />

@@ -4,6 +4,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ExamImageCard } from '@/components/ExamImage';
+import { QuestionFigure } from '@/components/QuestionFigure';
 import { Screen } from '@/components/Screen';
 import {
   AppButton,
@@ -253,6 +254,7 @@ export default function ResultScreen() {
                   <Text style={styles.reviewQ}>
                     {q.q || (examQ ? `第 ${examQ.no} 題（請對照原卷圖片）` : '')}
                   </Text>
+                  {q.figure ? <QuestionFigure figure={q.figure} /> : null}
                   <Text style={[styles.reviewAns, { color: colors.bad }]}>你的答案：{your}</Text>
                   <Text style={[styles.reviewAns, { color: colors.ok }]}>正確答案：{right}</Text>
                   <Text style={styles.reviewExp}>{q.explain || '這題的解析正在整理中。'}</Text>

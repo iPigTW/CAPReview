@@ -18,6 +18,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AskAISheet } from '@/components/AskAISheet';
 import { CorrectBurst, CorrectReveal, BounceView } from '@/components/CorrectEffect';
 import { ExamImageCard } from '@/components/ExamImage';
+import { QuestionFigure } from '@/components/QuestionFigure';
 import { Screen } from '@/components/Screen';
 import { AppButton, EmptyState, Icon, IconButton, Tag } from '@/components/ui';
 import {
@@ -200,7 +201,9 @@ export default function QuizRunScreen() {
     imageNote:
       pictureOptions || examQ?.images.length || examQ?.passageImages.length
         ? '本題含原卷圖片，以上文字可能不完整；請依可讀文字與選項協助，不確定時請說明。'
-        : undefined,
+        : q.figure
+          ? `本題附有 AI 示意圖：${q.figure.alt || q.figure.caption || '請依圖形判斷'}。`
+          : undefined,
   };
 
   const handleNext = () => {
@@ -378,7 +381,10 @@ export default function QuizRunScreen() {
             )}
           </View>
         ) : (
-          <Text style={styles.question}>{q.q}</Text>
+          <>
+            <Text style={styles.question}>{q.q}</Text>
+            {q.figure ? <QuestionFigure figure={q.figure} /> : null}
+          </>
         )}
 
         {pictureOptions ? (

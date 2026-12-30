@@ -5,6 +5,7 @@
  * unit-tested with `bun test` and reused from the provider.
  */
 import type { ExamQuestion } from './exams';
+import { normalizeQuestionFigure, type QuestionFigure } from './questionFigure';
 
 /* ------------------------------------------------------------------ */
 /* Types                                                              */
@@ -109,6 +110,8 @@ export type Quiz = {
   options: string[];
   answer: number;
   explain: string;
+  /** Optional structured diagram attached to a custom/AI question. */
+  figure?: QuestionFigure;
 };
 export type Chapter = {
   id: string;
@@ -248,6 +251,8 @@ export type CustomQuestion = {
   options: string[];
   answer: number;
   explanation: string;
+  /** Optional AI-generated diagram (structured SVG primitives). */
+  figure?: QuestionFigure;
   source: CustomQuestionSource;
   /** AI model label when source is 'ai'. */
   model: string;
@@ -266,6 +271,7 @@ export type CustomQuestionInput = {
   options: string[];
   answer: number;
   explanation?: string;
+  figure?: QuestionFigure;
   source?: CustomQuestionSource;
   model?: string;
   sourceTitle?: string;
@@ -852,6 +858,7 @@ function customQuestionToQuiz(q: CustomQuestion): Quiz {
     options: q.options.slice(),
     answer: q.answer,
     explain: q.explanation,
+    ...(q.figure ? { figure: q.figure } : {}),
   };
 }
 
@@ -1303,6 +1310,7 @@ export function normalizeCustomQuestion(raw: unknown): CustomQuestion | null {
     Number.isFinite(updatedAtRaw) && updatedAtRaw > 0 ? Math.max(createdAt, updatedAtRaw) : createdAt;
   const source: CustomQuestionSource =
     raw.source === 'ai' || raw.source === 'shared' ? raw.source : 'manual';
+  const figure = normalizeQuestionFigure(raw.figure);
   return {
     id,
     subjectId,
@@ -1312,6 +1320,7 @@ export function normalizeCustomQuestion(raw: unknown): CustomQuestion | null {
     options,
     answer,
     explanation: cleanText(raw.explanation),
+    ...(figure ? { figure } : {}),
     source,
     model: source === 'ai' ? cleanText(raw.model) : '',
     ...(source === 'shared' ? { sourceTitle: cleanText(raw.sourceTitle).slice(0, 60) || '共享題庫' } : {}),
@@ -1350,6 +1359,9 @@ export function validateCustomQuestionInput(input: CustomQuestionInput): string 
   if (!cleanText(input.question)) return '請輸入題目';
   if (!cleanOptions(input.options)) return '請完整填寫四個選項';
   if (!Number.isInteger(input.answer) || input.answer < 0 || input.answer > 3) return '請選擇正確答案';
+  if (input.figure !== undefined && input.figure !== null && !normalizeQuestionFigure(input.figure)) {
+    return '題目附圖格式不正確';
+  }
   return null;
 }
 
@@ -1376,6 +1388,7 @@ export function saveCustomQuestionIn(
     source === 'shared'
       ? (cleanText(input.sourceTitle) || existing?.sourceTitle || '共享題庫').slice(0, 60)
       : '';
+  const figure = normalizeQuestionFigure(input.figure ?? existing?.figure);
   const question: CustomQuestion = {
     id,
     subjectId: cleanText(input.subjectId),
@@ -1385,6 +1398,7 @@ export function saveCustomQuestionIn(
     options: (cleanOptions(input.options) as string[]).slice(),
     answer: input.answer,
     explanation: cleanText(input.explanation),
+    ...(figure ? { figure } : {}),
     source,
     model: source === 'ai' ? cleanText(input.model ?? existing?.model ?? '') : '',
     ...(source === 'shared' ? { sourceTitle } : {}),

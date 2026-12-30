@@ -1512,7 +1512,31 @@ def run():
         ai_mode = {'value': 'network-error'}
         ai_requests = []
         ai_content = json.dumps({'questions': [
-            {'question': '下列哪一個數是質數？', 'options': ['4', '7', '9', '15'], 'answer': 'B', 'explanation': '7 只有 1 和 7 兩個正因數，故選 B。'},
+            {
+                'question': '下列哪一個數是質數？',
+                'options': ['4', '7', '9', '15'],
+                'answer': 'B',
+                'explanation': '7 只有 1 和 7 兩個正因數，故選 B。',
+                'figure': {
+                    'kind': 'diagram',
+                    'width': 320,
+                    'height': 96,
+                    'alt': '數線標示 4、7、9、15 的位置',
+                    'caption': '圖(一) 數線',
+                    'elements': [
+                        {'type': 'line', 'x1': 24, 'y1': 56, 'x2': 296, 'y2': 56, 'stroke': 'ink', 'strokeWidth': 2},
+                        {'type': 'arrow', 'x1': 296, 'y1': 56, 'x2': 312, 'y2': 56, 'stroke': 'ink', 'strokeWidth': 2},
+                        {'type': 'line', 'x1': 70, 'y1': 48, 'x2': 70, 'y2': 64, 'stroke': 'ink', 'strokeWidth': 1.5},
+                        {'type': 'text', 'x': 70, 'y': 84, 'text': '4', 'size': 12, 'anchor': 'middle'},
+                        {'type': 'line', 'x1': 140, 'y1': 48, 'x2': 140, 'y2': 64, 'stroke': 'blue', 'strokeWidth': 1.5},
+                        {'type': 'text', 'x': 140, 'y': 84, 'text': '7', 'size': 12, 'anchor': 'middle', 'color': 'blue', 'bold': True},
+                        {'type': 'line', 'x1': 190, 'y1': 48, 'x2': 190, 'y2': 64, 'stroke': 'ink', 'strokeWidth': 1.5},
+                        {'type': 'text', 'x': 190, 'y': 84, 'text': '9', 'size': 12, 'anchor': 'middle'},
+                        {'type': 'line', 'x1': 260, 'y1': 48, 'x2': 260, 'y2': 64, 'stroke': 'ink', 'strokeWidth': 1.5},
+                        {'type': 'text', 'x': 260, 'y': 84, 'text': '15', 'size': 12, 'anchor': 'middle'},
+                    ],
+                },
+            },
             {'question': '若 3x = 12，則 x = ?', 'options': ['2', '3', '4', '6'], 'answer': 2, 'explanation': '兩邊同除以 3，得 x = 4，故選 C。'},
         ]}, ensure_ascii=False)
         long_ai_error = 'invalid api key：' + '請確認 API 金鑰是否正確，並檢查模型名稱、帳號額度與端點權限。' * 5
@@ -1588,6 +1612,9 @@ def run():
         check('AI sheet includes optional bank field', tid(page, 'ai-bank').count() == 1 and tid(page, 'ai-bank').input_value() == '' and '儲存到題庫' in body(page), body(page)[:600])
         tid(page, 'ai-bank').fill('AI 衝刺')
         check('AI sheet includes optional extra prompt field', tid(page, 'ai-extra-prompt').count() == 1 and '其他提示（選填）' in body(page) and '會附加到出題提示詞' in body(page), body(page)[:600])
+        tid(page, 'ai-extra-figure-chip').click()
+        wait(page, 150)
+        check('AI extra figure chip fills a diagram request', '示意圖' in tid(page, 'ai-extra-prompt').input_value() and '附圖' in body(page), tid(page, 'ai-extra-prompt').input_value())
         tid(page, 'ai-extra-prompt').fill('多用生活情境題，並加強計算步驟')
         wait(page, 150)
         check('AI extra prompt shows character count', '已填' in body(page) and '/ 300 字' in body(page) and tid(page, 'ai-extra-prompt').input_value() == '多用生活情境題，並加強計算步驟', body(page)[:600])
@@ -1619,7 +1646,7 @@ def run():
         tid(page, 'ai-error-toggle').click()
         wait(page, 200)
         check('AI error can collapse again', '展開完整錯誤訊息' in tid(page, 'ai-error-toggle').inner_text() and tid(page, 'ai-error-text').bounding_box()['height'] == collapsed_ai_error_h, tid(page, 'ai-error-toggle').inner_text())
-        check('AI request uses custom count, selected chapter scope, model, bearer key and prompt scope', len(ai_requests) == 2 and json.loads(ai_requests[1]['body'])['model'] == 'deepseek-chat' and ai_requests[1]['headers'].get('authorization') == 'Bearer sk-e2e-test-key' and '範圍／主題：數與數線' in ai_requests[1]['body'] and '科目：數學' in ai_requests[1]['body'] and '難度：基礎' in ai_requests[1]['body'] and '題數：6' in ai_requests[1]['body'] and '其他提示：多用生活情境題，並加強計算步驟' in ai_requests[1]['body'] and '七年級 因數與倍數' not in ai_requests[1]['body'], str(ai_requests[1])[:400])
+        check('AI request uses custom count, selected chapter scope, model, bearer key and prompt scope', len(ai_requests) == 2 and json.loads(ai_requests[1]['body'])['model'] == 'deepseek-chat' and ai_requests[1]['headers'].get('authorization') == 'Bearer sk-e2e-test-key' and '範圍／主題：數與數線' in ai_requests[1]['body'] and '科目：數學' in ai_requests[1]['body'] and '難度：基礎' in ai_requests[1]['body'] and '題數：6' in ai_requests[1]['body'] and '其他提示：多用生活情境題，並加強計算步驟' in ai_requests[1]['body'] and 'polyline' in ai_requests[1]['body'] and 'figure' in ai_requests[1]['body'] and 'diagram' in ai_requests[1]['body'] and '七年級 因數與倍數' not in ai_requests[1]['body'], str(ai_requests[1])[:400])
         # The mocked 401 and aborted network request intentionally test error handling.
         logs = [l for l in logs if not ('Failed to load resource' in l and ('401' in l or 'ERR_FAILED' in l))]
 
@@ -1632,6 +1659,9 @@ def run():
         check('AI questions parsed, validated and saved from mocked response', len(ai_qs) == 2 and all(q['subjectId'] == 'math' and q['model'] == 'deepseek-chat' and q['topic'] == '數與數線' for q in ai_qs) and sorted(q['answer'] for q in ai_qs) == [1, 2], str(ai_qs)[:500])
         check('AI questions assigned to chosen local bank', all(q.get('bank') == 'AI 衝刺' for q in ai_qs), str([(q.get('id'), q.get('bank')) for q in ai_qs]))
         check('AI answers mapped from letter B and numeric 2', any(q['answer'] == 1 and q['question'].startswith('下列哪一個數') for q in ai_qs) and any(q['answer'] == 2 and q['question'].startswith('若 3x') for q in ai_qs), str([(q['answer'], q['question'][:16]) for q in ai_qs]))
+        figure_q = [q for q in ai_qs if q['question'].startswith('下列哪一個數')][0]
+        check('AI question figure parsed, sanitized and saved in state', figure_q.get('figure', {}).get('kind') == 'diagram' and figure_q['figure'].get('width') == 320 and len(figure_q['figure'].get('elements', [])) == 10 and any(e.get('text') == '7' for e in figure_q['figure']['elements']) and 'figure' not in [q for q in ai_qs if q['question'].startswith('若 3x')][0], str(figure_q.get('figure'))[:400])
+        check('AI question with figure renders in question bank card', page.locator('[data-testid^="bank-card-"] [data-testid="question-figure"]').count() == 1 and page.locator('[data-testid^="bank-card-"] [data-testid="question-figure"] svg').count() >= 1 and '圖(一) 數線' in body(page) and '附圖' in body(page), body(page)[:700])
         ai_pref = json.loads(page.evaluate("() => localStorage.getItem('capreview.ai.v1')"))
         check('AI provider config saved locally (not in synced state)', ai_pref == {'provider': 'deepseek', 'baseUrl': 'https://api.deepseek.com/chat/completions', 'model': 'deepseek-chat', 'apiKey': 'sk-e2e-test-key', 'timeoutSec': 120} and 'aiConfig' not in st_ai, str(ai_pref))
         check('AI modal closed and bank shows 3 questions', 'ai-error' not in body(page) and '3' in tid(page, 'bank-hero').inner_text() and '開始練習（3 題）' in body(page) and 'AI・deepseek-chat' in body(page), body(page)[:500])
@@ -1725,6 +1755,7 @@ def run():
         wait(page, 900)
         st_start = state(page)
         check('bank practice starts from /quiz/run?from=bank with 3 custom items', url(page) == '/quiz/run?from=bank' and st_start['session']['scopeLabel'] == '我的題庫・3 題' and len(st_start['session']['items']) == 3 and all(it['quizId'].startswith('custom-cq') for it in st_start['session']['items']) and st_start['session']['retrySpec']['kind'] == 'custom', str(st_start['session'])[:400])
+        figure_seen_quiz = page.locator('[data-testid="question-figure"]').count() >= 1
         run_body = body(page)
         check('custom quiz shows subject and 我的題庫/自訂題目 tags', '數學' in run_body and '我的題庫' in run_body and '自訂題目' in run_body and '1 / 3' in run_body, run_body[:400])
         shot(page, 'bank-practice.png')
@@ -1744,6 +1775,7 @@ def run():
         check('wrong custom answer records wrongbook and shows remapped explanation', st_ans['wrong'].get(first_qid, {}).get('wrongCount') == 1 and '答錯了' in body(page) and f'正確答案是 {display_answer}' in body(page) and expected_exp in body(page), f'answer={display_answer} exp={expected_exp} {body(page)[:400]}')
         tid(page, 'next-question').click()
         wait(page, 600)
+        figure_seen_quiz = figure_seen_quiz or page.locator('[data-testid="question-figure"]').count() >= 1
         for _ in range(2):
             st_step = state(page)
             item = st_step['session']['items'][st_step['session']['index']]
@@ -1751,8 +1783,10 @@ def run():
             correct_disp = item['order'].index(cq['answer'])
             tid(page, f'opt-{correct_disp}').click()
             wait(page, 550)
+            figure_seen_quiz = figure_seen_quiz or page.locator('[data-testid="question-figure"]').count() >= 1
             tid(page, 'next-question').click()
             wait(page, 700)
+        check('custom quiz renders the AI question diagram', figure_seen_quiz)
         st_done = state(page)
         rec_done = st_done['history'][0]
         check('custom quiz finishes with 2/3 result and custom retrySpec', url(page).startswith('/result/') and rec_done['total'] == 3 and rec_done['correct'] == 2 and rec_done['scopeLabel'] == '我的題庫・3 題' and rec_done['retrySpec']['kind'] == 'custom' and len(rec_done['retrySpec']['questionIds']) == 3, str(rec_done)[:400])

@@ -66,6 +66,48 @@ describe('custom question bank', () => {
     expect(validateCustomQuestionInput({ ...validInput, answer: -1 })).toBe('請選擇正確答案');
   });
 
+  test('custom question figures validate, save, normalize and pass to quiz questions', () => {
+    const figure = {
+      kind: 'diagram' as const,
+      width: 320,
+      height: 200,
+      alt: '三角形 ABC 與高 AD',
+      caption: '圖(一)',
+      elements: [
+        { type: 'polyline' as const, points: [[60, 160], [240, 160], [150, 40]] as [number, number][], closed: true, stroke: 'ink' as const },
+        { type: 'text' as const, x: 150, y: 30, text: 'A' },
+      ],
+    };
+    expect(validateCustomQuestionInput({ ...validInput, figure })).toBeNull();
+    expect(
+      validateCustomQuestionInput({ ...validInput, figure: { kind: 'diagram', elements: [] } as never }),
+    ).toBe('題目附圖格式不正確');
+
+    let s = saveCustomQuestionIn(base(), { ...validInput, figure, source: 'ai', model: 'm' }, NOW);
+    expect(s.customQuestions[0].figure).toMatchObject({ kind: 'diagram', alt: '三角形 ABC 與高 AD' });
+
+    // Editing text later keeps the existing diagram when no new figure is supplied.
+    s = saveCustomQuestionIn(
+      s,
+      { id: 'q1', subjectId: 'math', question: '修改後的題幹', options: ['1', '2', '3', '4'], answer: 1 },
+      new Date(NOW.getTime() + 1000),
+    );
+    expect(s.customQuestions[0].question).toBe('修改後的題幹');
+    expect(s.customQuestions[0].figure?.caption).toBe('圖(一)');
+    expect(s.customQuestions[0].figure?.elements).toHaveLength(2);
+
+    const loaded = normalizeCustomQuestions(JSON.parse(JSON.stringify(s.customQuestions)));
+    expect(loaded[0].figure?.alt).toBe('三角形 ABC 與高 AD');
+    expect(bankQuestion(customQuizId('q1'), s)?.figure?.caption).toBe('圖(一)');
+
+    // Malformed stored figures are safely dropped without losing the question.
+    const malformed = normalizeCustomQuestions([
+      { ...s.customQuestions[0], figure: { kind: 'diagram', elements: [{ type: 'script' }] } },
+    ]);
+    expect(malformed[0].question).toBe('修改後的題幹');
+    expect(malformed[0].figure).toBeUndefined();
+  });
+
   test('saveCustomQuestionIn creates, generates ids, edits and preserves metadata', () => {
     const s0 = base();
     const s1 = saveCustomQuestionIn(s0, { ...validInput, question: '  化簡 1+1  ', options: ['1', '2', '3', '4'] }, NOW);

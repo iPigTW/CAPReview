@@ -169,6 +169,10 @@ describe('AI question helpers', () => {
     });
     expect(system).toContain('108 課綱');
     expect(system).toContain('只輸出一個有效 JSON');
+    expect(system).toContain('"figure"');
+    expect(system).toContain('polyline');
+    expect(system).toContain('箭頭用');
+    expect(user).toContain('figure');
     expect(user).toContain('科目：數學');
     expect(user).toContain('範圍／主題：七年級 一元一次方程式');
     expect(user).toContain('難度：進階');
@@ -353,5 +357,49 @@ describe('AI question helpers', () => {
     expect(() => parseAIQuestions('這不是 JSON', { subjectId: 'math', model: 'm' })).toThrow('不是有效 JSON');
     expect(() => parseAIQuestions('{"questions":[]}', { subjectId: 'math', model: 'm' })).toThrow('沒有產出格式正確的題目');
     expect(() => parseAIQuestions('{"questions":[{"question":"x","options":["a","b","c","d"],"answer":"Z"}]}', { subjectId: 'math', model: 'm' })).toThrow('沒有產出格式正確的題目');
+  });
+
+  test('parseAIQuestions keeps valid figures and ignores malformed ones', () => {
+    const content = JSON.stringify({
+      questions: [
+        {
+          question: '如圖，三角形的高的長度是多少？',
+          options: ['3', '4', '5', '6'],
+          answer: 'B',
+          explanation: '由畢氏定理可得高為 4。',
+          figure: {
+            kind: 'diagram',
+            width: 320,
+            height: 200,
+            alt: '三角形 ABC 與高 AD',
+            caption: '圖(一)',
+            elements: [
+              { type: 'polyline', points: [[60, 160], [240, 160], [150, 40]], closed: true, fill: 'none', stroke: 'ink', strokeWidth: 2 },
+              { type: 'line', x1: 150, y1: 40, x2: 150, y2: 160, stroke: 'blue', strokeWidth: 1.5, dash: true },
+              { type: 'text', x: 145, y: 30, text: 'A', size: 12, anchor: 'middle', bold: true },
+            ],
+          },
+        },
+        {
+          question: '沒有附圖的題目',
+          options: ['甲', '乙', '丙', '丁'],
+          answer: 0,
+          explanation: '解析',
+          figure: { width: 320, elements: [{ type: 'script' }] },
+        },
+      ],
+    });
+    const out = parseAIQuestions(content, { subjectId: 'math', model: 'm' });
+    expect(out).toHaveLength(2);
+    expect(out[0].figure).toMatchObject({
+      kind: 'diagram',
+      width: 320,
+      height: 200,
+      alt: '三角形 ABC 與高 AD',
+      caption: '圖(一)',
+    });
+    expect(out[0].figure?.elements).toHaveLength(3);
+    expect(out[0].figure?.elements[1]).toMatchObject({ type: 'line', stroke: 'blue', dash: true });
+    expect(out[1].figure).toBeUndefined();
   });
 });

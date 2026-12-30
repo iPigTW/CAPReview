@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ExamImageCard } from '@/components/ExamImage';
+import { QuestionFigure } from '@/components/QuestionFigure';
 import { Screen } from '@/components/Screen';
 import { AppButton, Card, EmptyState, Icon, PageHead, Tag } from '@/components/ui';
 import {
@@ -125,6 +126,7 @@ export default function WrongbookScreen() {
                   <Text style={styles.q}>
                     {q.q || (examQ ? `第 ${examQ.no} 題（請對照原卷圖片）` : '')}
                   </Text>
+                  {q.figure ? <QuestionFigure figure={q.figure} /> : null}
                   {!revealed ? (
                     <View style={styles.revealRow}>
                       <Icon name="eye-outline" size={16} color={colors.brand3} />

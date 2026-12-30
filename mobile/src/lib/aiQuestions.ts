@@ -7,6 +7,7 @@ import {
   subjectMap,
   type CustomQuestionInput,
 } from './core';
+import { normalizeQuestionFigure } from './questionFigure';
 
 export type AIProviderId = 'openai' | 'deepseek' | 'gemini' | 'openrouter' | 'groq' | 'custom';
 export type AIDifficulty = 'basic' | 'medium' | 'advanced';
@@ -353,6 +354,18 @@ export function buildAIQuestionPrompt(opts: AIQuestionOptions): { system: string
     '你是臺灣國中教育會考（108 課綱）的命題老師。請依指定科目、範圍與難度，命製四選一的單選題。' +
     '每題只有一個正確答案，三個誘答選項必須合理且對應常見迷思；題目與解析使用繁體中文（英語科可含英文題幹）。' +
     '不要抄襲歷屆試題或教科書原文。若使用者提供「其他提示」，請在不違反上述規則與 JSON 格式的前提下融入出題。' +
+    '若題目需要圖形（例如幾何圖形、座標圖、數線、統計圖、實驗裝置或流程示意圖），可在該題加入 "figure" 欄位；不需要時省略。' +
+    'figure 格式：{"kind":"diagram","width":320,"height":200,"alt":"圖形簡述","caption":"圖(一)","elements":[...]}。' +
+    'elements 支援：' +
+    '{"type":"line","x1":0,"y1":0,"x2":100,"y2":0,"stroke":"ink","strokeWidth":1.5,"dash":false}（箭頭用 "type":"arrow"）；' +
+    '{"type":"polyline","points":[[x,y],[x,y]],"closed":false,"fill":"none","stroke":"ink","strokeWidth":2,"dash":false}；' +
+    '{"type":"rect","x":10,"y":10,"width":60,"height":40,"rx":0,"fill":"none","stroke":"ink","strokeWidth":1.5,"dash":false}；' +
+    '{"type":"circle","cx":80,"cy":60,"r":30,"fill":"none","stroke":"ink","strokeWidth":1.5,"dash":false}；' +
+    '{"type":"text","x":20,"y":20,"text":"A","size":12,"anchor":"start","color":"ink","bold":false}。' +
+    '顏色只可用：ink、muted、grid、brand、accent、blue、green、red、orange、yellow、paper、none。' +
+    '座標原點在左上、x 向右、y 向下，所有座標需落在 width×height 範圍內；最多 60 個元素、每個 polyline 最多 60 點、text 最多 20 字；' +
+    '請用簡單線條與文字清楚構圖，不要使用外部圖片、HTML、SVG 字串或網址。' +
+    '若使用者的「其他提示」要求畫圖／附圖，務必為相關題目加入 figure；若無需附圖則不要硬加。' +
     '只輸出一個有效 JSON 物件，不要 markdown、不要程式碼區塊、不要多餘說明。';
   const extraPromptLine = o.extraPrompt ? `其他提示：${o.extraPrompt}\n` : '';
   const user =
@@ -361,7 +374,7 @@ export function buildAIQuestionPrompt(opts: AIQuestionOptions): { system: string
     `難度：${difficultyLabel(o.difficulty)}\n` +
     `題數：${o.count}\n` +
     extraPromptLine +
-    '請輸出 JSON 格式：{"questions":[{"question":"題幹","options":["選項A","選項B","選項C","選項D"],"answer":0,"explanation":"詳解"}]}。\n' +
+    '請輸出 JSON 格式：{"questions":[{"question":"題幹","options":["選項A","選項B","選項C","選項D"],"answer":0,"explanation":"詳解"}]}；需要附圖的題目可加 "figure" 欄位（格式見系統指示）。\n' +
     '規則：options 必須恰好 4 個非空字串；answer 是正確選項的索引（0=A、1=B、2=C、3=D）；' +
     'explanation 要說明為何正確以及關鍵觀念；每題不要重複。';
   return { system, user };
@@ -473,6 +486,7 @@ export function parseAIQuestions(content: string, opts: {
     const answer = answerToIndex(o.answer);
     if (!question || options.length !== 4 || options.some((x) => !x) || answer == null) continue;
     const explanation = cleanString(o.explanation) || cleanString(o.explain) || '（AI 未提供解析）';
+    const figure = normalizeQuestionFigure(o.figure);
     out.push({
       subjectId: opts.subjectId,
       topic: cleanString(o.topic),
@@ -480,6 +494,7 @@ export function parseAIQuestions(content: string, opts: {
       options,
       answer,
       explanation,
+      ...(figure ? { figure } : {}),
       source: 'ai',
       model: opts.model,
     });
