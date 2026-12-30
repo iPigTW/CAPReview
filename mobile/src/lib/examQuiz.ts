@@ -127,7 +127,7 @@ export function buildChapterQuizParams(
     ...(activeCustomIds.length ? ['含自訂'] : []),
     ...(picked.length ? [picked.length && !activeCustomIds.length ? '含歷屆' : '歷屆'] : []),
   ];
-  const label = `${subject?.name ?? ch.subjectId}・${VOL_LABEL[ch.vol] ?? ch.vol}・${ch.title}${
+  const label = `${subject?.name ?? ch.subjectId}・${ch.vol ? (VOL_LABEL[ch.vol] ?? ch.vol) : '自訂'}・${ch.title}${
     extras.length ? `（${extras.join('、')}）` : ''
   }`;
   const retrySpec: RetrySpec = {
@@ -138,7 +138,7 @@ export function buildChapterQuizParams(
   };
   return {
     mode,
-    vols: [ch.vol],
+    vols: ch.vol ? [ch.vol] : [],
     subjectIds: [ch.subjectId],
     count: ids.length,
     explicitIds: ids,

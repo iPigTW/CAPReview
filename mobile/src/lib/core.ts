@@ -116,7 +116,8 @@ export type Quiz = {
 export type Chapter = {
   id: string;
   subjectId: string;
-  vol: VolKey;
+  /** Undefined for custom chapters without a selected volume. */
+  vol?: VolKey;
   volIdx: number;
   subjNum: number;
   title: string;
@@ -292,7 +293,8 @@ export type CustomSubjectInput = {
 export type CustomChapter = {
   id: string;
   subjectId: string;
-  vol: VolKey;
+  /** Optional volume; custom chapters may be left unassigned. */
+  vol?: VolKey;
   title: string;
   subtitle: string;
   content: string;
@@ -303,7 +305,7 @@ export type CustomChapter = {
 export type CustomChapterInput = {
   id?: string;
   subjectId: string;
-  vol: VolKey;
+  vol?: VolKey | '';
   title: string;
   subtitle?: string;
   content?: string;
@@ -1679,8 +1681,9 @@ export function normalizeCustomChapter(raw: unknown): CustomChapter | null {
   if (!isCustomChapterId(id)) return null;
   const subjectId = cleanText(raw.subjectId);
   if (!subjectId) return null;
-  const vol = cleanText(raw.vol) as VolKey;
-  if (!VOL_KEYS.includes(vol)) return null;
+  const volRaw = cleanText(raw.vol);
+  if (volRaw && !VOL_KEYS.includes(volRaw as VolKey)) return null;
+  const vol = volRaw ? (volRaw as VolKey) : undefined;
   const title = cleanText(raw.title).slice(0, CUSTOM_CHAPTER_TITLE_MAX);
   if (!title) return null;
   const createdAtRaw = Number(raw.createdAt);
@@ -1691,7 +1694,7 @@ export function normalizeCustomChapter(raw: unknown): CustomChapter | null {
   return {
     id,
     subjectId,
-    vol,
+    ...(vol ? { vol } : {}),
     title,
     subtitle: cleanText(raw.subtitle).slice(0, CUSTOM_CHAPTER_SUBTITLE_MAX),
     content: cleanMultiline(raw.content, CUSTOM_CHAPTER_CONTENT_MAX),
@@ -1825,7 +1828,7 @@ export function validateCustomChapterInput(input: CustomChapterInput, state?: Ap
   if (state && !subjectExistsForCustomChapter(state, subjectId)) return '找不到這個科目';
   if (!state && !subjectMap[subjectId]) return '找不到這個科目';
   const vol = cleanText(input.vol);
-  if (!VOL_KEYS.includes(vol as VolKey)) return '請選擇冊別';
+  if (vol && !VOL_KEYS.includes(vol as VolKey)) return '請選擇冊別';
   const title = cleanText(input.title);
   if (!title) return '請輸入章節名稱';
   if (Array.from(title).length > CUSTOM_CHAPTER_TITLE_MAX) return `章節名稱最多 ${CUSTOM_CHAPTER_TITLE_MAX} 字`;
@@ -1857,7 +1860,7 @@ export function saveCustomChapterIn(
   const saved = normalizeCustomChapter({
     id,
     subjectId: cleanText(input.subjectId),
-    vol: cleanText(input.vol),
+    ...(cleanText(input.vol) ? { vol: cleanText(input.vol) } : {}),
     title: cleanText(input.title),
     subtitle: cleanText(input.subtitle),
     content: cleanMultiline(input.content, CUSTOM_CHAPTER_CONTENT_MAX),
@@ -1897,7 +1900,7 @@ function synthesizeCustomChapter(c: CustomChapter, volIdx: number, subjNum: numb
   return {
     id: c.id,
     subjectId: c.subjectId,
-    vol: c.vol,
+    ...(c.vol ? { vol: c.vol } : {}),
     volIdx,
     subjNum,
     title: c.title,
@@ -1947,9 +1950,9 @@ function buildMergedCustomIndex(
     ) as Record<VolKey, Chapter[]>;
     const chapters = baseSubject.chapters.slice();
     extras.forEach((c, i) => {
-      const volIdx = vols[c.vol].length + 1;
+      const volIdx = c.vol ? vols[c.vol].length + 1 : chapters.length + 1;
       const synthetic = synthesizeCustomChapter(c, volIdx, baseSubject.chapters.length + i + 1);
-      vols[c.vol].push(synthetic);
+      if (c.vol) vols[c.vol].push(synthetic);
       chapters.push(synthetic);
       extraChapters.push(synthetic);
     });
@@ -1961,9 +1964,9 @@ function buildMergedCustomIndex(
     const vols = Object.fromEntries(VOL_KEYS.map((k) => [k, [] as Chapter[]])) as Record<VolKey, Chapter[]>;
     const chapters: Chapter[] = [];
     extras.forEach((c, i) => {
-      const volIdx = vols[c.vol].length + 1;
+      const volIdx = c.vol ? vols[c.vol].length + 1 : chapters.length + 1;
       const synthetic = synthesizeCustomChapter(c, volIdx, i + 1);
-      vols[c.vol].push(synthetic);
+      if (c.vol) vols[c.vol].push(synthetic);
       chapters.push(synthetic);
       extraChapters.push(synthetic);
     });
@@ -1992,7 +1995,9 @@ function buildMergedCustomIndex(
   const mergedVolChapters = Object.fromEntries(
     VOL_KEYS.map((k) => [k, (base.volChapters[k] ?? []).slice()]),
   ) as Record<VolKey, Chapter[]>;
-  for (const ch of extraChapters) mergedVolChapters[ch.vol].push(ch);
+  for (const ch of extraChapters) {
+    if (ch.vol) mergedVolChapters[ch.vol].push(ch);
+  }
   return {
     subjects: mergedSubjects,
     subjectMap: mergedSubjectMap,
@@ -2153,7 +2158,7 @@ export function quizzesIn(vols: string[] | null | undefined, subjectIds: string[
   const ss = new Set(subjectIds || []);
   const out: string[] = [];
   for (const ch of chapters) {
-    if (vols && vols.length && !vs.has(ch.vol)) continue;
+    if (vols && vols.length && (!ch.vol || !vs.has(ch.vol))) continue;
     if (subjectIds && subjectIds.length && !ss.has(ch.subjectId)) continue;
     for (const q of ch.quiz) out.push(q.id);
   }

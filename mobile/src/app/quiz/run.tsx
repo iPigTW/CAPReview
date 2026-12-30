@@ -186,7 +186,7 @@ export default function QuizRunScreen() {
   const askContext: AIAskContext = {
     mode: 'quiz',
     subject: subject?.name,
-    chapter: ch ? `${VOL_LABEL[ch.vol]}・${ch.title}` : undefined,
+    chapter: ch ? `${ch.vol ? `${VOL_LABEL[ch.vol]}・` : ''}${ch.title}` : undefined,
     title: ch?.title ?? (examQ ? `${examQ.year} 年會考 ${examQ.subjectLabel} 第 ${examQ.no} 題` : '我的題庫'),
     scopeLabel: s.scopeLabel,
     passage: examQ?.groupText || undefined,
@@ -331,7 +331,7 @@ export default function QuizRunScreen() {
           {examQ ? (
             <Tag label={`${examQ.subjectLabel}・第 ${examQ.no} 題`} variant="soft" />
           ) : ch ? (
-            <Tag label={VOL_LABEL[ch.vol]} variant="soft" />
+            <Tag label={ch.vol ? VOL_LABEL[ch.vol] : '自訂'} variant="soft" />
           ) : (
             <Tag label="我的題庫" variant="gold" />
           )}

@@ -72,6 +72,7 @@ describe('custom subjects and chapters', () => {
 
     expect(validateCustomChapterInput({ subjectId: 'nope', vol: '7-1', title: 'x' }, s)).toBe('找不到這個科目');
     expect(validateCustomChapterInput({ subjectId: subj.id, vol: 'bad' as never, title: 'x' }, s)).toBe('請選擇冊別');
+    expect(validateCustomChapterInput({ subjectId: subj.id, vol: '', title: '不選冊別也可以' }, s)).toBeNull();
     expect(validateCustomChapterInput({ subjectId: subj.id, vol: '7-1', title: '  ' }, s)).toBe('請輸入章節名稱');
     expect(
       validateCustomChapterInput(
@@ -95,6 +96,16 @@ describe('custom subjects and chapters', () => {
     expect(ch.id).toMatch(/^custom-ch-/);
     expect(ch.content).toBe('重點一\n重點二');
     expect(activeCustomChapters(s.customChapters)).toHaveLength(2);
+
+    s = saveCustomChapterIn(
+      s,
+      { subjectId: subj.id, title: '沒有冊別的章節', content: '獨立筆記' },
+      new Date(NOW.getTime() + 500),
+    );
+    const noVol = s.customChapters.find((c) => c.title === '沒有冊別的章節')!;
+    expect(noVol.vol).toBeUndefined();
+    expect(activeCustomChapters(s.customChapters)).toHaveLength(3);
+    s = deleteCustomChapterIn(s, noVol.id, LATER);
 
     // Save a chapter through update-style input (existing id) keeps createdAt and bumps updatedAt.
     const edited = saveCustomChapterIn(
@@ -160,14 +171,16 @@ describe('custom subjects and chapters', () => {
     const subj = s.customSubjects[0];
     s = saveCustomChapterIn(s, { subjectId: subj.id, vol: '7-1', title: '變數與型別', content: '筆記內容' }, NOW);
     s = saveCustomChapterIn(s, { subjectId: 'math', vol: '8-1', title: '我的補充公式', content: '公式' }, new Date(NOW.getTime() + 1));
-    const customSubjChapter = s.customChapters.find((c) => c.subjectId === subj.id)!;
+    s = saveCustomChapterIn(s, { subjectId: subj.id, title: '無冊別筆記', content: '自由複習' }, new Date(NOW.getTime() + 2));
+    const customSubjChapter = s.customChapters.find((c) => c.title === '變數與型別')!;
     const mathChapter = s.customChapters.find((c) => c.subjectId === 'math')!;
+    const noVolChapter = s.customChapters.find((c) => c.title === '無冊別筆記')!;
 
     try {
       applyCustomCurriculum(s.customSubjects, s.customChapters);
       expect(subjects.length).toBe(baseSubjectCount + 1);
-      expect(chapters.length).toBe(baseChapterCount + 2);
-      expect(subjectMap[subj.id]).toMatchObject({ name: '程式設計', custom: true, count: 1 });
+      expect(chapters.length).toBe(baseChapterCount + 3);
+      expect(subjectMap[subj.id]).toMatchObject({ name: '程式設計', custom: true, count: 2 });
       expect(chapterMap[customSubjChapter.id]).toMatchObject({
         title: '變數與型別',
         subjectId: subj.id,
@@ -178,6 +191,9 @@ describe('custom subjects and chapters', () => {
       expect(subjectMap.math.chapters.map((c) => c.id)).toContain(mathChapter.id);
       expect(volChapters['7-1'].map((c) => c.id)).toContain(customSubjChapter.id);
       expect(volChapters['8-1'].map((c) => c.id)).toContain(mathChapter.id);
+      expect(chapterMap[noVolChapter.id]).toMatchObject({ title: '無冊別筆記', subjectId: subj.id, custom: true });
+      expect(chapterMap[noVolChapter.id]?.vol).toBeUndefined();
+      expect(Object.values(volChapters).flat().some((c) => c.id === noVolChapter.id)).toBe(false);
       expect(studiedCount({ ...s, studied: { [mathChapter.id]: 1 } }, subjectMap.math.chapters)).toBe(1);
       expect(() => studiedCount(s, subjects)).not.toThrow();
     } finally {

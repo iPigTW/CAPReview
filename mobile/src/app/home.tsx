@@ -259,7 +259,8 @@ export default function HomeScreen() {
               <STile subject={contSubject} />
               <View style={{ flex: 1, minWidth: 0 }}>
                 <Text style={[styles.contMeta, { color: contSubject.color }]}>
-                  {contSubject.name}・{VOL_LABEL[cont.vol]}
+                  {contSubject.name}
+                  {cont.vol ? `・${VOL_LABEL[cont.vol]}` : ''}
                 </Text>
                 <Text style={styles.contTitle}>{cont.title}</Text>
               </View>

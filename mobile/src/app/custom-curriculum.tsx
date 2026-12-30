@@ -58,7 +58,7 @@ type SubjectDraft = {
 type ChapterDraft = {
   id?: string;
   subjectId: string;
-  vol: VolKey;
+  vol: VolKey | '';
   title: string;
   subtitle: string;
   content: string;
@@ -174,8 +174,9 @@ function ChapterRow({
             {chapter.title}
           </Text>
           <Text style={styles.rowSub} numberOfLines={1}>
-            {subject?.name ?? '未知科目'}・{VOL_LABEL[chapter.vol]}
-            {chapter.subtitle ? `・${chapter.subtitle}` : ''}
+            {[subject?.name ?? '未知科目', chapter.vol ? VOL_LABEL[chapter.vol] : '', chapter.subtitle]
+              .filter(Boolean)
+              .join('・')}
           </Text>
           <Text style={styles.rowMeta} numberOfLines={2}>
             {chapter.content || '尚未填寫內容'}
@@ -237,7 +238,7 @@ export default function CustomCurriculumScreen() {
       return {
         id: initialChapter.id,
         subjectId: initialChapter.subjectId,
-        vol: initialChapter.vol,
+        vol: initialChapter.vol ?? '',
         title: initialChapter.title,
         subtitle: initialChapter.subtitle,
         content: initialChapter.content,
@@ -246,7 +247,7 @@ export default function CustomCurriculumScreen() {
     if (initSubjectId && subjectMap[initSubjectId]) {
       return {
         subjectId: initSubjectId,
-        vol: '7-1',
+        vol: '',
         title: '',
         subtitle: '',
         content: '',
@@ -309,7 +310,7 @@ export default function CustomCurriculumScreen() {
     setChapterError('');
     setChapterEditor({
       subjectId: fallback,
-      vol: '7-1',
+      vol: '',
       title: '',
       subtitle: '',
       content: '',
@@ -321,7 +322,7 @@ export default function CustomCurriculumScreen() {
     setChapterEditor({
       id: c.id,
       subjectId: c.subjectId,
-      vol: c.vol,
+      vol: c.vol ?? '',
       title: c.title,
       subtitle: c.subtitle,
       content: c.content,
@@ -625,8 +626,17 @@ export default function CustomCurriculumScreen() {
                 {chapterEditor && !subjectMap[chapterEditor.subjectId] ? (
                   <Text style={styles.hint}>找不到所選科目，請重新選擇。</Text>
                 ) : null}
-                <FieldLabel label="冊別" />
+                <FieldLabel label="冊別（選填）" hint="自訂科目可不選冊別；需要時再指定" />
                 <View style={styles.chipWrap}>
+                  <Chip
+                    label="不選冊別"
+                    active={!chapterEditor?.vol}
+                    onPress={() => {
+                      setChapterEditor((prev) => (prev ? { ...prev, vol: '' } : prev));
+                      if (chapterError) setChapterError('');
+                    }}
+                    testID="custom-chapter-vol-none"
+                  />
                   {VOLS.map((v) => (
                     <Chip
                       key={v.key}

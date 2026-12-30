@@ -31,6 +31,7 @@ export default function SubjectScreen() {
   const total = s.count;
   const m = courseMastery(state, s);
   const first = s.chapters[0];
+  const looseChapters = s.chapters.filter((ch) => !ch.vol);
 
   const startSubjectQuiz = () => {
     const ok = launchQuiz({
@@ -124,6 +125,25 @@ export default function SubjectScreen() {
             </View>
           );
         })}
+        {looseChapters.length ? (
+          <View style={{ marginTop: 26 }}>
+            <SectionHead
+              title={s.custom ? '章節' : '未分冊'}
+              right={`${looseChapters.length} 章・已複習 ${studiedCount(state, looseChapters)}`}
+            />
+            <Card style={{ overflow: 'hidden' }}>
+              {looseChapters.map((ch, i) => (
+                <ChapterRow
+                  key={ch.id}
+                  ch={ch}
+                  num={ch.volIdx}
+                  last={i === looseChapters.length - 1}
+                  onPress={() => router.push(`/chapter/${ch.id}`)}
+                />
+              ))}
+            </Card>
+          </View>
+        ) : null}
       </View>
     </Screen>
   );

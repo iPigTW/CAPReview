@@ -74,8 +74,12 @@ export default function ChapterScreen() {
           <View style={styles.crumb}>
             <STile subject={s} size="sm" />
             <Text style={styles.crumbText}>{s.name}</Text>
-            <Text style={styles.crumbText}>・</Text>
-            <Text style={[styles.crumbText, { color: s.color }]}>{VOL_LABEL[customCh.vol]}</Text>
+            {customCh.vol ? (
+              <>
+                <Text style={styles.crumbText}>・</Text>
+                <Text style={[styles.crumbText, { color: s.color }]}>{VOL_LABEL[customCh.vol]}</Text>
+              </>
+            ) : null}
             <Text style={styles.crumbText}>・</Text>
             <Text style={styles.crumbText}>自訂章節</Text>
           </View>
@@ -84,7 +88,10 @@ export default function ChapterScreen() {
         </View>
 
         <View style={styles.section}>
-          <SectionHead title="章節內容" right={`${VOL_LABEL[customCh.vol]}・自訂筆記`} />
+          <SectionHead
+            title="章節內容"
+            right={customCh.vol ? `${VOL_LABEL[customCh.vol]}・自訂筆記` : '自訂筆記'}
+          />
           <Card style={styles.customContentCard} testID="custom-chapter-content">
             {customCh.content ? (
               <Text selectable style={styles.customContentText}>
@@ -143,7 +150,7 @@ export default function ChapterScreen() {
   const askContext: AIAskContext = {
     mode: 'review',
     subject: s.name,
-    chapter: `${VOL_LABEL[ch.vol]}・第 ${ch.subjNum} 章`,
+    chapter: `${ch.vol ? VOL_LABEL[ch.vol] : '自訂'}・第 ${ch.subjNum} 章`,
     title: ch.title,
     summary: ch.summary,
     keywords: ch.keywords,
@@ -180,9 +187,11 @@ export default function ChapterScreen() {
           <STile subject={s} size="sm" />
           <Text style={styles.crumbText}>{s.name}</Text>
           <Text style={styles.crumbText}>・</Text>
-          <Pressable onPress={() => router.push(`/volume/${ch.vol}`)} hitSlop={6}>
-            <Text style={[styles.crumbLink, { color: s.color }]}>{VOL_LABEL[ch.vol]}</Text>
-          </Pressable>
+          {ch.vol ? (
+            <Pressable onPress={() => router.push(`/volume/${ch.vol}`)} hitSlop={6}>
+              <Text style={[styles.crumbLink, { color: s.color }]}>{VOL_LABEL[ch.vol]}</Text>
+            </Pressable>
+          ) : null}
           <Text style={styles.crumbText}>・</Text>
           <Text style={styles.crumbText}>第 {ch.subjNum} 章</Text>
         </View>

@@ -2025,7 +2025,7 @@ def run():
         wait(page, 500)
         st_custom = state(page)
         custom_ch = st_custom['customChapters'][0]
-        check('custom chapter saved under custom subject', custom_ch['title'] == '變數與資料型別' and custom_ch['subjectId'] == custom_subj['id'] and custom_ch['vol'] == '7-1' and custom_ch['content'].startswith('變數是') and tid(page, f"custom-chapter-row-{custom_ch['id']}").count() == 1, str(custom_ch)[:300])
+        check('custom chapter saved under custom subject without volume', custom_ch['title'] == '變數與資料型別' and custom_ch['subjectId'] == custom_subj['id'] and custom_ch.get('vol') in (None, '') and custom_ch['content'].startswith('變數是') and tid(page, f"custom-chapter-row-{custom_ch['id']}").count() == 1, str(custom_ch)[:300])
 
         page.goto(BASE + 'subject/math', wait_until='networkidle')
         wait(page, 700)
@@ -2065,7 +2065,10 @@ def run():
 
         page.goto(BASE + 'volume/7-1', wait_until='networkidle')
         wait(page, 700)
-        check('custom chapter appears in volume review list', '程式設計' in body(page) and '變數與資料型別' in body(page), body(page)[:600])
+        check('unassigned custom chapter is omitted from volume tabs', '變數與資料型別' not in body(page), body(page)[:500])
+        page.goto(BASE + 'volume/8-1', wait_until='networkidle')
+        wait(page, 700)
+        check('custom chapter with chosen volume appears in volume review list', '我的三角公式筆記' in body(page), body(page)[:600])
         page.goto(BASE + 'search', wait_until='networkidle')
         wait(page, 700)
         tid(page, 'search-input').fill('變數與資料型別')

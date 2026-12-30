@@ -153,7 +153,7 @@ export default function SearchScreen() {
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 6 }}>
                       <STile subject={s} size="sm" />
                       <Text style={[styles.resultSubj, { color: s.color }]}>{s.name}</Text>
-                      <Tag label={VOL_LABEL[ch.vol]} variant="soft" />
+                      <Tag label={ch.vol ? VOL_LABEL[ch.vol] : '自訂'} variant="soft" />
                     </View>
                     <HighlightedText text={ch.title} tokens={tokens} style={styles.resultTitle} />
                     <HighlightedText

@@ -44,7 +44,7 @@ export function ChapterRow({
   const subject = subjectMap[ch.subjectId];
   const done = !!state.studied[ch.id];
   const marked = !!state.bookmarks[ch.id];
-  const sub = showSubject ? `${VOL_LABEL[ch.vol]}・${ch.subtitle}` : ch.subtitle;
+  const sub = showSubject ? `${ch.vol ? `${VOL_LABEL[ch.vol]}・` : ''}${ch.subtitle}` : ch.subtitle;
 
   return (
     <View style={[styles.row, !last && styles.rowBorder]}>

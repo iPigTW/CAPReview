@@ -102,7 +102,7 @@ export default function WrongbookScreen() {
                         <Tag label={subject.name} bg={subject.tint} color={subject.color} />
                       ) : null}
                       {ch ? (
-                        <Tag label={VOL_LABEL[ch.vol]} variant="soft" />
+                        <Tag label={ch.vol ? VOL_LABEL[ch.vol] : '自訂'} variant="soft" />
                       ) : (
                         <Tag label="我的題庫" variant="gold" />
                       )}
