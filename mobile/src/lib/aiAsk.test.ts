@@ -122,6 +122,8 @@ describe('AI ask helper', () => {
     );
     expect(request.system).toContain('CAPReview');
     expect(request.system).toContain('臺灣繁體中文');
+    expect(request.system).toContain('不要使用 Markdown');
+    expect(request.system).toContain('LaTeX');
     expect(request.system).toContain('科目：英文');
     expect(request.system).toContain('章節標題：現在完成式');
     expect(request.messages).toEqual([

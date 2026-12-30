@@ -13,6 +13,7 @@ import {
   validateAIConfig,
   type AIConfig,
 } from '@/lib/aiQuestions';
+import { toPlainAIText } from '@/lib/aiText';
 import {
   buildAIAskRequest,
   normalizeAskQuestion,
@@ -81,7 +82,7 @@ export async function askAI(config: AIConfig, opts: AIAskOptions): Promise<strin
   } catch {
     throw new Error('AI 服務回傳的不是 JSON，請確認端點是否為 Chat Completions API');
   }
-  const content = extractAIContent(data).trim();
+  const content = toPlainAIText(extractAIContent(data));
   if (!content) throw new Error('AI 回覆內容是空的，請再試一次');
   return content;
 }

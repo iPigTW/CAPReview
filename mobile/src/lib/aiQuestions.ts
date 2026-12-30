@@ -7,6 +7,7 @@ import {
   subjectMap,
   type CustomQuestionInput,
 } from './core';
+import { AI_PLAIN_TEXT_INSTRUCTION, toPlainAIText } from './aiText';
 import { normalizeQuestionFigure } from './questionFigure';
 
 export type AIProviderId = 'openai' | 'deepseek' | 'gemini' | 'openrouter' | 'groq' | 'custom';
@@ -366,6 +367,7 @@ export function buildAIQuestionPrompt(opts: AIQuestionOptions): { system: string
     '座標原點在左上、x 向右、y 向下，所有座標需落在 width×height 範圍內；最多 60 個元素、每個 polyline 最多 60 點、text 最多 20 字；' +
     '請用簡單線條與文字清楚構圖，不要使用外部圖片、HTML、SVG 字串或網址。' +
     '若使用者的「其他提示」要求畫圖／附圖，務必為相關題目加入 figure；若無需附圖則不要硬加。' +
+    '題目、選項、解析、圖形文字與其他提示的回應內容也必須遵守：' + AI_PLAIN_TEXT_INSTRUCTION +
     '只輸出一個有效 JSON 物件，不要 markdown、不要程式碼區塊、不要多餘說明。';
   const extraPromptLine = o.extraPrompt ? `其他提示：${o.extraPrompt}\n` : '';
   const user =
@@ -459,6 +461,10 @@ function cleanString(value: unknown): string {
   return typeof value === 'string' ? value.trim() : '';
 }
 
+function plainSingleLine(value: string): string {
+  return toPlainAIText(value).replace(/[ \t]*\n+[ \t]*/g, ' ').trim();
+}
+
 /** Parse and validate model output into at most `count` custom-question inputs. */
 export function parseAIQuestions(content: string, opts: {
   subjectId: string;
@@ -480,16 +486,16 @@ export function parseAIQuestions(content: string, opts: {
     if (out.length >= limit) break;
     if (!raw || typeof raw !== 'object') continue;
     const o = raw as Record<string, unknown>;
-    const question = cleanString(o.question) || cleanString(o.stem);
+    const question = plainSingleLine(cleanString(o.question) || cleanString(o.stem));
     const rawOptions = Array.isArray(o.options) ? o.options : [];
-    const options = rawOptions.map((x) => cleanString(x));
+    const options = rawOptions.map((x) => plainSingleLine(cleanString(x)));
     const answer = answerToIndex(o.answer);
     if (!question || options.length !== 4 || options.some((x) => !x) || answer == null) continue;
-    const explanation = cleanString(o.explanation) || cleanString(o.explain) || '（AI 未提供解析）';
+    const explanation = toPlainAIText(cleanString(o.explanation) || cleanString(o.explain)) || '（AI 未提供解析）';
     const figure = normalizeQuestionFigure(o.figure);
     out.push({
       subjectId: opts.subjectId,
-      topic: cleanString(o.topic),
+      topic: plainSingleLine(cleanString(o.topic)),
       question,
       options,
       answer,

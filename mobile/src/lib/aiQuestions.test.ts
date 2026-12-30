@@ -170,6 +170,8 @@ describe('AI question helpers', () => {
     expect(system).toContain('108 課綱');
     expect(system).toContain('只輸出一個有效 JSON');
     expect(system).toContain('"figure"');
+    expect(system).toContain('不要使用 Markdown');
+    expect(system).toContain('LaTeX');
     expect(system).toContain('polyline');
     expect(system).toContain('箭頭用');
     expect(user).toContain('figure');
@@ -401,5 +403,25 @@ describe('AI question helpers', () => {
     expect(out[0].figure?.elements).toHaveLength(3);
     expect(out[0].figure?.elements[1]).toMatchObject({ type: 'line', stroke: 'blue', dash: true });
     expect(out[1].figure).toBeUndefined();
+  });
+
+  test('parseAIQuestions strips Markdown and LaTeX from generated question fields', () => {
+    const content = JSON.stringify({
+      questions: [
+        {
+          question: '**化簡** $x^2 + \\frac{1}{2}$ 的值？',
+          options: ['$\\frac{3}{2}$', '`2`', '*3*', '4'],
+          answer: 0,
+          explanation: '- 先平方，再相加。\n- 得到 $\\frac{3}{2}$。',
+          topic: '**代數**',
+        },
+      ],
+    });
+    const out = parseAIQuestions(content, { subjectId: 'math', model: 'm' });
+    expect(out).toHaveLength(1);
+    expect(out[0].question).toBe('化簡 x² + 1/2 的值？');
+    expect(out[0].options).toEqual(['3/2', '2', '3', '4']);
+    expect(out[0].explanation).toBe('• 先平方，再相加。\n• 得到 3/2。');
+    expect(out[0].topic).toBe('代數');
   });
 });

@@ -1516,7 +1516,7 @@ def run():
                 'question': '下列哪一個數是質數？',
                 'options': ['4', '7', '9', '15'],
                 'answer': 'B',
-                'explanation': '7 只有 1 和 7 兩個正因數，故選 B。',
+                'explanation': '7 只有 **1 和 7** 兩個正因數，x^2 的係數是 1，故選 B。',
                 'figure': {
                     'kind': 'diagram',
                     'width': 320,
@@ -1558,7 +1558,7 @@ def run():
             else:
                 content = ai_content
                 if '【目前學習內容】' in (req.post_data or ''):
-                    content = 'AI 助教回覆：先將常數移到等號右邊，兩邊同除以 2，得到 x = 4。'
+                    content = 'AI 助教回覆：**先移項**，再同除以 2，得到 x = 4。 $$\\frac{1}{2}$$'
                 route.fulfill(status=200, headers=cors_headers, content_type='application/json', body=json.dumps({'choices': [{'message': {'content': content}}]}))
         page.route('**/chat/completions', ai_handler)
 
@@ -1646,7 +1646,7 @@ def run():
         tid(page, 'ai-error-toggle').click()
         wait(page, 200)
         check('AI error can collapse again', '展開完整錯誤訊息' in tid(page, 'ai-error-toggle').inner_text() and tid(page, 'ai-error-text').bounding_box()['height'] == collapsed_ai_error_h, tid(page, 'ai-error-toggle').inner_text())
-        check('AI request uses custom count, selected chapter scope, model, bearer key and prompt scope', len(ai_requests) == 2 and json.loads(ai_requests[1]['body'])['model'] == 'deepseek-chat' and ai_requests[1]['headers'].get('authorization') == 'Bearer sk-e2e-test-key' and '範圍／主題：數與數線' in ai_requests[1]['body'] and '科目：數學' in ai_requests[1]['body'] and '難度：基礎' in ai_requests[1]['body'] and '題數：6' in ai_requests[1]['body'] and '其他提示：多用生活情境題，並加強計算步驟' in ai_requests[1]['body'] and 'polyline' in ai_requests[1]['body'] and 'figure' in ai_requests[1]['body'] and 'diagram' in ai_requests[1]['body'] and '七年級 因數與倍數' not in ai_requests[1]['body'], str(ai_requests[1])[:400])
+        check('AI request uses custom count, selected chapter scope, model, bearer key and prompt scope', len(ai_requests) == 2 and json.loads(ai_requests[1]['body'])['model'] == 'deepseek-chat' and ai_requests[1]['headers'].get('authorization') == 'Bearer sk-e2e-test-key' and '範圍／主題：數與數線' in ai_requests[1]['body'] and '科目：數學' in ai_requests[1]['body'] and '難度：基礎' in ai_requests[1]['body'] and '題數：6' in ai_requests[1]['body'] and '其他提示：多用生活情境題，並加強計算步驟' in ai_requests[1]['body'] and 'polyline' in ai_requests[1]['body'] and 'figure' in ai_requests[1]['body'] and 'diagram' in ai_requests[1]['body'] and '不要使用 Markdown' in ai_requests[1]['body'] and 'LaTeX' in ai_requests[1]['body'] and '七年級 因數與倍數' not in ai_requests[1]['body'], str(ai_requests[1])[:400])
         # The mocked 401 and aborted network request intentionally test error handling.
         logs = [l for l in logs if not ('Failed to load resource' in l and ('401' in l or 'ERR_FAILED' in l))]
 
@@ -1657,6 +1657,8 @@ def run():
         ai_qs = [q for q in st_ai['customQuestions'] if q.get('source') == 'ai']
         check('AI prompt includes custom extra instructions in successful request', len(ai_requests) == 3 and '其他提示：多用生活情境題，並加強計算步驟' in json.loads(ai_requests[2]['body'])['messages'][1]['content'], str(len(ai_requests)))
         check('AI questions parsed, validated and saved from mocked response', len(ai_qs) == 2 and all(q['subjectId'] == 'math' and q['model'] == 'deepseek-chat' and q['topic'] == '數與數線' for q in ai_qs) and sorted(q['answer'] for q in ai_qs) == [1, 2], str(ai_qs)[:500])
+        ai_expl = next(q['explanation'] for q in ai_qs if q['question'].startswith('下列哪一個數'))
+        check('AI question text strips Markdown and LaTeX', ai_expl == '7 只有 1 和 7 兩個正因數，x² 的係數是 1，故選 B。' and '**' not in ai_expl and '^2' not in ai_expl and not any('$' in o or '`' in o or '*' in o for q in ai_qs for o in q['options']), ai_expl)
         check('AI questions assigned to chosen local bank', all(q.get('bank') == 'AI 衝刺' for q in ai_qs), str([(q.get('id'), q.get('bank')) for q in ai_qs]))
         check('AI answers mapped from letter B and numeric 2', any(q['answer'] == 1 and q['question'].startswith('下列哪一個數') for q in ai_qs) and any(q['answer'] == 2 and q['question'].startswith('若 3x') for q in ai_qs), str([(q['answer'], q['question'][:16]) for q in ai_qs]))
         figure_q = [q for q in ai_qs if q['question'].startswith('下列哪一個數')][0]
@@ -1957,6 +1959,8 @@ def run():
         review_system = review_body.get('messages', [{}])[0].get('content', '') if review_body else ''
         check('review Ask AI sends chapter context, selected model and key', len(ai_requests) == before_ask + 1 and req_review and review_body.get('model') == 'deepseek-reasoner' and req_review['headers'].get('authorization') == 'Bearer sk-e2e-ask-key' and '模式：章節複習' in review_system and '科目：數學' in review_system and '本章摘要' in review_system and '重點整理' in review_system and any(m.get('role') == 'user' and '兩邊同除以 2' in m.get('content', '') for m in review_body.get('messages', [])), json.dumps(review_body)[:500])
         check('review Ask AI displays the assistant answer', 'AI 助教回覆' in body(page) and 'x = 4' in body(page) and tid(page, 'ask-ai-error').count() == 0, body(page)[:700])
+        ask_reply_text = tid(page, 'ask-ai-sheet').inner_text()
+        check('Ask AI response strips Markdown and LaTeX', '先移項' in ask_reply_text and 'x = 4' in ask_reply_text and '1/2' in ask_reply_text and '**' not in ask_reply_text and '\\frac' not in ask_reply_text and '$' not in ask_reply_text, ask_reply_text[:400])
         tid(page, 'ask-ai-input').fill('再給我一個例子')
         tid(page, 'ask-ai-send').click()
         wait(page, 950)
