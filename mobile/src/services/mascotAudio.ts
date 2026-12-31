@@ -2,19 +2,18 @@
  * Dynamic playback for uploaded mascot sounds. Players are cached per asset id
  * and recreated when the underlying blob/file URI changes.
  */
-import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
+import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 
+import { ensureMixAudioMode } from '@/lib/audioMode';
 import type { MascotAsset } from '@/lib/mascot';
 
 type PlayerEntry = { uri: string; player: AudioPlayer };
 
 const players = new Map<string, PlayerEntry>();
-let audioModeConfigured = false;
 
 function ensureAudioMode(): void {
-  if (audioModeConfigured) return;
-  audioModeConfigured = true;
-  void setAudioModeAsync({ playsInSilentMode: true }).catch(() => {});
+  // Mascot effects also mix with other apps instead of pausing music.
+  void ensureMixAudioMode();
 }
 
 function releasePlayer(entry: PlayerEntry): void {

@@ -1141,7 +1141,7 @@ def run():
         section('Dark mode + sound effects')
         page.goto(BASE + 'me', wait_until='networkidle')
         wait(page, 900)
-        check('me page shows appearance + sound switches', tid(page, 'toggle-dark-mode').count() == 1 and tid(page, 'toggle-answer-sound').count() == 1 and '外觀與音效' in body(page))
+        check('me page shows appearance + sound switches', tid(page, 'toggle-dark-mode').count() == 1 and tid(page, 'toggle-answer-sound').count() == 1 and '外觀與音效' in body(page) and '不中斷背景音樂' in body(page))
         check('ui prefs start unset (light + sound on)', page.evaluate("() => localStorage.getItem('capreview.ui.v1')") is None)
         tid(page, 'toggle-dark-mode').click()
         wait(page, 600)

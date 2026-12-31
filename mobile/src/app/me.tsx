@@ -571,7 +571,7 @@ export default function MeScreen() {
               </View>
               <View style={{ flex: 1, minWidth: 0 }}>
                 <Text style={styles.menuLabel}>答題音效</Text>
-                <Text style={styles.settingHint}>{sound ? '答對、答錯時播放提示音' : '已關閉答題提示音'}</Text>
+                <Text style={styles.settingHint}>{sound ? '答對、答錯時播放提示音，不中斷背景音樂' : '已關閉答題提示音'}</Text>
               </View>
               <View style={[styles.switchTrack, { backgroundColor: sound ? colors.brand : colors.track }]}>
                 <View style={[styles.switchThumb, sound && styles.switchThumbOn]} />

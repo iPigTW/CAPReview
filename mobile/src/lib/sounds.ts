@@ -3,24 +3,24 @@
  * (UIProvider) so the very first quiz answers already have audio ready, and
  * playback never depends on network access.
  */
-import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
+import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
+
+import { ensureMixAudioMode } from './audioMode';
 
 export type AnswerSound = 'correct' | 'wrong' | 'tap';
 
 const SOURCES: Record<AnswerSound, number> = {
+  // Duolingo-style original synthesized effects (tools/make_answer_sounds.py).
   correct: require('../../assets/sounds/correct.wav'),
   wrong: require('../../assets/sounds/wrong.wav'),
   tap: require('../../assets/sounds/tap.wav'),
 };
 
 let players: Partial<Record<AnswerSound, AudioPlayer>> | null = null;
-let audioModeConfigured = false;
 
 export function initAnswerSounds(): void {
-  if (!audioModeConfigured) {
-    audioModeConfigured = true;
-    void setAudioModeAsync({ playsInSilentMode: true }).catch(() => {});
-  }
+  // Mix with other audio so answer effects never pause the user's music.
+  void ensureMixAudioMode();
   if (players) return;
   const next: Partial<Record<AnswerSound, AudioPlayer>> = {};
   for (const kind of Object.keys(SOURCES) as AnswerSound[]) {
